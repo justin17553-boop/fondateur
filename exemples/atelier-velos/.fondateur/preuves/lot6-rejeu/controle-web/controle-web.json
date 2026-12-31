@@ -1,0 +1,17 @@
+{
+  "cible": "http://127.0.0.1:36865/",
+  "date": "2026-12-31T10:22:20.141Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <button#reessayer.bouton> Réessayer ; <div#confirmation.fiche> C’est réservé. Référence Prestation Jour",
+    "clavier à 1440 px : 7 arrêt(s) de tabulation pour 10 contrôle(s) visible(s), un groupe de boutons radio comptant pour un seul arrêt"
+  ]
+}

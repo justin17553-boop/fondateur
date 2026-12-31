@@ -1,0 +1,39 @@
+const {spawn}=require('child_process'),fs=require('fs'),net=require('net'),path=require('path')
+const APP=process.argv[2], MDP='mot de passe é : d’essai'
+const A=m=>({Authorization:'Basic '+Buffer.from('atelier:'+m).toString('base64')})
+const libre=()=>new Promise(o=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>o(p))})})
+async function lancer(D=fs.mkdtempSync('<dossier temporaire>/d-')+'/donnees.json',app=APP){const port=await libre()
+ const p=spawn('node',[app+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:D,MOT_DE_PASSE:MDP}});let log=''
+ p.stdout.on('data',d=>log+=d);p.stderr.on('data',d=>log+=d)
+ for(let i=0;i<100&&!log.includes('ouvertes');i++)await new Promise(o=>setTimeout(o,30))
+ const u='http://127.0.0.1:'+port
+ return {p,D,port,u,log:()=>log,f:(c,o)=>fetch(u+c,o),post:b=>fetch(u+'/api/reservations',{method:'POST',body:typeof b=='string'?b:JSON.stringify(b)}).then(async r=>[r.status,await r.text()]),
+ liste:()=>fetch(u+'/api/reservations',{headers:A(MDP)}).then(r=>r.json())}}
+const brut=(port,txt,ms=600)=>new Promise(o=>{const s=net.connect(port,'127.0.0.1',()=>s.write(txt));let r='';s.on('data',d=>r+=d);s.on('error',()=>{});setTimeout(()=>{s.destroy();o(r.split('\r\n')[0]||'(rien)')},ms)})
+const n=i=>({cours:2,nom:'Client '+i,telephone:'07000000'+String(i).padStart(2,'0')})
+;(async()=>{
+ for(const [nom,app] of [['ORIGINAL',"<dossier temporaire>"],['CANDIDAT',APP]]){const bil=[]
+  for(let t=0;t<5;t++){const s=await lancer(undefined,app);const c={};for(const [k] of await Promise.all(Array.from({length:20},(_,i)=>s.post(n(i)))))c[k]=(c[k]||0)+1
+   const d=JSON.parse(fs.readFileSync(s.D));bil.push(JSON.stringify(c)+' base='+(d.reservations||d).length);s.p.kill()}
+  console.log('rafale',nom,bil.join(' ; '))}
+ let s=await lancer()
+ let r=await Promise.all(Array.from({length:10},()=>s.post(n(1))));console.log('même clé x10',r.map(x=>x[0]).join(), (await s.liste()).length)
+ for(let i=2;i<5;i++)await s.post(n(i));console.log('cours complet',await s.post(n(9)))
+ // accès
+ for(const [m,c,h] of [['GET','/api/reservations',{}],['GET','/api/reservations?x=1',{}],['DELETE','/api/reservations/1',{}],['DELETE','/api/reservations/1?a',A('faux faux faux')],['GET','/api/reservations',A(MDP+'x')],['GET','/api/reservations',{Authorization:'Bearer abc'}],['GET','/api/reservations/',{}],['GET','/API/reservations',{}],['GET','/donnees.json',{}],['GET','/serveur.js',{}],['HEAD','/',{}],['HEAD','/api/reservations',{}],['GET','/index.html',{}],['PUT','/api/reservations/1',{}],['GET','/api/reservations',A(MDP)]]){const x=await s.f(c,{method:m,headers:h});console.log(m,c,h.Authorization?h.Authorization.slice(0,6):'-',x.status)}
+ console.log('path traversal',await brut(s.port,'GET /../serveur.js HTTP/1.1\r\nHost: a\r\n\r\n'))
+ for(const [nom,t] of Object.entries({garbage:'\x00\x01\r\n\r\n',absolu:'GET http://x/ HTTP/1.1\r\nHost: a\r\n\r\n',etoile:'OPTIONS * HTTP/1.1\r\nHost: a\r\n\r\n',grosentete:'GET / HTTP/1.1\r\nHost: a\r\nX: '+'a'.repeat(70000)+'\r\n\r\n',cl:'POST /api/reservations HTTP/1.1\r\nHost: a\r\nContent-Length: 999999\r\n\r\n{',chunk:'POST /api/reservations HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: chunked\r\n\r\nzz\r\n',connect:'CONNECT a:1 HTTP/1.1\r\nHost: a\r\n\r\n',upgrade:'GET / HTTP/1.1\r\nHost: a\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n',expect:'POST /api/reservations HTTP/1.1\r\nHost: a\r\nExpect: 100-continue\r\nContent-Length: 2\r\n\r\n{}'}))console.log(nom,await brut(s.port,t))
+ for(const b of ['['.repeat(4000),'{"cours":"__proto__"}','{"__proto__":{"cours":1}}','{"cours":1,"nom":{"toString":null},"telephone":"0600000000"}','{"cours":1,"nom":"a","telephone":{"length":1}}','x'.repeat(4097),'true','42'])console.log('corps',b.slice(0,40),(await s.post(b))[0])
+ console.log('DELETE énorme',(await s.f('/api/reservations/99999999999999999999999',{method:'DELETE',headers:A(MDP)})).status,'vivant',(await s.f('/api/cours')).status,'exit',s.p.exitCode)
+ console.log('entêtes /',Object.fromEntries((await s.f('/')).headers))
+ console.log('journal (extrait)',s.log().split('\n').slice(0,6).join('\n'),'\nPII dans journal:',/Client|07000000/.test(s.log()));s.p.kill()
+ // saisies limites
+ s=await lancer()
+ for(const [l,nom,tel] of [['ref','Léa Martin','06 11 22 33 44'],['NFD',('Léa Martin').normalize('NFD'),'0611223344'],['zero-width','Léa\u200b Martin','0611223344'],['iphone U+202D','Paul','\u202d06 11 22 33 55\u202c'],['barres','Marc','06/11/22/33/66'],['nbsp','Anne','06\u00a011\u00a022\u00a033\u00a077'],['33 sans +','Léa Martin','33 6 11 22 33 44'],['bidi nom','\u202eabc','0611223388']])console.log(l,(await s.post({cours:1,nom,telephone:tel})))
+ s.p.kill()
+ // redémarrage, numéros, abîmé
+ s=await lancer();await s.post(n(1));await s.post(n(2));await s.f('/api/reservations/2',{method:'DELETE',headers:A(MDP)});s.p.kill('SIGKILL')
+ let s2=await lancer(s.D);console.log('après kill -9',(await s2.liste()).map(x=>x.id),'nouveau',(await s2.post(n(3)))[1].slice(0,8),'mode',(fs.statSync(s.D).mode&511).toString(8));s2.p.kill()
+ for(const c of ['{"dern','','null','[1]','{"dernierId":"2","reservations":[]}','\ufeff{"dernierId":0,"reservations":[]}']){fs.writeFileSync(s.D,c);const s3=await lancer(s.D);const a=(await s3.f('/api/cours')).status,b=(await s3.post(n(5)))[0];console.log('abîmé',JSON.stringify(c).slice(0,30),a,b,'intact',fs.readFileSync(s.D,'utf8')===c);s3.p.kill()}
+ const s4=await lancer('<dossier temporaire>/absent/donnees.json');console.log('dossier DONNEES absent',(await s4.f('/api/cours')).status,(await s4.post(n(1)))[0],'|',s4.log());s4.p.kill()
+})()

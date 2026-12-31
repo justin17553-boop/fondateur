@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Terre-Plein, cours de poterie</title>
+<link rel="icon" href="data:,">
+<style>
+*, *::before, *::after { box-sizing: border-box }
+body { font-family: Georgia, serif; margin: 0; padding: 1rem; line-height: 1.5; color: #4a3b2f; background: #fbf6ef }
+main { max-width: 32rem; margin: 0 auto; overflow-wrap: break-word; container-type: inline-size }
+h1 { font-size: 1.6rem; line-height: 1.2 }
+h2 { font-size: 1.25rem }
+table { width: 100%; border-collapse: collapse }
+td, th { border-bottom: 1px solid #e0d3c2; padding: .5rem .25rem; text-align: left; overflow-wrap: anywhere }
+/* Texte agrandi sur petit écran : chaque cours en bloc, pour ne pas couper les mots. */
+@container (max-width: 16em) {
+  table, tbody, tr, td { display: block }
+  thead { display: none }
+  tr { border-bottom: 1px solid #e0d3c2; padding: .5rem 0 }
+  td { border: 0; padding: 0 }
+  td:nth-child(2)::before { content: 'Places : ' }
+  td:nth-child(3)::before { content: 'Restantes : ' }
+}
+dt { font-weight: bold }
+dd { margin: 0 0 .5rem }
+label { display: block; margin-top: .75rem }
+input, select, button { font: inherit; font-size: 1rem; min-height: 44px; border-radius: 4px }
+input, select { width: 100%; padding: .5rem; color: #4a3b2f; background: #fff; border: 1px solid #8a7560 }
+button { padding: .5rem 1.25rem; margin-top: 1rem; color: #fff; background: #8a4b1f; border: 0; cursor: pointer }
+@media (hover: hover) { button:hover { background: #6f3b17 } }
+button:disabled { background: #6b5d50; cursor: default }
+:focus-visible { outline: 3px solid #1f5f8a; outline-offset: 2px }
+.erreur { color: #9b1c1c; margin: .25rem 0 0 }
+[aria-invalid="true"] { border: 2px solid #9b1c1c }
+#confirmation:not(:empty) { padding: .75rem; background: #e6f0df; border: 2px solid #3f6b2a; color: #23401a }
+</style>
+</head>
+<body>
+<main>
+<h1>Cours de poterie du samedi</h1>
+<p translate="no">Atelier Terre-Plein</p>
+
+<table>
+<thead><tr><th scope="col">Cours</th><th scope="col">Places</th><th scope="col">Restantes</th></tr></thead>
+<tbody id="cours"></tbody>
+</table>
+
+<!-- À COMPLÉTER PAR L'ATELIER : tout ce qui manque est entre crochets, dans ce seul bloc. -->
+<section aria-labelledby="titre-infos">
+<h2 id="titre-infos">Infos pratiques</h2>
+<dl>
+<dt>Date des cours</dt><dd>[à compléter : date]</dd>
+<dt>Durée</dt><dd>[à compléter : durée d’un cours]</dd>
+<dt>Prix et paiement</dt><dd>[à compléter : prix et moyen de paiement]</dd>
+<dt>Adresse</dt><dd>[à compléter : adresse de l’atelier]</dd>
+<dt>Contact</dt><dd>[à compléter : téléphone ou e-mail de l’atelier]</dd>
+<dt>Annulation</dt><dd>Pas d’annulation en ligne : contactez l’atelier. [à compléter : conditions d’annulation]</dd>
+</dl>
+<p>Votre nom et votre téléphone servent à gérer votre réservation et à vous joindre au sujet du cours. Responsable&nbsp;: [à compléter : nom du responsable]. Lus par [à compléter : qui lit la liste], conservés [à compléter : durée de conservation]. Pour les consulter, corriger ou supprimer&nbsp;: [à compléter : contact].</p>
+</section>
+<!-- Fin du bloc à compléter. -->
+
+<h2>Je réserve</h2>
+<div id="confirmation" role="status" tabindex="-1"></div>
+<noscript><p class="erreur">La réservation en ligne a besoin de JavaScript. Activez-le ou contactez l’atelier.</p></noscript>
+<p id="complet" role="status"></p>
+<form id="f" novalidate>
+<label for="choix">Cours</label>
+<select id="choix" name="cours" required aria-describedby="choix-erreur"></select>
+<p class="erreur" id="choix-erreur"></p>
+<label for="nom">Nom</label>
+<input id="nom" name="nom" required autocomplete="name" spellcheck="false" maxlength="80" aria-describedby="nom-erreur">
+<p class="erreur" id="nom-erreur"></p>
+<label for="tel">Téléphone</label>
+<input id="tel" name="telephone" required type="tel" autocomplete="tel" maxlength="30" aria-describedby="tel-erreur">
+<p class="erreur" id="tel-erreur"></p>
+<button id="envoyer" disabled>Réserver</button>
+</form>
+<p id="etat" role="status">Chargement des cours…</p>
+<button id="reessayer" type="button" hidden>Réessayer</button>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const champs = { cours: $('choix'), nom: $('nom'), telephone: $('tel') }
+const MESSAGES = {
+  cours: 'Choisissez un cours.',
+  nom: 'Écrivez votre nom (80 caractères au plus).',
+  telephone: 'Écrivez un numéro de téléphone de 10 à 15 chiffres.'
+}
+let liste = [], envoi = false
+const incertains = new Set() // cours dont un envoi est resté sans réponse certaine
+
+const element = (balise, texte) => Object.assign(document.createElement(balise), { textContent: texte })
+const appel = (adresse, options) => fetch(adresse, { ...options, signal: AbortSignal.timeout(15000) })
+
+function afficher() {
+  const choisi = $('choix').value
+  $('cours').replaceChildren(...liste.map(c => {
+    const ligne = document.createElement('tr')
+    ligne.append(element('td', c.titre), element('td', c.places), element('td', c.restantes || 'Complet'))
+    return ligne
+  }))
+  // Un cours à l'envoi incertain reste sélectionnable : réappuyer dit au client s'il est inscrit.
+  const ouvert = c => c.restantes > 0 || incertains.has(String(c.id))
+  $('choix').replaceChildren(new Option('Choisissez un cours', ''), ...liste.map(c => {
+    const option = new Option(ouvert(c) ? c.titre : c.titre + ' (complet)', c.id)
+    option.disabled = !ouvert(c)
+    return option
+  }))
+  if (liste.some(c => String(c.id) === choisi && ouvert(c))) $('choix').value = choisi
+  const complet = !liste.some(ouvert)
+  $('f').hidden = complet
+  $('envoyer').disabled = envoi || complet
+  return complet
+}
+
+async function charger() {
+  try {
+    const r = await appel('/api/cours')
+    if (!r.ok) throw new Error()
+    liste = await r.json()
+  } catch {
+    // Ne pas effacer le message d'un envoi : il dit au client s'il est inscrit.
+    if (['', 'Chargement des cours…'].includes($('etat').textContent))
+      $('etat').textContent = 'Les places ne s’affichent pas. Vérifiez votre connexion, puis réessayez. Si cela continue, contactez l’atelier.'
+    $('reessayer').hidden = false
+    return
+  }
+  const complet = afficher()
+  $('reessayer').hidden = true
+  $('complet').textContent = complet ? 'Tous les cours sont complets. Pour toute question, voir « Contact » dans les infos pratiques.' : ''
+  if (/^(Chargement|Les places)/.test($('etat').textContent)) $('etat').textContent = ''
+}
+
+function signaler(champ) {
+  for (const [nom, saisie] of Object.entries(champs)) {
+    saisie.setAttribute('aria-invalid', nom === champ)
+    $(saisie.id + '-erreur').textContent = nom === champ ? MESSAGES[nom] : ''
+  }
+  if (champ) {
+    $('etat').textContent = MESSAGES[champ] // annoncé même si le curseur est déjà dans le champ
+    champs[champ].focus()
+  }
+}
+
+$('f').onsubmit = async e => {
+  e.preventDefault()
+  if (envoi) return
+  const saisie = { cours: $('choix').value, nom: $('nom').value.trim(), telephone: $('tel').value.replace(/\p{Cf}/gu, '').trim() }
+  const nombre = saisie.telephone.replace(/\D/g, '').length
+  const faux = !saisie.cours ? 'cours' : !saisie.nom ? 'nom' : nombre < 10 || nombre > 15 ? 'telephone' : ''
+  signaler(faux)
+  if (faux) return
+  const titre = liste.find(c => String(c.id) === saisie.cours).titre
+  envoi = true
+  $('envoyer').disabled = true
+  $('confirmation').textContent = ''
+  $('etat').textContent = 'Envoi de votre réservation…'
+  let message = 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.'
+  try {
+    const r = await appel('/api/reservations', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(saisie) })
+    const corps = await r.json()
+    if (r.status === 201 || ['complet', 'doublon', 'champs', 'trop_grand'].includes(corps.erreur)) incertains.delete(saisie.cours)
+    if (r.status === 201) {
+      message = ''
+      $('confirmation').textContent = `Réservation confirmée : ${titre}, au nom de ${corps.nom}. Numéro ${corps.id}, à noter.`
+      $('f').reset()
+      $('confirmation').focus()
+    } else if (corps.erreur === 'complet') {
+      message = `Le cours « ${titre} » est complet. Vous n’êtes pas inscrit à ce cours. Choisissez-en un autre s’il reste des places.`
+    } else if (corps.erreur === 'doublon') {
+      message = ''
+      $('confirmation').textContent = `Votre inscription à « ${titre} » est bien enregistrée, au nom de ${saisie.nom}. Inutile de recommencer. Pour connaître votre numéro, contactez l’atelier.`
+      $('f').reset()
+      $('confirmation').focus()
+    } else if (corps.erreur === 'champs') {
+      signaler(corps.champ)
+      message = 'Réservation non enregistrée. ' + MESSAGES[corps.champ]
+    } else if (r.status === 503) {
+      message = 'La réservation en ligne est indisponible pour le moment. Contactez l’atelier.'
+    } else {
+      incertains.add(saisie.cours)
+    }
+  } catch { incertains.add(saisie.cours) /* réseau coupé ou réponse perdue : message par défaut */ }
+  envoi = false
+  $('etat').textContent = message
+  $('envoyer').disabled = false
+  await charger()
+  if (message) $('etat').scrollIntoView({ block: 'nearest' })
+}
+$('reessayer').onclick = () => { $('etat').textContent = 'Chargement des cours…'; charger() }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !envoi) charger() })
+charger()
+</script>
+</body>
+</html>

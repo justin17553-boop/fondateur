@@ -1,0 +1,4 @@
+ok    page servie /confidentialite : même section que le texte source
+ok    envois de commande, 1 h : compté avant le terme, oublié après
+ok    mots de passe faux, 15 min : compté avant le terme, oublié après
+ok    paniers, 8 jours : compté avant le terme, oublié après

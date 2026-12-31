@@ -1,0 +1,9 @@
+const {chromium}=require('<modules Node>/playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));await p.goto('index.html');
+await p.focus('[aria-label="Actions : Gratin"]');await p.keyboard.press('Enter');await p.keyboard.press('Enter');await p.waitForTimeout(300);
+console.log('partage clavier:',await p.evaluate(()=>navigator.clipboard.readText()),'| focus',await p.evaluate(()=>document.activeElement.getAttribute('aria-label')));
+for(let i=0;i<3;i++){await p.tap('.plus >> nth=0');await p.tap('#supprimer')}
+console.log('vide:',await p.textContent('#vide'),'| effacer visible',await p.isVisible('#effacer'));
+await p.tap('#annuler');console.log('après annuler:',await p.$$eval('#liste h2',e=>e.map(x=>x.textContent)));
+await p.fill('#q','zzz');console.log('sans résultat:',await p.textContent('#vide-titre'));await p.tap('#effacer');console.log(await p.textContent('#compte'),'errs',errs);
+await b.close()})();

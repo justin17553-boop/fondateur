@@ -1,0 +1,21 @@
+import sys, subprocess; sys.path.insert(0,'<dossier temporaire>/outils')
+from h import *
+from concurrent.futures import ThreadPoolExecutor
+import os
+B=D+'/base/essai.sqlite3'
+def q(s,*a):
+    c=sqlite3.connect(B); r=c.execute(s,a).fetchall(); c.close(); return r
+def rafale(l):
+    with ThreadPoolExecutor(len(l)) as p: return [x[0] for x in p.map(post,l)]
+from collections import Counter
+for i,(j,h) in enumerate([('2027-01-07','09:00'),('2027-01-07','10:30'),('2027-01-07','14:00')]):
+    print('20 simultanees',h,Counter(rafale([resa(date=j,heure=h,nom=f'Conc {k}') for k in range(20)])), 'en base',q('select count(*),group_concat(place) from reservations where date=? and heure=?',j,h))
+k=resa(date='2027-01-08',nom='Double Envoi'); print('meme cle x20',Counter(rafale([k]*20)),'lignes',q('select count(*) from reservations where cle_envoi=?',k['cle_envoi']))
+x=post({**k,'nom':'Autre Personne'}); print('meme cle, contenu different', court(x))
+x=post({**k,'cle_envoi':k['cle_envoi'].upper()}); print('meme cle majuscules',x[0],b'Double' in x[2], b'0639' in x[2])
+x=post({**k,'cle_envoi':str(uuid.uuid4())}); print('autre cle, meme contenu',x[0])
+print('creneaux ->',court(req('GET','/api/creneaux?date=2027-01-07'))[1], b'Conc' in req('GET','/api/creneaux?date=2027-01-07')[2])
+print('--- injection')
+for n in ["Robert'); DROP TABLE reservations;--",'<img src=x onerror=alert(1)>',"a' OR '1'='1"]:
+    x=post(resa(date='2027-01-09',heure='09:00' if n[0]!='a' else '10:30',nom=n)); print(repr(n),x[0],n.encode() in x[2],q('select nom from reservations where nom=?',n))
+print('cle injection',post(resa(cle_envoi="' OR 1=1--"))[0],'table', q('select count(*) from reservations'))

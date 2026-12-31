@@ -1,0 +1,314 @@
+
+> paniers-de-lysande@1.0.0 test
+> node --disable-warning=ExperimentalWarning --test "server/test/*.test.mjs" "app/test/*.test.mjs"
+
+TAP version 13
+# Subtest: dates de retrait lues sans décalage de fuseau
+ok 1 - dates de retrait lues sans décalage de fuseau
+  ---
+  duration_ms: 1.195935
+  type: 'test'
+  ...
+# Subtest: la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
+ok 2 - la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
+  ---
+  duration_ms: 0.560532
+  type: 'test'
+  ...
+# Subtest: rappel le vendredi à 14 h de Paris, absent ensuite
+ok 3 - rappel le vendredi à 14 h de Paris, absent ensuite
+  ---
+  duration_ms: 0.198119
+  type: 'test'
+  ...
+# Subtest: montants, paniers et horaires
+ok 4 - montants, paniers et horaires
+  ---
+  duration_ms: 0.193114
+  type: 'test'
+  ...
+# Subtest: quantités : 4 au plus, et pas plus que le nombre libre
+ok 5 - quantités : 4 au plus, et pas plus que le nombre libre
+  ---
+  duration_ms: 5.868339
+  type: 'test'
+  ...
+# Subtest: saisie : ordre des erreurs, et numéro jugé comme par le serveur
+ok 6 - saisie : ordre des erreurs, et numéro jugé comme par le serveur
+  ---
+  duration_ms: 5.99089
+  type: 'test'
+  ...
+# Subtest: libellé juridique du bouton
+ok 7 - libellé juridique du bouton
+  ---
+  duration_ms: 0.158412
+  type: 'test'
+  ...
+# Subtest: API : refus, erreur du serveur et coupure sont distingués
+ok 8 - API : refus, erreur du serveur et coupure sont distingués
+  ---
+  duration_ms: 27.919604
+  type: 'test'
+  ...
+# Subtest: plafond par connexion : le message dit d’appeler, sans annoncer de durée
+ok 9 - plafond par connexion : le message dit d’appeler, sans annoncer de durée
+  ---
+  duration_ms: 0.494767
+  type: 'test'
+  ...
+# Subtest: une coupure garde la clé ; seul un 201 la change
+ok 10 - une coupure garde la clé ; seul un 201 la change
+  ---
+  duration_ms: 1.037407
+  type: 'test'
+  ...
+# Subtest: un refus garde la clé et ne laisse rien en attente
+ok 11 - un refus garde la clé et ne laisse rien en attente
+  ---
+  duration_ms: 0.196482
+  type: 'test'
+  ...
+# Subtest: une clé en attente depuis plus d’une semaine est abandonnée
+ok 12 - une clé en attente depuis plus d’une semaine est abandonnée
+  ---
+  duration_ms: 0.17069
+  type: 'test'
+  ...
+# Subtest: l’appareil ne garde ni prénom ni téléphone
+ok 13 - l’appareil ne garde ni prénom ni téléphone
+  ---
+  duration_ms: 0.249351
+  type: 'test'
+  ...
+# Subtest: appareil qui ne peut rien garder : la confirmation le dit
+ok 14 - appareil qui ne peut rien garder : la confirmation le dit
+  ---
+  duration_ms: 0.263524
+  type: 'test'
+  ...
+# Subtest: actualiser : hors réseau, annulation par la maraîchère, péremption
+ok 15 - actualiser : hors réseau, annulation par la maraîchère, péremption
+  ---
+  duration_ms: 19.781461
+  type: 'test'
+  ...
+# Subtest: annuler : réussite, trop tard, sans réponse
+ok 16 - annuler : réussite, trop tard, sans réponse
+  ---
+  duration_ms: 0.35151
+  type: 'test'
+  ...
+# Subtest: C1 : voir la semaine, commander, relire, annuler
+ok 17 - C1 : voir la semaine, commander, relire, annuler
+  ---
+  duration_ms: 446.260483
+  type: 'test'
+  ...
+# Subtest: R12 et C5 : sans le bon secret, rien ; aucune réponse publique ne porte prénom ni téléphone
+ok 18 - R12 et C5 : sans le bon secret, rien ; aucune réponse publique ne porte prénom ni téléphone
+  ---
+  duration_ms: 385.285294
+  type: 'test'
+  ...
+# Subtest: R3 : la date affichée n'est plus la bonne : refus sans enregistrement
+ok 19 - R3 : la date affichée n'est plus la bonne : refus sans enregistrement
+  ---
+  duration_ms: 96.387305
+  type: 'test'
+  ...
+# Subtest: R4 : une commande entre en entier ou pas du tout
+ok 20 - R4 : une commande entre en entier ou pas du tout
+  ---
+  duration_ms: 395.586065
+  type: 'test'
+  ...
+# Subtest: R6 : 4 paniers par numéro et par vendredi, quelle que soit l'écriture du numéro
+ok 21 - R6 : 4 paniers par numéro et par vendredi, quelle que soit l'écriture du numéro
+  ---
+  duration_ms: 63.641336
+  type: 'test'
+  ...
+# Subtest: R7 : un envoi répété crée une seule commande, même après la limite
+ok 22 - R7 : un envoi répété crée une seule commande, même après la limite
+  ---
+  duration_ms: 227.331676
+  type: 'test'
+  ...
+# Subtest: R8 : annulation jusqu'au mercredi 20 h, les places se libèrent
+ok 23 - R8 : annulation jusqu'au mercredi 20 h, les places se libèrent
+  ---
+  duration_ms: 143.693073
+  type: 'test'
+  ...
+# Subtest: R9 : une annulation efface aussitôt prénom et téléphone, jusque dans le fichier
+ok 24 - R9 : une annulation efface aussitôt prénom et téléphone, jusque dans le fichier
+  ---
+  duration_ms: 298.556991
+  type: 'test'
+  ...
+# Subtest: R11 : effacement le samedi 0 h, lignes anonymes gardées
+ok 25 - R11 : effacement le samedi 0 h, lignes anonymes gardées
+  ---
+  duration_ms: 58.140132
+  type: 'test'
+  ...
+# Subtest: R11 : un serveur arrêté efface au redémarrage
+ok 26 - R11 : un serveur arrêté efface au redémarrage
+  ---
+  duration_ms: 42.51249
+  type: 'test'
+  ...
+# Subtest: C4 : seuls prénom et téléphone sont enregistrés comme données de la personne
+ok 27 - C4 : seuls prénom et téléphone sont enregistrés comme données de la personne
+  ---
+  duration_ms: 20.246908
+  type: 'test'
+  ...
+# Subtest: saisies refusées : un code, un champ, rien d'enregistré
+ok 28 - saisies refusées : un code, un champ, rien d'enregistré
+  ---
+  duration_ms: 132.598889
+  type: 'test'
+  ...
+# Subtest: la base elle-même refuse le 41e panier et le 5e d'un numéro
+ok 29 - la base elle-même refuse le 41e panier et le 5e d'un numéro
+  ---
+  duration_ms: 28.003226
+  type: 'test'
+  ...
+# Subtest: C5 : la liste exige le mot de passe ; cookie protégé ; déconnexion
+ok 30 - C5 : la liste exige le mot de passe ; cookie protégé ; déconnexion
+  ---
+  duration_ms: 472.232538
+  type: 'test'
+  ...
+# Subtest: la session expire après 12 heures
+ok 31 - la session expire après 12 heures
+  ---
+  duration_ms: 83.422758
+  type: 'test'
+  ...
+# Subtest: liste : par lieu, triée par prénom, sommes, semaine suivante, annulation
+ok 32 - liste : par lieu, triée par prénom, sommes, semaine suivante, annulation
+  ---
+  duration_ms: 241.083859
+  type: 'test'
+  ...
+# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (gestion)
+# Subtest: 5 mots de passe faux par quart d'heure, même en rafale
+ok 33 - 5 mots de passe faux par quart d'heure, même en rafale
+  ---
+  duration_ms: 348.775264
+  type: 'test'
+  ...
+# Subtest: une autre origine ne peut pas agir sur la gestion
+ok 34 - une autre origine ne peut pas agir sur la gestion
+  ---
+  duration_ms: 57.923545
+  type: 'test'
+  ...
+# Subtest: sans mot de passe configuré, la gestion est fermée ; un mot de passe court arrête le démarrage
+ok 35 - sans mot de passe configuré, la gestion est fermée ; un mot de passe court arrête le démarrage
+  ---
+  duration_ms: 16.138327
+  type: 'test'
+  ...
+# Subtest: les refus de connexion et les blocages laissent une ligne au journal, sans donnée de la personne
+ok 36 - les refus de connexion et les blocages laissent une ligne au journal, sans donnée de la personne
+  ---
+  duration_ms: 276.545712
+  type: 'test'
+  ...
+# Subtest: R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+ok 37 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+  ---
+  duration_ms: 1526.71323
+  type: 'test'
+  ...
+# Subtest: l'outil d'horloge démarre à la date demandée ; le serveur normal ignore toute date passée en variable
+ok 38 - l'outil d'horloge démarre à la date demandée ; le serveur normal ignore toute date passée en variable
+  ---
+  duration_ms: 707.687101
+  type: 'test'
+  ...
+# Subtest: R1 : à 20 h 00 min 00 s le mercredi, on passe au vendredi suivant
+ok 39 - R1 : à 20 h 00 min 00 s le mercredi, on passe au vendredi suivant
+  ---
+  duration_ms: 4.273915
+  type: 'test'
+  ...
+# Subtest: R2 : la limite reste à 20 h à Paris lors des changements d'heure
+ok 40 - R2 : la limite reste à 20 h à Paris lors des changements d'heure
+  ---
+  duration_ms: 0.294815
+  type: 'test'
+  ...
+# Subtest: R10 : la liste montre le premier vendredi égal ou postérieur à aujourd'hui
+ok 41 - R10 : la liste montre le premier vendredi égal ou postérieur à aujourd'hui
+  ---
+  duration_ms: 0.206008
+  type: 'test'
+  ...
+# Subtest: site, application, gestion et en-têtes
+ok 42 - site, application, gestion et en-têtes
+  ---
+  duration_ms: 207.79474
+  type: 'test'
+  ...
+# Subtest: rien hors des trois dossiers : traversée, fichiers cachés, liens, base
+ok 43 - rien hors des trois dossiers : traversée, fichiers cachés, liens, base
+  ---
+  duration_ms: 70.824713
+  type: 'test'
+  ...
+# Subtest: dossiers absents : 404, l'API répond
+ok 44 - dossiers absents : 404, l'API répond
+  ---
+  duration_ms: 44.087977
+  type: 'test'
+  ...
+# Subtest: CORS : fermé par défaut, ouvert aux seules origines nommées
+ok 45 - CORS : fermé par défaut, ouvert aux seules origines nommées
+  ---
+  duration_ms: 39.205972
+  type: 'test'
+  ...
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
+# Subtest: 20 tentatives de commande par heure et par adresse ; réglable ; derrière un relais
+ok 46 - 20 tentatives de commande par heure et par adresse ; réglable ; derrière un relais
+  ---
+  duration_ms: 151.05695
+  type: 'test'
+  ...
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_PANIERS (commande)
+# 2027-01-13T18:59:59.000Z refus 429 TROP_DE_PANIERS (commande)
+# Subtest: 12 paniers acceptés par adresse et par vendredi ; refus et répétitions non comptés
+ok 47 - 12 paniers acceptés par adresse et par vendredi ; refus et répétitions non comptés
+  ---
+  duration_ms: 72.489237
+  type: 'test'
+  ...
+# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
+# Subtest: des envois illisibles sont eux aussi arrêtés par la limite de tentatives
+ok 48 - des envois illisibles sont eux aussi arrêtés par la limite de tentatives
+  ---
+  duration_ms: 29.929275
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3243.97097

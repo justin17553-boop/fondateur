@@ -1,0 +1,8 @@
+const {spawnSync,spawn}=require('child_process'),fs=require('fs'),http=require('http')
+const T='<dossier temporaire>',d=fs.mkdtempSync(T+'/m-'),MDP='verification-fictive'
+const essai=(D,m=MDP)=>{const r=spawnSync('node',[T+'/serveur.js'],{env:{...process.env,PORT:0,DONNEES:D,MOT_DE_PASSE:m},timeout:1500,encoding:'utf8'});return (r.status===null?'démarre':'code '+r.status)+' | '+(r.stderr+r.stdout).trim()}
+console.log('absent',essai(d+'/absent/x.json'));fs.writeFileSync(d+'/f','');console.log('parent=fichier',essai(d+'/f/x.json'))
+console.log('exemple',essai(d+'/x.json','une phrase longue à vous'));console.log('normal',essai(d+'/x.json'),fs.readdirSync(d))
+fs.writeFileSync(d+'/y.json','{abime');console.log('abîmé',essai(d+'/y.json'),fs.readFileSync(d+'/y.json','utf8'));fs.mkdirSync(d+'/dossier');console.log('DONNEES=dossier',essai(d+'/dossier'))
+const p=spawn('node',[T+'/serveur.js'],{env:{...process.env,PORT:0,DONNEES:d+'/x.json',MOT_DE_PASSE:MDP}})
+p.stdout.once('data',async o=>{const port=String(o).match(/port (\d+)/)[1];for(const c of ['/','/atelier.html','/api/cours','/api/reservations','/serveur.js']){const r=await fetch('http://127.0.0.1:'+port+c,{method:'HEAD'});console.log('HEAD',c,r.status,(await r.text()).length,!!r.headers.get('content-security-policy'))}p.kill()})

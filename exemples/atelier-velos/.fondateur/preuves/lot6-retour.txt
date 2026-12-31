@@ -1,0 +1,6 @@
+retour arriere {"date":"2027-01-07","prestation":"reglage","nom":"Essai Retour","creneaux":0,"texte":"Choisissez d’abord une date.","fiche":["à choisir","à choisir","à choisir","à choisir"]}
+  puis envoi Erreur : Choisissez un créneau encore disponible. | Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00. {"date":"2027-01-07","prestation":"reglage","nom":"Essai Retour","creneaux":5,"texte":"","fiche":["Réglage freins et vitesses","jeudi 7 janvier 2027","à choisir","25 €"]}
+rechargement {"date":"","nom":"","creneaux":0,"texte":"Choisissez d’abord une date.","fiche":["à choisir","à choisir","à choisir","à choisir"]}
+nom 731-779 / 844
+telephone 398-446 / 844
+envoyer 398-446 / 844

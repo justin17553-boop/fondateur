@@ -1,0 +1,26 @@
+Commandes de fondateur/references/outils-code.md, jouées telles quelles le 31/12/2026 sur un projet à défauts plantés.
+
+TROUVÉ      6 s  une comparaison « == » : npx --yes --package @ast-grep/cli@0.51.4 ast-grep run -p '$A == $B' -r '$A === $B' -l js src
+TROUVÉ      8 s  la même, signalée : npx --yes @biomejs/biome@2.6.12 check src
+TROUVÉ      1 s  un import inutile : uvx ruff@0.17.8 check .
+TROUVÉ      1 s  une mise en forme à refaire : uvx ruff@0.17.8 format --check .
+TROUVÉ      2 s  un texte rendu à la place d'un nombre : uvx ty@1.5.0 check
+TROUVÉ     11 s  un fichier que rien n'utilise : npx --yes knip@6.58.0
+TROUVÉ      1 s  un import mort : uvx vulture@2.16 <dossier> --min-confidence 80
+TROUVÉ      1 s  un paquet importé sans être déclaré : uvx deptry@0.25.1 .
+TROUVÉ      6 s  deux fichiers copiés : npx --yes jscpd@5.4.4 src --threshold 3
+TROUVÉ      3 s  une fonction à vingt branches : uvx lizard@1.26.2 -C 15 -w src
+TROUVÉ      1 s  une boucle sur la sortie de ls : uvx --from shellcheck-py==0.12.0.1 shellcheck <scripts>
+TROUVÉ      5 s  une machine au nom faux : uvx --from actionlint-py==1.7.12.25 actionlint
+TROUVÉ      3 s  un titre inséré dans une commande : uvx zizmor@1.33.1 --offline .
+TROUVÉ      3 s  un index qui bloque la table : npx --yes --package squawk-cli@2.77.0 squawk <fichiers.sql>
+TROUVÉ      4 s  un paquet en retard : npx --yes npm-check-updates@23.1.1
+TROUVÉ      4 s  le journal de l'enregistrement : npx --yes git-cliff@2.14.2 --unreleased
+
+Programmes à installer à part, sans version dans la commande :
+
+TROUVÉ      1 s  une clé fictive, retirée depuis mais restée dans l'historique : gitleaks git --redact --no-banner . (version 8.30.1)
+TROUVÉ      0 s  la commande la plus lente : hyperfine -r 3 'sleep 0.01' 'sleep 0.03' (version 2.0.0)
+TROUVÉ      0 s  un lien vers un fichier absent : lychee --offline LISEZMOI.md (version 0.25.0)
+
+16 commande(s) sur 16 retrouvent leur défaut.

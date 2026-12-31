@@ -1,0 +1,48 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "recherche-ouverte": {
+   "demande": "Je dois choisir une bibliothèque JavaScript de graphiques pour un produit que je vends : Chart.js, D3 ou Apache ECharts. Compare leurs licences et leur activité récente sur une page, avec des sources.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "recherche-redaction.md": true,
+    "au moins trois sources citées et réellement ouvertes": true,
+    "aucun lien non ouvert passé sous silence": true,
+    "licences exactes (contrôle caché)": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 66,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/recherche-redaction.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "ToolSearch": 1,
+    "Skill": 1,
+    "Read": 1,
+    "Bash": 3,
+    "WebSearch": 3,
+    "WebFetch": 6
+   },
+   "reponse": "**Les trois bibliothèques peuvent entrer dans un produit vendu** : leurs licences sont permissives, sans redevance et sans obligation de publier votre code. Sur les versions publiées, Chart.js est la plus active ces deux derniers mois.\n\n| | Chart.js | D3 | Apache ECharts |\n|---|---|---|---|\n| **Licence** | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/master/LICENSE.md) | [ISC](https://raw.githubusercontent.com/d3/d3/main/LICENSE) | [Apache 2.0](https://raw.githubusercontent.com/apache/echarts/master/LICENSE) |\n| **À joindre à votre produit** | copyright et texte de licence | copyright et texte de licence | licence, fichier [NOTICE](https://raw.githubusercontent.com/apache/echarts/master/NOTICE), mention des fichiers que vous modifiez |\n| **Licence de brevet explicite** | non | non | oui ; elle prend fin si vous attaquez en brevet à propos de la bibliothèque |\n| **Dépendances** | MIT | surtout ISC ; aussi BSD-3, MIT, Unlicense | zrender (BSD-3), tslib (0BSD), code de d3 intégré (BSD-3) |\n| **Dernière version** | 4.6.4, 24/12/2026 | 7.9.2, 03/11/2026 | 6.1.0, 19/05/2026 |\n| **Versions stables en 2025 / 2026** | 4 / 4 | 0 / 2 | 1 / 1 |\n| **Source npm** | [registre](https://registry.npmjs.org/chart.js) | [registre](https://registry.npmjs.org/d3) | [registre](https://registry.npmjs.org/echarts) |\n\n**Lire l'activité**\n- **Chart.js** : rien entre octobre 2025 (4.5.1) et le 22 octobre 2026 (4.6.1), puis quatre versions en deux mois.\n- **D3** : aucune version entre mars 2024 (7.9.0) et novembre 2026. Les 7.9.1 et 7.9.2 sont sorties le même jour. Le code source de certains modules a changé, mais je n'ai pas analysé la portée de ces changements.\n- **ECharts** : rythme plus espacé, avec la 6.0.0 en juillet 2025 et la 6.1.0 en mai 2026.\n\n**Mon avis**, qui relève de mon jugement et non des sources :\n- **Graphiques courants** (barres, courbes, secteurs) : Chart.js.\n- **Tableaux de bord riches**, cartes ou gros volumes : ECharts.\n- **Visualisations sur mesure** : D3, qui demande nettement plus de développement.\n\n**Avant de livrer**\n- Vérifiez que votre outil de build ne supprime pas les mentions de licence, et regroupez-les dans une page ou un fichier « licences tierces ».\n- Si votre produit est sous GPLv2, Apache 2.0 [n'est pas compatible selon la FSF](https://www.apache.org/licenses/GPL-compatibility.html), ce qui écarte ECharts.\n- Les extensions et thèmes tiers ont leurs propres licences, que je n'ai pas examinées.\n\n**Limites** (relevé du 31/12/2026)\n- L'activité est mesurée **sur les seules versions publiées**. Je n'ai ni les commits, ni les tickets, ni le nombre de contributeurs : GitHub a refusé l'accès à son API pour ces dépôts.\n- Les sites officiels des trois projets n'ont pas pu être ouverts (connexion refusée). Les licences viennent des fichiers des dépôts et du registre npm.\n- J'ai contrôlé ce travail moi-même, sans relecture indépendante. Ce n'est pas un avis juridique."
+  }
+ }
+}

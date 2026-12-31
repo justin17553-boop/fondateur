@@ -1,0 +1,247 @@
+import { spawn } from 'node:child_process';
+import { request } from 'node:http';
+import { randomBytes } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { readFileSync, readdirSync, statSync, mkdirSync, cpSync, symlinkSync, writeFileSync } from 'node:fs';
+const P = '', T = '<dossier temporaire>';
+const MDP = randomBytes(18).toString('base64url');
+const lances = []; let journal = '';
+const out = (...a) => console.log(...a);
+const ok = (c, m, d = '') => out((c ? 'ok    ' : 'ECHEC ') + m + (d !== '' ? ' -> ' + d : ''));
+let nb = 0;
+function lancer(env = {}, { racine = P, heure } = {}) {
+  const dir = `${T}/v4/s${++nb}`; mkdirSync(dir, { recursive: true });
+  const args = ['--disable-warning=ExperimentalWarning', `${racine}/server/${heure ? 'outils/serveur-horloge.mjs' : 'index.mjs'}`, ...(heure ? [heure] : [])];
+  const p = spawn('node', args, { cwd: dir, env: { PATH: process.env.PATH, HOME: dir, TMPDIR: dir, DB_PATH: `${dir}/base.db`, PORT: '0', MOT_DE_PASSE_GESTION: MDP, LIMITE_PANIERS_PAR_ADRESSE: '1000', ...env } });
+  lances.push(p);
+  let tout = '';
+  return new Promise((res) => {
+    const lire = (d) => { tout += d; journal += d; const m = /http:\/\/127\.0\.0\.1:(\d+)/.exec(tout); if (m) res({ p, port: +m[1], db: `${dir}/base.db`, dir, sortie: () => tout }); };
+    p.stdout.on('data', lire); p.stderr.on('data', lire);
+    p.on('exit', (code) => res({ p, code, sortie: () => tout }));
+  });
+}
+function req(s, method, path, { headers = {}, body } = {}) {
+  return new Promise((res, rej) => {
+    const data = body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body);
+    const h = { ...(data !== undefined ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } : {}), ...headers };
+    const r = request({ host: '127.0.0.1', port: s.port, method, path, headers: h }, (m) => {
+      let t = ''; m.on('data', (d) => (t += d)); m.on('end', () => { let j; try { j = JSON.parse(t); } catch {} res({ s: m.statusCode, h: m.headers, t, j }); });
+    });
+    r.on('error', rej); r.end(data);
+  });
+}
+const code = (r) => `${r.s}${r.j?.erreur ? ' ' + r.j.erreur.code : ''}`;
+const cle = () => randomBytes(16).toString('hex');
+let tel = 0;
+const vend = async (s) => (await req(s, 'GET', '/api/semaine')).j.vendredi;
+async function commande(s, c = {}, opt = {}) {
+  const tel_ = ++tel;
+  return req(s, 'POST', '/api/commandes', { ...opt, body: { cle: cle(), vendredi: await vend(s), petit: 1, grand: 0, lieu: 'ferme', prenom: 'Fictif' + tel_, telephone: `06 00 00 ${String(Math.floor(tel_ / 100)).padStart(2, '0')} ${String(tel_ % 100).padStart(2, '0')}`, ...c } });
+}
+const login = (s, motDePasse = MDP, headers) => req(s, 'POST', '/api/gestion/session', { body: { motDePasse }, headers });
+const jeton = (r) => r.h['set-cookie'][0].split(';')[0];
+const liste = (s, c) => req(s, 'GET', '/api/gestion/semaine', { headers: c ? { cookie: c } : {} });
+const octets = (s, mot) => readdirSync(s.dir).filter((f) => f.startsWith('base.db')).some((f) => readFileSync(`${s.dir}/${f}`).includes(mot));
+
+try {
+  const s = await lancer({ LIMITE_COMMANDES_PAR_HEURE: '500' });
+  out('serveur pid', s.p.pid, 'port', s.port, 'base annoncée:', s.sortie().includes(s.db));
+
+  out('\n## Accès à la liste');
+  const A = await commande(s, { prenom: 'Aprenom', telephone: '06 11 11 11 11' });
+  const B = await commande(s, { prenom: 'Bprenom', telephone: '06 22 22 22 22' });
+  ok(A.s === 201 && B.s === 201, 'commandes A et B créées', `${code(A)}/${code(B)}`);
+  let r = await liste(s); ok(r.s === 401 && !/prenom|\+33/.test(r.t), 'liste sans session refusée', code(r));
+  r = await login(s); ok(r.s === 200, 'bon mot de passe', code(r));
+  const C = jeton(r); out('      cookie:', r.h['set-cookie'][0].replace(/=[^;]{43}/, '=<jeton>'));
+  r = await liste(s, C); ok(r.s === 200 && r.j.suivant.total === 2, 'liste avec session (noms vérifiés à part, semaine suivante ici)', code(r) + ' suivant=' + r.j.suivant.total);
+  r = await liste(s, 'gestion=' + randomBytes(32).toString('base64url')); ok(r.s === 401, 'jeton inventé refusé', code(r));
+  r = await liste(s, C.slice(0, -1) + (C.endsWith('A') ? 'B' : 'A')); ok(r.s === 401, 'jeton altéré d\'un caractère refusé', code(r));
+  r = await req(s, 'GET', '/api/gestion/semaine', { headers: { authorization: 'Bearer ' + A.j.secret } }); ok(r.s === 401, 'secret client sur la gestion refusé', code(r));
+  r = await req(s, 'HEAD', '/api/gestion/semaine'); ok(r.s === 401 && !r.t, 'HEAD sans session', code(r));
+  const autres = ['/api/gestion', '/api/gestion/semaine/', '/api/GESTION/semaine', '/api/%67estion/semaine', '//api/gestion/semaine', '/api/commandes', '/api/commandes/', `/api/commandes/${A.j.commande.reference}`, '/api/semaine', '/api/sante', '/api/gestion/commandes', '/gestion/', '/gestion/gestion.js'];
+  const fuites = [];
+  for (const u of autres) for (const m of ['GET', 'OPTIONS']) { const x = await req(s, m, u); if (/Aprenom|Bprenom|33611111111|33622222222|06 11 11|06 22 22/.test(x.t)) fuites.push(m + ' ' + u); }
+  ok(!fuites.length, `aucun prénom ni téléphone sur ${autres.length} autres chemins (GET, OPTIONS)`, fuites.join());
+  r = await req(s, 'POST', '/api/gestion/semaine', { body: {} }); ok(r.s === 405, 'POST sur la liste', code(r) + ' allow=' + r.h.allow);
+  r = await req(s, 'POST', '/api/commandes', { body: { cle: cle() } }); ok(!/Aprenom|Bprenom/.test(r.t), 'clé inconnue ne rend rien', code(r));
+
+  out('\n## Commande d\'autrui');
+  const refA = A.j.commande.reference, refB = B.j.commande.reference;
+  const bearer = (x) => ({ headers: { authorization: 'Bearer ' + x } });
+  r = await req(s, 'GET', `/api/commandes/${refA}`, bearer(A.j.secret)); ok(r.s === 200 && !/Aprenom|06 11|\+336/.test(r.t), 'A lit sa commande, sans prénom ni téléphone', code(r) + ' champs=' + Object.keys(r.j.commande).join(','));
+  r = await req(s, 'GET', `/api/commandes/${refB}`, bearer(A.j.secret)); ok(r.s === 404, 'A lit la commande de B', code(r));
+  r = await req(s, 'POST', `/api/commandes/${refB}/annulation`, bearer(A.j.secret)); ok(r.s === 404, 'A annule la commande de B', code(r));
+  r = await req(s, 'POST', `/api/commandes/${refB}/annulation`); ok(r.s === 404, 'annulation sans secret', code(r));
+  const inconnu = await req(s, 'GET', '/api/commandes/AAAAAAAAAAAAAAAA', bearer(A.j.secret));
+  const faux = await req(s, 'GET', `/api/commandes/${refB}`, bearer(A.j.secret));
+  ok(inconnu.t === faux.t && inconnu.s === faux.s, 'référence inconnue et secret faux : même réponse');
+  r = await req(s, 'POST', `/api/gestion/commandes/${refB}/annulation`); ok(r.s === 401, 'annulation par la gestion sans session', code(r));
+  r = await req(s, 'POST', `/api/gestion/commandes/${refB}/annulation`, bearer(B.j.secret)); ok(r.s === 401, 'route gestion avec le secret du client', code(r));
+  r = await liste(s, C); ok(r.j.suivant.total === 2, 'B toujours active après les refus', 'suivant=' + r.j.suivant.total);
+  for (const [nom, h] of [['origine étrangère', { origin: 'http://ailleurs.example' }], ['origine null', { origin: 'null' }]]) {
+    r = await req(s, 'POST', `/api/gestion/commandes/${refB}/annulation`, { headers: { cookie: C, ...h } }); ok(r.s === 403, 'annulation gestion, ' + nom, code(r));
+    r = await req(s, 'DELETE', '/api/gestion/session', { headers: { cookie: C, ...h } }); ok(r.s === 403, 'déconnexion, ' + nom, code(r));
+    r = await login(s, MDP, h); ok(r.s === 403, 'connexion, ' + nom, code(r));
+  }
+  r = await req(s, 'POST', `/api/commandes/${refA}/annulation`, bearer(A.j.secret)); ok(r.s === 200 && r.j.commande.etat === 'annulee', 'A annule la sienne', code(r));
+  ok(!octets(s, 'Aprenom') && !octets(s, '+33611111111') && octets(s, 'Bprenom'), 'octets de la base : A effacé, B présent');
+  r = await req(s, 'POST', `/api/gestion/commandes/${refB}/annulation`, { headers: { cookie: C, origin: `http://127.0.0.1:${s.port}` } }); ok(r.s === 200 && r.j.commande.annuleePar === 'maraichere', 'annulation gestion, même origine avec session', code(r));
+  ok(!octets(s, 'Bprenom') && !octets(s, '+33622222222'), 'octets de la base : B effacé');
+
+  out('\n## Champs interdits et données enregistrées');
+  r = await commande(s, { etat: 'annulee', annuleePar: 'maraichere', annulee_par: 'client', reference: 'AAAAAAAAAAAAAAAA', id: 999, totalCentimes: 1, email: 'zzmail@exemple.test', adresse: 'ZZadresse', nom: 'ZZnomfamille', capacite: 999 });
+  ok(r.s === 201 && r.j.commande.etat === 'active' && r.j.commande.reference !== 'AAAAAAAAAAAAAAAA' && r.j.commande.totalCentimes === 1400, 'champs interdits ignorés', code(r) + ` etat=${r.j.commande.etat} total=${r.j.commande.totalCentimes}`);
+  ok(!['zzmail', 'ZZadresse', 'ZZnom'].some((m) => octets(s, m)), 'champs en plus absents des octets de la base');
+  const db = new DatabaseSync(s.db, { readOnly: true });
+  out('      colonnes:', db.prepare('PRAGMA table_info(commandes)').all().map((c) => c.name).join(', '));
+  out('      tables:', db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all().map((c) => c.name).join(', ')); db.close();
+  out('      mode base:', (statSync(s.db).mode & 0o777).toString(8));
+  for (const [n, c, att] of [['petit en chaîne', { petit: '1' }, 422], ['5 paniers', { petit: 5 }, 422], ['négatif', { petit: -1, grand: 2 }, 422], ['lieu inventé', { lieu: 'ailleurs' }, 422], ['prénom 41', { prenom: 'x'.repeat(41) }, 422], ['prénom 40', { prenom: 'x'.repeat(40) }, 201], ['prénom avec saut de ligne', { prenom: 'a\nb' }, 422], ['téléphone avec lettres', { telephone: '06abc' }, 422]]) {
+    r = await commande(s, c); ok(r.s === att, n, code(r));
+  }
+
+  out('\n## Taille et format');
+  const exact = async (n) => { const o = { cle: cle(), vendredi: await vend(s), petit: 1, grand: 0, lieu: 'ferme', prenom: 'Taille', telephone: `06 00 09 00 ${n % 100}`, x: '' }; o.x = 'a'.repeat(n - JSON.stringify(o).length); return JSON.stringify(o); };
+  r = await req(s, 'POST', '/api/commandes', { body: await exact(4096) }); ok(r.s === 201, 'corps de 4096 octets', code(r));
+  r = await req(s, 'POST', '/api/commandes', { body: await exact(4097) }); ok(r.s === 413, 'corps de 4097 octets', code(r));
+  r = await login(s, 'a'.repeat(5000)); ok(r.s === 413, 'connexion, corps de 5 ko', code(r));
+  r = await req(s, 'POST', '/api/commandes', { body: '{}', headers: { 'content-type': 'text/plain' } }); ok(r.s === 415, 'text/plain', code(r));
+  for (const b of ['{oups', '[]', 'null']) { r = await req(s, 'POST', '/api/commandes', { body: b }); ok(r.s === 400 && !/at |node:|SyntaxError|\//.test(r.t), 'corps illisible ' + b, r.t); }
+  r = await req(s, 'GET', '/api/semaine', { headers: { 'x-gros': 'a'.repeat(20000) } }); ok(r.s === 431, 'en-têtes de 20 ko', r.s);
+
+  out('\n## Déconnexion');
+  r = await login(s); const C2 = jeton(r);
+  ok((await liste(s, C2)).s === 200, 'session ouverte');
+  r = await req(s, 'DELETE', '/api/gestion/session', { headers: { cookie: C2 } }); ok(r.s === 200 && /Max-Age=0/.test(r.h['set-cookie'][0]), 'déconnexion', code(r));
+  r = await liste(s, C2); ok(r.s === 401, 'ancien cookie rejoué après déconnexion', code(r));
+  ok((await liste(s, C)).s === 200, 'l\'autre session reste ouverte');
+  s.p.kill(); await new Promise((f) => s.p.on('exit', f));
+  const s2 = await lancer({ DB_PATH: s.db });
+  r = await liste(s2, C); ok(r.s === 401, 'cookie rejoué après redémarrage', code(r));
+
+  out('\n## Mot de passe : limite');
+  const f = await lancer();
+  const codes = []; for (let i = 0; i < 5; i++) codes.push((await login(f, 'mauvais-mot-de-passe-' + i)).s);
+  ok(codes.every((c) => c === 401), '5 faux', codes.join());
+  r = await login(f, 'mauvais-6'); ok(r.s === 429, '6e faux', code(r) + ' retry-after=' + r.h['retry-after']);
+  r = await login(f); ok(r.s === 429 && !r.h['set-cookie'], 'bon mot de passe pendant le blocage', code(r));
+  r = await login(f, MDP, { 'x-forwarded-for': '203.0.113.9' }); ok(r.s === 429, 'X-Forwarded-For inventé sans relais', code(r));
+  const g = await lancer();
+  const rafale = await Promise.all(Array.from({ length: 9 }, (_, i) => login(g, 'mauvais-rafale-' + i)));
+  ok(rafale.filter((x) => x.s === 401).length === 5, '9 faux simultanés', rafale.map((x) => x.s).join());
+  const px = await lancer({ PROXY_DE_CONFIANCE: '1' });
+  for (let i = 0; i < 5; i++) await login(px, 'faux', { 'x-forwarded-for': `10.0.0.${i}, 198.51.100.1` });
+  r = await login(px, MDP, { 'x-forwarded-for': '10.9.9.9, 198.51.100.1' }); ok(r.s === 429, 'relais : valeur de gauche variée ne contourne pas', code(r));
+  r = await login(px, MDP, { 'x-forwarded-for': '198.51.100.2', 'x-forwarded-proto': 'https' }); ok(r.s === 200 && /; Secure/.test(r.h['set-cookie'][0]) && !!r.h['strict-transport-security'], 'relais https : autre adresse admise, Secure et HSTS', code(r));
+
+  out('\n## Commandes : limite de tentatives (20 par heure)');
+  const t = await lancer();
+  const k = cle(), v = await vend(t);
+  const premiere = { cle: k, vendredi: v, petit: 1, grand: 0, lieu: 'ferme', prenom: 'Limite', telephone: '06 00 08 00 00' };
+  const suite = [(await req(t, 'POST', '/api/commandes', { body: premiere })).s];
+  for (let i = 0; i < 16; i++) suite.push((await commande(t)).s);
+  for (const b of ['{oups', '{}', '{}']) suite.push((await req(t, 'POST', '/api/commandes', { body: b })).s);
+  out('      20 tentatives:', suite.join());
+  r = await commande(t); ok(r.s === 429, '21e, valide', code(r) + ' retry-after=' + r.h['retry-after']);
+  r = await commande(t, {}, { headers: { 'x-forwarded-for': '203.0.113.7' } }); ok(r.s === 429, 'X-Forwarded-For inventé', code(r));
+  r = await req(t, 'POST', '/api/commandes', { body: premiere }); ok(r.s === 201, 'renvoi de la même clé au-delà de la limite (R7)', code(r));
+
+  out('\n## Limite par téléphone (4 par vendredi)');
+  const n = await lancer({ LIMITE_COMMANDES_PAR_HEURE: '500' });
+  const M = '06 00 07 00 01';
+  r = await commande(n, { petit: 3, telephone: M }); const prem = r; ok(r.s === 201, '3 paniers', code(r));
+  r = await commande(n, { telephone: '+33 6 00 07 00 01' }); ok(r.s === 201, '4e écrit en +33', code(r));
+  for (const ecr of [M, '06.00.07.00.01', '06-00-07-00-01', '0600070001', '+33600070001', '+33 (0)6 00 07 00 01', '+33 06 00 07 00 01', '(06) 00 07 00 01', '06\u00a000\u00a007 00 01', '0033600070001']) {
+    r = await commande(n, { telephone: ecr }); ok(r.s === 409 || r.s === 422, '5e, écrit ' + JSON.stringify(ecr), code(r));
+  }
+  r = await commande(n, { telephone: '06 00 07 00 02', petit: 4 }); ok(r.s === 201, 'autre numéro, 4 paniers', code(r));
+  await req(n, 'POST', `/api/commandes/${prem.j.commande.reference}/annulation`, bearer(prem.j.secret));
+  r = await commande(n, { telephone: M, petit: 3 }); ok(r.s === 201, 'après annulation, 3 de nouveau', code(r));
+  const sim = await Promise.all(Array.from({ length: 10 }, () => commande(n, { telephone: '06 00 07 00 03' })));
+  ok(sim.filter((x) => x.s === 201).length === 4, '10 simultanées même numéro', sim.map((x) => x.s).join());
+  const be = []; for (const ecr of ['+32 470 00 00 01', '+32 0470 00 00 01']) be.push(code(await commande(n, { telephone: ecr, petit: 4 })));
+  out('      étranger, avec et sans zéro après l\'indicatif, 4 + 4 :', be.join(' | '));
+
+
+  out('\n## Plafond de paniers par adresse (correction D1, D2)');
+  const q = await lancer({ LIMITE_PANIERS_PAR_ADRESSE: '', LIMITE_COMMANDES_PAR_HEURE: '500', PROXY_DE_CONFIANCE: '1' });
+  const de = (ip, cookie) => ({ headers: { 'x-forwarded-for': ip, ...(cookie ? { cookie } : {}) } });
+  const reste = async () => (await req(q, 'GET', '/api/semaine')).j.restants;
+  const deux = []; for (let i = 0; i < 4; i++) deux.push((await commande(q, { petit: 4 }, de('198.51.100.1'))).s);
+  ok(deux.join() === '201,201,201,429', '12 paniers permis, 4 de plus refusés', deux.join());
+  r = await commande(q, {}, de('198.51.100.1')); ok(r.s === 429 && r.j.erreur.code === 'TROP_DE_PANIERS' && (await reste()) === 28, '13e panier refusé, rien enregistré', code(r) + ' restants=' + (await reste()));
+  r = await commande(q, {}, de('198.51.100.2')); ok(r.s === 201, 'autre adresse admise', code(r));
+  r = await commande(q, {}, de('198.51.100.1', 'gestion=' + randomBytes(32).toString('base64url'))); ok(r.s === 429, 'cookie inventé : pas d\'exemption', code(r));
+  r = await login(q, MDP, { 'x-forwarded-for': '198.51.100.1' }); const Q = jeton(r);
+  r = await commande(q, {}, de('198.51.100.1', Q)); ok(r.s === 201, 'maraîchère connectée : admise', code(r));
+  await req(q, 'DELETE', '/api/gestion/session', de('198.51.100.1', Q));
+  r = await commande(q, {}, de('198.51.100.1', Q)); ok(r.s === 429, 'même cookie après déconnexion', code(r));
+  const raf = await Promise.all(Array.from({ length: 6 }, () => commande(q, { petit: 4 }, de('198.51.100.3'))));
+  ok(raf.filter((x) => x.s === 201).length === 3, '6 commandes de 4 simultanées', raf.map((x) => x.s).join());
+  const w = await lancer();
+  const il = []; for (let i = 0; i < 22; i++) il.push((await req(w, 'POST', '/api/commandes', { body: '{oups' })).s);
+  ok(il.slice(0, 20).every((c) => c === 400) && il[20] === 429 && il[21] === 429, '22 envois illisibles (D2)', il.join());
+  out('\n## Traversée de chemin et fichiers servis');
+  const chemins = ['/../server/config.mjs', '/%2e%2e/server/config.mjs', '/..%2fserver%2fconfig.mjs', '/gestion/../server/api.mjs', '/gestion/%2e%2e/server/api.mjs', '/gestion/..%2f..%2fpackage.json', '/app/..%2f..%2fserver%2fapi.mjs', '/app/%2e%2e/package.json', '/app/..%5c..%5cpackage.json', '/%252e%252e/package.json', '/index.html%00.js', '/package.json', '/server/api.mjs', '/README.md', '/.env', '/.gitignore', '/.fondateur/00-cadrage.md', '/gestion/.fondateur', '/app/../../.gitignore', `/${'..%2f'.repeat(10)}etc/passwd`, '//etc/passwd', '/%', '/api/../server/api.mjs'];
+  const mauvais = [];
+  for (const u of chemins) { const x = await req(n, 'GET', u); const repli = u.startsWith('/app') && x.s === 200 && x.t === readFileSync(P + '/app/dist/index.html', 'utf8'); if (!(x.s === 404 || repli)) mauvais.push(`${u}=${x.s}`); }
+  ok(!mauvais.length, `${chemins.length} chemins hors racine refusés`, mauvais.join(' '));
+  r = await req(n, 'GET', 'http://127.0.0.1/server/api.mjs'); ok(r.s === 400, 'adresse absolue', r.s);
+  const tous = (d, pre) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? tous(`${d}/${e.name}`, `${pre}${e.name}/`) : [[`${d}/${e.name}`, pre + e.name]]);
+  for (const [dir, pre] of [['site', '/'], ['gestion', '/gestion/'], ['app/dist', '/app/']]) {
+    const l = tous(`${P}/${dir}`, pre); const st = [];
+    for (const [fich, url] of l) { const x = await req(n, 'GET', url); st.push(`${url}=${x.s}`); const txt = readFileSync(fich, 'utf8'); if (/MOT_DE_PASSE|BEGIN [A-Z ]*PRIVATE|sk_live|\/srv\/espace|Fictif\d/.test(txt)) out('      à regarder:', url, txt.match(/MOT_DE_PASSE|BEGIN [A-Z ]*PRIVATE|sk_live|\/srv\/espace|Fictif\d/)[0]); }
+    out(`      ${dir}: ${st.join(' ')}`);
+  }
+  for (const u of ['/', '/confidentialite', '/gestion', '/gestion/', '/app/']) { r = await req(n, 'GET', u); ok(r.s < 400, 'page permise ' + u, r.s + (r.h.location ? ' -> ' + r.h.location : '')); }
+  r = await req(n, 'GET', '//ailleurs.example/..%2f'); out('      //hote :', r.s, r.h.location ?? '');
+  r = await req(n, 'POST', '/index.html'); ok(r.s === 405, 'POST sur un fichier', r.s);
+  const copie = `${T}/v4/copie`; mkdirSync(copie); for (const d of ['server', 'site', 'gestion']) cpSync(`${P}/${d}`, `${copie}/${d}`, { recursive: true });
+  writeFileSync(`${T}/hors.txt`, 'TEMOIN-HORS-RACINE'); symlinkSync(`${T}/hors.txt`, `${copie}/site/lien.txt`); writeFileSync(`${copie}/site/.secret`, 'TEMOIN-CACHE'); writeFileSync(`${copie}/site/temoin.txt`, 'TEMOIN-PERMIS');
+  const cp = await lancer({}, { racine: copie });
+  r = await req(cp, 'GET', '/temoin.txt'); ok(r.s === 200, 'copie : fichier ordinaire servi', r.s);
+  for (const u of ['/lien.txt', '/.secret', '/%2esecret']) { r = await req(cp, 'GET', u); ok(r.s === 404, 'copie : ' + u, r.s); }
+
+  out('\n## En-têtes');
+  const E = ['content-security-policy', 'x-content-type-options', 'x-frame-options', 'referrer-policy', 'cross-origin-opener-policy', 'cross-origin-resource-policy', 'permissions-policy'];
+  for (const u of ['/', '/gestion/', '/app/', '/api/semaine', '/api/gestion/semaine', '/rien', '/gestion']) {
+    r = await req(n, 'GET', u); const manque = E.filter((e) => !r.h[e]); ok(!manque.length, `${u} (${r.s}) 7 en-têtes`, manque.join() || `unsafe-inline=${/unsafe-inline/.test(r.h['content-security-policy'])} cache=${r.h['cache-control'] ?? '-'} cors=${r.h['access-control-allow-origin'] ?? 'aucun'}`);
+  }
+  r = await req(n, 'GET', '/api/semaine', { headers: { origin: 'http://ailleurs.example' } }); ok(!r.h['access-control-allow-origin'], 'CORS par défaut : aucun');
+  ok(!r.h.server && !r.h['x-powered-by'], 'pas d\'en-tête de version');
+  const co = await lancer({ CORS_ORIGINES: 'http://localhost:8081' });
+  r = await req(co, 'GET', '/api/semaine', { headers: { origin: 'http://localhost:8081' } }); ok(r.h['access-control-allow-origin'] === 'http://localhost:8081', 'CORS réglé : route publique');
+  r = await req(co, 'OPTIONS', '/api/gestion/semaine', { headers: { origin: 'http://localhost:8081' } }); ok(!r.h['access-control-allow-origin'], 'CORS réglé : gestion fermée', r.s);
+
+  out('\n## Erreur interne');
+  const e = await lancer();
+  await commande(e, { prenom: 'Errprenom' });
+  const d2 = new DatabaseSync(e.db); d2.exec('ALTER TABLE commandes RENAME TO ailleurs'); d2.close();
+  r = await req(e, 'GET', '/api/semaine'); ok(r.s === 500 && !/table|sqlite|\.mjs|\<dossier temporaire>/i.test(r.t), 'panne de base : réponse', r.t);
+  await new Promise((f) => setTimeout(f, 200));
+  out('      journal:', e.sortie().split('\n').filter((l) => /Erreur/.test(l)).join(' | '));
+
+  out('\n## Réglages par défaut');
+  const sans = await lancer({ MOT_DE_PASSE_GESTION: '' });
+  r = await login(sans, 'nimporte-quoi-du-tout'); ok(r.s === 503, 'sans mot de passe : connexion', code(r));
+  r = await liste(sans); ok(r.s === 503, 'sans mot de passe : liste', code(r));
+  const court = await lancer({ MOT_DE_PASSE_GESTION: 'court' }); ok(court.code === 1 && !court.sortie().includes('court\n'), 'mot de passe court : refus de démarrer', court.sortie().trim());
+  const dedans = await lancer({ DB_PATH: `${P}/interdit.db` }); ok(dedans.code === 1, 'base dans le projet : refus', dedans.sortie().trim());
+
+  out('\n## Mercredi 20 h (horloge d\'essai)');
+  const h = await lancer({}, { heure: '2027-01-06T19:59:54+01:00' });
+  const x = await commande(h), y = await commande(h);
+  r = await req(h, 'POST', `/api/commandes/${x.j.commande.reference}/annulation`, bearer(x.j.secret)); ok(r.s === 200, 'avant 20 h : annulation', code(r));
+  await new Promise((f) => setTimeout(f, 7000));
+  r = await req(h, 'POST', `/api/commandes/${y.j.commande.reference}/annulation`, bearer(y.j.secret)); ok(r.s === 409, 'après 20 h : annulation', code(r));
+
+  out('\n## Journaux (tous les serveurs ci-dessus)');
+  const interdits = { motDePasse: MDP, prenom: /prenom|Fictif|Limite|Taille/, telephone: /\+33|0[67][ .]?00/, secretA: A.j.secret, jeton: C.split('=')[1], faux: /mauvais/ };
+  journal = journal.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, '<heure>');
+  for (const [nom, m] of Object.entries(interdits)) ok(typeof m === 'string' ? !journal.includes(m) : !m.test(journal), 'absent du journal : ' + nom);
+  out('      journal des 6 échecs + blocage (serveur f) :', JSON.stringify(f.sortie().replace(/\/tmp\S+/g, '<base>')));
+} finally {
+  for (const p of lances) p.kill();
+}

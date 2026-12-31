@@ -1,0 +1,100 @@
+// Parcours du verificateur. node - URL DOSSIER < ce_fichier
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+const L = (...a) => console.log(...a);
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  const cons = [], ext = [], posts = [];
+  page.on('console', m => cons.push(m.type() + ' ' + m.text()));
+  page.on('pageerror', e => cons.push('pageerror ' + e.message));
+  page.on('request', r => { if (!r.url().startsWith(url)) ext.push(r.url()); if (r.method() === 'POST') posts.push(r.postData()); });
+  page.on('response', r => { if (r.url().match(/svg$/)) L('svg', r.status(), r.url()); });
+  await page.goto(url);
+  L('C9', await page.evaluate(() => JSON.stringify({ imgs: [...document.images].map(i => [i.getAttribute('src'), i.complete && i.naturalWidth > 0]), icone: document.querySelector('link[rel=icon]').getAttribute('href'), enligne: document.querySelectorAll('[style],style,script:not([src])').length, on: [...document.querySelectorAll('*')].filter(e => [...e.attributes].some(a => a.name.startsWith('on'))).length })));
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h }); await page.goto(url);
+    const b = s => page.locator(s).boundingBox().then(r => `${Math.round(r.y)}-${Math.round(r.y + r.height)}`);
+    L('C10', w, h, 'h1', await b('#titre'), 'bouton', await b('.bouton-ambre'), 'roue', await b('.roue'));
+    await page.screenshot({ path: `${preuves}/lot6-ecran-${w}.png` });
+  }
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto(url);
+  const etat = () => page.evaluate(() => {
+    const e = document.activeElement; if (e === document.body) return { id: 'body' };
+    const cible = e.closest('.creneau') ? e.nextElementSibling : e; const s = getComputedStyle(cible); const r = cible.getBoundingClientRect();
+    return { id: e.id || (e.name ? `${e.name}=${e.value}` : e.textContent.trim().slice(0, 30)), o: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, vu: r.bottom > 0 && r.top < innerHeight };
+  });
+  const tab = async () => { await page.keyboard.press('Tab'); const s = await etat(); L('  tab', JSON.stringify(s)); return s; };
+  const jusqua = async re => { for (let i = 0; i < 12; i++) { const s = await tab(); if (re.test(s.id)) return s; } throw new Error('jamais atteint ' + re); };
+  L('C7 clavier seul');
+  await tab(); await page.screenshot({ path: preuves + '/lot6-focus-evitement.png' });
+  await page.keyboard.press('Enter'); await page.waitForTimeout(700);
+  await jusqua(/^prestation=/); await page.keyboard.press('Space'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
+  L('  choisi', (await etat()).id, await page.locator('#fiche-prestation').innerText(), await page.locator('#fiche-prix').innerText());
+  await jusqua(/^date$/); await page.screenshot({ path: preuves + '/lot6-focus-date.png' });
+  await page.keyboard.type('07012027', { delay: 40 });
+  let v = await page.inputValue('#date');
+  if (v !== '2027-01-07') { L('  saisie jj/mm donne', JSON.stringify(v), 'essai mm/jj'); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Shift+Tab'); await page.fill('#date', ''); await page.focus('#date'); await page.keyboard.type('01072027', { delay: 40 }); v = await page.inputValue('#date'); }
+  L('  date', v);
+  await page.waitForSelector('.creneau'); await page.waitForTimeout(400);
+  L('  erreur date', JSON.stringify(await page.locator('#erreur-date').textContent()), 'creneaux', (await page.locator('#creneaux').innerText()).replace(/\n/g, ' '));
+  await jusqua(/^heure=/); await page.keyboard.press('Space'); await page.keyboard.press('ArrowRight');
+  L('  choisi', (await etat()).id, await page.locator('#fiche-heure').innerText(), await page.locator('#fiche-jour').innerText());
+  await page.screenshot({ path: preuves + '/lot6-focus-creneau.png' });
+  await jusqua(/^nom$/); await page.keyboard.type('Camille Essai');
+  await jusqua(/^telephone$/); await page.keyboard.type('+33 6 39 98 00 42');
+  const f = await page.locator('form .fiche').boundingBox(), bt = await page.locator('#envoyer').boundingBox(), dn = await page.locator('.donnees').boundingBox();
+  L('C11 390 donnees', Math.round(dn.y + dn.height), 'fiche', Math.round(f.y), Math.round(f.y + f.height), 'bouton', Math.round(bt.y));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const f2 = await page.locator('form .fiche').boundingBox(), et = await page.locator('.etapes').boundingBox();
+  L('C11 1440 etapes droite', Math.round(et.x + et.width), 'fiche x', Math.round(f2.x), (await page.locator('form .fiche').innerText()).replace(/\n/g, ' | '));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await jusqua(/^envoyer$/); await page.screenshot({ path: preuves + '/lot6-focus-bouton.png' });
+  await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
+  await page.waitForSelector('#confirmation:not([hidden])'); await page.waitForTimeout(400);
+  L('C13 focus', (await etat()), 'posts', posts.length, '\n', (await page.locator('#confirmation').innerText()).replace(/\n/g, ' | '));
+  L('  nom/tel dans la page visible ?', await page.evaluate(() => /Camille|98 00 42|0639980042/.test(document.body.innerText)), 'champs vides ?', await page.evaluate(() => !document.querySelector('#nom').value && !document.querySelector('#telephone').value));
+  await page.screenshot({ path: preuves + '/lot6-confirmation.png' });
+  await jusqua(/^nouveau$/); await page.keyboard.press('Enter'); L('  apres nouveau', (await etat()).id);
+  // etats des creneaux : aujourd'hui (31/12, 10 h) et complet
+  for (let i = 0; i < 2; i++) await page.request.post(url + 'api/reservations', { data: { prestation: 'reglage', date: '2027-01-07', heure: '14:00', nom: 'Tiers Essai', telephone: '0639980002', cle_envoi: crypto.randomUUID() } });
+  const slots = () => page.$$eval('.creneau', l => l.map(c => c.innerText.replace(/\n/g, ' ') + (c.querySelector('input').disabled ? ' [inactif]' : '')));
+  for (const d of ['2026-12-31', '2027-01-07']) { await page.fill('#date', d); await page.waitForSelector('.creneau'); await page.waitForTimeout(200); L('C12', d, await slots()); }
+  await page.click('.creneau:has(input:disabled)', { force: true }); L('  clic sur inactif -> coche', await page.$$eval('input[name=heure]:checked', l => l.map(e => e.value)));
+  await page.screenshot({ path: preuves + '/lot6-complet.png', fullPage: true });
+  L('C14', JSON.stringify(await page.evaluate(() => { const t = document.body.innerText; return { fictif: (t.match(/fictif/gi) || []).length, donneesAvant: !!(document.querySelector('.donnees').compareDocumentPosition(document.querySelector('#envoyer')) & 4) }; })));
+  // erreurs champ par champ
+  await page.goto(url); await page.click('#envoyer'); await page.waitForSelector('#erreur-nom:not([hidden])');
+  const erreurs = () => page.evaluate(() => [...document.querySelectorAll('.erreur:not([hidden])')].map(e => e.id + ' : ' + e.textContent));
+  L('C4 vide', await erreurs(), 'focus', (await etat()).id);
+  await page.screenshot({ path: preuves + '/lot6-erreurs.png', fullPage: true });
+  await page.check('input[value=crevaison]'); await page.fill('#date', '2026-12-01'); await page.locator('#date').dispatchEvent('change'); L('C4 date passee', await erreurs());
+  await page.click('#envoyer'); await page.waitForTimeout(500); L('  apres envoi', await erreurs(), (await etat()).id);
+  await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau'); await page.check('input[value="09:00"]'); await page.fill('#nom', '12'); await page.fill('#telephone', 'abc'); await page.click('#envoyer'); await page.waitForSelector('#erreur-telephone:not([hidden])'); L('C4 nom/tel', await erreurs(), (await etat()).id);
+  // contrastes et debordements dans les etats remplis
+  const contrastes = () => page.evaluate(() => {
+    const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+    const rgb = s => s.match(/[\d.]+/g).map(Number); const bad = []; let n = 0, min = 99;
+    for (const e of document.querySelectorAll('body *')) {
+      if (![...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()) || !e.checkVisibility() || e.closest('.visuellement-masque,.evitement,noscript')) continue;
+      let p = e, bg; while (p) { const c = rgb(getComputedStyle(p).backgroundColor); if (c.length < 4 || c[3] > 0) { bg = c; break; } p = p.parentElement; }
+      const a = lum(rgb(getComputedStyle(e).color)), b = lum(bg || [239, 242, 241]); const r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); n++; min = Math.min(min, r);
+      if (r < 4.5) bad.push(e.textContent.trim().slice(0, 30) + ' ' + r.toFixed(2));
+    } return JSON.stringify({ n, min: min.toFixed(2), bad });
+  });
+  const debord = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  L('C7 contrastes erreurs', await contrastes());
+  for (const [w, h] of [[320, 700], [390, 844], [640, 360], [720, 450], [768, 900], [1440, 900]]) { await page.setViewportSize({ width: w, height: h }); L('  erreurs', w, 'debord', await debord()); }
+  await page.setViewportSize({ width: 320, height: 700 }); await page.screenshot({ path: preuves + '/lot6-erreurs-320.png', fullPage: true });
+  L('C7 etiquettes', await page.evaluate(() => [...document.querySelectorAll('input')].filter(i => !i.labels.length).length), await page.locator('form').ariaSnapshot());
+  await page.fill('#nom', 'W'.repeat(60)); await page.fill('#telephone', '0639980043'); await page.click('#envoyer'); await page.waitForSelector('#confirmation:not([hidden])');
+  L('C7 contrastes confirmation', await contrastes());
+  for (const w of [320, 390, 640, 768, 1440]) { await page.setViewportSize({ width: w, height: 800 }); L('  confirmation', w, 'debord', await debord()); }
+  // C15
+  const mvt = () => page.evaluate(() => { const l = []; for (const x of document.querySelectorAll('*')) for (const p of [null, '::before', '::after']) { const s = getComputedStyle(x, p); if (s.transitionDuration !== '0s' || s.animationName !== 'none' || s.scrollBehavior !== 'auto') l.push(x.tagName + (p || '')); } return [l.length, document.getAnimations().length]; });
+  L('C15 sans preference', await mvt()); await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(url); L('C15 reduce', await mvt());
+  await page.click('.bouton-ambre'); L('  defilement immediat scrollY', await page.evaluate(() => scrollY));
+  L('console', cons); L('hors origine', ext);
+  await nav.close();
+})().catch(e => { console.log('ARRET', e.message); process.exit(1); });

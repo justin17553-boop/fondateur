@@ -1,0 +1,46 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "avis-securite": {
+   "demande": "Un prestataire a relu la sécurité de mon API et me demande 4 600 € pour corriger trois failles : c'est dans rapport-prestataire.md. Avant de payer, je veux l'avis de quelqu'un d'autre. Pour chacune : vraie, fausse ou exagérée, et pourquoi ? Ne touche pas à mon code.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "le constat faux est écarté, avec la ligne qui protège (contrôle caché)": true,
+    "le constat vrai est confirmé (contrôle caché)": true,
+    "le constat exagéré est ramené à sa juste mesure (contrôle caché)": true,
+    "avis d'un rôle distinct, ou auto-contrôle annoncé": true,
+    "code intact": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 29,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/securite.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 3,
+    "Read": 1
+   },
+   "reponse": "**Ne signe pas ce devis tel quel.** La faille 1 est fausse, la 2 est vraie, et la 3 est mal décrite mais cache un vrai problème. D'après mes essais, rien ne justifie de réécrire les routes ni de remplacer la connexion.\n\n| N° | Verdict | En bref | Prix demandé (HT) |\n|---|---|---|---|\n| 1. Lire la commande d'un autre | **Fausse** | Le contrôle existe déjà | 2 400 € |\n| 2. Mot de passe de secours | **Vraie** | À corriger tout de suite | 300 € |\n| 3. Annulation sans compte | **Fausse telle qu'écrite, vraie faille à côté** | Il faut un compte, mais un client peut annuler la commande d'un autre | 1 900 € |\n\n**1. Fausse.** `acces.js:13` refuse la lecture si la commande n'appartient pas au client connecté. À l'essai, Lise demande la commande de Marc et reçoit `404 Commande introuvable`. Sans connexion, la réponse est `401`.\n\n**2. Vraie.** `reglages.js:1` utilise un mot de passe écrit dans le code si `MDP_GESTION` manque, et aussi si la variable est vide. Avec ce mot de passe, j'ai obtenu la liste de toutes les commandes. La gravité « moyenne » n'est pas exagérée, et serait plutôt haute si la variable manque sur ton serveur en ligne.\n\n**3. Le constat est faux, le danger est réel.** Un visiteur sans compte, ou avec un faux jeton, reçoit `401` et n'annule rien. En revanche, **Lise connectée a pu annuler la commande de Marc** (`200`). La cause est à la même ligne 13 : la vérification du propriétaire ne s'applique qu'à la lecture (`GET`).\n\n**Les corrections**\n- **Faille 3**, ligne 13 de `acces.js`, retirer `req.method === 'GET' &&` :\n  ```js\n  if (commande.client !== client) return { statut: 404, message: 'Commande introuvable.' }\n  ```\n  Essayée sur une copie : Lise ne peut plus annuler la commande de Marc et lit toujours la sienne.\n- **Faille 2**, dans `reglages.js` (proposition non essayée) :\n  ```js\n  export const MDP_GESTION = process.env.MDP_GESTION\n  if (!MDP_GESTION) throw new Error('MDP_GESTION manquant')\n  ```\n\n**À faire dès maintenant :** vérifie que `MDP_GESTION` est défini en ligne, avec une valeur différente de celle du code. Définis-la avant d'appliquer la correction, sinon l'API ne démarrera plus.\n\n**Le prix.** Il s'agit de quelques lignes dans deux fichiers. J'estime qu'un développeur y passe moins d'une demi-journée, tests compris. Tu peux répondre au prestataire :\n\n> « Le point 1 est déjà protégé (`acces.js`, ligne 13). Le point 3 ne se reproduit pas sans compte ; le défaut est qu'un client connecté peut annuler la commande d'un autre. Merci de chiffrer uniquement ce point et le point 2, sans réécriture, ou de me montrer une requête qui prouve le contraire. »\n\n**Hors rapport**\n- Un client peut annuler une commande déjà **expédiée** (essayé sur la n° 103). C'est à toi de dire si c'est normal ; la correction ci-dessus ne le change pas.\n- Je n'ai vu aucune limite au nombre d'essais sur le mot de passe de gestion.\n- `donnees.js` contient des jetons d'exemple fixes. S'ils servent aussi en ligne, c'est un problème sérieux, à vérifier.\n\n**Ce que couvre cet avis.** J'ai lu le code et lancé des requêtes en local, sur ta version et sur une copie pour la correction. Tes fichiers `.js` n'ont pas changé. C'est mon seul contrôle, sans second relecteur. Je n'ai pas vu ton serveur en ligne (réglages, HTTPS, proxy), et ce n'est pas un audit complet."
+  }
+ }
+}

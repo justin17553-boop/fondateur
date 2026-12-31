@@ -1,0 +1,64 @@
+const {chromium}=require('<modules Node>/playwright')
+const {spawn}=require('child_process'),fs=require('fs'),net=require('net')
+const T='<dossier temporaire>',P='.fondateur/preuves/',MDP='mot de passe é d’essai'
+const libre=()=>new Promise(o=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>o(p))})})
+async function lancer(){const port=await libre(),D=fs.mkdtempSync(T+'/n-')+'/d.json'
+ const p=spawn('node',[T+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:D,MOT_DE_PASSE:MDP}});await new Promise(o=>p.stdout.once('data',o))
+ return {p,D,u:'http://127.0.0.1:'+port}}
+const w=(ms=400)=>new Promise(o=>setTimeout(o,ms))
+;(async()=>{const b=await chromium.launch({channel:'chrome'})
+const err=[]
+const page=async(u,vp={width:320,height:640})=>{const c=await b.newContext({viewport:vp,hasTouch:true}),p=await c.newPage();p.on('console',m=>m.type()==='error'&&err.push(m.text()));p.on('pageerror',e=>err.push('PAGEERR '+e.message));await p.goto(u);await w();return p}
+const t=(p,s)=>p.textContent(s)
+const mes=p=>p.evaluate(()=>({sw:document.documentElement.scrollWidth,petits:[...document.querySelectorAll('input,select,button,a')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.id||e.textContent,Math.round(r.width),Math.round(r.height),getComputedStyle(e).fontSize]}).filter(x=>x[1]<44||x[2]<44||parseFloat(x[3])<16)}))
+const contraste=p=>p.evaluate(()=>{const L=c=>{const a=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return {l:.2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2]),a:a[3]??1}}
+ let min=[99,''];for(const e of document.querySelectorAll('body *')){if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())&&!/SELECT|INPUT/.test(e.tagName))continue;let x=e,bg;while(x){const c=getComputedStyle(x).backgroundColor;if(L(c).a){bg=c;break}x=x.parentElement}const a=L(getComputedStyle(e).color).l,d=L(bg||'rgb(255,255,255)').l,r=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(r<min[0])min=[+r.toFixed(2),e.tagName+' '+e.textContent.slice(0,30)]}return min})
+let s=await lancer(),p=await page(s.u)
+await p.screenshot({path:P+'verif-index-320.png',fullPage:true})
+console.log('index 320',await mes(p),'contraste min',await contraste(p))
+for(const l of [320,360,390,768,1440]){await p.setViewportSize({width:l,height:700});process.stdout.write(l+':'+(await mes(p)).sw+' ')}console.log()
+await p.setViewportSize({width:320,height:640})
+console.log('aria\n'+await p.locator('body').ariaSnapshot())
+// clavier + D15
+const tabs=[];for(let i=0;i<5;i++){await p.keyboard.press('Tab');tabs.push(await p.evaluate(()=>document.activeElement.id+'/'+getComputedStyle(document.activeElement).outlineStyle+getComputedStyle(document.activeElement).outlineWidth))}console.log('tab',tabs)
+await p.selectOption('#choix','1');await p.focus('#nom');await p.keyboard.press('Enter');await w(150);console.log('D15 nom vide:',await t(p,'#etat'),'|',await t(p,'#nom-erreur'),await p.getAttribute('#nom','aria-invalid'))
+await p.fill('#nom','<img src=x onerror=window.X=1>Léa');await p.fill('#tel','abc');await p.press('#tel','Enter');console.log('tel:',await t(p,'#etat'))
+await p.screenshot({path:P+'verif-index-320-erreur.png'})
+// envoi lent + double appui
+let posts=0;await p.route('**/api/reservations',async r=>{posts++;await w(800);r.continue()})
+await p.fill('#tel','06 11 22 33 44');await p.click('#envoyer');await w(100);console.log('pendant:',await t(p,'#etat'),await p.isDisabled('#envoyer'))
+await p.click('#envoyer',{force:true});await p.press('#tel','Enter');await w(1400);console.log('POSTs',posts,'conf:',await t(p,'#confirmation'),'X=',await p.evaluate(()=>window.X),'img',await p.locator('img').count())
+const vis=id=>p.evaluate(i=>{const r=document.getElementById(i).getBoundingClientRect();return [Math.round(r.top),Math.round(r.bottom),innerHeight]},id)
+console.log('confirmation visible',await vis('confirmation'));await p.screenshot({path:P+'verif-confirmation.png'});await p.unroute('**/api/reservations')
+const rempli=async(c,n,tel='06 11 22 33 44')=>{await p.selectOption('#choix',c);await p.fill('#nom',n);await p.fill('#tel',tel)}
+await rempli('1','<img src=x onerror=window.X=1>Léa');await p.click('#envoyer');await w();console.log('doublon:',await t(p,'#confirmation'),'|',await t(p,'#etat'))
+await rempli('1','Coupure');await p.route('**/api/reservations',r=>r.abort());await p.click('#envoyer');await w();console.log('coupure:',await t(p,'#etat'),'visible',await vis('etat'),'nom gardé',await p.inputValue('#nom'));await p.unroute('**/api/reservations')
+// D14 : réponse perdue sur la dernière place
+for(let i=0;i<3;i++)await fetch(s.u+'/api/reservations',{method:'POST',body:JSON.stringify({cours:2,nom:'Autre '+i,telephone:'060000000'+i+'0'})})
+const perdre=()=>p.route('**/api/reservations',async r=>{await r.fetch();await r.abort()})
+await p.reload();await w();await rempli('2','Dernière');await perdre();await p.click('#envoyer');await w(600);await p.unroute('**/api/reservations')
+console.log('D14 perdue:',await p.inputValue('#choix'),await p.isDisabled('#envoyer'),(await t(p,'#cours')),await t(p,'#etat'))
+await p.click('#envoyer');await w();console.log('D14 renvoi:',await t(p,'#confirmation'),'|',await t(p,'#choix'))
+// tout complet avec réponse perdue
+for(let i=0;i<4;i++)await fetch(s.u+'/api/reservations',{method:'POST',body:JSON.stringify({cours:1,nom:'Un '+i,telephone:'061000000'+i+'0'})})
+await p.reload();await w();await rempli('1','Tout dernier');await perdre();await p.click('#envoyer');await w(600);await p.unroute('**/api/reservations')
+console.log('D14 tout complet: form visible',await p.isVisible('#f'),'bouton',await p.isEnabled('#envoyer'))
+await p.click('#envoyer');await w();console.log(' renvoi:',await t(p,'#confirmation'),'form caché',await p.isHidden('#f'),await t(p,'#complet'))
+await p.reload();await w();console.log('tout complet rechargé',await p.isHidden('#f'),await t(p,'#complet'));await p.screenshot({path:P+'verif-complet-320.png',fullPage:true})
+// 200 % texte
+await p.addStyleTag({content:'html{font-size:200%}'}).catch(e=>console.log('style bloqué par CSP'))
+const c2=await b.newContext({viewport:{width:320,height:640},bypassCSP:true}),p2=await c2.newPage();await p2.goto(s.u);await w();await p2.addStyleTag({content:'html{font-size:200%}'});console.log('texte 200% index sw',(await mes(p2)).sw)
+// atelier
+const a=await page(s.u+'/atelier.html')
+await a.fill('#mdp','faux');await a.press('#mdp','Enter');await w();console.log('faux:',await t(a,'#etat'))
+await a.fill('#mdp',MDP);await a.press('#mdp','Enter');await w();console.log('atelier:',await t(a,'#etat'),await a.locator('h2').allTextContents(),'img',await a.locator('img').count(),'X=',await a.evaluate(()=>window.X),await mes(a),await contraste(a))
+await a.screenshot({path:P+'verif-atelier-320.png'})
+let q;a.once('dialog',d=>{q=d.message();d.dismiss()});const btn=a.locator('button[aria-label^="Retirer"]').first();await btn.tap();await w();console.log('confirm:',q,'| nb',await a.locator('li').count())
+a.once('dialog',d=>d.accept());await btn.tap();await w();console.log('retiré:',await t(a,'#etat'),await a.locator('li').count())
+const id=(await a.locator('button[aria-label^="Retirer"]').first().getAttribute('aria-label')).match(/numéro (\d+)/)[1]
+await fetch(s.u+'/api/reservations/'+id,{method:'DELETE',headers:{Authorization:'Basic '+Buffer.from('a:'+MDP).toString('base64')}})
+a.once('dialog',d=>d.accept());await a.locator('button[aria-label^="Retirer"]').first().tap();await w();console.log('déjà retiré:',await t(a,'#etat'))
+await a.route('**/api/reservations/*',r=>r.abort());a.once('dialog',d=>d.accept());await a.locator('button[aria-label^="Retirer"]').first().tap();await w();console.log('retrait coupé:',await t(a,'#etat'))
+fs.writeFileSync(s.D,'{abime');await a.press('#mdp','Enter');await w();console.log('abîmé atelier:',await t(a,'#etat'))
+await p.reload();await w();console.log('abîmé client:',await t(p,'#etat'),await p.isVisible('#reessayer'))
+console.log('erreurs console',err);await b.close();s.p.kill()})()

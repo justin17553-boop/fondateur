@@ -1,0 +1,5 @@
+Rejeu sur 86963786224874d7, copies temporaires.
+HTML regenere identique a tableau.html. recalcul.sh.txt : aucun doublon, net 2988.50, 6 pieces.
+Solde negatif : total -121,00 ; A -120,50 ; B -0,50. Une ligne : "1 piece".
+Types remise, Avoir, vide : code 1, message avec numero de piece, page existante inchangee.
+Noms longs a 320 px et zoom 200 % : 0 defaut (rejeu-nom-long/). Page reelle 320 a 1440 px : 0 defaut (rejeu/).

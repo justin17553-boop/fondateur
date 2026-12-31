@@ -1,0 +1,20 @@
+[
+ ["Rechercher, rédiger", "recherche-ouverte", "Compare leurs licences et leur activité récente sur une page, avec des sources.", "Une page sourcée, où un lien non ouvert est signalé"],
+ ["Analyser un tableau", "classeur", "Dis-moi si quelque chose cloche dans mon fichier.", "Un classeur récapitulatif, et la liste des anomalies"],
+ ["Tenir des comptes", "compta", "le journal, le rapprochement avec la banque, un tableau de bord et un export pour mon comptable.", "Les quatre, et les écarts à faire valider"],
+ ["Créer une page, un écran", "ecran-apple", "Rends cet écran aussi soigné et agréable qu'une belle application d'iPhone", "L'écran refait, contrôlé au doigt et au clavier"],
+ ["Corriger, modifier du code", "diagnostic", "Trouve pourquoi et corrige.", "La cause, la correction, et le test qui l'empêche de revenir"],
+ ["Démarrer, stocker, partager", "base-de-donnees", "La liste de mes factures par client met une éternité à s'ouvrir.", "Une liste rapide, les données intactes"],
+ ["Publier une application", "application-complete", "l'application disponible sur le web, sur Google Play et sur l'App Store.", "L'application et le dossier de dépôt, sans rien publier"],
+ ["Automatiser, relier", "automatisation", "Je voudrais automatiser son rangement par mois", "Un programme essayé sur une copie, que vous lancez"],
+ ["Dessiner un logo, un schéma", "visuel", "Dessine un logo pour ma boulangerie, Le Levain Bleu", "Deux pistes, en image et en vectoriel"],
+ ["Étudier une idée", "projet", "Mon idée de cantine mobile tient-elle la route ?", "Un avis chiffré, et ce qu'il faudrait vérifier d'abord"],
+ ["Être trouvé, vendre", "visibilite", "Mon site est en ligne depuis six mois et il n'apparaît pas dans Google.", "La cause, la correction, et vos gestes chez Google"],
+ ["Prospecter", "prospection-complete", "Dis-moi lesquelles de ces entreprises contacter, prépare les messages et fais-les relire par ton juriste", "Un classement expliqué et des brouillons, jamais envoyés"],
+ ["Se mettre en règle", "chambres", "liste ce que je dois déclarer.", "La liste des démarches, à faire confirmer"],
+ ["Préparer un appareil", "appareil-precis", "un Arduino Uno R3 avec un capteur de température DS18B20 qui allume une LED au-dessus de 30 °C.", "Le câblage, le programme et le plan d'essai"],
+ ["Relire la sécurité", "securite", "Peux-tu relire la sécurité de mon API avant que je la livre ?", "Les failles, leur gravité, la correction proposée"],
+ ["Organiser", "tournoi", "Chaque équipe joue quatre parties, jamais deux fois contre la même.", "Un planning calculé, à afficher et à ouvrir dans un tableur"],
+ ["Juger un skill, un outil", "skill-trouve", "Je peux l'installer les yeux fermés ?", "Un avis donné après lecture de ses fichiers"],
+ ["Reprendre, cadrer", "reprise-projet", "Reprends mon projet existant", "L'état réel, puis l'étape suivante"]
+]

@@ -1,0 +1,26 @@
+const { spawn } = require('child_process');
+const { chromium } = require(__dirname + '/node_modules/playwright');
+const MDP = require('fs').readFileSync(__dirname + '/mdp', 'utf8');
+(async () => {
+  const p = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/outils/serveur-horloge.mjs', '2027-01-04T10:00:00+01:00'], { env: { ...process.env, MOT_DE_PASSE_GESTION: MDP, PORT: '0' } });
+  const base = await new Promise((r) => p.stdout.on('data', (d) => { const m = /(http:\/\/127\.0\.0\.1:\d+)/.exec(d); if (m) r(m[1]); }));
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage();
+  const voir = async (nom, w) => {
+    const l = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (l > w) process.exitCode = 1;
+    console.log(`${l <= w ? 'ok   ' : 'ÉCHEC'} D21 ${nom} ${w} px, texte 200 % : largeur ${l}`);
+  };
+  try {
+    for (const w of [320, 390]) {
+      await page.setViewportSize({ width: w, height: 800 }); await page.context().clearCookies(); await page.goto(base + '/gestion/'); await page.locator('#connexion').waitFor();
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      await voir('connexion', w);
+      await page.fill('#mot-de-passe', 'faux-mot-de-passe'); await page.click('#se-connecter'); await page.getByText('Mot de passe incorrect.').waitFor();
+      await voir('connexion en erreur', w);
+      if (w === 320) await page.screenshot({ path: '.fondateur/preuves/lot6-parcours/D21-320.png', fullPage: true });
+      await page.fill('#mot-de-passe', MDP); await page.click('#se-connecter'); await page.locator('#liste').waitFor();
+      await voir('liste vide', w);
+    }
+  } finally { p.kill(); await nav.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });

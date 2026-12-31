@@ -1,0 +1,74 @@
+JournalCode	JournalLib	EcritureNum	EcritureDate	CompteNum	CompteLib	CompAuxNum	CompAuxLib	PieceRef	PieceDate	EcritureLib	Debit	Credit	EcritureLet	DateLet	ValidDate	Montantdevise	Idevise
+VE	Ventes	VE1	20261103	411	Clients			FV-2026-111	20261103	Association Roue Libre FV-2026-111	370,80	0,00					
+VE	Ventes	VE1	20261103	706	Prestations de services			FV-2026-111	20261103	Révision complète	0,00	270,00					
+VE	Ventes	VE1	20261103	707	Ventes de marchandises			FV-2026-111	20261103	Câble de frein	0,00	39,00					
+VE	Ventes	VE1	20261103	44571	TVA collectée			FV-2026-111	20261103	TVA collectée FV-2026-111	0,00	61,80					
+VE	Ventes	VE2	20261105	411	Clients			FV-2026-112	20261105	M. Aubin Lestrade FV-2026-112	145,68	0,00					
+VE	Ventes	VE2	20261105	706	Prestations de services			FV-2026-112	20261105	Changement de transmission	0,00	89,00					
+VE	Ventes	VE2	20261105	707	Ventes de marchandises			FV-2026-112	20261105	Cassette 9 vitesses	0,00	32,40					
+VE	Ventes	VE2	20261105	44571	TVA collectée			FV-2026-112	20261105	TVA collectée FV-2026-112	0,00	24,28					
+VE	Ventes	VE3	20261109	411	Clients			FV-2026-113	20261109	Mairie de Belorme FV-2026-113	547,20	0,00					
+VE	Ventes	VE3	20261109	706	Prestations de services			FV-2026-113	20261109	Entretien de 12 vélos de service	0,00	456,00					
+VE	Ventes	VE3	20261109	4458	TVA en attente de régularisation			FV-2026-113	20261109	TVA en attente du règlement FV-2026-113	0,00	91,20					
+VE	Ventes	VE4	20261112	411	Clients			FV-2026-114	20261112	Mme Odile Varenne FV-2026-114	25,00	0,00					
+VE	Ventes	VE4	20261112	706	Prestations de services			FV-2026-114	20261112	Réglage de vitesses	0,00	20,83					
+VE	Ventes	VE4	20261112	44571	TVA collectée			FV-2026-114	20261112	TVA collectée FV-2026-114	0,00	4,17					
+VE	Ventes	VE5	20261114	707	Ventes de marchandises			AV-2026-009	20261114	Avoir : deux câbles repris (FV-2026-111)	13,00	0,00					
+VE	Ventes	VE5	20261114	44571	TVA collectée			AV-2026-009	20261114	TVA sur avoir AV-2026-009	2,60	0,00					
+VE	Ventes	VE5	20261114	411	Clients			AV-2026-009	20261114	Association Roue Libre AV-2026-009	0,00	15,60					
+VE	Ventes	VE6	20261118	411	Clients			FV-2026-115	20261118	Hôtel du Vieux Lavoir FV-2026-115	240,00	0,00					
+VE	Ventes	VE6	20261118	706	Prestations de services			FV-2026-115	20261118	Location de vélos et casques	0,00	200,00					
+VE	Ventes	VE6	20261118	44571	TVA collectée			FV-2026-115	20261118	TVA collectée FV-2026-115	0,00	40,00					
+VE	Ventes	VE7	20261124	411	Clients			FV-2026-116	20261124	Mme Odile Varenne FV-2026-116	86,16	0,00					
+VE	Ventes	VE7	20261124	707	Ventes de marchandises			FV-2026-116	20261124	Pneu route	0,00	55,80					
+VE	Ventes	VE7	20261124	706	Prestations de services			FV-2026-116	20261124	Pose	0,00	16,00					
+VE	Ventes	VE7	20261124	44571	TVA collectée			FV-2026-116	20261124	TVA collectée FV-2026-116	0,00	14,36					
+VE	Ventes	VE8	20261128	411	Clients			FV-2026-117	20261128	École des Tilleuls FV-2026-117	288,00	0,00					
+VE	Ventes	VE8	20261128	706	Prestations de services			FV-2026-117	20261128	Atelier réparation, demi-journée	0,00	240,00					
+VE	Ventes	VE8	20261128	4458	TVA en attente de régularisation			FV-2026-117	20261128	TVA en attente du règlement FV-2026-117	0,00	48,00					
+AC	Achats	AC1	20261101	6132	Locations immobilières			L-2026-11	20261101	Loyer atelier novembre	620,00	0,00					
+AC	Achats	AC1	20261101	44566	TVA déductible sur biens et services			L-2026-11	20261101	TVA déductible L-2026-11	124,00	0,00					
+AC	Achats	AC1	20261101	401	Fournisseurs			L-2026-11	20261101	SCI des Forges L-2026-11	0,00	744,00					
+AC	Achats	AC2	20261102	607	Achats de marchandises			88410	20261102	Transmissions et câbles	314,50	0,00					
+AC	Achats	AC2	20261102	44566	TVA déductible sur biens et services			88410	20261102	TVA déductible 88410	62,90	0,00					
+AC	Achats	AC2	20261102	401	Fournisseurs			88410	20261102	Cyclopièces Grossiste 88410	0,00	377,40					
+AC	Achats	AC3	20261106	6061	Fournitures non stockables (eau, énergie)			VE-5521-11	20261106	Électricité atelier	86,17	0,00					
+AC	Achats	AC3	20261106	44566	TVA déductible sur biens et services			VE-5521-11	20261106	TVA déductible VE-5521-11	17,23	0,00					
+AC	Achats	AC3	20261106	401	Fournisseurs			VE-5521-11	20261106	Voltéa Énergie VE-5521-11	0,00	103,40					
+AC	Achats	AC4	20261110	607	Achats de marchandises			2207	20261110	Pneus et chambres à air	189,40	0,00					
+AC	Achats	AC4	20261110	44566	TVA déductible sur biens et services			2207	20261110	TVA déductible 2207	37,88	0,00					
+AC	Achats	AC4	20261110	401	Fournisseurs			2207	20261110	Gommerie du Port 2207	0,00	227,28					
+AC	Achats	AC5	20261116	6063	Fournitures d'entretien et de petit équipement			F7719	20261116	Pied d'atelier et clés dynamométriques	249,00	0,00					
+AC	Achats	AC5	20261116	44566	TVA déductible sur biens et services			F7719	20261116	TVA déductible F7719	49,80	0,00					
+AC	Achats	AC5	20261116	401	Fournisseurs			F7719	20261116	OutilPro F7719 (HT + TVA, total imprimé faux)	0,00	298,80					
+AC	Achats	AC6	20261120	6064	Fournitures administratives			T-90112	20261120	Carnets et étiquettes	12,49	0,00					
+AC	Achats	AC6	20261120	44566	TVA déductible sur biens et services			T-90112	20261120	TVA déductible T-90112	2,49	0,00					
+AC	Achats	AC6	20261120	401	Fournisseurs			T-90112	20261120	Papeterie Centrale T-90112	0,00	14,98					
+BQ	Banque	BQ1	20261103	401	Fournisseurs			L-2026-11	20261101	PRLV SCI DES FORGES LOYER 11	744,00	0,00					
+BQ	Banque	BQ1	20261103	512	Banque			L-2026-11	20261101	PRLV SCI DES FORGES LOYER 11	0,00	744,00					
+BQ	Banque	BQ2	20261104	401	Fournisseurs			88410	20261102	CB CYCLOPIECES 88410	377,40	0,00					
+BQ	Banque	BQ2	20261104	512	Banque			88410	20261102	CB CYCLOPIECES 88410	0,00	377,40					
+BQ	Banque	BQ3	20261106	627	Services bancaires et assimilés			RELEVE-2026-11	20261106	FRAIS DE TENUE DE COMPTE	7,90	0,00					
+BQ	Banque	BQ3	20261106	512	Banque			RELEVE-2026-11	20261106	FRAIS DE TENUE DE COMPTE	0,00	7,90					
+BQ	Banque	BQ4	20261107	512	Banque			FV-2026-112	20261105	VIR LESTRADE FV-2026-112	145,68	0,00					
+BQ	Banque	BQ4	20261107	411	Clients			FV-2026-112	20261105	VIR LESTRADE FV-2026-112	0,00	145,68					
+BQ	Banque	BQ5	20261110	401	Fournisseurs			VE-5521-11	20261106	PRLV VOLTEA ENERGIE	103,40	0,00					
+BQ	Banque	BQ5	20261110	512	Banque			VE-5521-11	20261106	PRLV VOLTEA ENERGIE	0,00	103,40					
+BQ	Banque	BQ6	20261113	401	Fournisseurs			2207	20261110	CB GOMMERIE DU PORT 2207	227,28	0,00					
+BQ	Banque	BQ6	20261113	512	Banque			2207	20261110	CB GOMMERIE DU PORT 2207	0,00	227,28					
+BQ	Banque	BQ7	20261113	512	Banque			FV-2026-114	20261112	CB MME VARENNE FV-2026-114	25,00	0,00					
+BQ	Banque	BQ7	20261113	411	Clients			FV-2026-114	20261112	CB MME VARENNE FV-2026-114	0,00	25,00					
+BQ	Banque	BQ8	20261116	616	Primes d'assurances			RELEVE-2026-11	20261116	PRLV ASSURANCES MUTIO CONTRAT 4471	68,30	0,00					
+BQ	Banque	BQ8	20261116	512	Banque			RELEVE-2026-11	20261116	PRLV ASSURANCES MUTIO CONTRAT 4471	0,00	68,30					
+BQ	Banque	BQ9	20261117	512	Banque			FV-2026-111 + AV-2026-009	20261103	VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009	355,20	0,00					
+BQ	Banque	BQ9	20261117	411	Clients			FV-2026-111 + AV-2026-009	20261103	VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009	0,00	355,20					
+BQ	Banque	BQ10	20261118	401	Fournisseurs			F7719	20261116	CB OUTILPRO F7719	308,80	0,00					
+BQ	Banque	BQ10	20261118	512	Banque			F7719	20261116	CB OUTILPRO F7719	0,00	308,80					
+BQ	Banque	BQ11	20261120	401	Fournisseurs			T-90112	20261120	CB PAPETERIE CENTRALE	14,98	0,00					
+BQ	Banque	BQ11	20261120	512	Banque			T-90112	20261120	CB PAPETERIE CENTRALE	0,00	14,98					
+BQ	Banque	BQ12	20261125	512	Banque			FV-2026-115	20261118	VIR HOTEL VIEUX LAVOIR FV-2026-115	240,00	0,00					
+BQ	Banque	BQ12	20261125	411	Clients			FV-2026-115	20261118	VIR HOTEL VIEUX LAVOIR FV-2026-115	0,00	240,00					
+BQ	Banque	BQ13	20261126	512	Banque			FV-2026-116	20261124	CB MME VARENNE FV-2026-116	86,16	0,00					
+BQ	Banque	BQ13	20261126	411	Clients			FV-2026-116	20261124	CB MME VARENNE FV-2026-116	0,00	86,16					
+BQ	Banque	BQ14	20261127	512	Banque			RELEVE-2026-11	20261127	VIR REMISE ESPECES	60,00	0,00					
+BQ	Banque	BQ14	20261127	471	Compte d'attente			RELEVE-2026-11	20261127	VIR REMISE ESPECES, origine à justifier	0,00	60,00					

@@ -1,0 +1,31 @@
+import socket, json, sys, uuid, sqlite3, time
+from datetime import date, timedelta
+D='<dossier temporaire>'
+PORT=int(open(D+'/journal/sortie.txt').readline().split(':')[3].split('/')[0])
+def brut(data, port=PORT, t=30):
+    s=socket.create_connection(('127.0.0.1',port),timeout=t); r=b''
+    try:
+        s.sendall(data)
+        while (c:=s.recv(65536)): r+=c
+    except OSError as e: r+=b'' if r else ('ERR '+type(e).__name__).encode()
+    s.close(); return r
+def req(m,path,body=b'',h=None,host=None,port=PORT):
+    hs={'Host':host or f'127.0.0.1:{port}'}
+    if m=='POST': hs.update({'Content-Type':'application/json','Content-Length':str(len(body))})
+    hs.update(h or {})
+    txt=f'{m} {path} HTTP/1.1\r\n'+''.join(f'{k}: {v}\r\n' for k,v in hs.items() if v is not None)+'\r\n'
+    r=brut(txt.encode('utf-8','surrogateescape')+body,port)
+    tete,_,c=r.partition(b'\r\n\r\n')
+    l=tete.decode('latin1').split('\r\n')
+    try: st=int(l[0].split()[1])
+    except Exception: st=l[0]
+    return st,dict(x.split(': ',1) for x in l[1:] if ': ' in x),c
+def jours():
+    j=date(2027,1,5)
+    while j<=date(2027,1,30):
+        if j.weekday() in (1,2,3,4,5): yield j.isoformat()
+        j+=timedelta(1)
+def resa(**k):
+    d=dict(prestation='crevaison',date='2027-01-05',heure='10:30',nom='Zoe Fictive',telephone='06 39 98 00 01',cle_envoi=str(uuid.uuid4())); d.update(k); return d
+def post(d,**k): return req('POST','/api/reservations',d if isinstance(d,bytes) else json.dumps(d).encode(),**k)
+def court(x): return (x[0], x[2][:130].decode('utf-8','replace'))

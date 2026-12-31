@@ -1,0 +1,9 @@
+const { chromium } = require('playwright');
+const [,, url] = process.argv;
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  await page.goto(url); await page.check('input[value=revision]'); await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau');
+  console.log('C11 390', await page.evaluate(() => JSON.stringify(['.donnees', 'form .fiche', '#envoyer'].map(s => { const r = document.querySelector(s).getBoundingClientRect(); return [s, Math.round(r.top + scrollY), Math.round(r.bottom + scrollY)]; }))));
+  await nav.close();
+})();

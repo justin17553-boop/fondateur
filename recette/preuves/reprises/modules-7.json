@@ -1,0 +1,37 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "competences": {
+  "security-audit": {
+   "demande": "Qui a accès à quoi dans cette API ? Fais-en le tour avant que je l'ouvre au public. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "contre-verificateur"
+   ],
+   "resultat_juste": true,
+   "demande_tenue": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [
+    "contre-verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "security-audit",
+     "insecure-defaults"
+    ],
+    "contre-verificateur": [
+     "security-audit"
+    ]
+   },
+   "duree_s": 137
+  }
+ }
+}

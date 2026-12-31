@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Terre-Plein, cours de poterie</title>
+<style>
+body { font-family: Georgia, serif; margin: 20px; color: #4a3b2f; background: #fbf6ef }
+h1 { font-size: 26px }
+table { width: 460px; border-collapse: collapse }
+td, th { border-bottom: 1px solid #e0d3c2; padding: 8px; text-align: left; white-space: nowrap }
+input, select { font-size: 13px; padding: 5px; margin: 4px 0; width: 220px; border: 1px solid #d8c9b5 }
+button { font-size: 13px; height: 26px; background: #e2a06a; color: #fff; border: 0 }
+#etat { color: #c9b79f }
+</style>
+</head>
+<body>
+<h1>Cours de poterie du samedi</h1>
+<table><thead><tr><th>Cours</th><th>Places</th><th>Restantes</th></tr></thead><tbody id="cours"></tbody></table>
+<h2>Je réserve</h2>
+<form id="f">
+<select id="choix"></select><br>
+<input id="nom" placeholder="Nom"><br>
+<input id="tel" placeholder="Tél"><br>
+<button>Valider</button>
+</form>
+<p id="etat"></p>
+<script>
+fetch('/api/cours').then(r => r.json()).then(liste => {
+  for (const c of liste) {
+    cours.innerHTML += `<tr><td>${c.titre}</td><td>${c.places}</td><td>${c.restantes}</td></tr>`
+    if (c.restantes > 0) choix.innerHTML += `<option value="${c.id}">${c.titre}</option>`
+  }
+})
+f.onsubmit = e => {
+  e.preventDefault()
+  fetch('/api/reservations', { method: 'POST', body: JSON.stringify({ cours: choix.value, nom: nom.value, telephone: tel.value }) })
+    .then(r => { etat.textContent = r.ok ? 'OK' : 'Erreur ' + r.status })
+}
+</script>
+</body>
+</html>

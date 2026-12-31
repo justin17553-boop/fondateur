@@ -1,0 +1,113 @@
+== C3 : 20 simultanees, meme creneau
+09:00 {409: 20} en base: 2
+10:30 {409: 20} en base: 2
+14:00 {409: 20} en base: 2
+meme envoi x20: {200: 19, 201: 1} refs distinctes: 1 en base: 2
+rejeu apres complet: 409 409 meme cle contenu change: (409, '{"erreur": {"code": "creneau_complet", "message": "Ce créneau vient d\'être complété. Choisissez-en un autre.", "champs": {}}}')
+== C4
+422 sans prestation :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation."}}}
+422 sans date :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 sans heure :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"heure": "Choisissez un créneau encore disponible."}}}
+422 sans nom :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 sans telephone :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 sans cle_envoi :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"cle_envoi": "Rechargez la page et recommencez."}}}
+422 prestation='x' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation."}}}
+422 prestation=['crevaison'] :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation."}}}
+422 date=20270105 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 date='2020-01-07' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 date='2027-02-30' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 date='9999-12-31' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 date='2027-02-16' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 heure='11:00' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"heure": "Choisissez un créneau encore disponible."}}}
+422 heure=None :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"heure": "Choisissez un créneau encore disponible."}}}
+422 nom='A' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom='12345' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom='ab\x00c' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom='ab\u202ec' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom='\ud800ab' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 nom={'a': 1} :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+422 telephone='123' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 telephone='00000000000000000000000000000 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 telephone=612345678 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 telephone='٠٠٠٠٠٠٠٠٠٠' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 telephone='+44 20 7946 0000' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+422 cle_envoi='abc' :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"cle_envoi": "Rechargez la page et recommencez."}}}
+422 admin=True :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {}}}
+400 json casse :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 vide :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 liste :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 nombre :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 null :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 latin1 :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+400 imbrique :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+422 grand entier :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation.", "date": "Choisissez une date d'ouverture, du mardi au samedi, 
+413 corps 5000 :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+413 corps 3 Mo :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+413 CL 10^9 sans corps :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+411 sans CL :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+411 CL -1 :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+411 chunked :: {"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}
+415 text/plain :: {"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}
+422 creneaux :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date= :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date=abc :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date=2020-01-01 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date=2027-13-01 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date=2027-01-07&date=2027-01- :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+422 creneaux?date=%00 :: {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+400 creneaux?date=999999999999999999999999 :: {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+lignes creees par les refus: 0
+== C5
+405 GET /api/reservations 89 
+405 GET /api/reservations?date=2027-01-07 89 
+404 GET /api/reservations/ 81 
+200 GET /api/creneaux?date=2027-01-07 321 
+200 GET /api/prestations 368 
+200 GET / 8600 
+200 GET /app.js 10948 
+404 GET /../serveur.py 81 
+404 GET /..%2fserveur.py 81 
+404 GET /%2e%2e/serveur.py 81 
+404 GET //etc/passwd 81 
+404 GET /public/../stockage.py 81 
+404 GET /serveur.py 81 
+404 GET /stockage.py 81 
+404 GET /atelier.py 81 
+404 GET /README.md 81 
+404 GET /docs/produit.md 81 
+404 GET /.fondateur/corrections.md 81 
+404 GET /reservations.sqlite3 81 
+404 GET /essai.sqlite3 81 
+404 GET /style.css/../../atelier.py 81 
+404 GET /public/index.html 81 
+404 GET /logo.svg%00.py 81 
+404 GET http://evil/serveur.py 81 
+404 GET * 81 
+405 HEAD /api/reservations 
+405 PUT /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+405 DELETE /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+405 OPTIONS /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+405 PATCH /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+405 TRACE /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+405 ZZZ /api/reservations {"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}
+host 'Host: evil.example\r\n' 400
+host '' 400
+host 'Host: 127.0.0.1:40703\r\nHost: 127.0.0.1:40703\r\n' 400
+host 'Host: localhost:40703\r\n' 200
+0.9: 400
+long url 400 entetes nombreux 400
+HTTP/1.0 200 OK
+Server: atelier
+Date: Thu, 31 Dec 2026 10:15:53 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 8722
+Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store
+J 2027-01-07 J2 2027-01-09

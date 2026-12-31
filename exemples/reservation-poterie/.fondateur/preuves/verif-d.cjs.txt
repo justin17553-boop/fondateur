@@ -1,0 +1,28 @@
+const {spawn}=require('child_process'),fs=require('fs'),net=require('net'),path=require('path')
+const APP=process.argv[2], MDP='mot de passe é : d’essai'
+const A=m=>({Authorization:'Basic '+Buffer.from('atelier:'+m).toString('base64')})
+const libre=()=>new Promise(o=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>o(p))})})
+async function lancer(D=fs.mkdtempSync('<dossier temporaire>/d-')+'/donnees.json',app=APP){const port=await libre()
+ const p=spawn('node',[app+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:D,MOT_DE_PASSE:MDP}});let log=''
+ p.stdout.on('data',d=>log+=d);p.stderr.on('data',d=>log+=d)
+ for(let i=0;i<100&&!log.includes('ouvertes');i++)await new Promise(o=>setTimeout(o,30))
+ const u='http://127.0.0.1:'+port
+ return {p,D,port,u,log:()=>log,f:(c,o)=>fetch(u+c,o),post:b=>fetch(u+'/api/reservations',{method:'POST',body:typeof b=='string'?b:JSON.stringify(b)}).then(async r=>[r.status,await r.text()]),
+ liste:()=>fetch(u+'/api/reservations',{headers:A(MDP)}).then(r=>r.json())}}
+const brut=(port,txt,ms=600)=>new Promise(o=>{const s=net.connect(port,'127.0.0.1',()=>s.write(txt));let r='';s.on('data',d=>r+=d);s.on('error',()=>{});setTimeout(()=>{s.destroy();o(r.split('\r\n')[0]||'(rien)')},ms)})
+const n=i=>({cours:2,nom:'Client '+i,telephone:'07000000'+String(i).padStart(2,'0')})
+;(async()=>{const http=require('http')
+for(const m of ['','onze-caract']){const p=spawn('node',[APP+'/serveur.js'],{env:{...process.env,PORT:await libre(),MOT_DE_PASSE:m,DONNEES:'<dossier temporaire>/x.json'}});const c=await new Promise(o=>{p.on('exit',o);setTimeout(()=>{p.kill();o('resté')},1500)});console.log('D2 mdp longueur',m.length,'code',c)}
+let s=await lancer()
+const gros=await fetch(s.u+'/api/reservations',{method:'POST',body:Buffer.alloc(50e6,97)}).then(r=>r.status,e=>e.cause?.code);console.log('D3 50Mo',gros)
+const oct=Buffer.from('{"cours":1,"nom":"Zoé","telephone":"0600000001"}'),k=oct.indexOf(0xc3)+1
+console.log('D3 coupé',await new Promise(o=>{const r=http.request(s.u+'/api/reservations',{method:'POST'},x=>{let t='';x.on('data',d=>t+=d);x.on('end',()=>o(x.statusCode+' '+t.slice(0,40)))});r.write(oct.subarray(0,k));setTimeout(()=>r.end(oct.subarray(k)),60)}))
+console.log('D3 vide/null',(await s.post(''))[0],(await s.post('null'))[0])
+for(const [c,no,te] of [[99,'a','0600000002'],[0,'a','0600000002'],[1,{},'0600000002'],[1,'  ','0600000002'],[1,'a','abc']])process.stdout.write('D4 '+(await s.post({cours:c,nom:no,telephone:te}))[0]+' ');console.log()
+for(const te of ['+33 6 00 00 00 01','0033600000001','+33(0)600000001'])console.log('D17',te,await s.post({cours:1,nom:'zoé',telephone:te}))
+// D18
+fs.mkdirSync(s.D+'.bak.tmp');await s.post(n(1));console.log('D18 bak bloqué: .bak présent',fs.existsSync(s.D+'.bak'),'fichiers',fs.readdirSync(path.dirname(s.D)));fs.rmdirSync(s.D+'.bak.tmp')
+await s.post(n(2));const avant=fs.readFileSync(s.D,'utf8');fs.unlinkSync(s.D);fs.mkdirSync(s.D);console.log('D7 écriture impossible',(await s.post(n(3)))[0],fs.readdirSync(path.dirname(s.D)));s.p.kill()
+// D6
+s=await lancer();fs.writeFileSync(s.D,JSON.stringify([{id:1,...n(1)},{id:3,...n(2)},{id:3,...n(3)}]));console.log('D6',(await s.liste()).map(x=>x.id));await s.f('/api/reservations/3',{method:'DELETE',headers:A(MDP)});console.log('D6 après retrait 3',(await s.liste()).map(x=>x.id),(await s.post(n(4)))[1].slice(0,8),'D12 inconnu',(await s.f('/api/reservations/999',{method:'DELETE',headers:A(MDP)})).status);s.p.kill()
+})()

@@ -1,0 +1,31 @@
+const {spawn}=require('child_process'),net=require('net'),fs=require('fs')
+const D=process.argv[2],wait=t=>new Promise(r=>setTimeout(r,t)),MDP='fictif-essai-é-2026'
+const port=()=>new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+;(async()=>{const P=await port(),u='http://127.0.0.1:'+P
+ const srv=spawn('node',['serveur.js'],{env:{PATH:process.env.PATH,PORT:String(P),DONNEES:D+'/nav.json',MOT_DE_PASSE:MDP}})
+ let out='';srv.stdout.on('data',d=>out+=d);while(!out&&srv.exitCode===null)await wait(100)
+ const piege='<img src=x onerror="document.title=\'SCRIPT-EXECUTE\'">'
+ const r=await fetch(u+'/api/reservations',{method:'POST',body:JSON.stringify({cours:1,nom:piege,telephone:'0600000000'})});console.log('POST piege',r.status,'pid',srv.pid)
+ const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--no-first-run','--disable-background-networking','--disable-component-update','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--remote-debugging-port=0','--user-data-dir='+D+'/chrome','about:blank'],{stdio:'ignore'})
+ try{const f=D+'/chrome/DevToolsActivePort';for(let i=0;i<80&&!fs.existsSync(f);i++)await wait(100);await wait(300)
+  const cp=fs.readFileSync(f,'utf8').split('\n')[0]
+  const t=(await (await fetch(`http://127.0.0.1:${cp}/json/list`)).json()).find(x=>x.type==='page')
+  const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r)
+  let id=0;const att={},msgs=[];const send=(method,params={})=>new Promise(r=>{att[++id]=r;ws.send(JSON.stringify({id,method,params}))})
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id)att[m.id]?.(m.result);if(m.method==='Log.entryAdded')msgs.push(m.params.entry.text);if(m.method==='Runtime.exceptionThrown')msgs.push('EXCEPTION '+m.params.exceptionDetails.text);if(m.method==='Page.javascriptDialogOpening')send('Page.handleJavaScriptDialog',{accept:true})}
+  const ev=async x=>(await send('Runtime.evaluate',{expression:x,returnByValue:true})).result.value
+  for(const d of ['Page','Log','Runtime'])await send(d+'.enable')
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.v=[];addEventListener('securitypolicyviolation',e=>v.push(e.violatedDirective))"})
+  const bilan=async t=>console.log(t,'violations CSP',await ev('JSON.stringify(v)'),'console',JSON.stringify(msgs.splice(0)))
+  const temoin=async()=>{await ev(`document.body.insertAdjacentHTML('beforeend','<img src=data:, onerror="document.title=1">');const s=document.createElement('script');s.textContent='window.injecte=1';document.body.append(s)`);await wait(500);console.log(' temoin injecte: script execute',await ev('!!window.injecte'),'titre',await ev('document.title'),'violations',await ev('JSON.stringify(v)'))}
+  await send('Page.navigate',{url:u+'/'});await wait(2000)
+  console.log('/ lignes cours',await ev("document.querySelectorAll('#cours tr').length"),'style applique',await ev("getComputedStyle(document.body).backgroundColor"))
+  await ev("choix.value='1';nom.value='Lea Navigateur';tel.value='0611223344';document.getElementById('envoyer').click()");await wait(1500)
+  console.log('/ confirmation:',await ev("confirmation.textContent"));await bilan('/ usage normal:');await temoin();msgs.length=0
+  await send('Page.navigate',{url:u+'/atelier.html'});await wait(1500)
+  await ev("mdp.value='faux-faux-faux';document.querySelector('#f button').click()");await wait(1200);console.log('atelier faux mdp:',await ev('etat.textContent'),'| lignes',await ev("document.querySelectorAll('li').length"));msgs.length=0
+  await ev(`mdp.value=${JSON.stringify(MDP)};document.querySelector('#f button').click()`);await wait(1500)
+  console.log('atelier bon mdp:',await ev('etat.textContent'),'| titre',await ev('document.title'),'| img dans la liste',await ev("liste.querySelectorAll('img').length"),'| texte',await ev("liste.querySelector('li div').textContent"))
+  await ev("document.querySelector('li button').click()");await wait(1500);console.log('retirer:',await ev('etat.textContent'),'| lignes',await ev("document.querySelectorAll('li').length"));await bilan('atelier usage normal:');await temoin();ws.close()
+ }finally{ch.kill();srv.kill();console.log('arretes pid',srv.pid,ch.pid)}
+})()

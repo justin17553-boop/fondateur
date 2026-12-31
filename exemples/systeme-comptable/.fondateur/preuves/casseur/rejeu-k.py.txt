@@ -1,0 +1,11 @@
+from h import *
+def rap(d,l,n): (d/'comptabilite/decisions.csv').open('a').write(f'rapprocher;{l};{n};x\n')
+def montre(d,pat,m=''):
+    for l in (d/'comptabilite'/m/'rapprochement.csv').read_text().splitlines():
+        if re.search(pat,l): print('   ',l)
+print('== K1 rapprocher vise une facture illisible')
+d=neuf('k1'); (d/'pieces/achats/x.txt').write_text(achat('OutilPro','F77','12/11/2026','1.000,00','200,00','1 200,00')); rap(d,'CB OUTILPRO F7719','F77'); run(d); montre(d,'F7719')
+print('== K2 rapprocher vise une facture de décembre (acompte payé en novembre), puis décembre')
+d=neuf('k2'); (d/'pieces/achats/y.txt').write_text(achat('OutilPro','F88','02/12/2026','257,33','51,47','308,80')); rap(d,'CB OUTILPRO F7719','F88'); run(d); montre(d,'F7719'); releve(d,'releve-decembre.csv',318053,[(5,'CB X',-1000)]); run(d,'2026-12'); montre(d,'F7719'); [print('   ',l) for l in (d/'comptabilite/2026-12/journal.csv').read_text().splitlines() if 'F88' in l]
+print('== K3 virements sans le mot de nature')
+d=neuf('k3'); releve(d,'releve-decembre.csv',318053,[(5,'VIR LES TILLEULS',28800),(6,'VIR BELORME MAIRIE',54720)]); run(d,show=False); run(d,'2026-12'); montre(d,'VIR','2026-12')

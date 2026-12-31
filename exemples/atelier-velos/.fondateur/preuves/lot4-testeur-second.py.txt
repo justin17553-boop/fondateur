@@ -1,0 +1,8 @@
+import subprocess,sys,os,signal,urllib.request,time
+T=sys.argv[1]; env={**os.environ,"ATELIER_BASE":T+"/s2.sqlite3"}
+for i in range(150):
+    p=subprocess.Popen([sys.executable,"atelier.py","servir","--port","0"],cwd=T+"/copie",env=env,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True)
+    u=p.stdout.readline().split(" : ")[1].split()[0]; urllib.request.urlopen(u).read(); p.send_signal(signal.SIGINT)
+    try: p.wait(timeout=3); continue
+    except subprocess.TimeoutExpired:
+        p.send_signal(signal.SIGINT); print("bloqué à l'essai",i,"; second Ctrl+C -> code",p.wait(timeout=5)); break

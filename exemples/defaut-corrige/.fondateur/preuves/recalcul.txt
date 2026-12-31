@@ -1,0 +1,9 @@
+# sh recalcul.sh.txt
+doublon FV-2026-203 2
+Club Nautique 1352.00
+Lycée Camus 399.00
+Hôtel Bellevue 1140.00
+Mme Rosalie Quint 97.50
+net dedoublonne 2988.50 (6 pieces); somme brute 3628.50
+# euros() de tableau.py sur des soldes negatifs (centimes)
+-12050 -> -121,50 (attendu -120,50) ; -50 -> -1,50 (attendu -0,50) ; -12000 -> -120,00

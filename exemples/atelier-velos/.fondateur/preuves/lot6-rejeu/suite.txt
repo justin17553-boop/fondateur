@@ -1,0 +1,7 @@
+envoyer visible=true
+ visible=false
+evitement visible=true
+bouton bouton-ambre visible=true
+retour ["2027-01-07","reglage",5,["Réglage freins et vitesses","jeudi 7 janvier 2027","à choisir","25 €"]]
+reponse perdue La réservation n’a pas abouti. Réessayez.
+reessai ref RT-V5J8RF meme cle true

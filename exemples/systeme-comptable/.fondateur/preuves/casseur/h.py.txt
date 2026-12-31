@@ -1,0 +1,26 @@
+import os,shutil,subprocess,sys,re
+from pathlib import Path
+T=Path(__file__).parent; B=T/'base'
+def neuf(n):
+    d=T/n; shutil.rmtree(d,ignore_errors=True); shutil.copytree(B,d); return d
+def run(d,mois='2026-11',show=True):
+    r=subprocess.run(['python3',str(d/'outils/compta_atelier.py'),'--mois',mois,'--dossier',str(d)],capture_output=True,text=True,timeout=60)
+    if show: print(f'$ --mois {mois} -> code {r.returncode}\n'+r.stdout+r.stderr[-900:])
+    return r
+def vente(num,client,lignes,date='10 novembre 2026',kind='FACTURE'):
+    ht=sum(q*p for _,q,p in lignes); tva=(ht*20+50)//100
+    f=lambda c:f'{c//100},{c%100:02d}'
+    return (f"L'ATELIER DU PIGNON\n\n{kind} {num}\nDate : {date}\nClient : {client}\n\n"+''.join(f'{a:<48}  {q} x {f(p)}   {f(q*p)}\n' for a,q,p in lignes)
+      +f"\nTotal HT  {f(ht)} €\nTVA 20 %  {f(tva)} €\nTotal TTC  {f(ht+tva)} €\n")
+def achat(tiers,num,date,ht,tva,ttc,des='Pneus et chambres à air'):
+    return f"{tiers}\n\nFacture n° {num}\nÉmise le {date}\nPour : L'Atelier\n\n{des}\n\nMontant HT : {ht} EUR\nTVA 20 % : {tva} EUR\nNet à payer : {ttc} EUR\n"
+def releve(d,nom,debut,mvts,mm='12'):
+    f=lambda c:f'{"-" if c<0 else ""}{abs(c)//100},{abs(c)%100:02d}'
+    s=debut; L=['Date;Libellé;Débit;Crédit;Solde',f'01/{mm}/2026;SOLDE INITIAL;;;{f(s)}']
+    for j,l,m in mvts:
+        s+=m; L.append(f'{j:02d}/{mm}/2026;{l};{f(-m) if m<0 else ""};{f(m) if m>0 else ""};{f(s)}')
+    L.append(f'28/{mm}/2026;SOLDE FINAL;;;{f(s)}')
+    (d/nom).write_bytes(('\r\n'.join(L)+'\r\n').encode('cp1252'))
+def grep(d,f,pat):
+    for l in (d/'comptabilite'/f).read_text().splitlines():
+        if re.search(pat,l): print('   ',f,':',l)

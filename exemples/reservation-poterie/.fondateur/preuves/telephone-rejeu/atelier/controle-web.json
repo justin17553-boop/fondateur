@@ -1,0 +1,15 @@
+{
+  "cible": "http://127.0.0.1:33023/atelier.html",
+  "date": "2026-12-31T09:52:44.013Z",
+  "largeurs": [
+    320,
+    390,
+    768
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "clavier à 768 px : 2 arrêt(s) de tabulation pour 2 contrôle(s) visible(s)"
+  ]
+}

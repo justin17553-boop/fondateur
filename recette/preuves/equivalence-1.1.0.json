@@ -1,0 +1,215 @@
+{
+ "changes": [
+  "README.md",
+  "scripts/projet.py"
+ ],
+ "sessions": {
+  "r/api-ouverture": [
+   "scripts/projet.py"
+  ],
+  "r/app-api": [
+   "scripts/projet.py"
+  ],
+  "r/equipe": [
+   "scripts/projet.py"
+  ],
+  "r/lancement": [],
+  "r/mobile": [
+   "scripts/projet.py"
+  ],
+  "r/outils": [
+   "scripts/projet.py"
+  ],
+  "m/api-contract-validator": [
+   "scripts/projet.py"
+  ],
+  "m/base-de-donnees": [
+   "scripts/projet.py"
+  ],
+  "m/demarrer-un-projet": [
+   "scripts/projet.py"
+  ],
+  "m/git-et-github": [],
+  "m/integration-continue": [
+   "scripts/projet.py"
+  ],
+  "m/nettoyer-le-code": [
+   "scripts/projet.py"
+  ],
+  "m/publication": [
+   "scripts/projet.py"
+  ],
+  "m/sans-demande-stripe": [],
+  "m/stripe-best-practices": [
+   "scripts/projet.py"
+  ],
+  "v/gros1/api-ouverture": [
+   "scripts/projet.py"
+  ],
+  "v/gros1/app-api": [
+   "scripts/projet.py"
+  ],
+  "v/gros1/compta": [],
+  "v/gros1/migration": [
+   "scripts/projet.py"
+  ],
+  "v/gros1/outils": [
+   "scripts/projet.py"
+  ],
+  "v/gros2/api-ouverture": [
+   "scripts/projet.py"
+  ],
+  "v/gros2/app-api": [
+   "scripts/projet.py"
+  ],
+  "v/gros2/compta": [],
+  "v/gros2/migration": [
+   "scripts/projet.py"
+  ],
+  "v/gros2/outils": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/application-ia": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/base-de-donnees": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/carte-du-projet": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/demarrer-un-projet": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/ecritures-simultanees": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/expliquer-le-code": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/git-et-github": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/integration-continue": [
+   "scripts/projet.py"
+  ],
+  "v/petit1/nettoyer-le-code": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/application-ia": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/base-de-donnees": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/carte-du-projet": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/demarrer-un-projet": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/ecritures-simultanees": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/expliquer-le-code": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/git-et-github": [],
+  "v/petit2/integration-continue": [
+   "scripts/projet.py"
+  ],
+  "v/petit2/nettoyer-le-code": [
+   "scripts/projet.py"
+  ],
+  "l1/app-api": [
+   "scripts/projet.py"
+  ],
+  "l2/app-api": [
+   "scripts/projet.py"
+  ],
+  "l3/app-api": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/application-ia": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/base-de-donnees": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/carte-du-projet": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/demarrer-un-projet": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/ecritures-simultanees": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/expliquer-le-code": [],
+  "k/v110-1/git-et-github": [],
+  "k/v110-1/integration-continue": [
+   "scripts/projet.py"
+  ],
+  "k/v110-1/nettoyer-le-code": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/application-ia": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/base-de-donnees": [],
+  "k/v110-2/carte-du-projet": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/demarrer-un-projet": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/ecritures-simultanees": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/expliquer-le-code": [],
+  "k/v110-2/git-et-github": [],
+  "k/v110-2/integration-continue": [
+   "scripts/projet.py"
+  ],
+  "k/v110-2/nettoyer-le-code": [
+   "scripts/projet.py"
+  ],
+  "autre1/sales-enablement": [],
+  "autre2/sales-enablement": [],
+  "autre3/sales-enablement": []
+ },
+ "sessions_avant_dernier": {
+  "r/defaut-equipe": [
+   "scripts/projet.py"
+  ],
+  "r/migration": [
+   "scripts/projet.py"
+  ],
+  "r/outils": [
+   "scripts/projet.py"
+  ],
+  "r/question": [],
+  "r/site": [],
+  "r/tournoi": [],
+  "app/tableau": [],
+  "avis1/avis-securite": [
+   "scripts/projet.py"
+  ],
+  "avis2/avis-securite": [],
+  "avis3/avis-securite": [
+   "scripts/projet.py"
+  ],
+  "audit1/security-audit": [],
+  "audit2/security-audit": [
+   "scripts/projet.py"
+  ],
+  "contre1/avis-securite": [],
+  "contre2/avis-securite": []
+ },
+ "projet": {
+  "projets": 244,
+  "commandes": 1390,
+  "complets": 240,
+  "differentes": []
+ }
+}

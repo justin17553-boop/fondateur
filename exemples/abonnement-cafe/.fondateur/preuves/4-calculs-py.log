@@ -1,0 +1,96 @@
+== Données
+lignes brutes 211 | doublons retirés ['W4158'] | essais client 0 retirés [('W9001', 99, '940,50'), ('W9002', 1, '11,00')] | lignes gardées 208
+montant != sachets x prix : 0 | dates hors ordre : ['W9001'] | numéros manquants : 0
+sachets par commande : [(1, 50), (2, 116), (3, 42)]
+clients 90 | sachets 408 | CA TTC 4323,00
+  2026-06 : 29 commandes, 60 sachets, 29 clients dont 29 jamais vus depuis juin
+  2026-07 : 36 commandes, 73 sachets, 36 clients dont 21 jamais vus depuis juin
+  2026-08 : 36 commandes, 69 sachets, 36 clients dont 13 jamais vus depuis juin
+  2026-09 : 34 commandes, 61 sachets, 34 clients dont 11 jamais vus depuis juin
+  2026-10 : 38 commandes, 69 sachets, 38 clients dont 9 jamais vus depuis juin
+  2026-11 : 35 commandes, 76 sachets, 35 clients dont 7 jamais vus depuis juin
+
+== Marge HT par colis Quai+Phare
+abonnement : prix TTC 18,45 | HT 17,49 | marchandise 7,00 | emballage 0,90 | envoi 6,70 | paiement 0,53 | MARGE 2,36 (13,5 % du HT)
+boutique (sans frais de paiement, E) 11,53 | en ligne A (port payé par le client) 10,97 | en ligne B (port offert) 4,27
+écart abonnement - boutique -9,17 | - ligne A -8,61 | - ligne B -1,91
+mois plein, 60 nouveaux abonnés : 141,68 | par an : 1700,21
+prix TTC pour marge nulle : 15,92
+
+== Clients réguliers Quai/Phare (mois distincts avec achat, sur 6)
+seuil 2 mois : 42 clients, dont 29 achètent Quai ET Phare ; 135 commandes, 268 sachets, 1,06 sachet/client/mois
+   A port payé : marge/mois avant 244,84 | après bascule de tous 99,18 | perte 145,66 | nouveaux abonnés pour l'annuler 62 | colis nécessaires 104
+   B port offert : marge/mois avant 94,09 | après bascule de tous 99,18 | perte -5,09 | nouveaux abonnés pour l'annuler 0 | colis nécessaires 42
+seuil 3 mois : 22 clients, dont 18 achètent Quai ET Phare ; 95 commandes, 185 sachets, 1,40 sachet/client/mois
+   A port payé : marge/mois avant 168,43 | après bascule de tous 51,95 | perte 116,47 | nouveaux abonnés pour l'annuler 50 | colis nécessaires 72
+   B port offert : marge/mois avant 62,34 | après bascule de tous 51,95 | perte 10,39 | nouveaux abonnés pour l'annuler 5 | colis nécessaires 27
+seuil 4 mois : 19 clients, dont 17 achètent Quai ET Phare ; 86 commandes, 168 sachets, 1,47 sachet/client/mois
+   A port payé : marge/mois avant 152,85 | après bascule de tous 44,87 | perte 107,98 | nouveaux abonnés pour l'annuler 46 | colis nécessaires 65
+   B port offert : marge/mois avant 56,82 | après bascule de tous 44,87 | perte 11,95 | nouveaux abonnés pour l'annuler 6 | colis nécessaires 25
+seuil 5 mois : 9 clients, dont 8 achètent Quai ET Phare ; 46 commandes, 87 sachets, 1,61 sachet/client/mois
+   A port payé : marge/mois avant 79,11 | après bascule de tous 21,25 | perte 57,85 | nouveaux abonnés pour l'annuler 25 | colis nécessaires 34
+   B port offert : marge/mois avant 27,74 | après bascule de tous 21,25 | perte 6,49 | nouveaux abonnés pour l'annuler 3 | colis nécessaires 12
+
+== Scénarios à plafond 60 (cas A et B)
+ 0 réguliers basculent, cas A : nouveaux pour zéro  0 | colis  0 | gain si plafond rempli 141,68
+ 0 réguliers basculent, cas B : nouveaux pour zéro  0 | colis  0 | gain si plafond rempli 141,68
+ 5 réguliers basculent, cas A : nouveaux pour zéro 12 | colis 17 | gain si plafond rempli 103,41
+ 5 réguliers basculent, cas B : nouveaux pour zéro  2 | colis  7 | gain si plafond rempli 127,52
+11 réguliers basculent, cas A : nouveaux pour zéro 25 | colis 36 | gain si plafond rempli 57,47
+11 réguliers basculent, cas B : nouveaux pour zéro  3 | colis 14 | gain si plafond rempli 110,51
+22 réguliers basculent, cas A : nouveaux pour zéro 50 | colis 72 | gain si plafond rempli -26,74
+22 réguliers basculent, cas B : nouveaux pour zéro  5 | colis 27 | gain si plafond rempli 79,34
+marge/mois d'un régulier, cas A 7,66 | cas B 2,83 | réguliers max parmi 60 abonnés avant perte (A) 18
+
+== Résistance (un changement à la fois)
+base         : marge/colis 2,36 | 60 nouveaux visés 60 colis = 141,68 /mois | 11 basculés + 49 nouveaux, cas A : 57,47
+prix -10 %   : marge/colis 0,64 | 60 nouveaux visés 60 colis = 38,42 /mois | 11 basculés + 49 nouveaux, cas A : -45,80
+ventes -20 % : marge/colis 2,36 | 60 nouveaux visés 48 colis = 113,35 /mois | 11 basculés + 49 nouveaux, cas A : 49,74
+coûts +15 %  : marge/colis 0,09 | 60 nouveaux visés 60 colis = 5,54 /mois | 11 basculés + 49 nouveaux, cas A : -78,67
+prix -10 % et coûts +15 % ensemble : -1,62
+
+== Variantes (marge/colis ; 22 réguliers basculent : nouveaux nécessaires A / B)
+offre de notes.md (-10 %, port offert)   client paie 18,45 TTC | marge 2,36 | x60 141,68 | nouveaux 50 / 5 | test coûts +15 % 0,09
+-5 %, port offert                        client paie 19,48 TTC | marge 3,32 | x60 199,06 | nouveaux 29 / 0 | test coûts +15 % 1,05
+0 %, port offert                         client paie 20,50 TTC | marge 4,27 | x60 256,43 | nouveaux 18 / 0 | test coûts +15 % 2,00
+-10 %, port partagé 3,35 HT              client paie 21,98 TTC | marge 5,66 | x60 339,50 | nouveaux 8 / 0 | test coûts +15 % 3,38
+-10 %, port payé 6,70 HT                 client paie 25,52 TTC | marge 8,96 | x60 537,32 | nouveaux 0 / 0 | test coûts +15 % 6,67
+-10 %, retrait en boutique               client paie 18,45 TTC | marge 9,06 | x60 543,68 | nouveaux 0 / 0 | test coûts +15 % 7,80
+
+== Compléments
+cas A, le client paie aujourd'hui en ligne 27,57 TTC (E : port refacturé au coût) | rabais réel de l'abonnement 33,1 %
+cas B, commande d'un seul sachet Quai : marge -1,64
+cas B, commande d'un seul sachet Phare : marge -1,04
+cas B, commande d'un seul sachet Brume : marge -0,34
+essai proposé : 15 abonnés x marge port payé = 134,33 /mois
+
+== Capacité, lecture 2
+commandes/mois août-nov. 34 à 38 | places restantes 22 à 26 | moyenne juin-nov. 34,67 | colis libérés par régulier 0,72 soit 22 : 15,83
+ 0 basculés, cas A : nouveaux possibles 25 (de 22 à 26) | nécessaires 0 | gain plafond rempli 59,04
+ 0 basculés, cas B : nouveaux possibles 25 (de 22 à 26) | nécessaires 0 | gain plafond rempli 59,04
+ 5 basculés, cas A : nouveaux possibles 23 (de 20 à 24) | nécessaires 12 | gain plafond rempli 27,84
+ 5 basculés, cas B : nouveaux possibles 23 (de 20 à 24) | nécessaires 2 | gain plafond rempli 51,95
+11 basculés, cas A : nouveaux possibles 22 (de 18 à 22) | nécessaires 25 | gain plafond rempli -6,29
+11 basculés, cas B : nouveaux possibles 22 (de 18 à 22) | nécessaires 3 | gain plafond rempli 46,76
+22 basculés, cas A : nouveaux possibles 19 (de 15 à 19) | nécessaires 50 | gain plafond rempli -71,61
+22 basculés, cas B : nouveaux possibles 19 (de 15 à 19) | nécessaires 5 | gain plafond rempli 34,48
+cas A : gain >= 0 possible jusqu'à 9 réguliers basculés
+cas B : gain >= 0 possible jusqu'à 22 réguliers basculés
+maximum, tous nouveaux : notes 25 x marge = 59,04 | port payé 223,88
+22 basculés + 50 nouveaux : colis total 90,83
+
+== 20 abonnés : s réguliers + (20 - s) nouveaux
+notes.md   0 réguliers : cas A 47,23 | cas B 47,23
+notes.md   5 réguliers : cas A 8,95 | cas B 33,06
+notes.md  10 réguliers : cas A -29,33 | cas B 18,89
+notes.md  15 réguliers : cas A -67,61 | cas B 4,72
+notes.md  20 réguliers : cas A -105,89 | cas B -9,45
+port payé  0 réguliers : cas A 179,11 | cas B 179,11
+port payé  5 réguliers : cas A 140,83 | cas B 164,94
+port payé 10 réguliers : cas A 102,55 | cas B 150,77
+port payé 15 réguliers : cas A 64,27 | cas B 136,60
+port payé 20 réguliers : cas A 25,99 | cas B 122,43
+notes.md cas A : gain >= 0 jusqu'à 6 réguliers sur 20
+notes.md cas B : gain >= 0 jusqu'à 16 réguliers sur 20
+20 abonnés, résistance tous nouveaux : prix -10 % 12,81 | 16 abonnés 37,78 | coûts +15 % 1,85
+essai, 15 basculés tous réguliers, port payé : cas A 19,49 | cas B 91,82

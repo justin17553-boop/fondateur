@@ -1,0 +1,16 @@
+OK     démarrage refusé si le dossier des données manque
+OK     pages : HEAD répond comme GET
+OK     téléphone avec barres obliques ou marques invisibles : accepté
+OK     démarrage refusé sans mot de passe assez long
+OK     accès : liste et suppression refusées sans le mot de passe
+OK     rafale : jamais plus de réservations que de places
+OK     double envoi : une seule réservation
+OK     dernière place : le renvoi répond doublon, pas complet
+OK     téléphone : +33, 0033 et 0 désignent le même numéro
+OK     copie .bak en échec : ni copie périmée ni fichier temporaire
+OK     saisies invalides : refusées, serveur toujours là
+OK     accents coupés entre deux paquets
+OK     numéros : jamais réutilisés, réservations gardées au redémarrage
+OK     ancien fichier : repris, doublons de numéro séparés
+OK     fichier abîmé ou disparu : 503, rien d’écrasé
+15 réussi(s), 0 échec(s)

@@ -1,0 +1,76 @@
+import json,os,subprocess,time,socket,tempfile,urllib.request,urllib.error,resource,base64,random,threading,shutil,stat,concurrent.futures as cf
+P='serveur.js';MDP='essai-fictif-analyste'
+A={'Authorization':'Basic '+base64.b64encode(('a:'+MDP).encode()).decode()}
+def port():
+    s=socket.socket();s.bind(('127.0.0.1',0));p=s.getsockname()[1];s.close();return p
+class S:
+    def __init__(s,f,fsize=None):
+        s.f=f;s.p=port()
+        pre=(lambda:resource.setrlimit(resource.RLIMIT_FSIZE,(fsize,fsize))) if fsize else None
+        s.pr=subprocess.Popen(['node',P],env={**os.environ,'DONNEES':f,'PORT':str(s.p),'MOT_DE_PASSE':MDP},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,preexec_fn=pre)
+        for i in range(100):
+            try:socket.create_connection(('127.0.0.1',s.p),.1).close();break
+            except OSError:time.sleep(.05)
+    def req(s,m,u,b=None,h={}):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(f'http://127.0.0.1:{s.p}{u}',data=None if b is None else json.dumps(b).encode(),method=m,headers=h),timeout=3)
+            t=r.read().decode();return r.status,(json.loads(t) if t else None)
+        except urllib.error.HTTPError as e:return e.code,e.read().decode()
+        except Exception as e:return 'ERR',type(e).__name__
+    def post(s,c=1,n='Alice Test',t='0600000000'):return s.req('POST','/api/reservations',{'cours':c,'nom':n,'telephone':t})
+    def rest(s):
+        r=s.req('GET','/api/cours');return [c['restantes'] for c in r[1]] if r[0]==200 else r[0]
+    def dele(s,i):return s.req('DELETE',f'/api/reservations/{i}',h=A)[0]
+    def stop(s):s.pr.kill();s.pr.wait()
+def neuf():return os.path.join(tempfile.mkdtemp(),'donnees.json')
+def lit(f):return open(f).read() if os.path.exists(f) else None
+def J(f):return json.loads(lit(f))
+def ids(f):return [r['id'] for r in J(f)['reservations']]
+
+print('--- places/rafale');s=S(neuf())
+with cf.ThreadPoolExecutor(20) as e:c=[r[0] for r in e.map(lambda i:s.post(2,'Nom'+'abcdefghijklmnopqrst'[i]),range(20))]
+print(c.count(201),c.count(409),s.rest(),len(J(s.f)['reservations']));s.stop()
+print('--- numeros');f=neuf();s=S(f)
+for n in 'abc':s.post(1,n)
+s.dele(1);a=s.post(1,'d')[1]['id'];s.dele(a);b=s.post(1,'e')[1]['id'];s.stop();s=S(f);s.dele(b);g=s.post(1,'f')[1]['id'];print(a,b,g,ids(f),J(f)['dernierId'],s.dele(99));s.stop()
+print('--- doublons');s=S(neuf());s.post(1,'Zoé Test','06 00 00 00 01')
+for n,t in [('Zoé Test','0600000001'),('  zoé   TEST ','06.00.00.00.01'),('Zoe\u0301 Test','0600000001'),('Zoé Test','+33 6 00 00 00 01'),('Max Test','0600000001')]:print(repr(n),t,s.post(1,n,t)[0])
+s.stop()
+print('--- dernière place renvoyée');s=S(neuf());[s.post(2,n) for n in 'abcd'];print(s.post(2,'d'),s.post(2,'z')[1]);s.stop()
+print('--- ecriture interrompue (taille limitée)');f=neuf();s=S(f)
+for n in 'abc':s.post(1,n)
+s.stop();av=lit(f);bk=lit(f+'.bak');s=S(f,len(av)+10);r=s.post(1,'interrompu');print(r,'vivant',s.pr.poll() is None,'intact',lit(f)==av,'bak',lit(f+'.bak')==bk,'tmp',os.path.exists(f+'.tmp'),'interrompu' in (lit(f+'.tmp') or ''),s.rest());s.stop()
+s=S(f);print('après:',s.post(1,'d')[1]['id'],ids(f),os.path.exists(f+'.tmp'));s.stop()
+print('--- SIGKILL pendant les écritures')
+bad=perdu=ecart=0
+for k in range(60):
+    f=neuf();s=S(f);ok=[]
+    def go():
+        for i in range(10):
+            r=s.post(1 if i<6 else 2,'n'+'abcdefghij'[i])
+            if r[0]==201:ok.append(r[1]['id'])
+            else:break
+    th=threading.Thread(target=go);th.start();time.sleep(random.random()*.08);s.stop();th.join()
+    if os.path.exists(f):
+        try:
+            d=ids(f);perdu+=not set(ok)<=set(d)
+            ecart+=lit(f)!=lit(f+'.bak')
+        except Exception:bad+=1
+print('60 arrêts: illisibles',bad,'confirmées perdues',perdu,'bak différent',ecart)
+print('--- restauration README');f=neuf();s=S(f)
+for n in 'abc':s.post(1,n)
+for cas in ['abime','disparu','vide']:
+    attendu=J(f)
+    if cas=='disparu':os.remove(f)
+    else:open(f,'w').write('[{"id"' if cas=='abime' else '')
+    casse=lit(f);print(cas,'503:',s.rest(),s.post(1,'x')[0],'non écrasé',lit(f)==casse)
+    s.stop();d=os.path.dirname(f)
+    for cmd in ['mv donnees.json donnees.json.abime','cp donnees.json.bak donnees.json']:print('  ',cmd,subprocess.run(cmd,shell=True,cwd=d,capture_output=True).returncode)
+    s=S(f);print('  identique',J(f)==attendu,s.rest(),s.post(1,cas)[1]['id'],oct(stat.S_IMODE(os.stat(f).st_mode)))
+s.dele(1);print('effacé aussi du bak',1 not in ids(f+'.bak'));s.stop()
+print('--- ancien format')
+f=neuf();old=[{'id':2,'cours':1,'nom':'B','telephone':'1'},{'id':3,'cours':1,'nom':'C','telephone':'2'},{'id':3,'cours':2,'nom':'D','telephone':'3'},{'id':4,'cours':None,'nom':{'x':1},'telephone':[1]},{'id':5,'cours':99,'nom':'','telephone':'x'}]
+open(f,'w').write(json.dumps(old));s=S(f);g=s.req('GET','/api/reservations',h=A);print([r['id'] for r in g[1]],s.rest(),'non réécrit',J(f)==old);print(s.post(1,'Neuf')[1]['id'],ids(f),J(f)['dernierId']);s.stop()
+for nom,c in [('tableau vide','[]'),('surréservé',json.dumps([{'id':i,'cours':2,'nom':'n','telephone':'1'} for i in range(1,7)]))]:
+    f=neuf();open(f,'w').write(c);s=S(f);print(nom,s.rest(),s.post(2,'Neuf')[0]);s.stop()
+print('--- bak non inscriptible');f=neuf();s=S(f);s.post(1,'a');os.mkdir(f+'.bak.tmp');print(s.post(1,'b')[0],s.dele(1),'main',ids(f),'bak',ids(f+'.bak'));s.stop()

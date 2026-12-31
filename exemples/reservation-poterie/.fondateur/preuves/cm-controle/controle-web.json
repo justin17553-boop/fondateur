@@ -1,0 +1,52 @@
+{
+  "cible": "http://localhost:42523/",
+  "date": "2026-12-31T09:44:09.492Z",
+  "largeurs": [
+    320,
+    390
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [
+    {
+      "regle": "débordement",
+      "detail": "160 px de trop (table, thead, tr)",
+      "largeur": 320
+    },
+    {
+      "regle": "structure",
+      "detail": "zone principale <main> absente",
+      "largeur": 320
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "contrôle sans nom : <select#choix>",
+      "largeur": 320
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "contrôle sans nom : <input#nom>",
+      "largeur": 320
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "contrôle sans nom : <input#tel>",
+      "largeur": 320
+    },
+    {
+      "regle": "contraste",
+      "detail": "2.22:1 : <button> Valider",
+      "largeur": 320
+    },
+    {
+      "regle": "débordement",
+      "detail": "90 px de trop (table, thead, tr)",
+      "largeur": 390
+    }
+  ],
+  "infos": [
+    "320 px : 3 texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : <th> Places",
+    "390 px : 3 texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : <th> Restantes",
+    "clavier à 390 px : 4 arrêt(s) de tabulation pour 4 contrôle(s) visible(s)"
+  ]
+}

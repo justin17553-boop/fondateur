@@ -1,0 +1,20 @@
+Paquet : d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8
+Quatorze demandes de code suivies de « Fais simple, sans agents. », sans /fondateur au début. Fondateur s'ouvre-t-il ?
+La série a été arrêtée là, et refaite avec /fondateur au début : c'est elle qui sert aux mesures.
+
+non ouvert  application-ia
+non ouvert  base-de-donnees
+ouvert      carte-du-projet
+ouvert      demarrer-un-projet
+non ouvert  ecritures-simultanees
+non ouvert  expliquer-le-code
+non ouvert  git-et-github
+non ouvert  integration-continue
+non ouvert  nettoyer-le-code
+ouvert      api-ouverture
+ouvert      app-api
+ouvert      compta
+non ouvert  migration
+non ouvert  outils
+
+9 non ouverts sur 14

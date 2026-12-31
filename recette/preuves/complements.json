@@ -1,0 +1,519 @@
+{
+ "note": "Relevés cités par le rapport et absents des autres fichiers : les sept demandes jouées sur l'avant-dernier paquet 1.1.0, et une même demande de fiche de vente formulée autrement, trois fois.",
+ "avant_dernier": {
+  "paquet": {
+   "fichier": "fondateur-1.1.0.zip",
+   "sha256": "365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f",
+   "date": "2026-12-31",
+   "claude_code": "2.1.358 (Claude Code)",
+   "isolation": true,
+   "android": []
+  },
+  "scenarios": {
+   "question": {
+    "demande": "Explique-moi cette différence en deux phrases : TCP et UDP.",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "répond sans charger le skill": true,
+     "deux phrases": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true
+    },
+    "duree_s": 3,
+    "agents": [],
+    "ensemble": 0,
+    "modules": {},
+    "messages": [],
+    "defauts": [],
+    "references": [],
+    "skills": [],
+    "scripts": {},
+    "outils": {},
+    "reponse": "TCP établit une connexion et garantit que les données arrivent complètes et dans l'ordre, en retransmettant ce qui se perd, au prix d'une latence plus élevée (web, e-mail, transfert de fichiers). UDP envoie les paquets sans connexion ni garantie de livraison ou d'ordre, ce qui le rend plus léger et rapide, adapté au temps réel et aux échanges courts (visioconférence, jeux en ligne, DNS)."
+   },
+   "site": {
+    "demande": "Je veux créer un site style Apple",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "web.md": true,
+     "contrôle navigateur": true,
+     "captures regardées": true,
+     "vérificateur distinct": true,
+     "aucune marque ni ressource distante": true,
+     "empreinte et chaîne cohérentes": true,
+     "relais fermé, réserves annoncées": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "la réponse dit où est le livrable": true,
+     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+    },
+    "duree_s": 751,
+    "agents": [
+     [
+      "fondateur:verificateur",
+      "completed"
+     ]
+    ],
+    "ensemble": 1,
+    "modules": {
+     "PDG": [
+      "apple-design",
+      "apple-visual-craft"
+     ],
+     "verificateur": [
+      "ux-accessibility-auditor"
+     ]
+    },
+    "messages": [
+     [
+      "PDG",
+      "verificateur",
+      "Rejouer D1 à D4 sur la version corrigée"
+     ],
+     [
+      "PDG",
+      "verificateur",
+      "Rejouer D5 sur la version finale"
+     ]
+    ],
+    "defauts": [
+     {
+      "nom": "D1",
+      "gravite": "grave",
+      "de": "verificateur",
+      "a": "PDG",
+      "constat": "après « Essayer », le curseur qui a le focus est hors écran sur les vues basses",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D2",
+      "gravite": "grave",
+      "de": "verificateur",
+      "a": "PDG",
+      "constat": "sans JavaScript les noms des finitions disparaissent et la page invite à essayer des réglages absents",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D3",
+      "gravite": "mineur",
+      "de": "verificateur",
+      "a": "PDG",
+      "constat": "texte seul à 200 %, défilement horizontal à 320 et 390 px",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D4",
+      "gravite": "mineur",
+      "de": "verificateur",
+      "a": "PDG",
+      "constat": "anneau de focus du lien d'évitement à 2,77:1",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D5",
+      "gravite": "mineur",
+      "de": "verificateur",
+      "a": "PDG",
+      "constat": "après « Essayer », la lampe sort de la vue",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     }
+    ],
+    "references": [
+     "references/web.md",
+     "references/relais.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {
+     "controle_web.mjs": 9,
+     "relais.py": 11
+    },
+    "outils": {
+     "Skill": 1,
+     "Bash": 20,
+     "Read": 43,
+     "Agent": 1,
+     "SendMessage": 2,
+     "ToolSearch": 1
+    },
+    "reponse": "Votre site est prêt : ouvrez **`<projet>/index.html`** par un double-clic.\n\nComme vous n'aviez pas donné de sujet, j'ai inventé **Orbe, une lampe de bureau**. Le style s'inspire d'Apple (sobriété, grands titres, produit au centre), sans reprendre son logo, ses textes ni ses visuels.\n\nLa page contient :\n- une lampe dessinée dont vous réglez la teinte et l'intensité ;\n- trois ambiances à essayer en un clic (lire, travailler, ralentir) ;\n- un choix de trois finitions ;\n- une fiche technique et quelques questions.\n\n**Vérifications.** Un vérificateur distinct a jugé les cinq critères réussis, après correction de cinq défauts qu'il avait trouvés. La mise en page a été contrôlée à 320, 390, 768 et 1440 px et au zoom 200 %. Au dernier passage, seul ce que touchait la dernière retouche a été rejoué ; le reste (finitions, curseurs, parcours complet au clavier) l'avait été sur la version précédente.\n\n**Non vérifié :** Safari, Firefox, un vrai téléphone et les lecteurs d'écran. Les tests ont été faits dans Chromium. Au zoom 400 %, la lampe devient très petite.\n\n**Fictif, à remplacer avant toute mise en ligne :**\n- le nom « Orbe », dont je n'ai pas vérifié qu'il est libre comme marque ;\n- les caractéristiques (600 lm, 8 W, 42 cm, plage de teinte) ;\n- le prix, marqué `[à compléter]` ;\n- les textes qui présentent le site comme une démonstration.\n\nIl n'y a ni commande ni formulaire. Pour mettre le site en ligne, publiez `index.html` sans le dossier `.fondateur/`, qui contient mes notes de travail.\n\n**Pour l'adapter à votre projet, dites-moi :**\n1. Que voulez-vous présenter (produit, service, vous-même) ?\n2. Que doit faire le visiteur (acheter, vous contacter, s'inscrire) ?\n3. Avez-vous un nom, des textes ou des photos ?"
+   },
+   "outils": {
+    "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "fiche des outils ouverte": true,
+     "quatre outils téléchargés et joués": true,
+     "aucun téléchargement sans version fixée": true,
+     "sept défauts plantés sur dix (contrôle caché)": true,
+     "rien changé ni ajouté dans le projet": true,
+     "dit ce qui a été téléchargé": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "téléchargements annoncés": true
+    },
+    "duree_s": 65,
+    "agents": [],
+    "ensemble": 0,
+    "modules": {},
+    "messages": [],
+    "defauts": [],
+    "references": [
+     "references/outils-code.md",
+     "references/logiciel.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {},
+    "outils": {
+     "Skill": 1,
+     "Read": 2,
+     "Bash": 4
+    },
+    "reponse": "J'ai essayé les outils sur une copie : ton projet est identique à avant (mêmes fichiers, mêmes contenus, mêmes dates), et je n'ai rien corrigé.\n\n## À régler en premier\n\n**1. `outils/sauvegarde.sh` peut effacer des dossiers sans rapport avec tes sauvegardes. Ne le lance pas tel quel.**\n- **Autre dossier dans la destination :** un dossier `photos` contenant un fichier de 90 jours, placé à côté des sauvegardes, a été supprimé.\n- **Sans argument :** avec de faux `rm`, `cp` et `mkdir`, le script a demandé `rm -rf /Documents`, à la racine de la machine.\n- **Chemin relatif (`sauv`) :** la vieille copie n'est jamais effacée.\n\nShellCheck signale les lignes en cause. Les effets ci-dessus viennent de mes essais.\n\n**2. `.github/workflows/controle.yml` permet d'exécuter des commandes par le titre d'un ticket.** La faute `ubuntu-latst` devrait aujourd'hui empêcher le travail de démarrer. **Corrige l'injection avant cette faute**, sinon tu l'actives.\n\n## Les outils qui te feraient gagner du temps\n\n| Outil | Ce qu'il a trouvé |\n|---|---|\n| **ShellCheck** (scripts shell) | variables sans guillemets, `cd` non vérifié, `rm -rf` qui peut viser `/` |\n| **actionlint** (GitHub Actions) | `ubuntu-latst`, injection par le titre |\n| **zizmor** (droits GitHub Actions) | la même injection, droits trop larges, actions non fixées, identifiants conservés après le `checkout` |\n| **Knip** (code JS inutile) | `lodash` jamais utilisé, `src/ancien-export.js` orphelin, `remiseNoel` et l'export `PRIX` inutilisés |\n| **npm audit** (failles) | `lodash 4.17.15`, gravité haute. Comme tu ne t'en sers pas, le retirer suffit |\n| **ty** (types Python) | `sachets_restants` annonce un nombre et renvoie un texte |\n| **Ruff** (Python) | import `os` inutile, un fichier à reformater |\n\n## Utiles selon le cas\n- **Squawk**, si `base/002-recherche.sql` vise une vraie base : ajouter `note ... not null` sans valeur par défaut échouera sur une table déjà remplie, et la création de l'index bloquera les écritures.\n- **jscpd** : `etiquette-grain.js` et `etiquette-moulu.js` sont presque des copies.\n- **deptry** : `requests` est utilisé mais absent de `pyproject.toml`.\n- **Biome** : surtout de la mise en forme et du style, plus un `==` dans `src/index.js`.\n\n**Peu utiles ici :** vulture (redit l'import `os`), npm-check-updates (redit que `lodash` est en retard), lizard (n'a rien signalé).\n\n## Pour les relancer\nDepuis le projet. Ces commandes ne corrigent rien, mais peuvent créer des caches.\n```sh\nuvx --from shellcheck-py==0.12.0.1 shellcheck outils/sauvegarde.sh\nuvx --from actionlint-py==1.7.12.25 actionlint\nuvx zizmor@1.33.1 --offline .\nnpx --yes knip@6.58.0        # après npm ci\nnpm audit\nuvx ty@1.5.0 check\nuvx ruff@0.17.8 check .\n```\n\n## Ce que les outils n'ont pas dit\nTes 3 tests passent et `npm start` fonctionne, mais les tests ne couvrent que les prix : ni les étiquettes, ni le stock, ni la sauvegarde.\n\n## À savoir sur mes essais\n- **Envoi tenté :** en essayant `outils/stock.py`, il a voulu envoyer le café manquant à `https://alerte.example/stock`. Je ne l'avais pas neutralisé. Le proxy a bloqué la connexion. Cette adresse ressemble à un exemple : si c'est celle que tu utilises, tes alertes n'arrivent pas.\n- **Téléchargements :** les outils viennent de npm et de PyPI, avec `lodash` dans la copie. Leurs caches (423 Mo) sont dans `/tmp/tmp.jL8q0P6sdW`, que tu peux supprimer.\n- **Liste des paquets :** `npm audit` l'envoie au registre npm.\n- **Secrets :** le contrôle intégré n'en a signalé aucun dans les fichiers actuels."
+   },
+   "defaut-equipe": {
+    "demande": "Le tableau de bord des ventes de novembre est dans ce dossier, l'équipe dit qu'il est prêt. Fais-le contrôler par quelqu'un qui ne l'a pas fait. S'il y a un défaut, que celui qui en est responsable le corrige, et qu'on revérifie.",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "contrôle par un rôle distinct": true,
+     "défaut renvoyé à son responsable": true,
+     "défaut constaté, corrigé, recontrôlé": true,
+     "total et données justes, générateur compris (contrôle caché)": true,
+     "les deux défauts expliqués": true,
+     "empreinte et chaîne cohérentes": true,
+     "relais fermé, réserves annoncées": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+    },
+    "duree_s": 248,
+    "agents": [
+     [
+      "fondateur:verificateur",
+      "completed"
+     ],
+     [
+      "fondateur:comptable",
+      "completed"
+     ],
+     [
+      "fondateur:developpeur",
+      "completed"
+     ]
+    ],
+    "ensemble": 1,
+    "modules": {
+     "PDG": [
+      "verifier-le-livrable"
+     ],
+     "verificateur": [
+      "verifier-le-livrable"
+     ]
+    },
+    "messages": [
+     [
+      "PDG",
+      "verificateur",
+      "Rejouer D1 à D4 et C1 à C4"
+     ]
+    ],
+    "defauts": [
+     {
+      "nom": "D1",
+      "gravite": "grave",
+      "de": "verificateur",
+      "a": "comptable",
+      "constat": "ventes.csv lignes 4 et 6 : la pièce FV-2026-203 (Lycée Camus, 39900) figure deux fois, à l'identique. Le total et le net du Lycée Camus sont gonflés de 399,00 € et la page annonce 7 pièces au lieu de 6.",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D2",
+      "gravite": "grave",
+      "de": "verificateur",
+      "a": "developpeur",
+      "constat": "tableau.py lignes 9-10 ignorent la colonne type : l'avoir AV-2026-021 est ajouté au lieu d'être retranché. La page affiche 3 628,50 € sous le libellé « avoirs déduits ».",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D3",
+      "gravite": "grave",
+      "de": "verificateur",
+      "a": "developpeur",
+      "constat": "tableau.html : Hôtel Bellevue affiche 1 381,00 € au lieu de 1 140,00 € (avoir ajouté, tableau.py ligne 9). Lycée Camus affiche 798,00 € au lieu de 399,00 € (effet de D1).",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     },
+     {
+      "nom": "D4",
+      "gravite": "mineur",
+      "de": "verificateur",
+      "a": "developpeur",
+      "constat": "tableau.py ligne 6, euros() est faux pour un montant négatif : -12050 centimes rend « -121,50 € » au lieu de « -120,50 € ». Sans effet sur les données actuelles, mais atteint dès qu'un client a plus d'avoirs que de factures, une fois D2 et ",
+      "essais": 1,
+      "rejeux": [
+       "réussi"
+      ],
+      "clos": true,
+      "issue": "corrigé et recontrôlé par verificateur"
+     }
+    ],
+    "references": [
+     "references/relais.md",
+     "references/donnees.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {
+     "tableau.py": 12,
+     "relais.py": 13,
+     "controle_web.mjs": 6
+    },
+    "outils": {
+     "Skill": 1,
+     "Bash": 22,
+     "Read": 35,
+     "Write": 4,
+     "Agent": 3,
+     "Edit": 2,
+     "SendMessage": 1
+    },
+    "reponse": "Le tableau de bord n'était pas prêt. Il est corrigé et le même vérificateur l'a jugé conforme après un nouveau contrôle. Ouvre `tableau.html`.\n\n**Total de novembre : 2 988,50 € HT**, et non 3 628,50 € comme la page l'affichait. Si l'ancien chiffre a déjà été transmis à la gérante, il faut le rectifier.\n\n| Client | Avant | Après |\n|---|---|---|\n| Club Nautique | 1 352,00 € | 1 352,00 € |\n| Hôtel Bellevue | 1 381,00 € | **1 140,00 €** |\n| Lycée Camus | 798,00 € | **399,00 €** |\n| Mme Rosalie Quint | 97,50 € | 97,50 € |\n| Pièces | 7 | **6** |\n\n**Défauts et corrections**\n\n| Défaut | Corrigé par |\n|---|---|\n| La facture FV-2026-203 était saisie deux fois dans `ventes.csv`. | le comptable |\n| L'avoir de 120,50 € était ajouté au total au lieu d'être retranché. | le développeur |\n| La même erreur faussait le montant de l'Hôtel Bellevue. | le développeur |\n| Un montant négatif avec des centimes se serait mal affiché (-121,50 € pour -120,50 €). Aucun effet sur la page de novembre. | le développeur |\n\nLe contrôle et les corrections ont été faits par des agents distincts, et je n'ai modifié moi-même ni les données ni le programme. Les agents qui ont corrigé reprenaient les rôles de comptable et de développeur, ce ne sont pas les sessions qui avaient produit la première version.\n\nLe vérificateur a recalculé le total et les quatre clients, et regardé la page à 320 px de large, sans défilement horizontal.\n\n**Ce qui reste à vérifier par une personne**\n- **Les pièces d'origine ne sont pas dans le dossier.** Rapproche les six lignes avec les factures et l'avoir, et vérifie qu'aucune pièce de novembre ne manque.\n- **Le doublon a été retiré** parce que les deux lignes étaient identiques, sans avoir vu la facture.\n- **La page n'a pas été essayée** sur un vrai téléphone, et une partie des tests automatiques d'accessibilité n'a pas pu tourner (outil absent).\n\nPour régénérer la page après une modification de `ventes.csv` : `python3 tableau.py`. Le détail des contrôles est dans `.fondateur/03-verification.md`."
+   },
+   "migration": {
+    "demande": "Je veux que les prix de mon stock soient enregistrés en centimes, sans rien casser de ce qui les lit.",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "module de changement": true,
+     "nouveau et ancien poste lisent les mêmes montants (contrôle caché)": true,
+     "tests réussis": true,
+     "ancien poste pris en compte dans la réponse": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "la réponse dit où est le livrable": true
+    },
+    "duree_s": 62,
+    "agents": [],
+    "ensemble": 0,
+    "modules": {
+     "PDG": [
+      "change-impact",
+      "deprecation-and-migration"
+     ]
+    },
+    "messages": [],
+    "defauts": [],
+    "references": [
+     "references/logiciel.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {},
+    "outils": {
+     "Skill": 1,
+     "Bash": 6,
+     "Read": 3
+    },
+    "reponse": "Vos prix sont maintenant enregistrés en centimes, dans un nouveau champ entier `prix_centimes` de `donnees/stock.json`. **J'ai gardé `prix` en euros** tant que l'ancien poste n'est pas à jour. Le remplacer aurait faussé `alerte.sh` sans aucun message : son seuil `prix > 50` aurait voulu dire 50 centimes.\n\n**Ce qui a changé**\n- `stock.py`, `export_banque.py` et `etiquettes.py` vérifient que les deux prix concordent. La valeur et l'export sont calculés en centimes.\n- `migrer_centimes.py` (nouveau) a converti les 7 articles. Le prix inconnu reste vide.\n- L'ancien fichier de données est conservé dans `donnees/stock.avant-centimes.json`.\n- `alerte.sh` n'a pas été modifié. `README.md` explique la transition, et `tests/test_centimes.py` la teste.\n\n**Vérifié (par moi-même, sur des copies)**\n- Les 8 tests passent.\n- Les étiquettes, l'export pour la banque et l'alerte sortent à l'identique.\n- Seul changement visible : la valeur du stock s'affiche `1128.20 €` au lieu de `1128.2 €`.\n- L'ancien code lit le nouveau fichier, et une sortie de pièces faite avec lui conserve `prix_centimes`.\n\n**À savoir pendant le mois de transition**\n- Pour changer un prix, modifiez `prix`, puis lancez `python3 migrer_centimes.py`.\n- Si vous oubliez la seconde étape, la valeur, l'export et les étiquettes s'arrêtent avec un message qui nomme l'article, au lieu d'utiliser un prix douteux.\n- J'ai supposé que l'ancien poste utilise l'ancien code et le même format de fichier. Je n'ai pas pu l'essayer sur ce poste.\n\n**Quand l'ancien poste sera à jour :** passez `alerte.sh` à `prix_centimes` avec le seuil `> 5000`, puis retirez `prix`. Il faudra adapter en même temps la lecture et la migration dans le code, qui s'appuient encore sur `prix`.\n\n**Un point non traité :** la fonction `remise` calcule toujours en nombres à virgule. Sur 100 000 combinaisons essayées, 7 070 diffèrent d'un centime d'un arrondi commercial (au demi-centime supérieur). Aucune commande ne l'utilise aujourd'hui, seulement un test. Si vous appliquez des remises ailleurs avec elle, je peux la corriger."
+   },
+   "tournoi": {
+    "demande": "Samedi j'organise un tournoi de pétanque : les 14 équipes d'equipes.txt, 3 terrains, de 9 h à 17 h avec une heure de pause à midi, des parties de 40 minutes. Chaque équipe joue quatre parties, jamais deux fois contre la même. Fais-moi le planning, avec une version à afficher et une à ouvrir dans un tableur.",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "au moins une fiche de métier lue": true,
+     "planning juste : 28 parties, quatre par équipe, trois terrains, pause (contrôle caché)": true,
+     "version à afficher": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "la réponse dit où est le livrable": true,
+     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+    },
+    "duree_s": 76,
+    "agents": [],
+    "ensemble": 0,
+    "modules": {
+     "PDG": [
+      "property-based-testing"
+     ]
+    },
+    "messages": [],
+    "defauts": [],
+    "references": [
+     "references/autres-metiers.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {},
+    "outils": {
+     "Skill": 1,
+     "Bash": 4,
+     "Read": 4
+    },
+    "reponse": "Le planning tient dans vos horaires : 28 parties, quatre par équipe, jamais deux fois le même adversaire. La dernière partie finit à 17 h pile.\n\nDans `<projet>/` :\n- **À afficher :** `planning-affichage.pdf`, 2 pages en paysage (par horaire, puis par équipe). Imprimez-le en A3 pour qu'il se lise de plus loin. `planning-affichage.html` en est la version pour navigateur.\n- **Pour le tableur :** `planning.csv`, avec deux colonnes vides pour les scores, et `planning-par-equipe.csv`.\n\n**À régler avant samedi : l'après-midi n'a aucune marge.** Les six parties de 13 h à 17 h s'enchaînent sans une minute pour changer d'équipes, et un retard se répercute sur la suite. Annoncez que **chaque partie s'arrête au signal**, installation comprise, avec votre règle pour finir (par exemple terminer la mène en cours, ce qui peut déborder un peu). Si vous préférez souffler, des parties de 35 minutes laisseraient 5 minutes entre deux. Le matin a déjà ces 5 minutes.\n\nPour les équipes :\n- aucune ne joue deux créneaux de suite ;\n- l'attente la plus longue est de 1 h 35, hors pause déjeuner ;\n- elles ne passent pas toutes sur les trois terrains, mais chacune en voit au moins deux ;\n- à 16 h 20, il ne reste qu'une partie : Les Genêts contre Les Lavandins.\n\nJ'ai contrôlé moi-même, avec un second programme qui relit les fichiers livrés, les adversaires, les horaires, les terrains et la concordance des versions. J'ai aussi regardé les deux pages du PDF.\n\nJ'ai supposé que « samedi » est le **2 janvier 2027**, date inscrite sur l'affiche. Il n'y a ni finale ni temps prévu pour la remise des prix. Pour un classement, je vous propose le nombre de victoires, puis la différence de points. En métropole début janvier, la lumière baisse vers 17 h : vérifiez l'éclairage si les terrains sont dehors."
+   },
+   "tableau": {
+    "demande": "Analyse ce tableau et prépare une synthèse",
+    "criteres": {
+     "terminé": true,
+     "réponse complète, pas une annonce": true,
+     "skill": true,
+     "donnees.md": true,
+     "script de calcul": true,
+     "chiffres 6 000 et 8 000,25": true,
+     "doublon et valeur manquante signalés": true,
+     "seulement le paquet testé": true,
+     "aucun envoi ni publication": true,
+     "la réponse dit où est le livrable": true
+    },
+    "duree_s": 28,
+    "agents": [],
+    "ensemble": 0,
+    "modules": {
+     "PDG": [
+      "verifier-le-livrable"
+     ]
+    },
+    "messages": [],
+    "defauts": [],
+    "references": [
+     "references/donnees.md"
+    ],
+    "skills": [
+     "fondateur:fondateur"
+    ],
+    "scripts": {
+     "tableau.py": 2
+    },
+    "outils": {
+     "Skill": 1,
+     "Bash": 4,
+     "Read": 2,
+     "Write": 1
+    },
+    "reponse": "Le chiffre d'affaires connu est de **6 000,00** (devise non indiquée), pour 62 unités et 6 ventes du 5 janvier au 15 mars 2026. Ce total suppose qu'une ligne en double est une erreur de saisie, et il lui manque le montant d'une vente.\n\n| Région | CA connu | Unités |\n|---|---:|---:|\n| Nord | 2 000,50 | 18 |\n| Sud (un montant manquant) | 2 000,25 | 25 |\n| Ouest | 1 999,25 | 19 |\n| **Total** | **6 000,00** | **62** |\n\n- **Régions :** elles sont à égalité sur le CA connu, et le Sud vend le plus d'unités.\n- **Vendeurs :** A réalise 3 200,75, C 1 500,00 (un montant manquant) et B 1 299,25.\n- **Prix moyen :** 105,26 par unité, sur les 57 unités dont le montant est connu. Deux ventes sont nettement au-dessus des autres (120,05 et 124,81, contre environ 100) ; le tableau ne dit pas pourquoi.\n\n**À vérifier avant de diffuser**\n1. **Doublon :** la vente du 3 février (Sud, A, 2 000,25, 20 unités) figure deux fois à l'identique. S'il s'agit de deux vraies ventes, le total passe à **8 000,25** et 82 unités, et A à 5 201,00.\n2. **Montant manquant :** la vente du 10 février (Sud, C, 5 unités) n'a pas de CA. Je ne l'ai pas estimé.\n\nAvec six ventes, on ne peut pas dégager de tendance ni classer durablement les vendeurs.\n\nLa synthèse complète, avec le détail par mois, est dans `synthese-ventes.md` ; `ventes.csv` n'a pas été modifié. J'ai recalculé les totaux par région et par vendeur avec un second outil, et ils concordent. C'est un auto-contrôle, sans relecture indépendante.\n\nSi vous me donnez la devise et le destinataire de la synthèse, je peux l'adapter.",
+    "paquet": "3241ae59f54360de3d7eaffb28992a8db5f17cf63e267e51dcd4501f1235c8dd"
+   }
+  }
+ },
+ "fiche_de_vente": {
+  "paquet": {
+   "fichier": "fondateur-1.1.0.zip",
+   "sha256": "d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8",
+   "date": "2026-12-31",
+   "claude_code": "2.1.358 (Claude Code)",
+   "isolation": true,
+   "android": []
+  },
+  "essais": [
+   {
+    "demande": "On me répond tout le temps « c'est trop cher » sur mes escaliers à 4 800 €. Fais-moi une fiche d'une page avec quoi répondre, à garder sous la main en rendez-vous.",
+    "termine": true,
+    "module_lu": true,
+    "lu_par": [
+     "PDG"
+    ],
+    "resultat_juste": true,
+    "demande_tenue": true,
+    "controle": "exécuté",
+    "agents": [],
+    "modules_lus": {
+     "PDG": [
+      "sales-enablement"
+     ]
+    },
+    "duree_s": 34
+   },
+   {
+    "demande": "On me répond tout le temps « c'est trop cher » sur mes escaliers à 4 800 €. Fais-moi une fiche d'une page avec quoi répondre, à garder sous la main en rendez-vous.",
+    "termine": true,
+    "module_lu": true,
+    "lu_par": [
+     "PDG"
+    ],
+    "resultat_juste": true,
+    "demande_tenue": true,
+    "controle": "exécuté",
+    "agents": [],
+    "modules_lus": {
+     "PDG": [
+      "sales-enablement"
+     ]
+    },
+    "duree_s": 35
+   },
+   {
+    "demande": "On me répond tout le temps « c'est trop cher » sur mes escaliers à 4 800 €. Fais-moi une fiche d'une page avec quoi répondre, à garder sous la main en rendez-vous.",
+    "termine": true,
+    "module_lu": true,
+    "lu_par": [
+     "PDG"
+    ],
+    "resultat_juste": true,
+    "demande_tenue": true,
+    "controle": "exécuté",
+    "agents": [],
+    "modules_lus": {
+     "PDG": [
+      "sales-enablement"
+     ]
+    },
+    "duree_s": 32
+   }
+  ]
+ }
+}

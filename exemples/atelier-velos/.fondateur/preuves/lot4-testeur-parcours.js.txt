@@ -1,0 +1,51 @@
+const {chromium}=require('<modules Node>/playwright');
+const {spawn,execFileSync}=require('child_process'), fs=require('fs');
+const T=process.argv[2]; let ko=0;
+const v=(n,c,x='')=>{if(!c)ko++;console.log(c?'ok   ':'ECHEC',n,x)};
+const lignes=b=>JSON.parse(execFileSync('python3',['-I','-c',"import sqlite3,sys,json;print(json.dumps(sqlite3.connect(sys.argv[1]).execute('select date,heure,nom,telephone,reference from reservations').fetchall()))",b]));
+const lire=p=>new Promise(r=>p.stdout.once('data',d=>r(String(d))));
+(async()=>{
+ const env={...process.env,ATELIER_BASE:T+'/p.sqlite3',PYTHONDONTWRITEBYTECODE:'1'};
+ const s=spawn('python3',['atelier.py','servir','--port','0'],{cwd:T+'/copie',env}); let journal=''; s.stderr.on('data',d=>journal+=d);
+ const u=(await lire(s)).match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
+ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+ const page=await b.newPage({timezoneId:'UTC',viewport:{width:390,height:844}}); const err=[]; page.on('pageerror',e=>err.push(e.message)); page.on('console',m=>{if(/Content Security/.test(m.text()))err.push(m.text())});
+ await page.goto(u);
+ const t=id=>page.locator('#'+id).innerText();
+ v('min/max', await page.getAttribute('#date','min')==='2026-12-31' && await page.getAttribute('#date','max')==='2027-01-30');
+ const date=async d=>{await page.fill('#date',d); await page.waitForTimeout(400)};
+ const etats=()=>page.locator('.creneau').allInnerTexts().then(a=>a.map(x=>x.replace(/\s+/g,' ')));
+ await date('2026-12-31'); console.log('      31/12 à',new Date().toISOString().slice(11,16),await etats());
+ await date('2027-01-03'); v('dimanche 3/1 fermé',(await t('etat-creneaux')).includes('fermé'));
+ await page.click('#envoyer'); await page.waitForTimeout(500);
+ v('envoi vide : erreurs',await page.locator('.erreur:visible').count()>=4,JSON.stringify(await page.locator('.erreur:visible').allInnerTexts()));
+ await page.check('input[value=revision]'); await date('2027-01-01');
+ await page.locator('.creneau',{hasText:'09:00'}).click(); await page.fill('#nom','Jeanne Essai'); await page.fill('#telephone','+33 6 39 98 00 00');
+ v('fiche',(await t('fiche-jour'))==='vendredi 1er janvier 2027',await t('fiche-jour'));
+ // réponse perdue après écriture, puis nouvel essai
+ const cles=[];
+ await page.route('**/api/reservations',async r=>{cles.push(JSON.parse(r.request().postData()).cle_envoi); if(cles.length===1){await r.fetch();await r.abort()} else await r.continue()});
+ await page.click('#envoyer'); await page.waitForTimeout(600);
+ v('réponse perdue : message',(await t('erreur-generale')).includes('n’a pas abouti'));
+ await page.dblclick('#envoyer'); await page.waitForSelector('#confirmation:not([hidden])');
+ const l=lignes(T+'/p.sqlite3'); v('même clé, une ligne, même référence',cles.length===2&&cles[0]===cles[1]&&l.length===1&&l[0][4]===await t('confirmation-reference'),JSON.stringify(l));
+ v('confirmation',(await t('confirmation-jour'))==='vendredi 1er janvier 2027'&&!/Jeanne|0639/.test(await t('confirmation'))&&await page.evaluate(()=>document.activeElement.id)==='titre-confirmation');
+ await page.unroute('**/api/reservations');
+ // créneau pris entre-temps
+ await page.click('#nouveau'); await page.check('input[value=crevaison]'); await date('2027-01-02'); await page.locator('.creneau',{hasText:'10:30'}).click(); await page.fill('#nom','Paul Essai'); await page.fill('#telephone','0639980001');
+ for(let i=0;i<2;i++) await fetch(u+'api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prestation:'reglage',date:'2027-01-02',heure:'10:30',nom:'Autre',telephone:'0639980002',cle_envoi:crypto.randomUUID()})});
+ await page.click('#envoyer'); await page.waitForTimeout(800);
+ v('409 affiché, saisie gardée',(await t('erreur-generale')).includes('complété')&&await page.inputValue('#nom')==='Paul Essai');
+ v('créneau marqué Complet, inactif',(await etats()).includes('10:30 Complet')&&await page.locator('input[value="10:30"]').isDisabled());
+ v('aucune erreur JS/CSP',err.length===0,err.join()); v('journal sans donnée',!/Essai|06399/.test(journal));
+ s.kill('SIGTERM');
+ // page ouverte avant minuit
+ fs.writeFileSync(T+'/now','2026-12-31T23:59:00');
+ const h=spawn('python3',[T+'/horloge.py',T+'/copie',T],{env}); const hu='http://127.0.0.1:'+(await lire(h)).trim()+'/';
+ const p2=await b.newPage({timezoneId:'UTC'}); await p2.clock.install({time:new Date('2026-12-31T23:59:00Z')}); await p2.goto(hu);
+ fs.writeFileSync(T+'/now','2027-01-01T00:05:00'); await p2.clock.setSystemTime(new Date('2027-01-01T00:05:00Z'));
+ console.log('      après minuit : min',await p2.getAttribute('#date','min'),'max',await p2.getAttribute('#date','max'));
+ await p2.fill('#date','2026-12-31'); await p2.waitForTimeout(500);
+ console.log('      31/12 choisi après minuit :',JSON.stringify(await p2.locator('.erreur:visible').allInnerTexts()));
+ h.kill('SIGTERM'); await b.close(); console.log('échecs :',ko);
+})().catch(e=>{console.log(e.message);process.exit(2)});

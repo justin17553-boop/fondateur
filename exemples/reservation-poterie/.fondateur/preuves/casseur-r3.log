@@ -1,0 +1,27 @@
+D14 derniere place du cours 
+ 1er lignes=4 etat="Nous ne savons pas si votre réservation est enregistrée. Vér" conf="" formCache=false choix="2"
+ 2e  lignes=4 etat="" conf="Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom " formCache=false choix=""
+D14 derniere place de tout 
+ 1er lignes=10 etat="Nous ne savons pas si votre réservation est enregistrée. Vér" conf="" formCache=false choix="2"
+ 2e  lignes=10 etat="" conf="Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom " formCache=true choix=""
+deux echecs de suite lignes=4 etat="Nous ne savons pas si votre réservation est enregistrée. Vér" conf="" formCache=false choix="2"
+ puis retour lignes=4 etat="" conf="Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom " formCache=false choix=""
+jamais arrivee + cours rempli par un autre lignes=4 etat="Le cours « Samedi 14 h, modelage » est complet. Vous n’êtes " conf="" formCache=false choix=""
+502 du relais puis 2e lignes=4 etat="" conf="Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom " formCache=false choix=""
+perdue puis 503 lignes=4 etat="La réservation en ligne est indisponible pour le moment. Con" conf="" formCache=false choix="2"
+ puis retour lignes=4 etat="" conf="Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom " formCache=false choix=""
+rechargement de page apres perte: option 2 desactivee= true
+erreur champ lignes=0 etat="Écrivez un numéro de téléphone de 10 à 15 chiffres." conf="" formCache=false choix="2"
+ corrige lignes=1 etat="" conf="Réservation confirmée : Samedi 14 h, modelage, au nom de Zoé. Numéro 1, à n" formCache=false choix=""
+## D17
+0600000001 / +33 6 00 00 00 01 201 409
++33600000001 / 06.00.00.00.01 201 409
+0033 6 00 00 00 01 / 0600000001 201 409
++33 (0)6 00 00 00 01 / 0033(0)600000001 201 409
+0600000001 / 0600000002 201 201
+0600000001 / +32 600000001 201 201
++33 6 00 00 00 01 / +33 7 00 00 00 01 201 201
+## D18
+.bak bloque: 201 n.json,n.json.bak.tmp lignes 2
+ debloque: 201 n.json,n.json.bak true
+disque plein: 503 n.json,n.json.bak intact true bak intact true

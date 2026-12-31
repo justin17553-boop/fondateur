@@ -1,0 +1,20 @@
+C2 acceptés 40 base 40 codes {"201":20,"409COMPLET":40}
+semaine {"restants":0,"complet":true}
+C3 hiver avant 2027-01-15 | annulation après 409 TROP_TARD | ancienne date 409 DATE_DEPASSEE | nouvelle 2027-01-22
+C3 ete (après 28/03) avant 2027-04-02 | annulation après 409 TROP_TARD | ancienne date 409 DATE_DEPASSEE | nouvelle 2027-04-09
+C3 retour hiver (31/10) avant 2027-11-05 | annulation après 409 TROP_TARD | ancienne date 409 DATE_DEPASSEE | nouvelle 2027-11-12
+C5 /api/gestion/semaine 401 rien
+C5 /api/gestion/semaine/ 404 rien
+C5 /api/GESTION/semaine 404 rien
+C5 /api//gestion/semaine 404 rien
+C5 /api/commandes 405 rien
+C5 /api/commandes/dRVtUISAjt8uad8c 404 rien
+C5 /api/semaine 200 rien
+C5 /gestion/ 200 rien
+C5 /app/ 200 rien
+C5 /..%2f..%2fbase.db 404 rien
+C5 /app/..%2f..%2fserver%2findex.mjs 404 rien
+C5 /%2e%2e/base.db 404 rien
+C5 propriétaire 200 ni prénom ni tel
+C4 colonnes id,reference,cle_hash,secret_hash,vendredi,petit,grand,lieu,etat,annulee_par,prenom,telephone
+C4 champs inconnus dans la base false

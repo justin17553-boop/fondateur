@@ -1,0 +1,16 @@
+{
+  "cible": "http://127.0.0.1:35889/app/ma-commande",
+  "date": "2026-12-31T10:13:39.200Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger",
+  "defauts": [],
+  "infos": [
+    "clavier à 1440 px : 6 arrêt(s) de tabulation pour 6 contrôle(s) visible(s)"
+  ]
+}

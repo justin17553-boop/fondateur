@@ -1,0 +1,39 @@
+bouton calendrier INPUT#date date= "" outline=none 3px rgb(16, 42, 46) invalid=null
+--- parcours clavier
+radio INPUT# prestation=crevaison "" outline=solid 3px rgb(14, 74, 80) invalid=null
+fleches INPUT# prestation=crevaison "" outline=solid 3px rgb(14, 74, 80) invalid=null Réparation de crevaison
+INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+date saisie 2027-01-05
+apres 2 Tab INPUT# heure=09:00 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+fleche INPUT# heure=10:30 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+INPUT#nom nom= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+INPUT#telephone telephone= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+--- Entree depuis telephone invalide INPUT#telephone telephone=123 "" outline=solid 3px rgb(14, 74, 80) invalid=true | live sur erreur: [
+  'Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.',
+  null,
+  null
+]
+BUTTON#envoyer = "Réserver ce créneau" outline=solid 3px rgb(14, 74, 80) invalid=null
+reseau La réservation n’a pas abouti. Réessayez. BUTTON#envoyer = "Réserver ce créneau" outline=solid 3px rgb(14, 74, 80) invalid=null
+contraste alerte undefined
+--- confirmation H3#titre-confirmation = "C’est réservé." outline=solid 3px rgb(14, 74, 80) invalid=null
+titre y 38.21875 scrollY 817
+contrastes confirmation {"titre-confirmation ":"15.08","petit ":"7.33","confirmation-reference ":"15.08","DT ":"7.33","confirmation-prestation ":"15.08","confirmation-jour ":"15.08","confirmation-heure ":"15.08","confirmation-prix ":"15.08","P ":"15.08","nouveau ":"9.93"}
+- region "Votre passage à l’atelier":
+  - heading "Votre passage à l’atelier" [level=2]
+  - heading "C’est réservé." [level=3]
+  - paragraph: Référence
+  - paragraph: RT-35D8BA
+  - term: Prestation
+  - definition: Réparation de crevaison
+  - term: Jour
+  - definition: mardi 5 janvier 2027
+  - term: Heure
+  - definition: 10:30
+  - term: Prix fictif
+  - definition: 14 €
+  - paragraph: "Notez cette référence : aucun message ne vous sera envoyé."
+  - button "Réserver un autre passage"
+BUTTON#nouveau = "Réserver un autre passage" outline=solid 3px rgb(14, 74, 80) invalid=null
+nouveau H2#titre-reserver = "Votre passage à l’atelier" outline=solid 3px rgb(14, 74, 80) invalid=null
+erreurs script/CSP []

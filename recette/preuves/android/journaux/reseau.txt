@@ -1,0 +1,10 @@
+Trafic de l'application (utilisateur Android 10082), compté par le pare-feu du téléphone virtuel pendant les parcours. Règle 1 : l'API de l'application, jouée par 10.0.2.2:443. Règle 2 : le téléphone lui-même. Le reste aurait compté dans la chaîne sans correspondre à une règle.
+Chain APPLI (1 references)
+    pkts      bytes target     prot opt in     out     source               destination         
+     404    52291 RETURN     tcp  --  *      *       0.0.0.0/0            10.0.2.2             tcp dpt:443
+       0        0 RETURN     all  --  *      lo      0.0.0.0/0            0.0.0.0/0           
+     404    52291 APPLI      all  --  *      *       0.0.0.0/0            0.0.0.0/0            owner UID match 10082
+Chain APPLI (1 references)
+    pkts      bytes target     prot opt in     out     source               destination         
+       0        0 RETURN     all      *      lo      ::/0                 ::/0                
+       0        0 APPLI      all      *      *       ::/0                 ::/0                 owner UID match 10082

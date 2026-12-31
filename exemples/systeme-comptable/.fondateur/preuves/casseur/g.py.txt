@@ -1,0 +1,3 @@
+from h import *
+print('== G1 avoir sur facture marchandise non réglée')
+d=neuf('g1'); (d/'pieces/ventes/z.txt').write_text(vente('AV-2026-011','Mairie de Belorme',[('Avoir sur FV-2026-113 : Entretien de 12 vélos de service',12,3800)],'20 novembre 2026','AVOIR')); run(d); grep(d,'journal.csv','011'); print(re.findall(r'À encaisser.{0,500}',(d/'comptabilite/tableau-de-bord.html').read_text(),re.S)[0])

@@ -1,0 +1,12 @@
+const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),require('child_process').execSync('npm root -g').toString().trim()]}))
+;(async()=>{const u=process.argv[2], b=await chromium.launch(), p=await b.newPage({viewport:{width:320,height:640}}), err=[]
+p.on('pageerror',e=>err.push(e.message))
+const post=(c,n)=>fetch(u+'/api/reservations',{method:'POST',body:JSON.stringify({cours:c,nom:n,telephone:'06000000'+c+n.charCodeAt(n.length-1)})})
+const t=s=>p.textContent(s), w=()=>p.waitForTimeout(500)
+const saisir=async c=>{await p.selectOption('#choix',c); await p.fill('#nom','Léa'); await p.fill('#tel','06 11 22 33 44')}
+await p.goto(u); await w(); await saisir('1')
+await p.context().setOffline(true); await p.click('#envoyer'); await w(); console.log('hors ligne:',await t('#etat'),'| réessayer',await p.isVisible('#reessayer'))
+await p.context().setOffline(false); await p.click('#reessayer'); await w(); console.log('après retour:',JSON.stringify(await t('#etat')),'saisie',await p.inputValue('#nom'))
+await saisir('2'); for(const x of 'abcd') await post(2,'Autre'+x); for(const x of 'abcdef') await post(1,'Un'+x)
+await p.click('#envoyer'); await w(); console.log('dernier:',await t('#etat'),'|',await t('#complet'),'| form caché',await p.isHidden('#f'))
+console.log('erreurs de script:',err); await b.close()})()

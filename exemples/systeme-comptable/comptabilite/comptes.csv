@@ -1,0 +1,17 @@
+compte;libelle
+401;Fournisseurs
+411;Clients
+4458;TVA en attente de régularisation
+44566;TVA déductible sur biens et services
+44571;TVA collectée
+471;Compte d'attente
+512;Banque
+6061;Fournitures non stockables (eau, énergie)
+6063;Fournitures d'entretien et de petit équipement
+6064;Fournitures administratives
+607;Achats de marchandises
+6132;Locations immobilières
+616;Primes d'assurances
+627;Services bancaires et assimilés
+706;Prestations de services
+707;Ventes de marchandises

@@ -1,0 +1,68 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('<modules Node>/x.js')('playwright');
+const [B, P] = process.argv.slice(2);
+let nav; try { nav = await chromium.launch(); } catch { nav = await chromium.launch({ channel: 'chrome' }); }
+console.log('navigateur', nav.version());
+const posts = [];
+const page = async (w, h = 700, mdp = 'poterie') => {
+  const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const p = await c.newPage(); p.setDefaultTimeout(5000);
+  p.on('dialog', d => d.type() === 'prompt' ? d.accept(mdp) : d.dismiss());
+  p.on('pageerror', e => console.log('  pageerror', e.message));
+  p.on('request', r => r.method() !== 'GET' && posts.push(r.method()));
+  return p;
+};
+const mesures = p => p.evaluate(() => ({ largeur: document.documentElement.scrollWidth, fenetre: innerWidth,
+  els: [...document.querySelectorAll('input,select,button')].map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return `${e.tagName}#${e.id} ${Math.round(r.width)}x${Math.round(r.height)} police ${s.fontSize} couleur ${s.color} fond ${s.backgroundColor} bord ${s.borderTopColor}` }) }));
+for (const w of [320, 390, 768]) {
+  const p = await page(w); await p.goto(B); await p.waitForSelector('#cours tr');
+  console.log('INDEX', w, JSON.stringify(await mesures(p)));
+  await p.screenshot({ path: `${P}/index-${w}.png`, fullPage: true });
+  if (w === 320) {
+    console.log('ARIA\n' + await p.locator('body').ariaSnapshot());
+    const arrets = [];
+    for (let i = 0; i < 5; i++) { await p.keyboard.press('Tab'); arrets.push(await p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e); return `${e.tagName}#${e.id} outline ${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` })); if (i === 3) await p.screenshot({ path: `${P}/index-320-focus-bouton.png` }); }
+    console.log('TAB', arrets);
+  }
+}
+// vide -> erreur
+let p = await page(320); await p.goto(B); await p.waitForSelector('#cours tr');
+await p.tap('button'); await p.waitForTimeout(500);
+console.log('VIDE etat=', await p.textContent('#etat'), await p.locator('#etat').evaluate(e => `live=${e.getAttribute('aria-live')} role=${e.getAttribute('role')}`));
+await p.screenshot({ path: `${P}/index-320-erreur.png`, fullPage: true });
+// double appui, reseau lent
+posts.length = 0;
+await p.route('**/api/reservations', async r => { await new Promise(s => setTimeout(s, 1500)); await r.continue(); });
+await p.fill('#nom', 'Ana'); await p.fill('#tel', '0600000001');
+await p.tap('button'); await p.waitForTimeout(100);
+console.log('PENDANT etat=', JSON.stringify(await p.textContent('#etat')), 'desactive=', await p.locator('button').isDisabled());
+await p.tap('button'); await p.waitForTimeout(2200);
+console.log('DOUBLE posts=', posts.length, 'etat=', await p.textContent('#etat'), 'nom=', await p.inputValue('#nom'), 'table=', await p.locator('#cours').innerText());
+await p.screenshot({ path: `${P}/index-320-confirmation.png`, fullPage: true });
+await p.unroute('**/api/reservations');
+// reseau coupe
+await p.reload(); await p.waitForSelector('#cours tr');
+await p.route('**/api/reservations', r => r.abort()); await p.fill('#nom', 'B'); await p.fill('#tel', '1'); await p.tap('button'); await p.waitForTimeout(500);
+console.log('COUPURE etat=', JSON.stringify(await p.textContent('#etat')));
+p = await page(320); await p.route('**/api/cours', r => r.abort()); await p.goto(B); await p.waitForTimeout(500);
+console.log('LISTE coupee', JSON.stringify(await p.innerText('body'))); await p.screenshot({ path: `${P}/index-320-liste-coupee.png` });
+// cours complet
+for (let i = 0; i < 5; i++) await fetch(B + 'api/reservations', { method: 'POST', body: JSON.stringify({ cours: 2, nom: 'x' + i, telephone: '1' }) });
+p = await page(320); await p.goto(B); await p.waitForSelector('#cours tr');
+console.log('COMPLET', await p.locator('#cours').innerText(), await p.locator('#choix option').allTextContents());
+await p.screenshot({ path: `${P}/index-320-complet.png`, fullPage: true });
+// texte 200 % (taille par defaut du navigateur)
+p = await page(390); await p.goto(B); await p.waitForSelector('#cours tr');
+const cdp = await p.context().newCDPSession(p); await cdp.send('Page.enable'); await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } }); await p.waitForTimeout(300);
+console.log('TEXTE200', await p.evaluate(() => ['body','h1','td','input','button','#etat'].map(s => s + ' ' + getComputedStyle(document.querySelector(s)).fontSize)));
+await p.screenshot({ path: `${P}/index-390-texte200.png`, fullPage: true });
+for (const w of [320, 390, 768]) {
+  p = await page(w); await p.goto(B + 'atelier.html'); await p.waitForSelector('li');
+  console.log('ATELIER', w, JSON.stringify(await mesures(p)));
+  await p.screenshot({ path: `${P}/atelier-${w}.png`, fullPage: true });
+  if (w === 320) { console.log('ARIA\n' + await p.locator('body').ariaSnapshot()); await p.keyboard.press('Tab'); console.log('TAB', await p.evaluate(() => { const e = document.activeElement; return e.tagName + ' ' + getComputedStyle(e).outlineStyle })); await p.screenshot({ path: `${P}/atelier-320-focus.png` });
+    posts.length = 0; await p.locator('button').first().tap(); await p.waitForTimeout(800); console.log('RETIRER sans confirmation, requetes=', posts, 'restants=', await p.locator('li').count()); }
+}
+p = await page(320, 700, 'faux'); await p.goto(B + 'atelier.html'); await p.waitForTimeout(300);
+console.log('REFUS', JSON.stringify(await p.innerText('body'))); await p.screenshot({ path: `${P}/atelier-320-refus.png` });
+await nav.close();

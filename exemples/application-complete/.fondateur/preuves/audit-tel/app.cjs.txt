@@ -1,0 +1,42 @@
+const h = require('./a.cjs'); const {B,P,log}=h;
+(async () => {
+const nav = await h.chromium.launch({executablePath:'/usr/bin/google-chrome'});
+for (const w of [320,390]) {
+ const ctx = await nav.newContext({viewport:{width:w,height:w==320?568:844}, isMobile:true, hasTouch:true, reducedMotion: w==320?'reduce':'no-preference'});
+ const p = await ctx.newPage(); p.setDefaultTimeout(8000); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(B+'/app/'); await p.getByRole('heading',{level:1,name:/Retrait/}).waitFor();
+ log('=== app', w); log('cibles<44', await h.cibles(p)); log('debord', await h.debord(p));
+ if (w==390) log(await p.locator('body').ariaSnapshot());
+ await h.axeRun(p,'commander');
+ const btn = p.getByRole('button',{name:'Commander avec obligation de paiement'});
+ await btn.tap(); await p.waitForTimeout(600); log('E1 paniers', await h.foyer(p)); await p.screenshot({path:`${P}/app-${w}-err-paniers.png`});
+ await p.getByRole('button',{name:'Ajouter un petit panier'}).tap(); await btn.tap(); await p.waitForTimeout(600); log('E2 lieu', await h.foyer(p)); await p.screenshot({path:`${P}/app-${w}-err-lieu.png`});
+ log('radiogroup desc', await p.evaluate(()=>document.querySelector('[role=radiogroup]').getAttribute('aria-describedby')));
+ await p.getByRole('radio',{name:/ferme/}).tap(); await btn.tap(); await p.waitForTimeout(600); log('E3 prenom', await h.foyer(p)); await p.screenshot({path:`${P}/app-${w}-err-prenom.png`});
+ log('barre visible champ focalisé', await p.getByRole('navigation').count());
+ await p.keyboard.type('Maximilienne-Alexandrine'); await btn.tap(); await p.waitForTimeout(600); log('E4 tel', await h.foyer(p)); await p.screenshot({path:`${P}/app-${w}-err-tel.png`});
+ await p.keyboard.type('06 00 00 00 0'+(w==320?1:2));
+ for (let i=0;i<3;i++) await p.getByRole('button',{name:'Ajouter un grand panier'}).tap({force:true});
+ await p.evaluate(()=>document.activeElement.blur());
+ log('cibles<44', await h.cibles(p)); log('debord', await h.debord(p)); await h.axeRun(p,'rempli');
+ log('raison', await p.evaluate(()=>{const e=document.getElementById('raison-quantite'); return e&&e.outerHTML.slice(0,150)}));
+ await p.screenshot({path:`${P}/app-${w}-rempli.png`});
+ await btn.tap(); await p.getByRole('heading',{name:'C’est noté.'}).waitFor(); await p.waitForTimeout(300);
+ log('confirm', await h.foyer(p)); await p.screenshot({path:`${P}/app-${w}-confirmation.png`}); log('cibles<44', await h.cibles(p)); await h.axeRun(p,'confirmation');
+ await p.goBack().catch(()=>{}); await p.waitForTimeout(500); log('retour navigateur depuis confirmation ->', p.url());
+ await p.goto(B+'/app/ma-commande'); await p.getByRole('button',{name:/Annuler la commande du/}).waitFor();
+ if (w==390) log(await p.locator('body').ariaSnapshot());
+ log('cibles<44', await h.cibles(p)); log('debord', await h.debord(p)); await h.axeRun(p,'macommande'); await p.screenshot({path:`${P}/app-${w}-macommande.png`});
+ await p.getByRole('button',{name:/Annuler la commande du/}).tap(); await p.getByRole('dialog').waitFor(); await p.waitForTimeout(500);
+ log('dialog', await p.getByRole('dialog').ariaSnapshot(), await h.foyer(p)); await h.axeRun(p,'dialog'); await p.screenshot({path:`${P}/app-${w}-fenetre.png`});
+ for (const vp of [[320,256],[568,320]]) { await p.setViewportSize({width:vp[0],height:vp[1]}); await p.waitForTimeout(300);
+   const m = await p.evaluate(()=>{const d=document.querySelector('[role=dialog]'); const btns=[...d.querySelectorAll('[role=button]')].map(b=>{b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [b.textContent,Math.round(r.top),Math.round(r.bottom),innerHeight]}); return btns});
+   log('fenetre',vp.join('x'), JSON.stringify(m)); await p.screenshot({path:`${P}/app-fenetre-${vp.join('x')}.png`}); }
+ await p.setViewportSize({width:w,height:w==320?568:844});
+ const seq=[]; for (let i=0;i<4;i++){await p.keyboard.press('Tab'); seq.push((await h.foyer(p)).split(' y=')[0]);} log('tab dialog', seq);
+ await p.keyboard.press('Escape'); await p.waitForTimeout(400); log('apres echap', await h.foyer(p));
+ await p.getByRole('button',{name:/Annuler la commande du/}).tap(); await p.getByRole('button',{name:'Annuler la commande',exact:true}).tap(); await p.getByText('Les paniers sont remis').waitFor(); await p.waitForTimeout(500); log('annulee', await h.foyer(p));
+ log('pageerrors', errs); await ctx.close();
+}
+await nav.close();
+})();

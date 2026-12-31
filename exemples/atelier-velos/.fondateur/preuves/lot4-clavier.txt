@@ -1,0 +1,76 @@
+--- champs [["evitement","196x50","17px"],["bouton bouton-ambre","227x48","17px"],["prestation","350x73","17px"],["crevaison","20x20","13.3333px"],["prestation","350x73","17px"],["reglage","20x20","13.3333px"],["prestation","350x73","17px"],["diagnostic","20x20","13.3333px"],["prestation","350x73","17px"],["revision","20x20","13.3333px"],["date","350x48","17px"],["nom","350x48","17px"],["telephone","350x48","17px"],["envoyer","223x48","17px"]]
+--- arrets Tab (formulaire vide)
+1 A# = "Aller à la réservation" outline=solid 3px rgb(242, 163, 15) invalid=null
+2 A# = "Réserver un passage" outline=solid 3px rgb(242, 163, 15) invalid=null
+3 INPUT# prestation=crevaison "" outline=solid 3px rgb(14, 74, 80) invalid=null
+4 INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+5 INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+6 INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+7 INPUT#date date= "" outline=none 3px rgb(16, 42, 46) invalid=null
+8 INPUT#nom nom= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+9 INPUT#telephone telephone= "" outline=solid 3px rgb(14, 74, 80) invalid=null
+--- apres envoi vide INPUT# prestation=crevaison "" outline=solid 2px rgb(168, 35, 15) invalid=true
+retour Maj+Tab/Tab INPUT# prestation=crevaison "" outline=solid 2px rgb(168, 35, 15) invalid=true
+captures avec/sans focus identiques : false
+--- arbre erreurs
+- group "1. Que faut-il faire ?":
+  - text: 1. Que faut-il faire ?
+  - radio "Réparation de crevaison 30 min 14 €"
+  - text: Réparation de crevaison 30 min 14 €
+  - radio "Réglage freins et vitesses 45 min 25 €"
+  - text: Réglage freins et vitesses 45 min 25 €
+  - radio "Diagnostic avant réparation 30 min 15 €"
+  - text: Diagnostic avant réparation 30 min 15 €
+  - radio "Révision complète 90 min 69 €"
+  - text: Révision complète 90 min 69 €
+  - paragraph: Prix fictifs TTC, pièces non comprises. Durées indicatives.
+  - paragraph: "Erreur : Choisissez une prestation."
+- group "2. Quand passez-vous ?":
+  - text: 2. Quand passez-vous ? Date
+  - textbox "Date" [invalid]
+  - paragraph: "Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours."
+  - group "Créneau":
+    - text: Créneau
+    - paragraph: Choisissez d’abord une date.
+    - paragraph: "Erreur : Choisissez un créneau encore disponible."
+- group "3. Qui prévenir ?":
+  - text: 3. Qui prévenir ? Nom
+  - textbox "Nom" [invalid]
+  - paragraph: "Erreur : Indiquez votre nom (2 à 60 caractères)."
+  - text: Téléphone
+  - paragraph: 10 chiffres
+  - textbox "Téléphone" [invalid]
+  - paragraph: "Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00."
+- paragraph: "Votre nom et votre téléphone servent uniquement à gérer ce rendez-vous et à vous joindre à son sujet. Ils sont effacés 30 jours après. Pour annuler ou les faire supprimer : [à compléter]."
+- heading "Votre fiche d’atelier" [level=3]
+- term: Prestation
+- definition: à choisir
+- term: Jour
+- definition: à choisir
+- term: Heure
+- definition: à choisir
+- term: Prix fictif
+- definition: à choisir
+- button "Réserver ce créneau"
+--- contrastes erreurs {"petit ":"6.50","erreur-prestation ":"6.40","erreur-date ":"6.40","etat-creneaux ":"6.50","erreur-heure ":"6.40","erreur-nom ":"6.40","aide-telephone ":"6.50","erreur-telephone ":"6.40","donnees ":"6.50","envoyer ":"9.93"}
+--- parcours clavier
+INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=true
+fleches INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=true
+INPUT#date date= "" outline=solid 3px rgb(14, 74, 80) invalid=true
+date saisie 2027-01-05
+apres 2 Tab INPUT# heure=09:00 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+fleche INPUT# heure=10:30 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+INPUT#nom nom= "" outline=solid 3px rgb(14, 74, 80) invalid=true
+INPUT#telephone telephone= "" outline=solid 3px rgb(14, 74, 80) invalid=true
+--- Entree depuis telephone invalide INPUT# prestation=crevaison "" outline=solid 2px rgb(168, 35, 15) invalid=true | live sur erreur: [
+  'Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.',
+  null,
+  null
+]
+INPUT#date date=2027-01-05 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+reseau La réservation n’a pas abouti. Réessayez. INPUT#date date=2027-01-05 "" outline=solid 3px rgb(14, 74, 80) invalid=null
+contraste alerte undefined
+ECHEC page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#confirmation:not([hidden])') to be visible[22m
+

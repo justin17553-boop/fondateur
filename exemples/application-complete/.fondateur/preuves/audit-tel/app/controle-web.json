@@ -1,0 +1,18 @@
+{
+  "cible": "http://127.0.0.1:44875/app/",
+  "date": "2026-12-31T10:14:16.757Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "version 4.14.1, 27 règle(s) réussie(s), 0 en défaut, 0 à juger",
+  "defauts": [],
+  "infos": [
+    "320, 390, 768, 1440 px : 2 élément(s) d'allure cliquable hors tabulation, à juger : <div#label-prenom.css-146c3p1> Prénom",
+    "320, 390, 768, 1440 px : 2 texte(s) sur image, dégradé ou transparence : contraste à juger sur capture",
+    "clavier à 1440 px : 15 arrêt(s) de tabulation pour 14 contrôle(s) visible(s)"
+  ]
+}

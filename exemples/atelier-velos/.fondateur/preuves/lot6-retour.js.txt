@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' }); page.setDefaultTimeout(5000);
+  const lire = () => page.evaluate(() => JSON.stringify({ date: document.querySelector('#date').value, prestation: document.querySelector('input[name=prestation]:checked')?.value, nom: document.querySelector('#nom').value, creneaux: document.querySelectorAll('.creneau').length, texte: document.querySelector('#etat-creneaux').textContent, fiche: [...document.querySelectorAll('form .fiche dd')].map(d => d.textContent) }));
+  const remplir = async () => { await page.goto(url); await page.check('input[value=reglage]'); await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau'); await page.check('input[value="09:00"]'); await page.fill('#nom', 'Essai Retour'); };
+  await remplir(); await page.goto(url + 'logo.svg'); await page.goBack(); await page.waitForTimeout(1500); console.log('retour arriere', await lire());
+  await page.locator('#reserver').screenshot({ path: preuves + '/lot6-retour-arriere.png' });
+  await page.click('#envoyer'); await page.waitForTimeout(800); console.log('  puis envoi', await page.evaluate(() => [...document.querySelectorAll('.erreur:not([hidden])')].map(e => e.textContent).join(' | ')), await lire());
+  await remplir(); await page.reload(); await page.waitForTimeout(1500); console.log('rechargement', await lire());
+  // focus des creneaux et champs, apres la fin des transitions et du defilement
+  await page.goto(url); await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau');
+  await page.focus('input[value="09:00"]'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(900);
+  await page.locator('#creneaux').screenshot({ path: preuves + '/lot6-focus-creneau-stable.png' });
+  for (const id of ['nom', 'telephone', 'envoyer']) { await page.keyboard.press('Tab'); await page.waitForTimeout(1500); console.log(await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return `${e.id} ${Math.round(r.top)}-${Math.round(r.bottom)} / ${innerHeight}`; })); }
+  await page.setViewportSize({ width: 320, height: 700 }); await page.goto(url); await page.fill('#nom', '12'); await page.fill('#telephone', 'abc'); await page.click('#envoyer'); await page.waitForSelector('#erreur-telephone:not([hidden])'); await page.waitForTimeout(1200);
+  await page.locator('#telephone').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(500);
+  await page.screenshot({ path: preuves + '/lot6-erreur-tel-320.png' });
+  await nav.close();
+})().catch(e => { console.log('ARRET', e.message); process.exit(1); });

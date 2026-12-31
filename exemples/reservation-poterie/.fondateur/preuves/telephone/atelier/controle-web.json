@@ -1,0 +1,26 @@
+{
+  "cible": "http://127.0.0.1:40227/atelier.html",
+  "date": "2026-12-31T09:42:15.996Z",
+  "largeurs": [
+    320,
+    390,
+    768
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [
+    {
+      "regle": "structure",
+      "detail": "zone principale <main> absente",
+      "largeur": 320
+    },
+    {
+      "regle": "titres",
+      "detail": "0 titre(s) h1 visible(s), 1 attendu",
+      "largeur": 320
+    }
+  ],
+  "infos": [
+    "clavier à 768 px : 0 arrêt(s) de tabulation pour 0 contrôle(s) visible(s)"
+  ]
+}

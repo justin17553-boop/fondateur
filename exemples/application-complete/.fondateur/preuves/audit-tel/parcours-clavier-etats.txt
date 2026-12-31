@@ -1,0 +1,47 @@
+date: alertes [
+  '',
+  'La limite de mercredi 20 h est passée. Votre commande serait pour le vendredi 15 janvier. Rien n’est encore enregistré.'
+] BODY  "
+    Pour commander, activez JavaScript." y=0..568 inv=null desc=[]
+[]
+apres Entrée+Espace Total : 44 € TTC à payer sur place
+fleche DIV radio "Café Le Zinc Vert, 17 h à 20 h" y=385..442 inv=null desc=[]
+Entrée prénom -> INPUT  "Téléphone"
+confirm H1 heading "C’est noté." y=65..99 inv=null desc=[]
+anims 0
+[
+  'BUTTON button "Retirer un petit panier" | solid 3px',
+  'BUTTON button "Ajouter un petit panier" | solid 3px',
+  'BUTTON button "Retirer un grand panier" | solid 3px',
+  'BUTTON button "Ajouter un grand panier" | solid 3px',
+  'DIV radio "À la ferme, 16 h à 19 h" | solid 3px',
+  'INPUT  "Prénom" | solid 3px',
+  'A link "Confidentialité" | solid 3px',
+  'A link "Conditions de commande" | solid 3px',
+  'BUTTON button "Commander avec obligation de paiement" | solid 3px'
+]
+onglet H1 heading "Ma commande" y=65..99 inv=null desc=[] Ma commande – Les Paniers de Lysande
+retour H1 heading "Retrait vendredi 8 janvier" y=65..133 inv=null desc=[] http://127.0.0.1:35889/app/
+taille h1 avec police 32 30px
+limite [ 'Il reste 2 paniers.' ]
+refus [
+  '! Il reste 1 panier. Réduisez la quantité : rien n’a été enregistré.'
+]
+- banner: Les Paniers de Lysande
+- main:
+  - heading "Retrait vendredi 8 janvier" [level=1]
+  - text: Complet pour vendredi 8 janvier. Les commandes pour le 15 ouvrent mercredi 6 à 20 h. Complet
+  - button "Actualiser"
+- link "Confidentialité":
+  - /url: /confidentialite.html
+- link "Mentions légales":
+  - /url: /mentions.html
+- link "Conditions de commande":
+  - /url: /conditions.html
+- navigation "Écrans":
+  - link "Commander":
+    - /url: /app/
+  - link "Ma commande":
+    - /url: /app/ma-commande
+[]
+AXE complet region:1 .r-k1zaj3.r-1kihuf0.r-13qz1uu:nth-child(2)

@@ -1,0 +1,5 @@
+16 px : largeur 320 cellules table-cell
+20 px : largeur 320 cellules block
+24 px : largeur 320 cellules block
+32 px : largeur 320 cellules block
+Réservation confirmée : Samedi 9 h, tournage, au nom de Léa. Numéro 1, à noter. erreurs: []

@@ -1,0 +1,56 @@
+const { chromium } = require('playwright');
+const [,, url, P] = process.argv;
+const log = (...a) => console.log(...a);
+(async () => {
+const nav = await chromium.launch();
+const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR', hasTouch: false });
+const page = await ctx.newPage();
+const consoles=[]; page.on('pageerror', e=>consoles.push(e.message)); page.on('console', m=>{ if(m.type()==='error' && !/Failed to load/.test(m.text())) consoles.push(m.text())});
+await page.goto(url);
+const actif = () => page.evaluate(() => { const e = document.activeElement, s=getComputedStyle(e); const b = e.closest('.creneau') ? getComputedStyle(e.nextElementSibling) : s; return `${e.tagName}#${e.id||''} ${e.name||''}=${e.value||''} "${(e.textContent||'').trim().slice(0,30)}" outline=${b.outlineStyle} ${b.outlineWidth} ${b.outlineColor} invalid=${e.getAttribute('aria-invalid')}`; });
+log('--- champs', JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('input,button,a,.prestation')].filter(e=>e.offsetParent||e.classList.contains('evitement')).map(e=>{const r=e.getBoundingClientRect();return [e.id||e.className||e.value, Math.round(r.width)+'x'+Math.round(r.height), getComputedStyle(e).fontSize]}))));
+log('--- arrets Tab (formulaire vide)');
+for (let i=0;i<9;i++){ await page.keyboard.press('Tab'); log(i+1, await actif()); if(i===0) await page.screenshot({path:P+'/lot4-focus-evitement-390.png'}); }
+// envoi vide au clavier
+await page.keyboard.press('Enter');
+await page.waitForSelector('#erreur-nom:not([hidden])'); await page.waitForTimeout(600);
+log('--- apres envoi vide', await actif());
+await page.screenshot({path:P+'/lot4-erreur-focus-radio-390.png'});
+const box = await page.locator('.prestations').boundingBox();
+const clip = async n => page.screenshot({path:P+n, clip:{x:0,y:box.y,width:200,height:Math.min(box.height, 844-box.y)}});
+await clip('/lot4-radio-focus-1.png');
+await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); log('retour Maj+Tab/Tab', await actif());
+await page.evaluate(()=>document.activeElement.blur()); await clip('/lot4-radio-sans-focus.png');
+const A=require('fs').readFileSync(P+'/lot4-radio-focus-1.png'), B=require('fs').readFileSync(P+'/lot4-radio-sans-focus.png');
+log('captures avec/sans focus identiques :', A.equals(B));
+log('--- arbre erreurs'); log(await page.locator('form').ariaSnapshot());
+await page.screenshot({path:P+'/lot4-erreurs-390.png', fullPage:true});
+const contraste = () => page.evaluate(()=>{ const c=v=>v.match(/[\d.]+/g).map(Number); const L=([r,g,b])=>{const f=v=>(v/=255)<=0.04045?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)}; const out={};
+ for(const e of document.querySelectorAll('.erreur,.alerte,.petit,.donnees,#envoyer,.creneau-heure,.creneau-etat,#titre-confirmation,#confirmation p,#confirmation dt,#confirmation dd,#confirmation button')){ if(!e.checkVisibility()||!e.textContent.trim())continue; let p=e,bg; while(p){const b=c(getComputedStyle(p).backgroundColor); if(b.length<4||b[3]>0){bg=b;break} p=p.parentElement} const fg=c(getComputedStyle(e).color); const [x,y]=[L(fg),L(bg)].sort((a,b)=>b-a); const k=(e.id||e.className||e.tagName)+' '+(e.closest('.creneau')?.querySelector('input').disabled?'indispo':e.closest('.creneau')?.querySelector('input').checked?'choisi':''); out[k]=((x+.05)/(y+.05)).toFixed(2)} return out});
+log('--- contrastes erreurs', JSON.stringify(await contraste()));
+// parcours clavier complet
+log('--- parcours clavier');
+await page.keyboard.press('Tab'); log(await actif()); // radio prestation
+await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowUp'); log('fleches', await actif());
+await page.keyboard.press('Tab'); log(await actif());
+await page.keyboard.type('05012027'); await page.waitForSelector('.creneau'); await page.waitForTimeout(400);
+log('date saisie', await page.inputValue('#date'));
+let n=0; do { await page.keyboard.press('Tab'); n++; } while (!(await actif()).includes('heure=') && n<6); log('apres',n,'Tab', await actif());
+await page.keyboard.press('Space'); await page.keyboard.press('ArrowRight'); log('fleche', await actif());
+await page.screenshot({path:P+'/lot4-focus-creneau-390.png'});
+await page.keyboard.press('Tab'); log(await actif()); await page.keyboard.type('Personne Essai');
+await page.keyboard.press('Tab'); log(await actif()); await page.keyboard.type('123');
+await page.keyboard.press('Enter'); await page.waitForSelector('#erreur-telephone:not([hidden])'); await page.waitForTimeout(500);
+log('--- Entree depuis telephone invalide', await actif(), '| live sur erreur:', await page.evaluate(()=>{const z=document.querySelector('#erreur-telephone');return [z.textContent, z.getAttribute('role'), z.closest('[aria-live],[role=alert]')?.id||null]}));
+await page.screenshot({path:P+'/lot4-erreur-telephone-390.png'});
+await page.keyboard.press('Control+A'); await page.keyboard.type('06 39 98 00 00');
+await page.keyboard.press('Tab'); log(await actif()); await page.screenshot({path:P+'/lot4-focus-bouton-390.png'});
+await page.route('**/api/reservations', r=>r.abort()); await page.keyboard.press('Enter'); await page.waitForSelector('#erreur-generale:not([hidden])'); log('reseau', await page.locator('#erreur-generale').innerText(), await actif()); log('contraste alerte', JSON.stringify((await contraste())['erreur-generale'])); await page.screenshot({path:P+'/lot4-alerte-reseau-390.png'}); await page.unroute('**/api/reservations');
+await page.keyboard.press('Enter'); await page.waitForSelector('#confirmation:not([hidden])'); await page.waitForTimeout(500);
+log('--- confirmation', await actif()); const t=await page.locator('#titre-confirmation').boundingBox(); log('titre y', t.y, 'scrollY', await page.evaluate(()=>scrollY));
+await page.screenshot({path:P+'/lot4-confirmation-390.png'});
+log('contrastes confirmation', JSON.stringify(await contraste())); log(await page.locator('#reserver').ariaSnapshot());
+await page.keyboard.press('Tab'); log(await actif()); await page.keyboard.press('Enter'); await page.waitForTimeout(400); log('nouveau', await actif()); await page.screenshot({path:P+'/lot4-retour-formulaire-390.png'});
+log('erreurs script/CSP', JSON.stringify(consoles));
+await nav.close();
+})().catch(e=>{log('ECHEC', e.message); process.exit(1)});

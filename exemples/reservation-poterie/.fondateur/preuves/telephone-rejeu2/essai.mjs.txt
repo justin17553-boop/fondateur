@@ -1,0 +1,41 @@
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+const { chromium } = createRequire('<modules Node>/x.js')('playwright');
+const [D, P] = process.argv.slice(2);
+let B; const srv = spawn('node', [D + '/serveur.js'], { env: { ...process.env, PORT: '0', DONNEES: D + '/d/r.json', MOT_DE_PASSE: 'essai-local-telephone' } });
+await new Promise(ok => srv.stdout.on('data', d => { const m = String(d).match(/port (\d+)/); if (m) { B = `http://127.0.0.1:${m[1]}/`; ok(); } }));
+let nav; try { nav = await chromium.launch(); } catch { nav = await chromium.launch({ channel: 'chrome' }); }
+const page = async (w, h = 640, chemin = '', mobile = true) => { const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile }); const p = await c.newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => console.log('pageerror', e.message)); await p.goto(B + chemin); if (!chemin) await p.waitForSelector('#cours tr'); return p; };
+const etat = p => p.evaluate(() => { const e = document.querySelector('#etat'), r = e.getBoundingClientRect(); return { texte: e.textContent, role: e.getAttribute('role'), haut: Math.round(r.top), bas: Math.round(r.bottom), ecran: innerHeight, focus: document.activeElement.id }; });
+const saisir = async (p, c, n, t) => { await p.selectOption('#choix', c); await p.fill('#nom', n); await p.fill('#tel', t); };
+const poster = (cours, nom, telephone) => fetch(B + 'api/reservations', { method: 'POST', body: JSON.stringify({ cours, nom, telephone }) });
+for (const [w, h] of [[320, 640], [320, 568], [390, 700]]) {
+  const p = await page(w, h);
+  for (const [champ, v] of [['#nom', ['1', '', '0600000001']], ['#tel', ['1', 'Ana', '12']], ['#choix', ['', 'Ana', '0600000001']]]) {
+    await p.reload(); await p.waitForSelector('#cours tr'); await saisir(p, ...v); await p.focus(champ);
+    if (champ === '#choix') await p.locator('#f').evaluate(f => f.requestSubmit()); else await p.keyboard.press('Enter');
+    await p.waitForTimeout(200); console.log('D15', w, champ, JSON.stringify(await etat(p)));
+  }
+  console.log('required', await p.$$eval('input,select', l => l.map(e => e.id + '=' + e.required)), (await p.locator('#f').ariaSnapshot()).replace(/\n\s*/g, ' '));
+}
+for (const [w, h] of [[320, 640], [320, 568], [390, 664]]) {
+  const n = `${w}x${h}`;
+  let p = await page(w, h); await saisir(p, '1', 'Ana ' + 'x'.repeat(1), '0600000001'); await poster(1, 'Ana x', '0600000001');
+  await p.tap('#envoyer'); await p.waitForTimeout(600); console.log('doublon', n, JSON.stringify(await etat(p))); await p.screenshot({ path: `${P}/doublon-${n}.png` });
+  await p.route('**/api/reservations', r => r.abort()); await saisir(p, '1', 'Bob', '0600000002'); await p.tap('#envoyer'); await p.waitForTimeout(600); console.log('coupure', n, JSON.stringify(await etat(p))); await p.screenshot({ path: `${P}/coupure-${n}.png` });
+}
+let p = await page(320, 568); await saisir(p, '2', 'Zoe', '0600000099');
+for (const x of 'abcd') await poster(2, 'Client ' + x, '060000001' + x.charCodeAt(0));
+await p.tap('#envoyer'); await p.waitForTimeout(600); console.log('complet', JSON.stringify(await etat(p))); await p.screenshot({ path: `${P}/complet-320x568.png` });
+for (const [w, chemin] of [[320, ''], [390, ''], [768, ''], [320, 'atelier.html']]) for (const taille of [16, 32]) {
+  p = await page(w, 640, chemin); const s = await p.context().newCDPSession(p); await s.send('Page.enable'); await s.send('Page.setFontSizes', { fontSizes: { standard: taille, fixed: taille } }); await p.reload(); await p.waitForTimeout(500);
+  if (chemin) { await p.fill('#mdp', 'essai-local-telephone'); await p.tap('text=Afficher les inscrits'); await p.waitForSelector('li'); }
+  console.log('largeur', chemin || 'index', w, 'texte', taille, await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth, getComputedStyle(document.body).fontSize]));
+  if (taille === 32 || w === 320) await p.screenshot({ path: `${P}/${chemin ? 'atelier' : 'index'}-${w}-texte${taille}.png`, fullPage: true });
+}
+for (const mobile of [true, false]) for (const chemin of ['', 'atelier.html']) {
+  p = await page(390, 700, chemin, mobile); const b = p.locator('button:visible').first();
+  if (mobile) await b.tap(); else await b.hover(); await p.waitForTimeout(400);
+  console.log('hover', mobile ? 'tactile' : 'souris', chemin || 'index', await b.evaluate(e => [matchMedia('(hover: hover)').matches, e.matches(':hover'), getComputedStyle(e).backgroundColor]));
+}
+await nav.close(); srv.kill();

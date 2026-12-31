@@ -1,0 +1,52 @@
+import { monde, verifier, voir, texte, remplir, envoyer, onglet, bilan } from './e2e.mjs';
+const lignes = (m) => JSON.stringify(m.lignes().map((l) => [l.vendredi, l.petit, l.grand, l.lieu]));
+const perdre = (p) => p.route('**/api/commandes', async (r) => { await r.fetch(); await r.abort(); });
+const prete = async (m) => { const p = await m.page(); await p.goto(m.url + '/app/'); await voir(p, 'page prête', /paniers? libres?/); return p; };
+
+console.log('## D14 : réponse perdue, nouvelle commande la semaine suivante');
+{
+  const m = await monde('2027-01-05T10:00:00+01:00'); const p = await prete(m);
+  await remplir(p, { grand: 1 }); await perdre(p); await envoyer(p); await voir(p, 'réponse perdue', /pas eu la réponse/); await p.unrouteAll();
+  await m.regler('2027-01-11T10:00:00+01:00');
+  await p.goto(m.url + '/app/'); await voir(p, 'formulaire du 15', /Retrait vendredi 15 janvier/);
+  await remplir(p, { petit: 2 }); await envoyer(p);
+  await voir(p, 'ancienne commande nommée, saisie dite non commandée', /envoi précédent avait bien été enregistré : 1 grand panier, vendredi 8 janvier[\s\S]*pas commandé/);
+  verifier('non complet : la phrase d’action est là', /touchez de nouveau le bouton/.test(await texte(p)));
+  verifier('pas de « C’est noté »', !/C’est noté/.test(await texte(p)));
+  verifier('saisie gardée', (await p.getByRole('textbox', { name: 'Prénom' }).inputValue()) === 'Zoelie');
+  await envoyer(p); await voir(p, 'second geste : noté pour le 15', /C’est noté[\s\S]*2 petits paniers, vendredi 15 janvier/);
+  verifier('base : le 8 et le 15', lignes(m) === '[["2027-01-08",0,1,"ferme"],["2027-01-15",2,0,"ferme"]]', lignes(m));
+  await m.fermer();
+}
+console.log('\n## Voisins : après 20 h, sans rechargement, même saisie ; puis quantité changée la même semaine');
+{
+  const m = await monde('2027-01-06T19:59:00+01:00'); const p = await prete(m);
+  await remplir(p, { grand: 1 }); await perdre(p); await envoyer(p); await voir(p, 'réponse perdue', /pas eu la réponse/); await p.unrouteAll();
+  await m.regler('2027-01-06T20:05:00+01:00');
+  await envoyer(p); await voir(p, 'R7 : le nouvel essai rend la commande du 8', /C’est noté[\s\S]*1 grand panier, vendredi 8 janvier/);
+  verifier('une seule commande', m.lignes().length === 1, lignes(m));
+  await m.fermer();
+  const n = await monde('2027-01-04T10:00:00+01:00'); const q = await prete(n);
+  await remplir(q, { grand: 1 }); await perdre(q); await envoyer(q); await voir(q, 'réponse perdue', /pas eu la réponse/); await q.unrouteAll();
+  await q.getByRole('button', { name: 'Ajouter un grand panier' }).click(); await envoyer(q);
+  await voir(q, 'quantité changée : l’ancien envoi est dit, pas de faux « noté »', /envoi précédent avait bien été enregistré : 1 grand panier[\s\S]*pas commandé/);
+  verifier('une ligne', n.lignes().length === 1, lignes(n));
+  await onglet(q, 'Ma commande'); await voir(q, 'la commande retrouvée est dans Ma commande', /Vendredi 8 janvier[\s\S]*1 grand panier[\s\S]*Enregistrée/);
+  await n.fermer();
+}
+console.log('\n## Voisin : la commande perdue a pris les dernières places, quantité changée ensuite');
+{
+  const m = await monde('2027-01-04T10:00:00+01:00'); const p = await prete(m);
+  for (let i = 0; i < 10; i++) await fetch(m.url + '/api/commandes', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ cle: crypto.randomUUID(), vendredi: '2027-01-08', petit: i < 9 ? 4 : 3, grand: 0, lieu: 'ferme', prenom: 'Essai', telephone: `07000003${String(i).padStart(2, '0')}` }) });
+  await remplir(p, { grand: 1 }); await perdre(p); await envoyer(p); await voir(p, 'réponse perdue', /pas eu la réponse/); await p.unrouteAll();
+  await p.getByRole('radio', { name: /Zinc/ }).click(); await envoyer(p);
+  await p.waitForTimeout(1500);
+  console.log('     écran : ' + (await texte(p)).replace(/\n+/g, ' / ').slice(0, 300));
+  await voir(p, 'la personne apprend que son premier envoi est enregistré', /envoi précédent avait bien été enregistré/);
+  verifier('complet : aucune invitation à toucher un bouton absent', !/touchez de nouveau/.test(await texte(p)));
+  verifier('complet : une seule commande de cette personne', m.lignes().length === 11, m.lignes().length);
+  await onglet(p, 'Ma commande'); await voir(p, '(repère) la commande est dans Ma commande', /Vendredi 8 janvier[\s\S]*1 grand panier[\s\S]*Enregistrée/);
+  await m.fermer();
+}
+await bilan();

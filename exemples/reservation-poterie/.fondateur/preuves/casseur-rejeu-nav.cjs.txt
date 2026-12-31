@@ -1,0 +1,33 @@
+const {chromium}=require('<modules Node>/playwright'),{spawn}=require('child_process'),fs=require('fs'),net=require('net')
+const D=process.argv[2],F=D+'/n.json',P='.fondateur/preuves/',MDP='mot de passe é:fictif'
+;(async()=>{
+const port=await new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+let srv;const start=async()=>{srv=spawn('node',[D+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:F,MOT_DE_PASSE:MDP}});await new Promise((ok,ko)=>{srv.stdout.once('data',ok);srv.once('exit',ko)})}
+const stop=async()=>{if(srv&&srv.exitCode===null&&srv.signalCode===null){const q=new Promise(r=>srv.once('exit',r));srv.kill();await q}}
+const reset=async l=>{await stop();fs.rmSync(F,{force:true});fs.rmSync(F+'.bak',{force:true});if(l)fs.writeFileSync(F,JSON.stringify({dernierId:l.length,reservations:l}));await start()}
+await reset()
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}),B='http://127.0.0.1:'+port
+const ouvrir=async u=>{const p=await b.newPage();p.on('console',m=>{if(m.type()==='error')console.log('  console:',m.text().slice(0,160))});p.on('pageerror',e=>console.log('  pageerror',e.message));await p.goto(B+u);return p}
+const remplir=async(p,c,n)=>{await p.waitForSelector('#choix option[value="1"]',{state:'attached'});await p.selectOption('#choix',c);await p.fill('#nom',n);await p.fill('#tel','06 00 00 00 00')}
+const nb=()=>fs.existsSync(F)?JSON.parse(fs.readFileSync(F)).reservations.length:0
+const vu=async p=>({etat:await p.textContent('#etat'),conf:await p.textContent('#confirmation'),formCache:await p.isHidden('#f'),choix:await p.inputValue('#choix').catch(()=>null),err:await p.textContent('#choix-erreur')})
+try{
+let p=await ouvrir('/');await remplir(p,'1','<img src=x onerror="document.title=\'EXECUTE\'">');await p.dblclick('#envoyer');await p.waitForTimeout(600)
+console.log('double clic: lignes',nb(),await vu(p))
+const a=await ouvrir('/atelier.html');await a.fill('#mdp','faux');await a.click('text=Afficher les inscrits');await a.waitForTimeout(500);console.log('faux mdp:',await a.textContent('#etat'))
+await a.fill('#mdp',MDP);await a.click('text=Afficher les inscrits');await a.waitForTimeout(600);console.log('bon mdp:',await a.textContent('#etat'),'| titre',await a.title());await a.screenshot({path:P+'casseur-rejeu-atelier.png'})
+a.on('dialog',d=>d.accept());await a.click('text=Retirer');await a.waitForTimeout(600);console.log('retrait:',await a.textContent('#etat'),nb())
+await stop();await a.click('text=Afficher les inscrits');await a.waitForTimeout(600);console.log('atelier serveur coupe:',await a.textContent('#etat'))
+await p.selectOption('#choix','1');await p.fill('#nom','Test');await p.fill('#tel','0600000000');await p.click('#envoyer');await p.waitForTimeout(800);console.log('client serveur coupe:',await vu(p))
+for(const [titre,deja] of [['place restante',0],['DERNIERE place du cours',3]]){
+ await reset(Array.from({length:deja},(_,i)=>({id:i+1,cours:2,nom:'Autre '+'abc'[i],telephone:'070000000'+i})))
+ p=await ouvrir('/');await remplir(p,'2','Zoé')
+ await p.route('**/api/reservations',async r=>{await r.fetch();await r.abort()},{times:1})
+ await p.click('#envoyer');await p.waitForTimeout(800);console.log('reponse perdue,',titre,': lignes',nb(),await vu(p))
+ await p.click('#envoyer');await p.waitForTimeout(800);console.log('  2e appui: lignes',nb(),await vu(p))
+ if(deja)await p.screenshot({path:P+'casseur-rejeu-reponse-perdue.png',fullPage:true})}
+await reset([1,2,3,4,5,6,7,8,9,10].map(i=>({id:i,cours:i>6?2:1,nom:'P'+i,telephone:'0600000000'})).slice(0,9))
+p=await ouvrir('/');await remplir(p,'2','Dernier');await p.route('**/api/reservations',async r=>{await r.fetch();await r.abort()},{times:1});await p.click('#envoyer');await p.waitForTimeout(800)
+console.log('reponse perdue, derniere place de tout: lignes',nb(),await vu(p))
+}finally{await b.close();await stop()}
+})()

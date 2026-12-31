@@ -1,0 +1,13 @@
+date/suite 0 date fv=true solid visible=true
+date/suite 1 date fv=true solid visible=true
+date/suite 2 date fv=true solid visible=true
+date/suite 3 date fv=false none visible=true
+date/suite 4 nom fv=true solid visible=true
+date/suite 5 telephone fv=true solid visible=false
+envoyer visible=true
+ visible=false
+evitement visible=true
+bouton bouton-ambre visible=true
+retour ["2027-01-07","reglage",0,["à choisir","à choisir","à choisir","à choisir"]]
+reponse perdue La réservation n’a pas abouti. Réessayez.
+reessai ref RT-6BC6T5 meme cle true

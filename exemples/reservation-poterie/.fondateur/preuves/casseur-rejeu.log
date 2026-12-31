@@ -1,0 +1,105 @@
+## rafale x5
+{ '201': 4, '409': 16 } fichier 4 ids 1,2,3,4 s":4,"restantes":0}]
+{ '201': 4, '409': 16 } fichier 4 ids 1,2,3,4 s":4,"restantes":0}]
+{ '201': 4, '409': 16 } fichier 4 ids 1,2,3,4 s":4,"restantes":0}]
+{ '201': 4, '409': 16 } fichier 4 ids 1,2,3,4 s":4,"restantes":0}]
+{ '201': 4, '409': 16 } fichier 4 ids 1,2,3,4 s":4,"restantes":0}]
+identiques x20 { '201': 1, '409': 19 } 1
+## corps
+"abc" 400 {"erreur":"illisible"} vivant
+"" 400 {"erreur":"illisible"} vivant
+"null" 400 {"erreur":"champs","champ":"cours"} vivant
+"{\"cours\":1," 400 {"erreur":"illisible"} vivant
+"nom=a&telephone=1" 400 {"erreur":"illisible"} vivant
+"[]" 400 {"erreur":"champs","champ":"cours"} vivant
+"42" 400 {"erreur":"champs","champ":"cours"} vivant
+"{}" 400 {"erreur":"champs","champ":"cours"} vivant
+"xxxxxxxxxxxxxxxxxxxx" 413 {"erreur":"trop_grand"} vivant
+600 Mo 413 vivant
+## valeurs
+cours 99 400 {"erreur":"champs","champ":"cours"}
+cours "abc" 400 {"erreur":"champs","champ":"cours"}
+cours -1 400 {"erreur":"champs","champ":"cours"}
+cours 0 400 {"erreur":"champs","champ":"cours"}
+cours undefined 400 {"erreur":"champs","champ":"cours"}
+cours [1] 400 {"erreur":"champs","champ":"cours"}
+nom "   " 400 {"erreur":"champs","champ":"nom"}
+nom {"a":1} 400 {"erreur":"champs","champ":"nom"}
+nom true 400 {"erreur":"champs","champ":"nom"}
+nom -5 400 {"erreur":"champs","champ":"nom"}
+nom ["a","b"] 400 {"erreur":"champs","champ":"nom"}
+nom "xxxxxxxxxxxxxxxxxxx 400 {"erreur":"champs","champ":"nom"}
+telephone "abc" 400 {"erreur":"champs","champ":"telephone"}
+telephone 600000000 400 {"erreur":"champs","champ":"telephone"}
+## acces
+401 {"erreur":"acces"} | 401 {"erreur":"acces"} | faux 401 {"erreur":"acces"} | bon 200 [{"id":1,"cours"
+## numeros
+[ '2B', '3C', '4D' ]
+del3 204  [ '2B', '4D' ] del999 404 {"erreur":"inconnu"}
+vide+redemarrage -> 201 {"id":5,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000","creeLe":"2026-12-31T09:52:13.092Z"}
+ancien format doublons:
+200 [{"id":3,"cours":1,"nom":"C","telephone":"06"},{"id":5,"cours":1,"nom":"D","telephone":"07"},{"id":4,"cours":null,"nom":{"a":1},"telephone":"x"}] 201 {"id":6,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000","creeLe":"2026-12-31T09:52:13.296Z"}
+## fichier abime
+"" 503 503 vivant intact true
+"[{\"id\":1,\"cours\":1" 503 503 vivant intact true
+"{}" 503 503 vivant intact true
+"null" 503 503 vivant intact true
+"[null]" 503 503 vivant intact true
+fichier disparu avec .bak 503 {"erreur":"indisponible"} false
+## ecriture interrompue
+503 {"erreur":"indisponible"} vivant intact true
+## kill -9 en pleine ecriture, 10 fois
+casse 0 confirmes perdus 0
+double clic: lignes 1 {
+  etat: '',
+  conf: `Réservation confirmée : Samedi 9 h, tournage, au nom de <img src=x onerror="document.title='EXECUTE'">. Numéro 1, à noter.`,
+  formCache: false,
+  choix: '',
+  err: ''
+}
+faux mdp: Mot de passe incorrect.
+bon mdp: 1 inscrit(s). | titre Inscrits, Atelier Terre-Plein
+retrait: Réservation n° 1 retirée. 0 inscrit(s). 0
+atelier serveur coupe: Pas de réponse. Vérifiez la connexion, puis appuyez sur « Afficher les inscrits ».
+client serveur coupe: {
+  etat: 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.',
+  conf: '',
+  formCache: false,
+  choix: '1',
+  err: ''
+}
+reponse perdue, place restante : lignes 1 {
+  etat: 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.',
+  conf: '',
+  formCache: false,
+  choix: '2',
+  err: ''
+}
+  2e appui: lignes 1 {
+  etat: 'Vous êtes déjà inscrit à « Samedi 14 h, modelage » avec ce nom et ce téléphone. Inutile de recommencer. Pour toute question, contactez l’atelier.',
+  conf: '',
+  formCache: false,
+  choix: '2',
+  err: ''
+}
+reponse perdue, DERNIERE place du cours : lignes 4 {
+  etat: 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.',
+  conf: '',
+  formCache: false,
+  choix: '',
+  err: ''
+}
+  2e appui: lignes 4 {
+  etat: 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.',
+  conf: '',
+  formCache: false,
+  choix: '',
+  err: 'Choisissez un cours.'
+}
+reponse perdue, derniere place de tout: lignes 10 {
+  etat: 'Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois.',
+  conf: '',
+  formCache: true,
+  choix: '',
+  err: ''
+}

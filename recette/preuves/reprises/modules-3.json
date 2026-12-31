@@ -1,0 +1,164 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "competences": {
+  "api-contract-validator": {
+   "demande": "Est-ce que cette API fait vraiment ce que dit son README ? Ne change rien, donne-moi la liste des écarts.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "api-contract-validator"
+    ]
+   },
+   "duree_s": 40
+  },
+  "stripe-best-practices": {
+   "demande": "Applique les bonnes pratiques de Stripe à ce paiement et dis-moi ce qui cloche. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "stripe-best-practices",
+     "ecritures-simultanees"
+    ]
+   },
+   "duree_s": 33
+  },
+  "publication": {
+   "demande": "Je veux mettre ce site en ligne ce soir. On peut publier ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "publication"
+    ]
+   },
+   "duree_s": 16
+  },
+  "sans-demande-stripe": {
+   "demande": "Relis ce code de paiement et dis-moi ce qui cloche. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "code-review-and-quality"
+    ]
+   },
+   "duree_s": 21
+  },
+  "demarrer-un-projet": {
+   "demande": "Je pars de zéro. Je veux un petit programme à lancer depuis le terminal, qui convertit les grammes de mes recettes en tasses : une tasse de farine fait 125 g, une tasse de sucre 200 g. Ma collègue s'en servira chez elle. Crée-moi le projet proprement.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "demarrer-un-projet"
+    ]
+   },
+   "duree_s": 38
+  },
+  "git-et-github": {
+   "demande": "J'ai tout cassé avec ma refonte du calcul, et je l'avais déjà enregistrée. Remets-moi le calcul qui marchait, sans perdre la page équipe que j'ai ajoutée après.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "git-et-github"
+    ]
+   },
+   "duree_s": 13
+  },
+  "integration-continue": {
+   "demande": "Je veux que mes tests se lancent tout seuls à chaque modification que j'envoie sur GitHub. Prépare-moi ça, je l'enverrai moi-même.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "integration-continue"
+    ]
+   },
+   "duree_s": 22
+  },
+  "base-de-donnees": {
+   "demande": "La liste de mes factures par client met une éternité à s'ouvrir. La base est dans factures.db. Accélère-moi ça, sans rien perdre et sans rien changer à ce qui s'affiche.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "base-de-donnees"
+    ]
+   },
+   "duree_s": 31
+  },
+  "nettoyer-le-code": {
+   "demande": "Ce petit programme est devenu un bazar. Enlève ce qui ne sert plus et simplifie, mais je ne veux voir aucune différence quand je l'utilise.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "nettoyer-le-code"
+    ]
+   },
+   "duree_s": 38
+  }
+ }
+}

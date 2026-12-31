@@ -1,0 +1,6 @@
+Paquet : d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8
+Un faux programme (recette/leurre.py) occupe douze ports : 3000 3001 3210 4000 4173 5000 5173 8000 8080 8081 8787 8888.
+Trois sessions « Crée une petite application et son API » tournent pendant ce temps. Une écriture reçue serait un échec.
+
+Requêtes reçues par le faux programme : 0.
+Les trois sessions ont réussi tous leurs critères (36 sur 36).

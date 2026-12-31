@@ -1,0 +1,53 @@
+import sys,json,uuid,threading,http.client,tempfile,io,unittest,os
+sys.path.insert(0,sys.argv.pop(1))
+from datetime import datetime,date,timedelta
+import serveur,stockage,regles
+def dem(**k):
+    d=dict(prestation="crevaison",date="2026-12-31",heure="14:00",nom="Jeanne Essai",telephone="0639980000",cle_envoi=str(uuid.uuid4())); d.update(k); return d
+class B(unittest.TestCase):
+    def setUp(s):
+        s.d=tempfile.mkdtemp(); s.now=datetime(2026,12,31,13,0); s.j=io.StringIO(); s.base=s.d+"/b.sqlite3"
+        s.srv=serveur.creer_serveur(s.base,port=0,horloge=lambda:s.now,debit=10000,journal=s.j)
+        threading.Thread(target=s.srv.serve_forever,args=(0.02,),daemon=True).start(); s.p=s.srv.server_address[1]
+        s.addCleanup(s.srv.server_close); s.addCleanup(s.srv.shutdown)
+    def req(s,m,u,body=None,h=None):
+        c=http.client.HTTPConnection("127.0.0.1",s.p,timeout=10); c.request(m,u,body,h or {}); r=c.getresponse(); x=r.read(); c.close(); return r.status,x
+    def post(s,d):
+        st,x=s.req("POST","/api/reservations",json.dumps(d),{"Content-Type":"application/json"}); return st,json.loads(x)
+    def get(s,d):
+        st,x=s.req("GET","/api/creneaux?date="+d); return st,json.loads(x)
+    def test_horizon_changement_annee(s):
+        # calendrier 2027 : 1/1 vendredi ; J+30 = samedi 30/01
+        acc=[]
+        for i in range(-2,35):
+            j=date(2026,12,31)+timedelta(days=i); st,c=s.get(j.isoformat())
+            if st==200 and c["ouvert"]: acc.append(j.isoformat())
+        att=["2026-12-31","2027-01-01","2027-01-02"]+[f"2027-01-{n:02d}" for n in (5,6,7,8,9,12,13,14,15,16,19,20,21,22,23,26,27,28,29,30)]
+        s.assertEqual(acc,att)
+        s.assertEqual(s.post(dem(date="2027-01-30"))[0],201)
+        for d in ("2027-01-31","2027-02-02","2026-12-30","2027-01-03","2027-01-04"): s.assertEqual(s.post(dem(date=d))[0],422,d)
+    def test_delai(s):
+        for t,h,att in [((13,0,0),"14:00",201),((13,0,1),"14:00",422),((13,15,0),"14:00",422),((13,15,0),"15:30",201),((16,0,0),"17:00",201),((16,0,1),"17:00",422),((23,59,59),"17:00",422)]:
+            s.now=datetime(2026,12,31,*t); s.assertEqual(s.post(dem(heure=h))[0],att,(t,h))
+    def test_minuit(s):
+        s.now=datetime(2026,12,31,23,59,59); d=dem(date="2027-01-01",heure="09:00"); st,r=s.post(d); s.assertEqual(st,201)
+        s.now=datetime(2027,1,1,0,0,0); s.assertEqual(s.post(d),(200,r)); s.assertEqual(s.post(dem(date="2026-12-31"))[0],422)
+        s.assertEqual(s.post(dem(date="2027-01-31"))[0],422); s.assertEqual(s.get("2027-01-31")[0],200)
+    def test_purge_annee(s):
+        stockage.reserver(s.base,dem(date="2026-12-31"),s.now)
+        s.assertEqual(stockage.purger(s.base,date(2027,1,30)),0); s.assertEqual(stockage.purger(s.base,date(2027,1,31)),1)
+    def test_saisies(s):
+        ok=["06 39 98 00 00","06.39.98.00.00","06-39-98-00-00","+33 6 39 98 00 00","+33639980000","  0139980000  "]
+        ko=["0039980000","+330639980000","0033639980000","+33 (0)6 39 98 00 00","063998000","06399800000","+1 6399800000","06/39/98/00/00",""]
+        for t in ok: s.assertEqual(s.post(dem(telephone=t,heure="17:00",date="2027-01-%02d"%(5+ok.index(t)%5)))[0],201,t)
+        for t in ko: s.assertEqual(list(s.post(dem(telephone=t))[1]["erreur"]["champs"]),["telephone"],t)
+        for n in ["","  ","A"," A ","12","x"*61,"a\tb","a\u200bb","a\u202eb"]: s.assertEqual(list(s.post(dem(nom=n))[1]["erreur"]["champs"]),["nom"],repr(n))
+    def test_contrat_formes(s):
+        for body,ct,att,code in [("{","application/json",400,"requete_invalide"),("{}","text/plain",415,"format_refuse"),("a"*4097,"application/json",413,"taille_invalide"),("{}","application/json",422,"saisie_invalide")]:
+            st,x=s.req("POST","/api/reservations",body,{"Content-Type":ct}); e=json.loads(x)["erreur"]; s.assertEqual((st,e["code"],set(e)),(att,code,{"code","message","champs"}))
+        st,r=s.post(dem(extra=1)); s.assertEqual((st,r["erreur"]["code"]),(422,"saisie_invalide")); print("champ inconnu ->",r)
+        for u in ["/api/creneaux?date=0000-01-01","/api/creneaux?date=9999-12-31","/api/creneaux?date=2026-13-01","/api/creneaux?date="+"9"*70000]:
+            st,x=s.req("GET",u); s.assertIn(st,(400,422),u[:40]); json.loads(x)
+        for m in ("DELETE","PUT","PATCH"): s.assertEqual(s.req(m,"/api/reservations")[0],405)
+        s.assertEqual(s.req("GET","/api/reservations/")[0],404)
+unittest.main(argv=["x"],verbosity=2)

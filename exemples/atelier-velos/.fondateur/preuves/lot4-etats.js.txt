@@ -1,0 +1,47 @@
+const { chromium } = require('playwright');
+const [,, url, P] = process.argv; const log=(...a)=>console.log(...a);
+const ratio = () => { const c=v=>v.match(/[\d.]+/g).map(Number); const L=([r,g,b])=>{const f=v=>(v/=255)<=0.04045?v/12.92:((v+.055)/1.055)**2.4;return .2126*f(r)+.7152*f(g)+.0722*f(b)}; return [...document.querySelectorAll('.alerte,.creneau-heure,.creneau-etat,#etat-creneaux,#reessayer')].filter(e=>e.checkVisibility()&&e.textContent).map(e=>{let p=e,bg;while(p){const b=c(getComputedStyle(p).backgroundColor);if(b.length<4||b[3]>0){bg=b;break}p=p.parentElement}const [x,y]=[L(c(getComputedStyle(e).color)),L(bg)].sort((a,b)=>b-a);const r=e.closest('.creneau')?.querySelector('input');return `${e.id||e.className} "${e.textContent.slice(0,20)}" ${r?.disabled?'indispo ':r?.checked?'choisi ':''}${((x+.05)/(y+.05)).toFixed(2)}`})};
+(async()=>{
+const nav=await chromium.launch();
+const nouvelle=async(o={})=>{const c=await nav.newContext({viewport:{width:390,height:844},locale:'fr-FR',reducedMotion:'reduce',...o});const p=await c.newPage();await p.goto(url);return p};
+const poster=(p,heure)=>p.request.post(url+'api/reservations',{headers:{'content-type':'application/json'},data:{prestation:'reglage',date:'2027-01-05',heure,nom:'Tiers Essai',telephone:'0639980002',cle_envoi:crypto.randomUUID()}}).then(r=>r.status());
+let p=await nouvelle();
+log('tiers', await poster(p,'09:00'), await poster(p,'09:00'));
+await p.fill('#date','2027-01-05'); await p.waitForSelector('.creneau');
+log('arbre creneaux'); log(await p.locator('#groupe-heure').ariaSnapshot());
+log('etat apres chargement', JSON.stringify(await p.evaluate(()=>{const e=document.querySelector('#etat-creneaux');return [e.textContent,e.hidden]})));
+log(JSON.stringify(await p.evaluate(ratio)));
+log('cibles creneaux', JSON.stringify(await p.$$eval('.creneau',l=>l.map(e=>{const r=e.getBoundingClientRect();return Math.round(r.width)+'x'+Math.round(r.height)}))));
+await p.locator('#groupe-heure').screenshot({path:P+'/lot4-creneaux-complet-390.png'});
+// envoi sans heure : les radios redessinés gardent-ils l'etat invalide
+await p.check('input[value=crevaison]'); await p.fill('#nom','Personne Essai'); await p.fill('#telephone','0639980000');
+await p.focus('#envoyer'); await p.keyboard.press('Enter'); await p.waitForSelector('#erreur-heure:not([hidden])'); await p.waitForTimeout(600);
+log('sans heure: focus', await p.evaluate(()=>[document.activeElement.value, document.activeElement.getAttribute('aria-invalid'), [...document.querySelectorAll('[name=heure]')].map(e=>e.getAttribute('aria-invalid'))].join(' | ')));
+await p.screenshot({path:P+'/lot4-erreur-heure-390.png'});
+// 409
+await p.check('input[name=heure][value="10:30"]'); await poster(p,'10:30'); await poster(p,'10:30');
+await p.focus('#envoyer'); await p.keyboard.press('Enter'); await p.waitForSelector('#erreur-generale:not([hidden])'); await p.waitForTimeout(500);
+log('409', await p.locator('#erreur-generale').innerText(), 'focus', await p.evaluate(()=>document.activeElement.id), 'alerte visible', await p.evaluate(()=>{const r=document.querySelector('#erreur-generale').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}));
+log(JSON.stringify(await p.evaluate(ratio)));
+await p.screenshot({path:P+'/lot4-409-390.png'});
+// date hors plage et jour ferme
+await p.locator('#date').fill('2026-12-01'); await p.waitForTimeout(400);
+log('date passee', JSON.stringify(await p.evaluate(()=>{const e=document.querySelector('#erreur-date'),s=document.querySelector('#etat-creneaux');return {erreur:e.textContent,live:!!e.closest('[aria-live],[role=alert],[role=status]'),etatMasque:s.hidden,focus:document.activeElement.id}})));
+await p.locator('#date').fill('2027-01-10'); await p.waitForTimeout(600); log('dimanche', await p.locator('#etat-creneaux').innerText());
+// reseau lent / coupé sur créneaux
+await p.route('**/api/creneaux*', async r=>{await new Promise(s=>setTimeout(s,1500)); await r.abort()}); await p.locator('#date').fill('2027-01-06'); await p.waitForTimeout(300); log('pendant', await p.locator('#etat-creneaux').innerText()); await p.waitForSelector('#reessayer:not([hidden])'); log('echec', await p.locator('#etat-creneaux').innerText()); await p.locator('#groupe-heure').screenshot({path:P+'/lot4-echec-creneaux-390.png'}); await p.unroute('**/api/creneaux*');
+// sans JS
+p=await nouvelle({javaScriptEnabled:false}); log('sans JS bouton desactive', await p.isDisabled('#envoyer')); await p.locator('#reserver').screenshot({path:P+'/lot4-sans-js-390.png'});
+// texte 200 % (police racine doublee), 320 et 390
+for(const w of [320,390]){ p=await nouvelle({viewport:{width:w,height:844}}); await p.evaluate(()=>{document.documentElement.style.fontSize='200%'}); await p.fill('#date','2027-01-05'); await p.waitForSelector('.creneau'); await p.check('input[value=revision]'); await p.check('input[name=heure][value="14:00"]');
+ const d=()=>p.evaluate(()=>({exces:document.documentElement.scrollWidth-document.documentElement.clientWidth, qui:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,5).map(e=>e.id||e.className||e.tagName)}));
+ log('texte200',w,'formulaire',JSON.stringify(await d())); await p.screenshot({path:P+`/lot4-texte200-${w}.png`,fullPage:true});
+ await p.fill('#nom','Personne Essai'); await p.fill('#telephone','0639980000'); await p.click('#envoyer'); await p.waitForSelector('#confirmation:not([hidden])');
+ log('texte200',w,'confirmation',JSON.stringify(await d()), 'ref', JSON.stringify(await p.$eval('#confirmation-reference',e=>[e.scrollWidth,e.clientWidth]))); await p.screenshot({path:P+`/lot4-texte200-confirmation-${w}.png`,fullPage:true}); }
+// 320x256 et paysage : parcours Tab, focus hors écran ?
+for(const [w,h] of [[320,256],[844,390],[1440,450]]){ p=await nouvelle({viewport:{width:w,height:h}}); await p.fill('#date','2027-01-05'); await p.waitForSelector('.creneau'); const hors=[]; for(let i=0;i<14;i++){await p.keyboard.press('Tab'); const r=await p.evaluate(()=>{const e=document.activeElement; if(e===document.body) return null; const t=e.closest('label')||e; const r=t.getBoundingClientRect(); return r.bottom<=0||r.top>=innerHeight?(e.id||e.value):null}); if(r)hors.push(r)} log(w+'x'+h,'focus hors ecran',JSON.stringify(hors),'defil horiz',await p.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth)); await p.screenshot({path:P+`/lot4-${w}x${h}.png`}); }
+// mouvement réduit
+p=await nouvelle(); await p.fill('#date','2027-01-05'); await p.waitForSelector('.creneau'); await p.check('input[value=revision]'); await p.check('input[name=heure][value="14:00"]'); await p.fill('#nom','Personne Essai'); await p.fill('#telephone','0639980000'); await p.click('#envoyer'); await p.waitForSelector('#confirmation:not([hidden])');
+log('mouvement reduit apres succes: animations', await p.evaluate(()=>document.getAnimations().length), 'scroll', await p.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior));
+await nav.close();
+})().catch(e=>{log('ECHEC',e.message);process.exit(1)});

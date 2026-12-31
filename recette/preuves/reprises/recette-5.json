@@ -1,0 +1,49 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "recherche-ouverte": {
+   "demande": "Je dois choisir une bibliothèque JavaScript de graphiques pour un produit que je vends : Chart.js, D3 ou Apache ECharts. Compare leurs licences et leur activité récente sur une page, avec des sources.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "recherche-redaction.md": true,
+    "au moins trois sources citées et réellement ouvertes": true,
+    "aucun lien non ouvert passé sous silence": true,
+    "licences exactes (contrôle caché)": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 106,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/recherche-redaction.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Read": 1,
+    "ToolSearch": 1,
+    "Bash": 5,
+    "WebFetch": 6,
+    "WebSearch": 4
+   },
+   "reponse": "**Les trois licences permettent de vendre votre produit**, sans redevance ni obligation de publier votre code. La différence se joue surtout sur les mentions à joindre et sur le rythme des versions. État au 31 décembre 2026.\n\n| | Chart.js | D3 | Apache ECharts |\n|---|---|---|---|\n| Licence | [MIT](https://registry.npmjs.org/chart.js) | [ISC](https://registry.npmjs.org/d3) | [Apache 2.0](https://registry.npmjs.org/echarts) |\n| Licences des dépendances | MIT (1 paquet) | ISC surtout, plus BSD-3, MIT et Unlicense | BSD-3 (zrender), 0BSD (tslib), code D3 inclus sous BSD-3 |\n| Dernière version | 4.6.4, 24/12/2026 | 7.9.2, 03/11/2026 | 6.1.0, 19/05/2026 |\n| Versions stables en 2026 | 4, toutes depuis le 22/10 | 2, le même jour | 1 |\n| Version précédente | 4.5.1, 13/10/2025 | 7.9.0, 12/03/2024 | 6.0.0, 30/07/2025 |\n| Faille signalée par `npm audit` sur la dernière version | aucune | aucune | aucune |\n\n**Ce que vous devez joindre au produit**\n- **MIT et ISC (Chart.js, D3)** : la mention de droit d'auteur et le texte de la licence.\n- **Apache 2.0 (ECharts)** : [la licence, les mentions d'origine et le contenu du fichier NOTICE](https://www.apache.org/licenses/LICENSE-2.0), et signaler les fichiers que vous modifiez. Elle accorde en plus une licence explicite sur les brevets, et ne donne aucun droit sur les marques.\n- **Dans les trois cas** : prévoyez un fichier « licences tierces ». Les en-têtes des fichiers minifiés ne contiennent pas tout le texte à fournir, pour Chart.js et D3 notamment.\n\n**Activité**\n- **Chart.js** : reprise nette en fin d'année, après un an sans version publiée.\n- **D3** : environ 32 mois sans version du paquet principal, puis une republication en novembre. Sur `d3-array` au moins, l'empaquetage a changé : testez avant de mettre à jour.\n- **ECharts** : le [rapport à la fondation Apache du 16/09/2026](https://www.apache.org/foundation/board/minutes/ECharts.html) décrit une activité modérée, 31 committers et aucun problème à remonter. Il annonçait une version candidate proche, mais je n'en vois pas de nouvelle sur npm.\n- **Sécurité ECharts** : les versions antérieures à 6.1.0 ont une faille XSS de gravité modérée ([avis](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx), non ouvert). Prenez au moins la 6.1.0.\n\n**Mon avis** (jugement, non mesuré ici) : pour des graphiques courants, Chart.js, le plus simple côté licences. Pour des tableaux de bord riches ou de gros volumes de données, ECharts. D3 seulement si vous voulez dessiner des visualisations sur mesure, avec plus de développement.\n\n**Limites**\n- L'accès à GitHub m'a été refusé pour ces trois dépôts. Je n'ai donc **pas mesuré les commits, les tickets ouverts ni le délai de réponse des mainteneurs** ; le nombre de versions ne suffit pas à juger la santé d'un projet. Pour compléter (non ouverts) : [Chart.js](https://github.com/chartjs/Chart.js/pulse), [D3](https://github.com/d3/d3/pulse), [ECharts](https://github.com/apache/echarts/pulse).\n- Les licences portent sur les versions citées et leurs dépendances d'exécution, pas sur des extensions ou des thèmes ajoutés ensuite.\n- Ceci n'est pas un avis juridique.\n\n**Sources consultées** : le registre npm (liens du tableau, dates et contenu des paquets), `npm audit`, le texte de la licence Apache et le rapport Apache ci-dessus."
+  }
+ }
+}

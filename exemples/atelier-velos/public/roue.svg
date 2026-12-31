@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" width="400" height="440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- pneu, jante -->
+  <circle cx="200" cy="200" r="186" stroke="#06282C" stroke-width="22"/>
+  <circle cx="200" cy="200" r="170" stroke="#C9DCDD" stroke-width="7"/>
+  <!-- quinze rayons sages, croisés -->
+  <path stroke="#C9DCDD" stroke-width="2.5" d="M367 200L210 224M354.3 263.9L218.4 181.6M318.1 318.1L190 224M263.9 354.3L226 200M200 367L176 210M136.1 354.3L218.4 218.4M81.9 318.1L176 190M45.7 263.9L200 226M33 200L190 176M45.7 136.1L181.6 218.4M81.9 81.9L210 176M136.1 45.7L174 200M200 33L224 190M263.9 45.7L181.6 181.6M354.3 136.1L200 174"/>
+  <!-- le rayon têtu -->
+  <path stroke="#F2A30F" stroke-width="8" d="M224 210L268 140L318.1 81.9"/>
+  <circle cx="318.1" cy="81.9" r="8" fill="#F2A30F"/>
+  <!-- moyeu -->
+  <circle cx="200" cy="200" r="32" fill="#C9DCDD"/>
+  <circle cx="200" cy="200" r="12" fill="#0E4A50"/>
+  <!-- étiquette d'atelier nouée à la jante -->
+  <path stroke="#F2A30F" stroke-width="2.5" d="M320 320Q346 334 336 364"/>
+  <g transform="rotate(8 336 390)">
+    <path fill="#FFFFFF" d="M320 352H352L372 372V428Q372 434 366 434H306Q300 434 300 428V372Z"/>
+    <circle cx="336" cy="366" r="6" fill="#0E4A50"/>
+    <path stroke="#102A2E" stroke-width="6" d="M313 392H359M313 408H347"/>
+    <path stroke="#F2A30F" stroke-width="6" d="M313 422H331"/>
+  </g>
+</svg>

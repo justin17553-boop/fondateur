@@ -1,0 +1,25 @@
+const {chromium}=require('<modules Node>/playwright')
+const {spawn}=require('child_process'),fs=require('fs'),net=require('net')
+const T='<dossier temporaire>',P='.fondateur/preuves/',MDP='mot de passe é d’essai'
+const libre=()=>new Promise(o=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>o(p))})})
+async function lancer(){const port=await libre(),D=fs.mkdtempSync(T+'/n-')+'/d.json'
+ const p=spawn('node',[T+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:D,MOT_DE_PASSE:MDP}});await new Promise(o=>p.stdout.once('data',o))
+ return {p,D,u:'http://127.0.0.1:'+port}}
+const w=(ms=400)=>new Promise(o=>setTimeout(o,ms))
+;(async()=>{const b=await chromium.launch({channel:'chrome'})
+const err=[]
+const page=async(u,vp={width:320,height:640})=>{const c=await b.newContext({viewport:vp,hasTouch:true}),p=await c.newPage();p.on('console',m=>m.type()==='error'&&err.push(m.text()));p.on('pageerror',e=>err.push('PAGEERR '+e.message));await p.goto(u);await w();return p}
+const t=(p,s)=>p.textContent(s)
+const mes=p=>p.evaluate(()=>({sw:document.documentElement.scrollWidth,petits:[...document.querySelectorAll('input,select,button,a')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.id||e.textContent,Math.round(r.width),Math.round(r.height),getComputedStyle(e).fontSize]}).filter(x=>x[1]<44||x[2]<44||parseFloat(x[3])<16)}))
+const contraste=p=>p.evaluate(()=>{const L=c=>{const a=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return {l:.2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2]),a:a[3]??1}}
+ let min=[99,''];for(const e of document.querySelectorAll('body *')){if(!e.getClientRects().length||![...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())&&!/SELECT|INPUT/.test(e.tagName))continue;let x=e,bg;while(x){const c=getComputedStyle(x).backgroundColor;if(L(c).a){bg=c;break}x=x.parentElement}const a=L(getComputedStyle(e).color).l,d=L(bg||'rgb(255,255,255)').l,r=(Math.max(a,d)+.05)/(Math.min(a,d)+.05);if(r<min[0])min=[+r.toFixed(2),e.tagName+' '+e.textContent.slice(0,30)]}return min})
+let s=await lancer()
+const c=await b.newContext({viewport:{width:320,height:640},bypassCSP:false}),p=await c.newPage(),cdp=await c.newCDPSession(p)
+const etat=()=>p.evaluate(()=>{let cut=[];for(const td of document.querySelectorAll('td,th,dt,dd,label,h1,h2,button')){if(!td.getClientRects().length)continue;const it=document.createTreeWalker(td,4);let n;while(n=it.nextNode())for(const m of n.data.matchAll(/[\p{L}\p{N}]+/gu)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);if(new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size>1)cut.push(m[0])}}return {tr:getComputedStyle(document.querySelector('tbody tr')).display,sw:document.documentElement.scrollWidth,coupes:cut}})
+await cdp.send('Page.enable')
+for(const [l,f] of [[320,16],[320,17],[320,18],[320,20],[320,24],[320,28],[320,32],[280,16],[360,32],[390,24],[768,32],[1440,16]]){await p.setViewportSize({width:l,height:640});await cdp.send('Page.setFontSizes',{fontSizes:{standard:f}});await p.goto(s.u);await w(250);console.log(l,f,JSON.stringify(await etat()))
+ if(l==320&&f==32){await p.screenshot({path:P+'verif2-index-320-texte32.png',fullPage:true});console.log((await p.locator('body').ariaSnapshot()).split('Infos')[0])}}
+await cdp.send('Page.setFontSizes',{fontSizes:{standard:16}});await p.setViewportSize({width:320,height:640});await p.goto(s.u);await w()
+for(const [n,tel] of [['Barres','06/11/22/33/44'],['Invisible','\u202d06 11 22 33 55\u202c'],['Lettres','06/11/22/33/4x'],['Que barres','//////////']]){await p.selectOption('#choix','1');await p.fill('#nom',n);await p.fill('#tel',tel);await p.click('#envoyer');await w();console.log(n,'|',await p.textContent('#confirmation'),'|',await p.textContent('#etat'))}
+const a=await c.newPage();await a.goto(s.u+'/atelier.html');await a.fill('#mdp',MDP);await a.press('#mdp','Enter');await w();console.log('liens',await a.$$eval('li a',l=>l.map(e=>e.textContent+' -> '+e.getAttribute('href'))),JSON.parse(fs.readFileSync(s.D)).reservations.map(r=>r.telephone))
+await b.close();s.p.kill()})()

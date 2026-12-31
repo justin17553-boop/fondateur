@@ -1,0 +1,198 @@
+fondateur-1.1.0.zip 865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2
+fondateur-1.1.1.zip 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc
+14 fichier(s) sur 131 changent.
+
+## fondateur/.claude-plugin/plugin.json
+-  "version": "1.1.0",
++  "version": "1.1.1",
+
+## fondateur/README.md
+-| l'application Claude, sur le web ou l'ordinateur, Cowork compris | `fondateur-1.1.0-application.zip` |
+-| Claude Code | `fondateur-1.1.0.zip` |
++| l'application Claude, sur le web ou l'ordinateur, Cowork compris | `fondateur-1.1.1-application.zip` |
++| Claude Code | `fondateur-1.1.1.zip` |
+-2. Dans la barre latérale, ouvrez *Plugins* (ou *Customize*, puis *Plugins*), puis *Add* et *Upload plugin*. Choisissez `fondateur-1.1.0-application.zip`. Avec un compte Team ou Enterprise, si *Upload plugin* n'apparaît pas, demandez à un propriétaire du compte.
++2. Dans la barre latérale, ouvrez *Plugins* (ou *Customize*, puis *Plugins*), puis *Add* et *Upload plugin*. Choisissez `fondateur-1.1.1-application.zip`. Avec un compte Team ou Enterprise, si *Upload plugin* n'apparaît pas, demandez à un propriétaire du compte.
+-mkdir -p ~/.claude/skills && unzip -o fondateur-1.1.0.zip -d ~/.claude/skills
++mkdir -p ~/.claude/skills && unzip -o fondateur-1.1.1.zip -d ~/.claude/skills
+-claude --plugin-dir fondateur-1.1.0.zip
++claude --plugin-dir fondateur-1.1.1.zip
+-**Dans un projet.** Décompressez `fondateur-1.1.0.zip`, et pas l'autre, dans `.claude/skills/` du projet. Selon la confiance accordée au dossier, les agents peuvent ne pas être enregistrés. Fondateur lit alors leurs fiches dans `agents/` et s'adapte.
++**Dans un projet.** Décompressez `fondateur-1.1.1.zip`, et pas l'autre, dans `.claude/skills/` du projet. Selon la confiance accordée au dossier, les agents peuvent ne pas être enregistrés. Fondateur lit alors leurs fiches dans `agents/` et s'adapte.
+-- **Code reçu d'un inconnu** : avec `--inconnu`, `projet.py` lit le dossier sans rien lancer de ce qu'il contient.
++- **Code reçu d'un inconnu** : `python3 -I …/projet.py carte --inconnu` lit le dossier sans rien lancer de ce qu'il contient. Avec la même option, `controle_web.mjs` ignore le Playwright qu'on y aurait posé, et range ses captures ailleurs.
+-| Une API à ouvrir au public | 2 min | 2 min 40 | 21 min |
+-| Défauts graves trouvés ensuite dans cette API, par des relecteurs qui ignoraient qui l'avait faite | 3 et 4 | 3 et 2 | 0 |
+-**Pour aller vite,** commencez par `/fondateur` et terminez par « Fais simple, sans agents. » Les méthodes et les outils restent, l'équipe non. Sans `/fondateur` au début, cette phrase suffit souvent à ce que Claude réponde sans lui. Pour une petite chose, « N'utilise pas Fondateur. » laisse Claude répondre seul. **Gardez l'équipe** pour ce qui s'ouvre au public. Devant une alerte de sécurité, « Fais contre-vérifier chaque constat. » donne un second avis sur chacun. Ces mesures reposent sur peu d'essais.
++| Une API à ouvrir au public | 1 min 56 | 2 min 38 | 20 min |
++| Défauts graves trouvés ensuite dans cette API, par d'autres sessions Claude, qui ignoraient qui l'avait faite | 3 et 4 | 3 et 2 | 0 |
++**Pour aller vite,** commencez par `/fondateur` et terminez par « Fais simple, sans agents. » Les méthodes et les outils restent, l'équipe non. Sans `/fondateur` au début, cette phrase suffit souvent à ce que Claude réponde sans lui. Pour une petite chose, « N'utilise pas Fondateur. » laisse Claude répondre seul. **Gardez l'équipe** pour ce qui s'ouvre au public. Devant une alerte de sécurité, « Fais contre-vérifier chaque constat. » donne un second avis sur chacun. Ces mesures reposent sur peu d'essais, et l'API en équipe vient du second : au premier, sur un paquet d'avant correction, l'équipe avait dépassé 90 minutes sans finir.
+-| `projet.py` | le projet indiqué ; `controle` lance aussi ses tests et ses contrôles, sauf avec `--inconnu` | un journal par contrôle, dans `.fondateur/preuves/` si ce dossier existe, sinon dans un dossier temporaire |
++| `projet.py` | le projet indiqué, et git sans rien lancer de ce que le dépôt a réglé ; `controle` lance aussi ses tests et ses contrôles, sauf avec `--inconnu` | un journal par contrôle, dans `.fondateur/preuves/` si ce dossier existe, sinon dans un dossier temporaire |
+-| `controle_web.mjs` | la page indiquée, dans un navigateur local | des captures et un rapport, dans le dossier de sortie |
++| `controle_web.mjs` | la page indiquée, dans un navigateur local, avec le Playwright du dossier courant s'il y en a un, sauf avec `--inconnu` | des captures et un rapport, dans le dossier de sortie ; avec `--inconnu`, un dossier temporaire si vous n'en donnez pas |
++**1.1.1**, décembre 2026
++- Sécurité : lancés sans `--inconnu` sur un dossier reçu d'un inconnu, `projet.py carte` et `controle_web.mjs` pouvaient exécuter un programme posé par son auteur. Le premier ne le fait plus ; le second a maintenant la même option, et ne suit plus un lien piégé qui mènerait à un de vos fichiers.
++- `projet.py carte` compte chaque fichier neuf, et dit quand un sous-module n'a pas été lu.
++- Crédits complétés : la source d'une règle de l'agent casseur, la version d'origine d'une méthode, et la mention des passages adaptés dans quatre références et un programme.
++- `SOURCES.md` donne pour chaque outil la version écrite dans les commandes.
++- Aucune méthode n'a changé de sens.
+
+## fondateur/SKILL.md
+-  version: "1.1.0"
++  version: "1.1.1"
+
+## fondateur/SOURCES.md
+-Des **66 compétences de l'inventaire d'origine**, 49 viennent d'un original public du même nom. Pour les 17 autres, aucun original public n'a été trouvé, et la méthode a été écrite pour Fondateur : chantier, conseil, apprendre, scanner-skills, apple-visual-craft, telephone-terrain, ux-accessibility-auditor, revue-affichage, performance-budget-monitor, diagnostic-avant-hypothese, ecrire-des-tests-qui-tranchent, comme-codex, controle, verifier-le-livrable, publication, aides-publiques-entreprise, levee-de-fonds. La différence de portée avec chaque original est écrite en bas de son module et dans le rapport de recette.
++Des **66 compétences de l'inventaire d'origine**, 49 viennent d'un original public du même nom. Pour les 17 autres, aucun original public réutilisable n'a été trouvé, et la méthode a été écrite pour Fondateur (un projet public porte le nom ux-accessibility-auditor, mais sans licence : rien n'en est repris, partie 6) : chantier, conseil, apprendre, scanner-skills, apple-visual-craft, telephone-terrain, ux-accessibility-auditor, revue-affichage, performance-budget-monitor, diagnostic-avant-hypothese, ecrire-des-tests-qui-tranchent, comme-codex, controle, verifier-le-livrable, publication, aides-publiques-entreprise, levee-de-fonds. La différence de portée avec chaque original est écrite en bas de son module et dans le rapport de recette.
++| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | `c9308d8f85c0` | Apache-2.0 | `agents/casseur.md` |
+-| knip | 6.59.0 | ISC | fichiers, exports et paquets inutiles |
++| knip | 6.58.0 | ISC | fichiers, exports et paquets inutiles |
+-| jscpd | 5.5.0 | MIT | code copié |
++| jscpd | 5.4.4 | MIT | code copié |
+-| vulture | 2.17 | MIT | code mort, Python |
++| vulture | 2.16 | MIT | code mort, Python |
+-| lizard | 1.26.3 | MIT | complexité, tous langages |
+-| shellcheck | par `shellcheck-py` | GPL-3.0 | scripts shell |
+-| actionlint | par `actionlint-py` | MIT | erreurs dans GitHub Actions |
+-| zizmor | 1.34.0 | MIT | droits et fuites dans GitHub Actions |
++| lizard | 1.26.2 | MIT | complexité, tous langages |
++| shellcheck | 0.12.0.1 (`shellcheck-py`) | GPL-3.0 | scripts shell |
++| actionlint | 1.7.12.25 (`actionlint-py`) | MIT | erreurs dans GitHub Actions |
++| zizmor | 1.33.1 | MIT | droits et fuites dans GitHub Actions |
+-| digitalfactorysn/mcp-dolibarr | 291 outils, écriture comprise, non officiel ; [remarque sur un tiers, masquée ici] |
++| digitalfactorysn/mcp-dolibarr | 291 outils, écriture comprise, non officiel |
+
+## fondateur/THIRD_PARTY_NOTICES.md
+-| Apache 2.0 | passages venus de huit sources, partie 2 ; texte dans `licences/Apache-2.0.txt` |
++| Apache 2.0 | passages venus de neuf sources, partie 2 ; texte dans `licences/Apache-2.0.txt` |
+-- Origine : https://github.com/stripe/ai, commit `335fe82ee80360ef58431ed621446dcc5ecad105`
++- Origine : https://github.com/stripe/ai, commit `335fe82ee80360ef58431ed621446dcc5ecad105` pour `stripe-best-practices.md` ; commit `72e7e79e08e245063e87d61f60340e55e54c68f4` pour `upgrade-stripe.md`, le dernier avant son retrait du dépôt
++| https://github.com/anthropics/claude-plugins-official `c9308d8f85c0dd11919e9c9620743e5246980241` | Anthropic | recherche des échecs silencieux (`plugins/pr-review-toolkit/agents/silent-failure-hunter.md`) | `agents/casseur.md` |
+
+## fondateur/modules/integration-continue.md
+-| `shell: bash` | la panne d'une commande avant un `|` passe inaperçue |
++| `shell: bash` | la panne d'une commande avant une barre verticale passe inaperçue |
+
+## fondateur/references/comptabilite.md
++*Certains contrôles adaptés et modifiés de knowledge-work-plugins et financial-services (Anthropic, Apache-2.0), voir `THIRD_PARTY_NOTICES.md`.*
+
+## fondateur/references/distribution.md
++*Noms des types de données de Google Play adaptés et modifiés de android/skills (Google, Apache-2.0), voir `THIRD_PARTY_NOTICES.md`.*
+
+## fondateur/references/juridique.md
++*États de preuve adaptés et modifiés de gdpr-sentinel (Samuele Cucurnia et Pietro Previtali, Apache-2.0), voir `THIRD_PARTY_NOTICES.md`.*
+
+## fondateur/references/outils-code.md
+-- **Dossier reçu ou téléchargé : `--inconnu`.** Sans lui, `controle` lance les commandes du projet, donc le code de son auteur.
++- **Dossier reçu ou téléchargé : `python3 -I <dossier Fondateur>/scripts/projet.py … --inconnu`.** Sans `--inconnu`, `controle` lance les commandes du projet, donc le code de son auteur ; `-I` empêche Python de prendre un module dans le dossier courant. `controle_web.mjs` a la même option : sans elle, il lance le Playwright du dossier courant.
+
+## fondateur/references/relais.md
+-| `03-verification.md` | `verificateur`, ou `relecteur` si tout le livrable est du texte ; recopié par toi, avec le rôle qui a vraiment contrôlé | un tableau `Critère | Résultat | Preuve` avec **tous** les critères, les défauts, le verdict |
++| `03-verification.md` | `verificateur`, ou `relecteur` si tout le livrable est du texte ; recopié par toi, avec le rôle qui a vraiment contrôlé | un tableau à trois colonnes, Critère, Résultat et Preuve, avec **tous** les critères, les défauts, le verdict |
++*Certaines règles adaptées et modifiées de knowledge-work-plugins et financial-services (Anthropic, Apache-2.0) et de harness (robin, Apache-2.0), voir `THIRD_PARTY_NOTICES.md`.*
+
+## fondateur/scripts/compta.py (seuls des commentaires changent)
+-                if d and avant and abs((d - avant).days) <= 5:  # une facture envoyée deux fois change souvent de numéro ou de date
++                if d and avant and abs((d - avant).days) <= 5:  # une facture envoyée deux fois change souvent de numéro ou de date ; règle adaptée et modifiée de knowledge-work-plugins (Anthropic, Apache-2.0), voir THIRD_PARTY_NOTICES.md
+
+## fondateur/scripts/controle_web.mjs
+- *   node controle_web.mjs <page.html | http://localhost:PORT/> [--sortie dossier] [--largeurs 320,390,768,1440] [--autorise]
++ *   node controle_web.mjs <page.html | http://localhost:PORT/> [--sortie dossier] [--largeurs 320,390,768,1440] [--autorise] [--inconnu]
+- * Le script n'envoie rien et n'écrit que dans le dossier de sortie. La page, elle, s'exécute avec ses propres requêtes.
++ * --inconnu, pour un dossier reçu ou téléchargé : ignore le Playwright du dossier courant, qui serait lancé, prend celui de la machine,
++ * et sans --sortie écrit dans un dossier temporaire au lieu de .fondateur/preuves.
++ * Le script n'envoie rien et n'écrit que dans le dossier de sortie, sans suivre un lien qui en sortirait. La page, elle, s'exécute avec ses propres requêtes.
++import os from 'node:os';
+-import { createRequire } from 'node:module';
++import Module, { createRequire } from 'node:module';
+-import { pathToFileURL } from 'node:url';
++import { fileURLToPath, pathToFileURL } from 'node:url';
+-if (!cible || cible.startsWith('--')) { console.error('Usage : controle_web.mjs <page.html | URL locale> [--sortie dossier] [--largeurs a,b] [--autorise]'); process.exit(2); }
++if (!cible || cible.startsWith('--')) { console.error('Usage : controle_web.mjs <page.html | URL locale> [--sortie dossier] [--largeurs a,b] [--autorise] [--inconnu]'); process.exit(2); }
+-const LOCAUX = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], autorise = args.includes('--autorise');
++const LOCAUX = ['localhost', '127.0.0.1', '0.0.0.0', '[::1]'], autorise = args.includes('--autorise'), inconnu = args.includes('--inconnu');
+-const sortie = path.resolve(option('--sortie', '.fondateur/preuves'));
+-// Cherche un paquet dans le projet, près du script, puis dans l'installation globale.
++// Un lien posé là par l'auteur du dossier mènerait la capture sur un fichier de la personne : il est retiré, jamais suivi.
++let sortie;
++const ecrire = (nom) => { const f = path.join(sortie, nom); if (fs.lstatSync(f, { throwIfNoEntry: false })?.isSymbolicLink()) fs.unlinkSync(f); return f; };
++// Cherche un paquet dans le projet, près du script, puis dans l'installation globale. Celui du projet est du code de son auteur : --inconnu ne le regarde pas,
++// même par un NODE_PATH relatif, qui partirait du dossier courant.
++if (inconnu && process.env.NODE_PATH) { process.env.NODE_PATH = process.env.NODE_PATH.split(path.delimiter).filter((d) => path.isAbsolute(d)).join(path.delimiter); Module._initPaths(); }
+-  const bases = [path.join(process.cwd(), 'x.js'), import.meta.url];
++  const bases = [...(inconnu ? [] : [path.join(process.cwd(), 'x.js')]), import.meta.url];
+-      try { racineGlobale ??= execSync('npm root -g', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return null; }
+-      bases.splice(0, 2, path.join(racineGlobale, 'x.js'));
++      try { racineGlobale ??= execSync('npm root -g', { cwd: path.dirname(fileURLToPath(import.meta.url)), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return null; }
++      bases.splice(0, bases.length, path.join(racineGlobale, 'x.js'));
++  sortie = inconnu && !args.includes('--sortie') ? fs.mkdtempSync(path.join(os.tmpdir(), 'fondateur-controle-')) : path.resolve(option('--sortie', '.fondateur/preuves'));
+-    await page.screenshot({ path: path.join(sortie, `page-${l}.png`), fullPage: true });
++    await page.screenshot({ path: ecrire(`page-${l}.png`), fullPage: true });
+-  await page.screenshot({ path: path.join(sortie, 'zoom-200.png'), fullPage: true });
++  await page.screenshot({ path: ecrire('zoom-200.png'), fullPage: true });
+-    await page.screenshot({ path: path.join(sortie, 'theme-sombre.png'), fullPage: true }); infos.push('thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png');
++    await page.screenshot({ path: ecrire('theme-sombre.png'), fullPage: true }); infos.push('thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png');
+-  fs.writeFileSync(path.join(sortie, 'controle-web.json'), (dossier ? JSON.stringify(rapport, null, 2).replaceAll(dossier, '') : JSON.stringify(rapport, null, 2)) + '\n');
++  fs.writeFileSync(ecrire('controle-web.json'), (dossier ? JSON.stringify(rapport, null, 2).replaceAll(dossier, '') : JSON.stringify(rapport, null, 2)) + '\n');
+
+## fondateur/scripts/projet.py
+-Options : --inconnu         dossier reçu ou téléchargé : rien de ce qu'il contient n'est lancé, git compris
++Options : --inconnu         dossier reçu ou téléchargé : rien de ce qu'il contient n'est lancé, git compris. À lancer par « python3 -I »
+-def executer(argv, dossier, delai, erreurs=subprocess.STDOUT):
++def programme(nom):
++    """Chemin d'un programme de la machine. Windows cherche d'abord dans le dossier courant : un « git.exe » posé dans un projet reçu serait lancé. Un tel chemin est relatif, donc écarté."""
++    x = shutil.which(nom)
++    return x if x and os.path.isabs(x) else None
++def executer(argv, dossier, delai, erreurs=subprocess.STDOUT, **reglages):
+-    env = {**os.environ, "CI": "true", "NO_COLOR": "1", "FORCE_COLOR": "0", "PYTHONDONTWRITEBYTECODE": "1"}
++    env = {**os.environ, "CI": "true", "NO_COLOR": "1", "FORCE_COLOR": "0", "PYTHONDONTWRITEBYTECODE": "1", **reglages}
+-        self._textes, self.sautes = {}, set()
++        self._textes, self.sautes, self._coupes, self.sous_modules = {}, set(), None, False
+-        """Lecture seule. Les réglages du dépôt qui lanceraient un programme sont neutralisés."""
+-        if self.inconnu or not shutil.which("git"):
++        """Lecture seule. Un dépôt reçu peut régler git pour qu'il lance un programme. Rien de cela ne part d'ici : ni crochet, ni moniteur, ni filtre, ni sous-module,
++        ni dépôt caché dans un dossier, ni recherche d'un objet absent. None si git ne répond pas, ou si un filtre ne peut pas être coupé."""
++        if self.inconnu or not programme("git"):
++        if self._coupes is None:  # « git status » lance le filtre du dépôt sur chaque fichier qui a pu changer
++            brut, code = self._git("config", "-z", "--get-regexp", r"^filter\.")
++            noms = {x.split("\n")[0][len("filter."):].rpartition(".")[0] for x in brut.split("\0") if x}
++            surs = code in (0, 1) and all(re.fullmatch(r"[\w .+@/-]+", n) for n in noms)
++            self._coupes = [y for n in sorted(noms) for y in ("-c", f"filter.{n}.process=", "-c", f"filter.{n}.clean=", "-c", f"filter.{n}.required=false")] if surs else False
++        if self._coupes is False:
++            return None
++        sortie, code = self._git(*self._coupes, *a)
++        return sortie if code == 0 else None
++    def _git(self, *a):
++        neutre = ("core.fsmonitor=false", "core.quotePath=false", f"core.hooksPath={os.devnull}", "safe.bareRepository=explicit", "fetch.bundleURI=", "core.alternateRefsCommand=")
+-            sortie, code, _ = executer(["git", "-C", str(self.racine), "-c", "core.fsmonitor=false", "-c", "core.quotePath=false", "-c", f"core.hooksPath={os.devnull}", *a], self.racine, 60, subprocess.DEVNULL)
++            sortie, code, _ = executer([programme("git"), "-C", str(self.racine), *(y for x in neutre for y in ("-c", x)), *a], self.racine, 60, subprocess.DEVNULL,
++                                       GIT_ALLOW_PROTOCOL="aucun", GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
+-            return None
+-        return sortie.decode("utf-8", "replace").replace("\r\n", "\n") if code == 0 else None
++            return "", -1
++        return sortie.decode("utf-8", "replace").replace("\r\n", "\n"), code
++    def en_attente(self, *a):
++        """Lignes de « git status », sans les notes de travail de Fondateur. None si git n'a pas répondu. L'intérieur d'un sous-module n'est pas regardé."""
++        t = self.git("status", "--porcelain", "-z", "--no-renames", "--untracked-files=all", "--ignore-submodules=dirty", *a)
++        return None if t is None else [l for l in t.split("\0") if l and ".fondateur/" not in l]
++    def filtres(self, lignes):
++        """Vrai si un de ces fichiers passe par un filtre du dépôt, comme Git LFS. Il n'a pas été lancé : le fichier peut paraître modifié sans l'être."""
++        if not lignes or not self._coupes: return False
++        ici = (self.git("rev-parse", "--show-prefix") or "").rstrip("\n")  # « status » part de la racine du dépôt, « check-attr » du dossier du projet
++        t = self.git("check-attr", "-z", "filter", "--", *(l[3:].removeprefix(ici) for l in lignes[:200]))
++        return any(x not in ("unspecified", "unset") for x in (t or "").split("\0")[2::3])
+-            elif (self.racine / f).is_file() and not (self.racine / f).is_symlink():
+-                garde.append(f)
++            elif (self.racine / f).is_symlink(): continue
++            elif (self.racine / f).is_file(): garde.append(f)
++            elif (self.racine / f).is_dir(): self.sous_modules = True
+-    modifies = None
+-        modifies = [l for l in (p.git("status", "--porcelain", "--no-renames", "--", ".") or "").splitlines() if ".fondateur/" not in l]
+-        tete += f" ; git, branche {branche}, {len(modifies)} fichier(s) modifié(s) non enregistré(s)" if modifies else f" ; git, branche {branche}, rien en attente"
++        modifies = p.en_attente("--", ".")
++        tete += f" ; git, branche {branche}, " + ("modifications non lues" if modifies is None else "rien en attente" if not modifies else f"{len(modifies)} fichier(s) modifié(s) non enregistré(s)" + (", filtres git non lancés" if p.filtres(modifies) else "")) + (", sous-modules non lus" if p.sous_modules else "")
+-        chauds = Counter(l for l in (p.git("log", "-n", "300", "--no-show-signature", "--name-only", "--pretty=format:", "--", ".") or "").splitlines() if l in p.ensemble and PurePosixPath(l).suffix in LANGAGES)
++        chauds = Counter(l for l in (p.git("log", "-n", "300", "--no-show-signature", "--no-renames", "--name-only", "--pretty=format:", "--", ".") or "").splitlines() if l in p.ensemble and PurePosixPath(l).suffix in LANGAGES)
+-    etat = lambda: None if not p.suivi else {l for l in (p.git("status", "--porcelain", "--no-renames") or "").splitlines() if ".fondateur/" not in l}
++    etat = lambda: set(p.en_attente("--untracked-files=normal") or ()) if p.suivi else None  # un dossier créé par un contrôle : son nom suffit

@@ -1,0 +1,46 @@
+import sys, os, subprocess, glob, random; sys.path.insert(0,'<dossier temporaire>/outils'); sys.path.insert(0,'<dossier temporaire>/app')
+import sqlite3, uuid, re, stockage, regles
+from datetime import datetime, date, timedelta
+D='<dossier temporaire>'; os.makedirs(D+'/purge',exist_ok=True)
+def cli(b,*a):
+    r=subprocess.run([sys.executable,'-B','atelier.py',*a],cwd=D+'/app',env={**os.environ,'ATELIER_BASE':b,'HOME':D+'/home'},capture_output=True,text=True); return r.returncode,(r.stdout+r.stderr).strip()
+def octets(b): return b''.join(open(f,'rb').read() for f in glob.glob(b+'*'))
+def remplir(b,debut,maintenant,prefixe,limite=10**6):
+    n=0; refs=[]
+    for k in range(31):
+        j=debut+timedelta(k)
+        if j.weekday() not in regles.JOURS_OUVERTS: continue
+        for h in regles.HEURES:
+            for p in (1,2):
+                if n>=limite: return refs
+                nom=f'{prefixe}{n:04d} '+'x'*random.randint(3,45); tel=f'07{random.randint(0,99999999):08d}'
+                try: r,_=stockage.reserver(b,dict(prestation='reglage',date=j.isoformat(),heure=h,nom=nom,telephone=tel,cle_envoi=str(uuid.uuid4())),maintenant)
+                except regles.Refus: continue
+                refs.append((r['reference'],nom,tel,j)); n+=1
+    return refs
+def restes(b,l):
+    o=octets(b); return sum(x[1].encode() in o for x in l), sum(x[2].encode() in o for x in l), sum(x[1][:8].encode() in o for x in l)
+random.seed(1)
+# suppression unitaire et en masse, ordre aleatoire
+for essai in range(3):
+    b=f'{D}/purge/s{essai}.sqlite3'; stockage.preparer(b)
+    m=datetime(2027,1,5,7,0); refs=remplir(b,date(2027,1,5),m,'Efface')
+    random.shuffle(refs); moitie=refs[:len(refs)//2]; garde=refs[len(refs)//2:]
+    for r in moitie[:-1]: assert stockage.supprimer(b,r[0])
+    print('essai',essai,'n',len(refs),'commande:',cli(b,'supprimer',moitie[-1][0].lower()))
+    print('  supprimees',len(moitie),'traces (nom,tel,prefixe)',restes(b,moitie),'fichiers',[os.path.basename(f) for f in glob.glob(b+'*')])
+    for r in garde: stockage.supprimer(b,r[0])
+    print('  tout supprime : traces',restes(b,refs), os.path.getsize(b))
+# purge par commande, melange anciens et recents
+b=D+'/purge/p.sqlite3'; stockage.preparer(b)
+vieux=remplir(b,date(2026,10,6),datetime(2026,10,6,7),'Ancien')
+# recents inseres sans declencher la purge des anciens
+c=sqlite3.connect(b)
+for i in range(60):
+    c.execute('insert into reservations values(?,?,?,?,?,?,?,?)',(f'RT-R{i:05d}',str(uuid.uuid4()),'reglage','2027-01-05',f'{i}',1,f'Recent{i}','0639980000'))
+c.commit(); c.close()
+print('purge',len(vieux),cli(b,'purger'),'traces anciens',restes(b,vieux),'recents',cli(b,'lister')[1].count('Recent'))
+# R8 bornes
+for auj,att in [(date(2027,2,4),1),(date(2027,2,5),0)]:
+    b=f'{D}/purge/r{auj}.sqlite3'; stockage.preparer(b); remplir(b,date(2027,1,5),datetime(2027,1,5,7),'Borne',1)
+    stockage.purger(b,auj); print('R8',auj,len(stockage.lister(b)),'attendu',att)

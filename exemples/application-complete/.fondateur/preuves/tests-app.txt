@@ -1,0 +1,205 @@
+$ …/bin/npm test
+code 1
+
+
+> paniers-de-lysande-app@1.0.0 test
+> node --test "test/*.test.mjs"
+
+TAP version 13
+# (node:20975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: parcours : commander, voir dans la liste de la maraîchère, annuler de chaque côté
+ok 1 - parcours : commander, voir dans la liste de la maraîchère, annuler de chaque côté
+  ---
+  duration_ms: 268.57318
+  type: 'test'
+  ...
+# Subtest: panne : réponse perdue puis nouvel essai, une seule commande
+ok 2 - panne : réponse perdue puis nouvel essai, une seule commande
+  ---
+  duration_ms: 70.861232
+  type: 'test'
+  ...
+# Subtest: limite : envoyé après mercredi 20 h, rien n'est enregistré avant un second geste
+ok 3 - limite : envoyé après mercredi 20 h, rien n'est enregistré avant un second geste
+  ---
+  duration_ms: 35.392377
+  type: 'test'
+  ...
+# Subtest: envois simultanés d'un même numéro : 4 paniers au plus
+ok 4 - envois simultanés d'un même numéro : 4 paniers au plus
+  ---
+  duration_ms: 107.750334
+  type: 'test'
+  ...
+# Subtest: nouvelle commande une semaine après une réponse perdue : pas de « c'est noté » pour l'ancienne
+not ok 5 - nouvelle commande une semaine après une réponse perdue : pas de « c'est noté » pour l'ancienne
+  ---
+  duration_ms: 58.763059
+  type: 'test'
+  location: 'app/test/bout-en-bout.test.mjs:97:1'
+  failureType: 'testCodeFailure'
+  error: "confirmation du 2027-01-08 affichée, rien d'enregistré pour le 2027-01-15"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (app/test/bout-en-bout.test.mjs:106:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: deux onglets : la commande du second est enregistrée, pas remplacée par celle du premier
+not ok 6 - deux onglets : la commande du second est enregistrée, pas remplacée par celle du premier
+  ---
+  duration_ms: 45.606842
+  type: 'test'
+  location: 'app/test/bout-en-bout.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        [
+          0,
+          1,
+          'ferme'
+        ],
+    -   [
+    -     2,
+    -     0,
+    -     'cafe'
+    -   ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 0
+      1: 1
+      2: 'ferme'
+    1:
+      0: 2
+      1: 0
+      2: 'cafe'
+  actual:
+    0:
+      0: 0
+      1: 1
+      2: 'ferme'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (app/test/bout-en-bout.test.mjs:119:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dates de retrait lues sans décalage de fuseau
+ok 7 - dates de retrait lues sans décalage de fuseau
+  ---
+  duration_ms: 1.046785
+  type: 'test'
+  ...
+# Subtest: la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
+ok 8 - la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
+  ---
+  duration_ms: 0.528871
+  type: 'test'
+  ...
+# Subtest: rappel le vendredi à 14 h de Paris, absent ensuite
+ok 9 - rappel le vendredi à 14 h de Paris, absent ensuite
+  ---
+  duration_ms: 0.19374
+  type: 'test'
+  ...
+# Subtest: montants, paniers et horaires
+ok 10 - montants, paniers et horaires
+  ---
+  duration_ms: 0.192372
+  type: 'test'
+  ...
+# Subtest: quantités : 4 au plus, et pas plus que le nombre libre
+ok 11 - quantités : 4 au plus, et pas plus que le nombre libre
+  ---
+  duration_ms: 0.224299
+  type: 'test'
+  ...
+# Subtest: saisie : ordre des erreurs, et numéro jugé comme par le serveur
+ok 12 - saisie : ordre des erreurs, et numéro jugé comme par le serveur
+  ---
+  duration_ms: 1.498579
+  type: 'test'
+  ...
+# Subtest: libellé juridique du bouton
+ok 13 - libellé juridique du bouton
+  ---
+  duration_ms: 0.156431
+  type: 'test'
+  ...
+# Subtest: API : refus, erreur du serveur et coupure sont distingués
+ok 14 - API : refus, erreur du serveur et coupure sont distingués
+  ---
+  duration_ms: 49.876169
+  type: 'test'
+  ...
+# Subtest: plafond par connexion : le message dit d’appeler, sans annoncer de durée
+ok 15 - plafond par connexion : le message dit d’appeler, sans annoncer de durée
+  ---
+  duration_ms: 0.476499
+  type: 'test'
+  ...
+# Subtest: une coupure garde la clé ; seul un 201 la change
+ok 16 - une coupure garde la clé ; seul un 201 la change
+  ---
+  duration_ms: 0.938182
+  type: 'test'
+  ...
+# Subtest: un refus garde la clé et ne laisse rien en attente
+ok 17 - un refus garde la clé et ne laisse rien en attente
+  ---
+  duration_ms: 0.190745
+  type: 'test'
+  ...
+# Subtest: une clé en attente depuis plus d’une semaine est abandonnée
+ok 18 - une clé en attente depuis plus d’une semaine est abandonnée
+  ---
+  duration_ms: 0.14853
+  type: 'test'
+  ...
+# Subtest: l’appareil ne garde ni prénom ni téléphone
+ok 19 - l’appareil ne garde ni prénom ni téléphone
+  ---
+  duration_ms: 0.228831
+  type: 'test'
+  ...
+# Subtest: appareil qui ne peut rien garder : la confirmation le dit
+ok 20 - appareil qui ne peut rien garder : la confirmation le dit
+  ---
+  duration_ms: 0.211208
+  type: 'test'
+  ...
+# Subtest: actualiser : hors réseau, annulation par la maraîchère, péremption
+ok 21 - actualiser : hors réseau, annulation par la maraîchère, péremption
+  ---
+  duration_ms: 18.784284
+  type: 'test'
+  ...
+# Subtest: annuler : réussite, trop tard, sans réponse
+ok 22 - annuler : réussite, trop tard, sans réponse
+  ---
+  duration_ms: 0.279594
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 20
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1055.025355

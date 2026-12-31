@@ -1,0 +1,2 @@
+# D4 après correction : script du testeur, SIGINT juste après une demande
+requetes=1 delai=0.0: bloques=0/100

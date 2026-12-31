@@ -1,0 +1,10 @@
+D14 retour {"date":"2027-01-07","creneaux":5,"coche":null,"fiche":["Réglage freins et vitesses","jeudi 7 janvier 2027","à choisir","25 €"]}
+D14 second retour {"date":"2027-01-07","creneaux":5,"coche":null,"fiche":["Réglage freins et vitesses","jeudi 7 janvier 2027","à choisir","25 €"]}
+envoi apres retour RT-KS7SKN
+retour apres succes {"date":"","creneaux":0,"coche":null,"fiche":["à choisir","à choisir","à choisir","à choisir"]} nom ""
+premier chargement {"date":"","creneaux":0,"coche":null,"fiche":["à choisir","à choisir","à choisir","à choisir"]} Choisissez d’abord une date. true
+D15 320 100% {"lignes":1,"texte":"06 39 98 00 00","debord":0}
+D15 390 100% {"lignes":1,"texte":"06 39 98 00 00","debord":0}
+D15 320 200% {"lignes":1,"texte":"06 39 98 00 00","debord":0}
+D15 390 200% {"lignes":1,"texte":"06 39 98 00 00","debord":0}
+erreurs de script []

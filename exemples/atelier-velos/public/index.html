@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E4A50">
+  <meta name="description" content="Réservez un passage à l’atelier de vélos fictif Le Rayon Têtu.">
+  <title>Réserver un passage · Le Rayon Têtu</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#reserver">Aller à la réservation</a>
+
+  <header class="entete sombre">
+    <div class="largeur entete-ligne">
+      <p class="marque">
+        <img src="logo.svg" alt="" width="40" height="40">
+        <span translate="no">Le Rayon Têtu</span>
+      </p>
+      <p class="mention">Atelier fictif</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="vedette sombre" aria-labelledby="titre">
+      <div class="largeur vedette-grille">
+        <div>
+          <h1 id="titre">Choisissez, réservez, déposez votre vélo.</h1>
+          <p class="chapeau">Un passage à l’atelier en trois étapes, sans compte et sans appel.</p>
+          <a class="bouton bouton-ambre" href="#reserver">Réserver un passage</a>
+        </div>
+        <img class="roue" src="roue.svg" alt="" width="400" height="440">
+      </div>
+    </section>
+
+    <section class="bande" id="reserver" aria-labelledby="titre-reserver">
+      <div class="largeur">
+        <h2 id="titre-reserver" tabindex="-1">Votre passage à l’atelier</h2>
+        <noscript><p class="alerte">La réservation en ligne a besoin de JavaScript.</p></noscript>
+
+        <p class="visuellement-masque" id="annonce" role="status"></p>
+
+        <form id="formulaire" class="reservation" novalidate>
+          <div class="etapes">
+            <fieldset class="etape" id="groupe-prestation" aria-describedby="erreur-prestation">
+              <legend>1. Que faut-il faire&nbsp;?</legend>
+              <div class="prestations">
+                <label class="prestation">
+                  <input type="radio" name="prestation" value="crevaison" data-prix="14" aria-describedby="erreur-prestation">
+                  <span class="prestation-texte"><span class="prestation-nom">Réparation de crevaison</span> <span class="petit">30&nbsp;min</span></span>
+                  <span class="prix">14&nbsp;€</span>
+                </label>
+                <label class="prestation">
+                  <input type="radio" name="prestation" value="reglage" data-prix="25" aria-describedby="erreur-prestation">
+                  <span class="prestation-texte"><span class="prestation-nom">Réglage freins et vitesses</span> <span class="petit">45&nbsp;min</span></span>
+                  <span class="prix">25&nbsp;€</span>
+                </label>
+                <label class="prestation">
+                  <input type="radio" name="prestation" value="diagnostic" data-prix="15" aria-describedby="erreur-prestation">
+                  <span class="prestation-texte"><span class="prestation-nom">Diagnostic avant réparation</span> <span class="petit">30&nbsp;min</span></span>
+                  <span class="prix">15&nbsp;€</span>
+                </label>
+                <label class="prestation">
+                  <input type="radio" name="prestation" value="revision" data-prix="69" aria-describedby="erreur-prestation">
+                  <span class="prestation-texte"><span class="prestation-nom">Révision complète</span> <span class="petit">90&nbsp;min</span></span>
+                  <span class="prix">69&nbsp;€</span>
+                </label>
+              </div>
+              <p class="petit">Prix fictifs TTC, pièces non comprises. Durées indicatives.</p>
+              <p class="erreur" id="erreur-prestation" hidden></p>
+            </fieldset>
+
+            <fieldset class="etape">
+              <legend>2. Quand passez-vous&nbsp;?</legend>
+              <div class="champ">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" aria-describedby="erreur-date">
+                <p class="erreur" id="erreur-date" hidden></p>
+              </div>
+              <fieldset class="champ" id="groupe-heure" aria-describedby="erreur-heure">
+                <legend class="libelle">Créneau</legend>
+                <p class="petit" id="etat-creneaux">Choisissez d’abord une date.</p>
+                <button type="button" class="bouton bouton-secondaire" id="reessayer" hidden>Réessayer</button>
+                <div class="creneaux" id="creneaux"></div>
+                <p class="erreur" id="erreur-heure" hidden></p>
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="etape">
+              <legend>3. Qui prévenir&nbsp;?</legend>
+              <div class="champ">
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" autocomplete="name" spellcheck="false" maxlength="60" aria-describedby="erreur-nom">
+                <p class="erreur" id="erreur-nom" hidden></p>
+              </div>
+              <div class="champ">
+                <label for="telephone">Téléphone</label>
+                <p class="petit" id="aide-telephone">10 chiffres</p>
+                <input type="tel" id="telephone" name="telephone" autocomplete="tel" maxlength="20" aria-describedby="aide-telephone erreur-telephone">
+                <p class="erreur" id="erreur-telephone" hidden></p>
+              </div>
+            </fieldset>
+          </div>
+
+          <p class="donnees">Sont enregistrés&nbsp;: votre nom, votre téléphone, la prestation, la date, l’heure, une référence et un identifiant technique contre les doubles envois. Votre nom et votre téléphone servent uniquement à gérer ce rendez-vous et à vous joindre à son sujet. La réservation est effacée à partir du 31<sup>e</sup>&nbsp;jour après le rendez-vous&nbsp;; si l’application de l’atelier est arrêtée à cette date, à son redémarrage. Pour annuler ou la faire supprimer&nbsp;: <span class="insecable">[à compléter]</span>.</p>
+
+          <div class="fiche">
+            <h3>Votre fiche d’atelier</h3>
+            <dl>
+              <div><dt>Prestation</dt><dd id="fiche-prestation">à choisir</dd></div>
+              <div><dt>Jour</dt><dd id="fiche-jour">à choisir</dd></div>
+              <div><dt>Heure</dt><dd id="fiche-heure">à choisir</dd></div>
+              <div><dt>Prix fictif</dt><dd id="fiche-prix">à choisir</dd></div>
+            </dl>
+          </div>
+
+          <div class="envoi">
+            <p class="alerte" id="erreur-generale" role="alert" hidden></p>
+            <button type="submit" class="bouton bouton-principal" id="envoyer" disabled>Réserver ce créneau</button>
+          </div>
+        </form>
+
+        <div class="fiche confirmation" id="confirmation" hidden>
+          <h3 id="titre-confirmation" tabindex="-1">C’est réservé.</h3>
+          <p class="petit">Référence</p>
+          <p class="reference" id="confirmation-reference" translate="no"></p>
+          <dl>
+            <div><dt>Prestation</dt><dd id="confirmation-prestation"></dd></div>
+            <div><dt>Jour</dt><dd id="confirmation-jour"></dd></div>
+            <div><dt>Heure</dt><dd id="confirmation-heure"></dd></div>
+            <div><dt>Prix fictif</dt><dd id="confirmation-prix"></dd></div>
+          </dl>
+          <p>Notez cette référence&nbsp;: aucun message ne vous sera envoyé.</p>
+          <button type="button" class="bouton bouton-secondaire" id="nouveau">Réserver un autre passage</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bande infos" aria-labelledby="titre-infos">
+      <div class="largeur infos-grille">
+        <h2 id="titre-infos">Bon à savoir</h2>
+        <dl class="liste-infos">
+          <div><dt>Ouverture</dt><dd>Du mardi au samedi. Créneaux à 9&nbsp;h, 10&nbsp;h&nbsp;30, 14&nbsp;h, 15&nbsp;h&nbsp;30 et 17&nbsp;h.</dd></div>
+          <div><dt>Tarifs</dt><dd>Fictifs, pièces non comprises.</dd></div>
+          <div><dt>Paiement</dt><dd>À l’atelier.</dd></div>
+          <div><dt>Vos données</dt><dd>Réservation effacée à partir du 31<sup>e</sup>&nbsp;jour après le rendez-vous, ou au redémarrage de l’application si elle était arrêtée.</dd></div>
+          <div><dt>Contact</dt><dd>Adresse&nbsp;: <span class="insecable">[à compléter]</span>. Téléphone&nbsp;: <span class="insecable">[à compléter]</span>.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="largeur">Le Rayon Têtu est un atelier fictif. Aucun vélo n’y sera réparé.</p>
+  </footer>
+</body>
+</html>

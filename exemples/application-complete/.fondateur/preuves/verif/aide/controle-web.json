@@ -1,0 +1,16 @@
+{
+  "cible": "http://127.0.0.1:35995/aide.html",
+  "date": "2026-12-31T11:06:09.594Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "clavier à 1440 px : 10 arrêt(s) de tabulation pour 10 contrôle(s) visible(s)"
+  ]
+}

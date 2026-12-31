@@ -1,0 +1,25 @@
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' }); page.setDefaultTimeout(5000);
+  const cons = []; page.on('pageerror', e => cons.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load/.test(m.text())) cons.push(m.text()); });
+  const lire = () => page.evaluate(() => JSON.stringify({ date: document.querySelector('#date').value, creneaux: document.querySelectorAll('.creneau').length, coche: document.querySelector('input[name=heure]:checked')?.value ?? null, fiche: [...document.querySelectorAll('form .fiche dd')].map(d => d.textContent) }));
+  const remplir = async () => { await page.goto(url); await page.check('input[value=reglage]'); await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau'); await page.check('input[value="09:00"]'); await page.fill('#nom', 'Essai Retour'); await page.fill('#telephone', '0639980060'); };
+  await remplir(); await page.goto(url + 'logo.svg'); await page.goBack(); await page.waitForTimeout(1500); console.log('D14 retour', await lire());
+  await page.locator('#reserver').screenshot({ path: preuves + '/d14-retour.png' });
+  await page.goForward(); await page.goBack(); await page.waitForTimeout(1200); console.log('D14 second retour', await lire());
+  await page.check('input[value="10:30"]'); await page.click('#envoyer'); await page.waitForSelector('#confirmation:not([hidden])'); console.log('envoi apres retour', await page.textContent('#confirmation-reference'));
+  await page.goto(url + 'logo.svg'); await page.goBack(); await page.waitForTimeout(1500); console.log('retour apres succes', await lire(), 'nom', JSON.stringify(await page.inputValue('#nom')));
+  await page.goto(url); await page.waitForTimeout(800); console.log('premier chargement', await lire(), await page.textContent('#etat-creneaux'), await page.isEnabled('#envoyer'));
+  for (const [w, taille] of [[320, ''], [390, ''], [320, '200%'], [390, '200%']]) {
+    await page.setViewportSize({ width: w, height: 700 }); await page.goto(url);
+    if (taille) await page.evaluate(t => document.documentElement.style.fontSize = t, taille);
+    await page.fill('#telephone', 'abc'); await page.click('#envoyer'); await page.waitForSelector('#erreur-telephone:not([hidden])');
+    console.log('D15', w, taille || '100%', await page.evaluate(() => { const n = document.querySelector('#erreur-telephone').firstChild, i = n.textContent.indexOf('06'), r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 14); return JSON.stringify({ lignes: r.getClientRects().length, texte: n.textContent.slice(i, i + 14), debord: document.documentElement.scrollWidth - document.documentElement.clientWidth }); }));
+    await page.locator('#erreur-telephone').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'instant' })); await page.waitForTimeout(300);
+    await page.screenshot({ path: `${preuves}/d15-${w}-${taille ? 'texte200' : '100'}.png` });
+  }
+  console.log('erreurs de script', JSON.stringify(cons));
+  await nav.close();
+})().catch(e => { console.log('ARRET', e.message); process.exit(1); });

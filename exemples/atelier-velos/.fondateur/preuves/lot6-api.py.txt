@@ -1,0 +1,92 @@
+# Essais du verificateur. Usage : python3 -I - PORT BASE < ce_fichier
+import sys, json, socket, sqlite3, uuid, threading, datetime as D
+port, base = int(sys.argv[1]), sys.argv[2]
+def brut(req, t=15):
+    s = socket.create_connection(("127.0.0.1", port), timeout=t)
+    s.sendall(req)
+    out = b""
+    try:
+        while True:
+            m = s.recv(65536)
+            if not m: break
+            out += m
+    except OSError: pass
+    s.close()
+    tete, _, corps = out.partition(b"\r\n\r\n")
+    st = int(tete.split()[1]) if tete.startswith(b"HTTP") else 0
+    return st, corps.decode("utf-8", "replace"), tete.decode("latin-1")
+H = f"Host: 127.0.0.1:{port}\r\n"
+def post(corps, ct="application/json", extra="", cl=None):
+    if isinstance(corps, str): corps = corps.encode()
+    cl = len(corps) if cl is None else cl
+    return brut((f"POST /api/reservations HTTP/1.1\r\n{H}Content-Type: {ct}\r\n" + (f"Content-Length: {cl}\r\n" if cl != "" else "") + extra + "\r\n").encode() + corps)
+def get(chemin, host=H, m="GET"):
+    return brut(f"{m} {chemin} HTTP/1.1\r\n{host}\r\n".encode())
+auj = D.date.today()
+def ouvert(n):
+    j = auj + D.timedelta(n)
+    while j.weekday() not in (1,2,3,4,5): j += D.timedelta(1)
+    return j.isoformat()
+J = ouvert(7); J2 = ouvert(9 if ouvert(9) != J else 12)
+def d(**k):
+    x = dict(prestation="crevaison", date=J, heure="09:00", nom="Zoe Fictive", telephone="06 39 98 00 11", cle_envoi=str(uuid.uuid4()))
+    x.update(k); return x
+def compte(date=None, heure=None):
+    c = sqlite3.connect(base)
+    q = c.execute("select count(*) from reservations where (?1 is null or date=?1) and (?2 is null or heure=?2)", (date, heure)).fetchone()[0]
+    c.close(); return q
+
+print("== C3 : 20 simultanees, meme creneau")
+def rafale(corps_liste):
+    res = [None]*len(corps_liste); b = threading.Barrier(len(corps_liste))
+    def f(i):
+        b.wait(); res[i] = post(corps_liste[i])
+    ts = [threading.Thread(target=f, args=(i,)) for i in range(len(corps_liste))]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    return res
+for essai, h in enumerate(("09:00","10:30","14:00")):
+    r = rafale([json.dumps(d(heure=h, nom=f"Rafale Fictive {i}")) for i in range(20)])
+    s = sorted(x[0] for x in r)
+    print(h, {c: s.count(c) for c in set(s)}, "en base:", compte(J, h))
+m = json.dumps(d(heure="15:30"))
+r = rafale([m]*20)
+s=[x[0] for x in r]
+print("meme envoi x20:", {c: s.count(c) for c in set(s)}, "refs distinctes:", len({x[1] for x in r}), "en base:", compte(J,"15:30"))
+m = d(date=J2, heure="09:00"); a = post(json.dumps(m)); post(json.dumps(d(date=J2, heure="09:00")))
+print("rejeu apres complet:", a[0], post(json.dumps(m))[0], "meme cle contenu change:", post(json.dumps({**m,"nom":"Autre"}))[:2])
+
+print("== C4")
+avant = compte()
+cas = []
+for ch in d(): 
+    x = d(heure="17:00"); del x[ch]; cas.append((f"sans {ch}", json.dumps(x)))
+for ch, v in [("prestation","x"),("prestation",["crevaison"]),("date",20270105),("date","2020-01-07"),("date","2027-02-30"),("date","9999-12-31"),("date",ouvert(45)),("heure","11:00"),("heure",None),("nom","A"),("nom","x"*61),("nom","12345"),("nom","ab\u0000c"),("nom","ab\u202ec"),("nom","\ud800ab"),("nom",{"a":1}),("telephone","123"),("telephone","0"*30),("telephone",612345678),("telephone","\u0660"*10),("telephone","+44 20 7946 0000"),("cle_envoi","abc"),("admin",True)]:
+    cas.append((f"{ch}={v!r}"[:40], json.dumps(d(**{"heure": "17:00", ch: v}))))
+cas += [("json casse","{"),("vide",""),("liste","[]"),("nombre","5"),("null","null"),("latin1", b'{"nom":"\xe9"}'),("imbrique","["*4000),("grand entier",'{"a":'+"9"*4000+"}")]
+res = [(n, post(c)) for n, c in cas]
+res += [("corps 5000", post(b"a"*5000)), ("corps 3 Mo", post(b"a"*3_000_000)), ("CL 10^9 sans corps", post(b"", cl=10**9)), ("sans CL", post(b"", cl="")), ("CL -1", post(b"{}", cl="-1")), ("chunked", post(b"2\r\n{}\r\n0\r\n\r\n", cl="", extra="Transfer-Encoding: chunked\r\n")), ("text/plain", post(json.dumps(d()), ct="text/plain")), ("CL menteur", None)]
+res.pop()
+for q in ["", "?date=", "?date=abc", "?date=2020-01-01", "?date=2027-13-01", f"?date={J}&date={J}", "?date=%00", "?date="+"9"*70000]:
+    res.append(("creneaux"+q[:30], get("/api/creneaux"+q)))
+for n, (st, c, t) in res:
+    fr = c[:200]
+    print(f"{st} {n} :: {fr}")
+    if not 400 <= st < 500 or "Traceback" in c or ".py" in c: print("   !!! ANOMALIE")
+print("lignes creees par les refus:", compte()-avant)
+
+print("== C5")
+noms = ["Zoe Fictive","Rafale Fictive","39 98 00 11","0639980011"]
+chemins = ["/api/reservations","/api/reservations?date="+J,"/api/reservations/","/api/creneaux?date="+J,"/api/prestations","/","/app.js","/../serveur.py","/..%2fserveur.py","/%2e%2e/serveur.py","//etc/passwd","/public/../stockage.py","/serveur.py","/stockage.py","/atelier.py","/README.md","/docs/produit.md","/.fondateur/corrections.md","/reservations.sqlite3","/essai.sqlite3","/style.css/../../atelier.py","/public/index.html","/logo.svg%00.py","http://evil/serveur.py","*"]
+for ch in chemins:
+    for m in ("GET",):
+        st,c,t = get(ch, m=m)
+        fuite = [n for n in noms if n in c+t] or ("import " in c and ".py" in ch)
+        print(st, m, ch, len(c), "FUITE" if fuite else "")
+for m in ("HEAD","PUT","DELETE","OPTIONS","PATCH","TRACE","ZZZ"):
+    st,c,t = get("/api/reservations", m=m); print(st,m,"/api/reservations",c[:90])
+for h in ("Host: evil.example\r\n", "", H+H, f"Host: localhost:{port}\r\n"):
+    print("host", repr(h), get("/", host=h)[0])
+print("0.9:", brut(b"GET /\r\n\r\n")[:2][0])
+print("long url", get("/"+"a"*70000)[0], "entetes nombreux", get("/", host=H+"X: a\r\n"*200)[0])
+print(get("/")[2])
+print("J", J, "J2", J2)

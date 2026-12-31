@@ -1,0 +1,28 @@
+name: Contrôle
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: {}
+concurrency:
+  group: controle-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run: { shell: bash }
+jobs:
+  paquet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - name: Liens, droits des agents, attributions, secrets
+        run: python3 outils/construire.py --valider
+      - name: Scripts du paquet, sans navigateur
+        run: python3 recette/test_scripts.py Tableau Compta Relais Suivi Projet
+      - name: Le contrôle de Fondateur, sur ses propres fichiers
+        run: python3 fondateur/scripts/projet.py controle fondateur --seulement integre

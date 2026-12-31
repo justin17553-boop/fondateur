@@ -1,0 +1,37 @@
+const { chromium } = require('playwright');
+const [,, url, P] = process.argv; const log=(...a)=>console.log(...a);
+(async()=>{
+const nav=await chromium.launch(); const erreurs=[];
+const nouvelle=async(o={},w=390)=>{const c=await nav.newContext({viewport:{width:w,height:844},reducedMotion:'reduce',...o});const p=await c.newPage();p.on('pageerror',e=>erreurs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load/.test(m.text()))erreurs.push(m.text())});await p.goto(url);return p};
+const dit=p=>p.waitForTimeout(350).then(()=>p.locator('#annonce').textContent());
+const foc=p=>p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return `${e.id||e.name+'='+e.value} outline ${s.outlineWidth} ${s.outlineColor} invalid=${e.getAttribute('aria-invalid')}`});
+const deb=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+for(const w of [320,390]){
+ let p=await nouvelle({},w); log('=== ',w,'debordement',await deb(p)); await p.screenshot({path:P+`/lot4-rejeu-page-${w}.png`,fullPage:true});
+ log('prix sur la ligne', await p.$$eval('.prestation',l=>l.map(e=>{const a=e.querySelector('.prix').getBoundingClientRect(),b=e.querySelector('.prestation-texte').getBoundingClientRect();return a.top<b.bottom}).join()));
+ log('evitement bas au repos', await p.$eval('.evitement',e=>e.getBoundingClientRect().bottom)); await p.keyboard.press('Tab'); log('evitement focus haut', await p.$eval('.evitement',e=>e.getBoundingClientRect().top));
+ // D7
+ await p.focus('#envoyer'); await p.keyboard.press('Enter'); await p.waitForSelector('#erreur-nom:not([hidden])'); await p.waitForTimeout(400); log('D7', await foc(p));
+ const b=await p.locator('.prestations').boundingBox(); await p.screenshot({path:P+`/lot4-rejeu-radio-focus-${w}.png`,clip:{x:0,y:b.y,width:200,height:b.height}});
+ // clavier complet
+ await p.keyboard.press('Space'); await p.keyboard.press('Tab'); log('tab', await foc(p)); await p.keyboard.type('01052027'); await p.waitForSelector('.creneau'); log('D10 creneaux', await dit(p));
+ let n=0; do{await p.keyboard.press('Tab');n++}while(!(await foc(p)).startsWith('heure')&&n<6); await p.keyboard.press('Space'); log('creneau',n,'Tab',await foc(p));
+ await p.keyboard.press('Tab'); await p.keyboard.type('Personne Essai'); await p.keyboard.press('Tab'); await p.keyboard.type('123'); await p.keyboard.press('Enter'); await p.waitForSelector('#erreur-telephone:not([hidden])'); log('D10 Entree tel', await foc(p), '|', await dit(p));
+ await p.keyboard.press('Enter'); log('D10 repete', await dit(p));
+ await p.keyboard.press('Control+A'); await p.keyboard.type('0639980000'); await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); await p.waitForSelector('#confirmation:not([hidden])'); await p.waitForTimeout(300); log('confirmation', await foc(p), 'debordement', await deb(p)); await p.screenshot({path:P+`/lot4-rejeu-confirmation-${w}.png`});
+ await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); log('retour', await foc(p), '| annonce', await dit(p));
+ // D10 dates
+ await p.locator('#date').fill('2026-12-01'); log('D10 date passee', await dit(p));
+ await p.locator('#date').fill('2027-01-10'); await p.waitForTimeout(300); log('D10 dimanche', await dit(p));
+ await p.route('**/api/creneaux*',r=>r.abort()); await p.locator('#date').fill('2027-01-06'); await p.waitForSelector('#reessayer:not([hidden])'); log('D10 echec', await dit(p)); await p.unroute('**/api/creneaux*');
+ // D9
+ p=await nouvelle({},w); await p.locator('#date').fill('2027-01-07'); await p.waitForSelector('.creneau'); await p.check('input[value=crevaison]'); await p.fill('#nom','Personne Essai'); await p.fill('#telephone','0639980000'); await p.focus('#envoyer'); await p.keyboard.press('Enter'); await p.waitForSelector('#erreur-heure:not([hidden])'); await p.waitForTimeout(600); log('D9', await foc(p), await p.$$eval('[name=heure]',l=>l.map(e=>e.getAttribute('aria-invalid')).join()), '| annonce', await dit(p));
+ await p.keyboard.press('Space'); log('D9 apres choix', await foc(p));
+ // D8 texte 200
+ for(const etape of ['formulaire']){ p=await nouvelle({},w); await p.evaluate(()=>document.documentElement.style.fontSize='200%'); await p.locator('#date').fill('2027-01-08'); await p.waitForSelector('.creneau'); await p.check('input[value=revision]'); await p.check('input[name=heure][value="09:00"]'); log('D8 formulaire', await deb(p), 'h1 px', await p.$eval('h1',e=>getComputedStyle(e).fontSize), 'evitement bas', await p.$eval('.evitement',e=>e.getBoundingClientRect().bottom)); await p.screenshot({path:P+`/lot4-rejeu-texte200-${w}.png`,fullPage:true});
+  await p.fill('#nom','Personne Essai'); await p.fill('#telephone','0639980000'); await p.click('#envoyer'); await p.waitForSelector('#confirmation:not([hidden])'); log('D8 confirmation', await deb(p), 'reference', await p.$eval('#confirmation-reference',e=>[e.scrollWidth,e.clientWidth].join('/'))); await p.screenshot({path:P+`/lot4-rejeu-texte200-confirmation-${w}.png`,fullPage:true}); }
+ p=await nouvelle({javaScriptEnabled:false},w); log('D11 ecart', await p.evaluate(()=>0).catch(()=>'n/a'));
+ const a=await p.locator('noscript .alerte, .alerte:visible').first().boundingBox(), l=await p.locator('legend').first().boundingBox(); log('D11 ecart alerte-legende', l.y-(a.y+a.height), 'debordement', await deb(p)); await p.locator('#reserver').screenshot({path:P+`/lot4-rejeu-sans-js-${w}.png`});
+}
+log('erreurs script/CSP', JSON.stringify(erreurs)); await nav.close();
+})().catch(e=>{log('ECHEC',e.message);process.exit(1)});

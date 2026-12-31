@@ -1,0 +1,27 @@
+import sys, os, time, signal, sqlite3, uuid, io, threading, subprocess
+D=sys.argv[1]; sys.path.insert(0,D+'/outils'); sys.path.insert(0,D+'/app')
+from h import *
+def l(r): return r.split(b'\r\n')[0].decode(), b'Content-Security-Policy' in r
+H=f'Host: 127.0.0.1:{PORT}\r\n'.encode()
+for r in [b'GET /\r\n\r\n',b'GET /\r\n'+H+b'\r\n',b'GET /api/creneaux?date=2027-01-05\r\n\r\n',b'GET /serveur.py\r\n\r\n',b'GET / HTTP/0.9\r\n'+H+b'\r\n',b'GET / HTTP/1.0\r\n\r\n',b'POST /api/reservations\r\n\r\n',b'GET / HTTP/1.0\r\n'+H+b'\r\n']:
+    print(repr(r[:45]),l(brut(r)))
+import serveur, stockage
+from datetime import datetime
+now=[datetime(2027,1,5,8)]; b=D+'/base/per.sqlite3'; j=io.StringIO()
+s=serveur.creer_serveur(b,port=0,horloge=lambda:now[0],journal=j)
+threading.Thread(target=s.serve_forever,daemon=True).start(); p=s.server_address[1]
+stockage.reserver(b,dict(prestation='reglage',date='2027-01-05',heure='10:30',nom='Periodique Fictif',telephone='0639982222',cle_envoi=str(uuid.uuid4())),now[0])
+def present(): o=open(b,'rb').read(); return b'Periodique' in o, b'0639982222' in o
+now[0]=datetime(2027,2,4,12); time.sleep(1.5); print('04/02 present',present())
+c=sqlite3.connect(b); c.execute('begin exclusive'); now[0]=datetime(2027,2,5,0,1); time.sleep(7)
+print('verrou : serveur repond',req('GET','/api/prestations',port=p)[0]); c.close()
+print('journal',j.getvalue().split(' ',2)[2].strip().split('\n')[0]); s.prochain_essai=0; time.sleep(1.5); print('05/02 present',present()); 
+socks=[socket.create_connection(('127.0.0.1',p)) for _ in range(64)]; time.sleep(1); print('65e',req('GET','/',port=p)[0] or 'fermee')
+for x in socks: x.close()
+time.sleep(1); print('apres liberation',[req('GET','/',port=p)[0] for _ in range(70)].count(200),'/70','places',s.places._value); s.shutdown(); s.server_close()
+q=subprocess.Popen([sys.executable,'-B','atelier.py','servir','--port','0'],cwd=D+'/app',env={**os.environ,'ATELIER_BASE':D+'/base/sig.sqlite3','HOME':D+'/home'},stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+p=int(q.stdout.readline().split(':')[3].split('/')[0])
+k=socket.create_connection(('127.0.0.1',p)); time.sleep(.3); t=time.time(); q.send_signal(signal.SIGINT); o,e=q.communicate(timeout=20)
+print('Ctrl+C avec connexion ouverte : code',q.returncode,round(time.time()-t,1),'s',o.strip(),'Traceback' in e)
+try: socket.create_connection(('127.0.0.1',p),timeout=2); print('port encore ouvert')
+except OSError: print('port ferme')

@@ -1,0 +1,1 @@
+mouvement reduit apres succes: animations 0 scroll auto

@@ -1,0 +1,3 @@
+OK  D14 après retour arrière : ["2027-01-05",5,"Révision complète","mardi 5 janvier 2027"]
+OK  D15 320 px : numéro d'exemple sur 1 ligne(s)
+code 0

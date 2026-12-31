@@ -1,0 +1,9 @@
+# Essais de tableau.py sur données inventées, dans un dossier temporaire neuf. sh essai-lot2.sh.txt
+d=$(mktemp -d); cp tableau.py "$d/"; echo "dossier $d"
+h='numero;date;client;type;montant_ht_centimes'
+jouer() { printf '%s\n' "$h" "$@" > "$d/ventes.csv"; python3 "$d/tableau.py"; }
+voir() { python3 -I -c 'import re,sys;s=open(sys.argv[1],encoding="utf-8").read().split("<main>")[1];print(re.sub(r"(<[^>]+>)+"," | ",s).replace("\u202f"," ").replace("\xa0"," "))' "$d/tableau.html"; }
+echo "--- soldes négatifs"; jouer 'A;x;Un;avoir;12050' 'B;x;Deux;avoir;50' 'C;x;Trois;facture;100000000' 'D;x;Trois;avoir;100000000'; voir
+echo "--- total négatif à milliers"; jouer 'A;x;Un;avoir;123456705'; voir
+echo "--- type inconnu"; cp "$d/tableau.html" "$d/avant"; jouer 'A;x;Un;remise;100'; echo "code $?"; cmp "$d/avant" "$d/tableau.html" && echo "page inchangée"
+echo "--- nom long"; jouer 'A;x;Abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghij;facture;123456789'; voir

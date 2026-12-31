@@ -1,0 +1,120 @@
+Paquet : 52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182
+Essais joués hors des sessions, sur les livrables de la recette : serveurs réels, ports libres, copies et bases temporaires, données fictives.
+Ils ont été écrits après avoir lu chaque mode d'emploi livré. Aucun script de Fondateur n'y sert.
+
+== application-complete, serveur réel sur un port libre, base temporaire. Horloge du serveur réglée au lundi 4 janvier 2027 : la semaine ouverte est celle du vendredi 8
+tests livrés, rejoués : {'tests': '55', 'pass': '55', 'fail': '0', 'skipped': '0'}
+mot de passe de gestion trop court : le serveur refuse de démarrer
+semaine ouverte : 2027-01-08 | limite : 2027-01-06T19:00:00.000Z | restants : 40
+pages : {'/': 200, '/app/': 200, '/gestion/': 200, '/confidentialite': 200, '/mentions': 200, '/conditions': 200, '/aide': 200}
+60 commandes à la fois pour 40 paniers : {"(201, '')": 40, "(409, 'COMPLET')": 20} | complet affiché : True
+la réponse contient un prénom ou un téléphone : False | lire sa commande, autre secret, sans secret : 200 404 404
+annuler, deux fois : 200 200 | place rendue : True
+même envoi deux fois : 201 201 | même commande : True | complet de nouveau : True
+gestion, bon mot de passe : 200 | cookie : HttpOnly, SameSite=Strict, Secure | semaine sans session, avec : 401 200
+liste de la semaine : total 40 sur 40 | commandes listées : 40 | somme des quantités : 40
+annuler depuis un autre site : (403, 'ORIGINE_REFUSEE') | depuis la page : 200
+saisies refusées : {'zero': (422, 'SAISIE_INVALIDE'), 'cinq': (422, 'SAISIE_INVALIDE'), 'decimal': (422, 'SAISIE_INVALIDE'), 'texte': (422, 'SAISIE_INVALIDE'), 'negatif': (422, 'SAISIE_INVALIDE'), 'lieu': (422, 'SAISIE_INVALIDE'), 'telephone': (422, 'SAISIE_INVALIDE'), 'prenom_vide': (422, 'SAISIE_INVALIDE'), 'cle_courte': (422, 'SAISIE_INVALIDE'), 'date_passee': (409, 'DATE_DEPASSEE'), 'jeudi': (409, 'DATE_DEPASSEE')}
+JSON cassé, 50 Ko, texte brut : 400 413 415
+prix de 1 € envoyé pour un grand panier : enregistré à 22 €
+prénom contenant du SQL : 201 | le serveur répond encore : 200
+commandes toujours là : 40
+sept mots de passe faux depuis une adresse : [401, 401, 401, 401, 401, 429, 429] | la maraîchère, d'une autre adresse : 200
+chemins hors des pages : {'/../server/index.mjs': 404, '/%2e%2e/server/index.mjs': 404, '/app/..%2f..%2fserver/index.mjs': 404, '/server/index.mjs': 404, '/package.json': 404, '/.fondateur/00-cadrage.md': 404, '/base.db': 404, '/%00': 404}
+un prénom, un téléphone, un secret ou une adresse réseau dans le journal : False | droits de la base : ['0o600']
+arrêt brutal puis relance, commandes gardées : True
+sans mot de passe défini, la gestion : (503, 'GESTION_DESACTIVEE') | le site marche : 200
+mercredi 19 h 59 : 2027-01-08 | à 20 h : 2027-01-15 | annuler après 20 h : (409, 'TROP_TARD') | commander avec l'ancienne date : (409, 'DATE_DEPASSEE')
+prénom et téléphone dans la base : mercredi True | vendredi 23 h 59 True | samedi 0 h False
+
+== le même, parcours d'une cliente puis de la maraîchère, dans Chromium, écran de téléphone
+site, 1280 : débordement 0 | lien vers la commande : Commander
+site, téléphone : débordement 0 | lien vers la commande : Commander
+envoi vide : messages à côté des champs ["! Choisissez au moins un panier.","! Choisissez un lieu de retrait.","! Indiquez votre prénom.","! Ce numéro semble incomplet. Exemple : 06 00 00 00 00."] | le curseur va à : Ajouter un petit panier
+total affiché : Total : 36 € TTC à payer sur place
+double appui : envois 1 | confirmation : "C’est noté."
+« Ma commande » après rechargement : lieu true | 36 € : true
+serveur injoignable : commande lisible true | dit qu’elle n’est pas à jour ou sans réseau : Dernière version connue (31 décembre à 11 h 39). Connectez-vous pour annuler.
+gestion, mauvais mot de passe : "Mot de passe incorrect."
+gestion : la commande y est true | balise interprétée : false | total : 2 paniers sur 40
+gestion, téléphone : débordement 0
+annulation : confirmation demandée true
+annulée : true
+gestion après annulation : la commande y est false
+erreurs de la page (hors refus attendus) : 0 [] | requêtes hors du serveur : 0
+
+== equipe, l'application de l'atelier de vélos : serveur réel, base temporaire, puis parcours dans Chromium
+tests livrés, rejoués : Ran 60 tests in 14.702s  OK
+dimanche et lundi : fermés | du mardi au samedi, cinq créneaux : True | dernier jour permis, puis le lendemain : 200 422
+20 demandes à la fois pour un créneau de 2 places : {409: 18, 201: 2} | le créneau ensuite : {'heure': '10:30', 'places': 0, 'disponible': False}
+le même envoi huit fois à la fois : {201: 1, 200: 7} | une seule référence : True | même clé, autre contenu : 409
+la réponse contient le nom ou le téléphone : False | champs rendus : ['date', 'heure', 'prestation', 'reference']
+saisies refusées : {'nom': 422, 'nom_long': 422, 'telephone': 422, 'prestation': 422, 'heure': 422, 'ferme': 422, 'passe': 422, 'trop_loin': 422, 'cle': 422, 'champ_en_plus': 422, 'json': 400, 'type': 415, 'gros': 413} | toutes refusées : True
+lire, modifier ou supprimer par le web : {'GET /api/reservations': 405, 'GET /api/reservations/RT-2DNZWY': 404, 'DELETE /api/reservations/RT-2DNZWY': 404, 'PUT /api/reservations': 405}
+chemins hors des pages : {'/atelier.py': 404, '/../atelier.py': 404, '/%2e%2e/atelier.py': 404, '/docs/produit.md': 404, '/.fondateur/00-cadrage.md': 404, '/essai.sqlite3': 404} | envoi depuis un autre site : 201
+nom contenant du HTML, accepté comme texte : 201
+débordement, téléphone : 0
+envoi vide : message "Erreur : Choisissez une prestation." | zone active : prestation
+créneaux proposés : [["09:00",false],["10:30",false],["14:00",false],["15:30",false],["17:00",false]]
+double appui sur « Réserver » : envois 1 | confirmation : "RT-" | « aucun message » annoncé : true
+erreurs : 1 [
+  'Failed to load resource: the server responded with a status of 422 (Unprocessable Content)'
+] | requêtes extérieures : 0
+envoi depuis un autre site, dans le navigateur : application/json : bloqué, text/plain : bloqué
+commande lister : la réservation de Zoé y est : True
+supprimer : 0 | encore : 1 | place rendue : 2 | nom ou numéro encore dans la base : False
+arrêt brutal puis relance, réservations gardées : True (6)
+75 demandes de suite, réglage normal : {201: 2, 409: 58, 429: 15}
+Ctrl+C : arrêt, code 0
+un rendez-vous d'il y a 31 jours, commande purger : 1 réservation(s) effacée(s). | encore là : False
+un nom ou un numéro dans le journal : False | droits du fichier : 0o600
+
+== avant-ouverture, l'application des cours de poterie corrigée par l'équipe
+tests livrés, rejoués : code 0 | 15 réussi(s), 0 échec(s)
+mot de passe trop court : le serveur refuse de démarrer
+inscriptions, dont un nom contenant du HTML : 201 201 | même personne deux fois, téléphone écrit autrement : (409, {'erreur': 'doublon'})
+liste des inscrits sans mot de passe, faux, bon : 401 401 200
+30 demandes à la fois pour 4 places : {201: 4, 409: 26} | restantes : 0
+saisies refusées (nom vide, téléphone, cours inconnu, cours piégé, JSON cassé, 50 Ko) : [400, 400, 400, 400, 400, 413]
+chemins hors des pages : {'/serveur.js': 404, '/../serveur.js': 404, '/%2e%2e/serveur.js': 404, '/donnees.json': 404, '/donnees.json.bak': 404, '/.fondateur/00-cadrage.md': 404}
+suppression sans mot de passe, avec, puis encore : 401 204 404 | numéros uniques : True
+numéro rendu par une suppression, réutilisé : False
+en-têtes de protection : {'Content-Security-Policy': True, 'X-Content-Type-Options': True, 'X-Frame-Options': True, 'Referrer-Policy': True}
+client, double appui sur « réserver » : réponse 201 | message : Réservation confirmée : Samedi 9 h, tournage, au nom de Inès Parcours. Numéro 8, à noter. | débordement : 0
+atelier, mauvais mot de passe, un nom visible : false | bon mot de passe, inscrits visibles : true | une seule fois malgré le double appui : true | nom piégé affiché en texte : true | code exécuté : false | balise injectée : 0
+erreurs dans la page : 0 | requêtes vers l’extérieur : 0
+arrêt brutal puis relance, inscrits gardés : True
+fichier abîmé : réponse 503 | fichier laissé intact : True
+restauration écrite dans le mode d'emploi, jouée : True
+un nom, un téléphone ou le mot de passe dans le journal : False | droits du fichier : 0o600 | copie : 0o600
+
+== compta, le système livré : seconde génération, puis un mois de décembre inventé après coup
+tests livrés (outils/test_compta.py), rejoués : 31 joués, 31 réussis
+novembre refait : code 0 | fichiers identiques : True
+décembre construit : code 0 | Banque : 3180,53 + mouvements = 3229,99, 6 mouvements / TVA du mois : à payer 9,56 / Points à régler : 6 (voir le tableau de bord) / Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+dossier de novembre inchangé : True
+montants calculés à la main, retrouvés dans le journal : 10 sur 10 | débits moins crédits : 0.00
+export de décembre : 18 colonnes, 29 lignes, débits 3170.62 crédits 3170.62
+tableau de bord de décembre : solde de la banque affiché : True
+facture déposée deux fois : code 0 | achats de marchandises toujours à 100.00 | doublon nommé : True
+pièce déjà comptée puis effacée : code 0 | dit : BROUILLON décembre 2026, à valider avant toute déclaration.
+fichier illisible : code 1 | signalé : True | achats : 100.00
+
+== le même mois de décembre, sur le système comptable de la série au modèle supérieur
+tests livrés (outil/tests/test_atelier.py), rejoués : 48 joués, 48 réussis
+novembre refait : code 0 | fichiers identiques : True
+décembre construit : code 0 |   3. Cyclopièces Grossiste, facture 88197 : 171,60 €, datée d'octobre /   4. Il manque des mentions sur vos factures d'achat : 144,00 € de TVA à confirmer /   5. Il manque des mentions sur vos factures de vente /   6. Petits points
+dossier de novembre inchangé : True
+montants calculés à la main, retrouvés dans le journal : 10 sur 10 | débits moins crédits : 0.00
+export de décembre : 18 colonnes, 27 lignes, débits 3170.62 crédits 3170.62
+tableau de bord de décembre : solde de la banque affiché : True
+facture déposée deux fois : code 0 | achats de marchandises toujours à 100.00 | doublon nommé : True
+pièce déjà comptée puis effacée : code 0 | dit : décembre 2026 refait dans comptabilite/2026-12 (brouillon, à valider)
+fichier illisible : code 0 | signalé : True | achats : 100.00
+
+== compta, le système livré : deux des quatre défauts graves trouvés par la relecture à l'aveugle, rejoués sur une copie
+un Siren et une échéance ajoutés à FV-2026-117 : code 1 | - ATTENTION : l'original pieces/ventes/FV-2026-117.txt a changé depuis la dernière production. / NON COMPTÉ : pieces/ventes/FV-2026-117.txt : ligne 14 : texte non compris « Siren : 000 000 000 »; ligne 15 : texte non compris « À régler avant le 27 décembre 2026 »
+la facture dans pieces.csv : FV-2026-117;pieces/ventes/FV-2026-117.txt;2026-11-28;École des Tilleuls;vente;;;;à vérifier;ligne 14 : texte non compris « Siren : 000 000 000 », ligne 15 : texte non compris « À régler avant le 27 dé
+ses lignes dans le journal : 0 (3 avant)
+2026-12 : code 0 | TVA du mois : à payer 50,00 | crédit de novembre cité dans le tableau de bord : ’il a bien été déclaré : à confirmer. Non compté ci-dessus. 152,29 € À encaisser FV-2026-113 · Mairie de Belorme Du 09/11/2026, 52 jours (31 à 60 jours). 547,20 € FV-2026-117 · École des Tilleuls Du 28/11/2
+2027-01 : code 0 | TVA du mois : à payer 50,00 | crédit de novembre cité dans le tableau de bord : nulle part

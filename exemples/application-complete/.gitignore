@@ -1,0 +1,15 @@
+node_modules/
+app/dist/
+app/.expo/
+.env
+*.db
+*.db-journal
+*.log
+app/android/
+app/ios/
+*.keystore
+*.jks
+
+# fichiers de magasin, lourds
+distribution/*.apk
+distribution/*.aab

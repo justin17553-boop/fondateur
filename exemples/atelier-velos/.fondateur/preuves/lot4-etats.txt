@@ -1,0 +1,50 @@
+tiers 201 201
+arbre creneaux
+- group "Créneau":
+  - text: Créneau
+  - radio "09:00 Complet" [disabled]
+  - text: 09:00 Complet
+  - radio "10:30 1 place"
+  - text: 10:30 1 place
+  - radio "14:00 2 places"
+  - text: 14:00 2 places
+  - radio "15:30 2 places"
+  - text: 15:30 2 places
+  - radio "17:00 2 places"
+  - text: 17:00 2 places
+etat apres chargement ["",true]
+["creneau-heure \"09:00\" indispo 5.92","creneau-etat \"Complet\" indispo 5.92","creneau-heure \"10:30\" 15.08","creneau-etat \"1 place\" 7.33","creneau-heure \"14:00\" 15.08","creneau-etat \"2 places\" 7.33","creneau-heure \"15:30\" 15.08","creneau-etat \"2 places\" 7.33","creneau-heure \"17:00\" 15.08","creneau-etat \"2 places\" 7.33"]
+cibles creneaux ["171x66","171x66","171x66","171x66","171x66"]
+sans heure: focus 10:30 |  | ,,,,
+409 Ce créneau vient d’être complété. Choisissez-en un autre. focus envoyer alerte visible true
+["creneau-heure \"09:00\" indispo 5.92","creneau-etat \"Complet\" indispo 5.92","creneau-heure \"10:30\" indispo 5.92","creneau-etat \"Complet\" indispo 5.92","creneau-heure \"14:00\" 15.08","creneau-etat \"2 places\" 7.33","creneau-heure \"15:30\" 15.08","creneau-etat \"2 places\" 7.33","creneau-heure \"17:00\" 15.08","creneau-etat \"2 places\" 7.33","erreur-generale \"Ce créneau vient d’ê\" 7.21"]
+date passee {"erreur":"Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours.","live":false,"etatMasque":true,"focus":"date"}
+dimanche L’atelier est fermé ce jour-là.
+pendant Recherche des créneaux…
+echec Les créneaux n’ont pas pu être chargés.
+sans JS bouton desactive true
+texte200 320 formulaire {"exces":87,"qui":["DIV","titre","chapeau","bouton bouton-ambre","roue"]}
+texte200 320 confirmation {"exces":87,"qui":["DIV","titre","chapeau","bouton bouton-ambre","roue"]} ref [347,256]
+texte200 390 formulaire {"exces":21,"qui":["DIV","titre","chapeau","bouton bouton-ambre"]}
+texte200 390 confirmation {"exces":21,"qui":["DIV","titre","chapeau","bouton bouton-ambre"]} ref [347,302]
+320x256 focus hors ecran [] defil horiz false
+844x390 focus hors ecran [] defil horiz false
+1440x450 focus hors ecran [] defil horiz false
+ECHEC page.check: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('input[name=heure][value="14:00"]')[22m
+[2m    - locator resolved to <input disabled type="radio" name="heure" value="14:00" aria-describedby="erreur-heure"/>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+

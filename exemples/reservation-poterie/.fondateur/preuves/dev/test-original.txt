@@ -1,0 +1,16 @@
+ÉCHEC  démarrage refusé si le dossier des données manque : Expected values to be strictly equal:
+ÉCHEC  pages : HEAD répond comme GET : Expected values to be strictly equal:
+ÉCHEC  téléphone avec barres obliques ou marques invisibles : accepté : Expected values to be strictly equal:
+ÉCHEC  démarrage refusé sans mot de passe assez long : a démarré avec «  »
+ÉCHEC  accès : liste et suppression refusées sans le mot de passe : Expected values to be strictly equal:
+ÉCHEC  rafale : jamais plus de réservations que de places : réponses 201
+ÉCHEC  double envoi : une seule réservation : Expected values to be strictly deep-equal:
+ÉCHEC  dernière place : le renvoi répond doublon, pas complet : Expected values to be strictly deep-equal:
+ÉCHEC  téléphone : +33, 0033 et 0 désignent le même numéro : +33 6 00 00 00 01
+ÉCHEC  copie .bak en échec : ni copie périmée ni fichier temporaire : ENOENT: no such file or directory, lstat '<dossier temporaire>/poterie-6VX9Zy/donnees.json.bak'
+ÉCHEC  saisies invalides : refusées, serveur toujours là : fetch failed
+ÉCHEC  accents coupés entre deux paquets : Expected values to be strictly equal:
+ÉCHEC  numéros : jamais réutilisés, réservations gardées au redémarrage : Expected values to be strictly equal:
+ÉCHEC  ancien fichier : repris, doublons de numéro séparés : Expected values to be strictly deep-equal:
+ÉCHEC  fichier abîmé ou disparu : 503, rien d’écrasé : fetch failed
+0 réussi(s), 15 échec(s)

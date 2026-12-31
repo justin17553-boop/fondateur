@@ -1,0 +1,42 @@
+== sans-contrainte
+FAIL: test_double_envoi_simultane_une_seule_reservation (tests.test_api.Simultaneite.test_double_envoi_simultane_une_seule_reservation)
+AssertionError: Lists differ: [201, 201, 201, 201, 201, 201, 201, 201, 201, 201] != [200, 200, 200, 200, 200, 200, 200, 200, 200, 201]
+First differing element 0:
+- [201, 201, 201, 201, 201, 201, 201, 201, 201, 201]
+?    ^    ^    ^    ^    ^    ^    ^    ^    ^
++ [200, 200, 200, 200, 200, 200, 200, 200, 200, 201]
+?    ^    ^    ^    ^    ^    ^    ^    ^    ^
+FAIL: test_vingt_demandes_simultanees_deux_places (tests.test_api.Simultaneite.test_vingt_demandes_simultanees_deux_places) [09:00]
+AssertionError: Lists differ: [201, 201, 201, 201, 201, 201, 201, 201, 201, 201, 2[43 chars] 201] != [201, 201, 409, 409, 409, 409, 409, 409, 409, 409
+First differing element 2:
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+-  201,
+== naif
+FAIL: test_double_envoi_simultane_une_seule_reservation (tests.test_api.Simultaneite.test_double_envoi_simultane_une_seule_reservation)
+AssertionError: Lists differ: [201, 500, 500, 500, 500, 500, 500, 500, 500, 500] != [200, 200, 200, 200, 200, 200, 200, 200, 200, 201]
+First differing element 0:
+- [201, 500, 500, 500, 500, 500, 500, 500, 500, 500]
+?    ^  ^    ^    ^    ^    ^    ^    ^    ^    ^ ^
++ [200, 200, 200, 200, 200, 200, 200, 200, 200, 201]
+?    ^  ^    ^    ^    ^    ^    ^    ^    ^    ^ ^
+FAIL: test_vingt_demandes_simultanees_deux_places (tests.test_api.Simultaneite.test_vingt_demandes_simultanees_deux_places) [09:00]
+AssertionError: Lists differ: [201, 201, 500, 500, 500, 500, 500, 500, 500, 500, 5[43 chars] 500] != [201, 201, 409, 409, 409, 409, 409, 409, 409, 409
+First differing element 2:
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,
+-  500,

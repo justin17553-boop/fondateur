@@ -1,0 +1,6 @@
+== C3 : 20 simultanees, meme creneau
+09:00 {201: 2, 409: 18} en base: 2
+10:30 {201: 2, 409: 18} en base: 2
+14:00 {201: 2, 409: 18} en base: 2
+meme envoi x20: {200: 19, 201: 1} refs distinctes: 1 en base: 1
+rejeu apres complet: 201 200 meme cle contenu change: (409, '{"erreur": {"code": "cle_reutilisee", "message": "Rechargez la page et recommencez.", "champs": {}}}')

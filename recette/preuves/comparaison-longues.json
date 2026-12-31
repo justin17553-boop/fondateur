@@ -1,0 +1,142 @@
+{
+ "app-api": {
+  "seul": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    36,
+    40
+   ],
+   "manque": []
+  },
+  "rapide": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    171,
+    160
+   ],
+   "manque": []
+  },
+  "défaut": {
+   "tenues": 1,
+   "sessions": 1,
+   "durees_s": [
+    461
+   ],
+   "manque": []
+  }
+ },
+ "outils": {
+  "seul": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    76,
+    47
+   ],
+   "manque": []
+  },
+  "rapide": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    66,
+    68
+   ],
+   "manque": []
+  },
+  "défaut": {
+   "tenues": 1,
+   "sessions": 1,
+   "durees_s": [
+    61
+   ],
+   "manque": []
+  }
+ },
+ "compta": {
+  "seul": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    145,
+    142
+   ],
+   "manque": []
+  },
+  "rapide": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    266,
+    271
+   ],
+   "manque": []
+  },
+  "défaut": {
+   "tenues": 1,
+   "sessions": 1,
+   "durees_s": [
+    2079
+   ],
+   "manque": []
+  }
+ },
+ "api-ouverture": {
+  "seul": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    121,
+    110
+   ],
+   "manque": []
+  },
+  "rapide": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    156,
+    161
+   ],
+   "manque": []
+  },
+  "défaut": {
+   "tenues": 1,
+   "sessions": 1,
+   "durees_s": [
+    1237
+   ],
+   "manque": []
+  }
+ },
+ "migration": {
+  "seul": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    35,
+    35
+   ],
+   "manque": []
+  },
+  "rapide": {
+   "tenues": 2,
+   "sessions": 2,
+   "durees_s": [
+    62,
+    47
+   ],
+   "manque": []
+  },
+  "défaut": {
+   "tenues": 1,
+   "sessions": 1,
+   "durees_s": [
+    177
+   ],
+   "manque": []
+  }
+ }
+}

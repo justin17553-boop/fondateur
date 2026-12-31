@@ -1,0 +1,5 @@
+D15 nom: Écrivez votre nom (80 caractères au plus).
+dernière perdu: Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois. | visible true | form true | choix 2 | bouton true | complet: ""
+dernière renvoi: Votre inscription à « Samedi 14 h, modelage » est bien enregistrée, au nom de Léa dernière. Inutile de recommencer. Pour connaître votre numéro, contactez l’atelier. | form false | complet: "Tous les cours sont complets. Pour toute question, voir « Contact » dans les infos pratiques."
+D16 texte 200 %, largeur 320
+erreurs de script: []

@@ -1,0 +1,4 @@
+[
+  { "numero": "C-101", "client": "Lucie Fabre", "lignes": [{ "cafe": "quai", "sachets": 2, "mouture": "grain" }] },
+  { "numero": "C-102", "client": "Hotel des Dunes", "lignes": [{ "cafe": "phare", "sachets": 4, "mouture": "moulu" }, { "cafe": "brume", "sachets": 1, "mouture": "grain" }] }
+]

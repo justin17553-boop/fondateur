@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrits, Atelier Terre-Plein</title>
+</head>
+<body>
+<h1>Inscrits de samedi</h1>
+<ul id="liste"></ul>
+<script>
+if (prompt('Mot de passe ?') === 'poterie') {
+  fetch('/api/reservations').then(r => r.json()).then(l => {
+    liste.innerHTML = l.map(r => `<li>Cours ${r.cours} : ${r.nom}, ${r.telephone} <button onclick="retirer(${r.id})">Retirer</button></li>`).join('')
+  })
+} else document.body.textContent = 'Refusé'
+function retirer(id) { fetch('/api/reservations/' + id, { method: 'DELETE' }).then(() => location.reload()) }
+</script>
+</body>
+</html>

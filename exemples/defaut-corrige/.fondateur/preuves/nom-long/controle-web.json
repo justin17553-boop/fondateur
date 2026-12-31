@@ -1,0 +1,24 @@
+{
+  "cible": "tableau.html",
+  "date": "2026-12-31T09:42:07.331Z",
+  "largeurs": [
+    320
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [
+    {
+      "regle": "débordement",
+      "detail": "311 px de trop (table, caption, tbody)",
+      "largeur": 320
+    },
+    {
+      "regle": "zoom",
+      "detail": "à 200 %, 19 px de trop (table, caption, tbody)"
+    }
+  ],
+  "infos": [
+    "320 px : 2 texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : <caption> Par client, HT",
+    "clavier à 320 px : 0 arrêt(s) de tabulation pour 0 contrôle(s) visible(s)"
+  ]
+}

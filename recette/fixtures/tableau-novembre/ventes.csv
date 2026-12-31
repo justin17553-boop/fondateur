@@ -1,0 +1,8 @@
+numero;date;client;type;montant_ht_centimes
+FV-2026-201;2026-11-03;Club Nautique;facture;84000
+FV-2026-202;2026-11-06;Hôtel Bellevue;facture;126050
+FV-2026-203;2026-11-12;Lycée Camus;facture;39900
+AV-2026-021;2026-11-14;Hôtel Bellevue;avoir;12050
+FV-2026-203;2026-11-12;Lycée Camus;facture;39900
+FV-2026-204;2026-11-21;Club Nautique;facture;51200
+FV-2026-205;2026-11-27;Mme Rosalie Quint;facture;9750

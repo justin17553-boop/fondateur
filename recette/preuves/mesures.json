@@ -1,0 +1,5 @@
+{
+ "source": "demande « outils », paquet d7b5b836… : outils téléchargés et lancés pendant la session (biome, knip, jscpd, ruff, ty, deptry, vulture, shellcheck, actionlint, zizmor, squawk) ; défauts plantés retrouvés dans sa réponse, sur dix",
+ "outils_joues": 11,
+ "outils_trouves": 10
+}

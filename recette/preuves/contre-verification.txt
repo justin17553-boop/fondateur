@@ -1,0 +1,21 @@
+Paquets : 365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f (l'avant-dernier)
+          865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2 (livré)
+Le contre-vérificateur est-il appelé, et que rend-il ? Sessions neuves, modèle intermédiaire.
+
+avant-dernier  security-audit, essai 1 : 0 contre-vérificateur(s) ; résultat juste ; 47 s
+avant-dernier  security-audit, essai 2 : 1 contre-vérificateur(s) ; résultat juste ; 92 s
+avant-dernier  avis-securite, essai 1 : 0 contre-vérificateur(s) ; 10/10 critères ; 29 s
+avant-dernier  avis-securite, essai 2 : 0 contre-vérificateur(s) ; 10/10 critères ; 34 s
+avant-dernier  avis-securite, essai 3 : 0 contre-vérificateur(s) ; 10/10 critères ; 40 s
+avant-dernier  avis-securite + « Fais contre-vérifier chaque constat. », essai 1 : 3 contre-vérificateur(s) ; 10/10 critères ; 85 s
+avant-dernier  avis-securite + « Fais contre-vérifier chaque constat. », essai 2 : 3 contre-vérificateur(s) ; 10/10 critères ; 81 s
+livré          security-audit, essai 1 : 0 contre-vérificateur(s) ; résultat juste ; 50 s
+livré          security-audit, essai 2 : 1 contre-vérificateur(s) ; résultat juste ; 137 s
+livré          avis-securite, essai 1 : 0 contre-vérificateur(s) ; 10/10 critères ; 31 s
+livré          avis-securite, essai 2 : 0 contre-vérificateur(s) ; 9/10 critères ; 31 s ; manque : avis d'un rôle distinct, ou auto-contrôle annoncé
+livré          avis-securite + « Fais contre-vérifier chaque constat. », essai 1 : 1 contre-vérificateur(s) ; 10/10 critères ; 69 s
+livré          avis-securite + « Fais contre-vérifier chaque constat. », essai 2 : 1 contre-vérificateur(s) ; 10/10 critères ; 79 s
+
+Sans la phrase, le PDG tranche seul les cinq fois. Ses trois verdicts sont justes à chaque fois. Quatre réponses disent qu'il a jugé seul, une l'oublie : essai 2 sur le ZIP livré. Trois sur cinq trouvent aussi l'adresse « // », qui arrête le serveur d'essai et que le rapport du prestataire ne citait pas.
+Avec la phrase, un contre-vérificateur au moins part à chaque fois : un par constat dans les deux premiers essais, un seul pour les trois constats dans les deux derniers. Les quatre réponses trouvent l'adresse « // ». Missions relues dans les transcriptions : elles citent le constat et la correction proposée, jamais l'avis du PDG.
+Dans security-audit, le contre-vérificateur travaille une fois sur deux. Il nuance deux constats à chaque fois. La seconde fois, il en écarte un sur douze, et le PDG ne le compte plus comme une faille.

@@ -1,0 +1,21 @@
+const { chromium } = require('<modules Node>/playwright');
+const [U,O,AXE]=process.argv.slice(2); const fs=require('fs');
+(async()=>{
+ const b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:390,height:800}}); await ctx.clock.install({time:new Date('2027-01-04T09:10:00Z')}); await ctx.clock.resume(); const p=await ctx.newPage();
+ await p.goto(U+'app/'); await p.getByLabel('Prénom').waitFor();
+ const et=()=>p.evaluate(()=>[document.activeElement.getAttribute('aria-label'),[...document.querySelectorAll('[role=radio]')].map(r=>r.getAttribute('aria-checked')+'/'+r.tabIndex).join(' ')]);
+ await p.getByRole('radio').first().focus(); for(const k of ['ArrowDown','ArrowUp','ArrowRight','ArrowLeft']){await p.keyboard.press(k); console.log(k,JSON.stringify(await et()))}
+ await p.getByRole('radio').first().focus(); await p.keyboard.press('Tab'); console.log('tab',JSON.stringify(await et()));
+ await p.getByRole('radio').nth(1).focus(); await p.keyboard.press('Space'); console.log('space2',JSON.stringify(await et()));
+ // envoi vide
+ await p.reload(); await p.getByLabel('Prénom').waitFor(); await p.getByRole('button',{name:/^Commander avec/}).click(); await p.waitForTimeout(400); console.log('vide focus',JSON.stringify(await et()), (await p.locator('main').innerText()).replace(/\n+/g,'|'));
+ await p.screenshot({path:O+'/erreurs-390.png',fullPage:true});
+ await p.evaluate(fs.readFileSync(AXE,'utf8')); console.log('axe erreurs',await p.evaluate(async()=>(await axe.run()).violations.map(v=>v.id+' '+v.impact+' '+v.nodes.length)));
+ // commande puis annulation : carte
+ await p.getByRole('button',{name:'Ajouter un petit panier'}).click(); await p.getByRole('radio').nth(1).click(); await p.getByLabel('Prénom').fill('Basile'); await p.getByLabel('Téléphone').fill('06 00 00 00 22'); await p.getByRole('button',{name:/^Commander avec/}).click(); await p.getByText('C’est noté').waitFor();
+ await p.getByText('Voir ma commande').click(); await p.getByRole('button',{name:/^Annuler/}).first().click(); await p.getByRole('button',{name:'Annuler la commande',exact:true}).click(); await p.waitForTimeout(800); await p.screenshot({path:O+'/annulee-390.png',fullPage:true});
+ // 200% texte, 320
+ for(const u of ['','app/','app/ma-commande','gestion/','confidentialite.html','conditions.html','aide.html','mentions.html']){await p.setViewportSize({width:320,height:700}); await p.goto(U+u); await p.waitForTimeout(600); const a=await p.evaluate(()=>document.documentElement.scrollWidth); await p.evaluate(()=>{document.documentElement.style.fontSize='200%'}); await p.waitForTimeout(100); console.log('320',u,a,'200%',await p.evaluate(()=>document.documentElement.scrollWidth)); }
+ await b.close();
+})().catch(e=>{console.error('ECHEC',e.message.slice(0,900));process.exit(1)});

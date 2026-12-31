@@ -1,0 +1,20 @@
+9 fichiers changés : README.md, modules/api-contract-validator.md, modules/base-de-donnees.md, modules/demarrer-un-projet.md, modules/git-et-github.md, modules/integration-continue.md, modules/nettoyer-le-code.md, references/outils-code.md, scripts/projet.py
+163 sessions : 91 n'ont ouvert aucun fichier changé, 57 n'ont utilisé que projet.py, 15 ont lu un autre fichier changé, donc à rejouer
+  à rejouer : r/api-ouverture (modules/api-contract-validator.md, scripts/projet.py)
+  à rejouer : r/app-api (modules/api-contract-validator.md, modules/demarrer-un-projet.md, scripts/projet.py)
+  à rejouer : r/equipe (modules/api-contract-validator.md, scripts/projet.py)
+  à rejouer : r/lancement (modules/api-contract-validator.md, modules/base-de-donnees.md, modules/demarrer-un-projet.md, modules/git-et-github.md, modules/integration-continue.md, modules/nettoyer-le-code.md)
+  à rejouer : r/mobile (modules/demarrer-un-projet.md, scripts/projet.py)
+  à rejouer : m/api-contract-validator (modules/api-contract-validator.md, scripts/projet.py)
+  à rejouer : m/base-de-donnees (modules/base-de-donnees.md)
+  à rejouer : m/demarrer-un-projet (modules/demarrer-un-projet.md, scripts/projet.py)
+  à rejouer : m/git-et-github (modules/git-et-github.md)
+  à rejouer : m/integration-continue (modules/integration-continue.md, scripts/projet.py)
+  à rejouer : m/nettoyer-le-code (modules/nettoyer-le-code.md, scripts/projet.py)
+  à rejouer : m/sans-demande-stripe (references/outils-code.md)
+  à rejouer : m/stripe-best-practices (modules/api-contract-validator.md, scripts/projet.py)
+  à rejouer : supl/application-complete (modules/api-contract-validator.md, modules/base-de-donnees.md, modules/demarrer-un-projet.md, modules/git-et-github.md, modules/integration-continue.md, modules/nettoyer-le-code.md, scripts/projet.py)
+  à rejouer : supl/avant-ouverture (modules/base-de-donnees.md, scripts/projet.py)
+projet.py, ancienne et nouvelle version, sur 163 projets produits : 856 commandes, dont 160 contrôles complets avec les tests, 855 sorties identiques, 1 différente(s)
+  différente : application-complete : carte
+Explication : les deux fichiers « importé par 11 » sont ex æquo ; leur ordre change d'un lancement à l'autre, dans l'ancienne version comme dans la nouvelle (six tirages chacune : mêmes deux ordres, mêmes fréquences). Le contenu de la carte est le même.

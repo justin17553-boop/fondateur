@@ -1,0 +1,60 @@
+/* Gestion : complète /style.css. */
+.zone.gestion { max-width: 752px; }
+main.gestion { padding-block: 16px 64px; }
+h1 { font-size: clamp(2rem, 7vw, 3rem); overflow-wrap: break-word; }
+h1:focus:not(:focus-visible) { outline: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+form label { display: block; font-weight: 700; margin-bottom: 4px; }
+input[type="password"] {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: 52px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--contour);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--terre);
+  font: inherit;
+}
+input[aria-invalid="true"] { border-color: var(--erreur); }
+.erreur { color: var(--erreur); font-weight: 700; margin-bottom: 8px; }
+.erreur:not(:empty)::before { content: "! "; content: "! " / ""; }
+.erreur:empty, .statut:empty { margin: 0; }
+.statut:not(:empty) { background: var(--pale); border-radius: 12px; padding: 12px 16px; }
+form .bouton { margin-top: 8px; }
+
+.etiquette { display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 700; background: var(--pale); }
+.etiquette.arretee { background: var(--fane); color: var(--surface); }
+.resume { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.lieu { margin-top: 40px; }
+.sous-total { color: var(--doux); font-variant-numeric: tabular-nums; }
+.commandes { margin: 0; padding: 0; list-style: none; }
+.commandes li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 16px; border-top: 1px solid var(--filet); }
+.commandes li:last-child { border-bottom: 1px solid var(--filet); }
+.prenom { font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
+.numero { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.somme { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.commandes .bouton { min-height: 44px; padding-block: 6px; font-size: 0.9375rem; }
+
+dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--filet);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--terre);
+}
+dialog::backdrop { background: rgb(34 38 28 / 55%); }
+dialog { overflow-wrap: break-word; }
+dialog h2 { overflow-wrap: anywhere; }
+
+@media (min-width: 720px) {
+  .commandes li { display: grid; grid-template-columns: minmax(0, 1fr) auto 8.75em 3.5em auto; align-items: center; column-gap: 12px; }
+  .somme { text-align: right; }
+  .commandes .bouton { padding-inline: 14px; }
+}

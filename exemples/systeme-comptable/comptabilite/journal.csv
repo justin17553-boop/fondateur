@@ -1,0 +1,74 @@
+date;journal;ecriture;piece;compte;libelle;debit;credit;fichier;ligne
+2026-11-03;VE;VE1;FV-2026-111;411;Association Roue Libre FV-2026-111;370,80;;pieces/ventes/FV-2026-111.txt;13
+2026-11-03;VE;VE1;FV-2026-111;706;Révision complète;;270,00;pieces/ventes/FV-2026-111.txt;8
+2026-11-03;VE;VE1;FV-2026-111;707;Câble de frein;;39,00;pieces/ventes/FV-2026-111.txt;9
+2026-11-03;VE;VE1;FV-2026-111;44571;TVA collectée FV-2026-111;;61,80;pieces/ventes/FV-2026-111.txt;12
+2026-11-05;VE;VE2;FV-2026-112;411;M. Aubin Lestrade FV-2026-112;145,68;;pieces/ventes/FV-2026-112.txt;13
+2026-11-05;VE;VE2;FV-2026-112;706;Changement de transmission;;89,00;pieces/ventes/FV-2026-112.txt;8
+2026-11-05;VE;VE2;FV-2026-112;707;Cassette 9 vitesses;;32,40;pieces/ventes/FV-2026-112.txt;9
+2026-11-05;VE;VE2;FV-2026-112;44571;TVA collectée FV-2026-112;;24,28;pieces/ventes/FV-2026-112.txt;12
+2026-11-09;VE;VE3;FV-2026-113;411;Mairie de Belorme FV-2026-113;547,20;;pieces/ventes/FV-2026-113.txt;12
+2026-11-09;VE;VE3;FV-2026-113;706;Entretien de 12 vélos de service;;456,00;pieces/ventes/FV-2026-113.txt;8
+2026-11-09;VE;VE3;FV-2026-113;4458;TVA en attente du règlement FV-2026-113;;91,20;pieces/ventes/FV-2026-113.txt;11
+2026-11-12;VE;VE4;FV-2026-114;411;Mme Odile Varenne FV-2026-114;25,00;;pieces/ventes/FV-2026-114.txt;12
+2026-11-12;VE;VE4;FV-2026-114;706;Réglage de vitesses;;20,83;pieces/ventes/FV-2026-114.txt;8
+2026-11-12;VE;VE4;FV-2026-114;44571;TVA collectée FV-2026-114;;4,17;pieces/ventes/FV-2026-114.txt;11
+2026-11-14;VE;VE5;AV-2026-009;707;Avoir : deux câbles repris (FV-2026-111);13,00;;pieces/ventes/AV-2026-009.txt;8
+2026-11-14;VE;VE5;AV-2026-009;44571;TVA sur avoir AV-2026-009;2,60;;pieces/ventes/AV-2026-009.txt;11
+2026-11-14;VE;VE5;AV-2026-009;411;Association Roue Libre AV-2026-009;;15,60;pieces/ventes/AV-2026-009.txt;12
+2026-11-18;VE;VE6;FV-2026-115;411;Hôtel du Vieux Lavoir FV-2026-115;240,00;;pieces/ventes/FV-2026-115.txt;13
+2026-11-18;VE;VE6;FV-2026-115;706;Location de vélos et casques;;200,00;pieces/ventes/FV-2026-115.txt;8+9
+2026-11-18;VE;VE6;FV-2026-115;44571;TVA collectée FV-2026-115;;40,00;pieces/ventes/FV-2026-115.txt;12
+2026-11-24;VE;VE7;FV-2026-116;411;Mme Odile Varenne FV-2026-116;86,16;;pieces/ventes/FV-2026-116.txt;13
+2026-11-24;VE;VE7;FV-2026-116;707;Pneu route;;55,80;pieces/ventes/FV-2026-116.txt;8
+2026-11-24;VE;VE7;FV-2026-116;706;Pose;;16,00;pieces/ventes/FV-2026-116.txt;9
+2026-11-24;VE;VE7;FV-2026-116;44571;TVA collectée FV-2026-116;;14,36;pieces/ventes/FV-2026-116.txt;12
+2026-11-28;VE;VE8;FV-2026-117;411;École des Tilleuls FV-2026-117;288,00;;pieces/ventes/FV-2026-117.txt;12
+2026-11-28;VE;VE8;FV-2026-117;706;Atelier réparation, demi-journée;;240,00;pieces/ventes/FV-2026-117.txt;8
+2026-11-28;VE;VE8;FV-2026-117;4458;TVA en attente du règlement FV-2026-117;;48,00;pieces/ventes/FV-2026-117.txt;11
+2026-11-01;AC;AC1;L-2026-11;6132;Loyer atelier novembre;620,00;;pieces/achats/loyer-novembre.txt;9
+2026-11-01;AC;AC1;L-2026-11;44566;TVA déductible L-2026-11;124,00;;pieces/achats/loyer-novembre.txt;10
+2026-11-01;AC;AC1;L-2026-11;401;SCI des Forges L-2026-11;;744,00;pieces/achats/loyer-novembre.txt;11
+2026-11-02;AC;AC2;88410;607;Transmissions et câbles;314,50;;pieces/achats/cyclopieces-88410.txt;9
+2026-11-02;AC;AC2;88410;44566;TVA déductible 88410;62,90;;pieces/achats/cyclopieces-88410.txt;10
+2026-11-02;AC;AC2;88410;401;Cyclopièces Grossiste 88410;;377,40;pieces/achats/cyclopieces-88410.txt;11
+2026-11-06;AC;AC3;VE-5521-11;6061;Électricité atelier;86,17;;pieces/achats/electricite-novembre.txt;9
+2026-11-06;AC;AC3;VE-5521-11;44566;TVA déductible VE-5521-11;17,23;;pieces/achats/electricite-novembre.txt;10
+2026-11-06;AC;AC3;VE-5521-11;401;Voltéa Énergie VE-5521-11;;103,40;pieces/achats/electricite-novembre.txt;11
+2026-11-10;AC;AC4;2207;607;Pneus et chambres à air;189,40;;pieces/achats/gommerie-2207.txt;9
+2026-11-10;AC;AC4;2207;44566;TVA déductible 2207;37,88;;pieces/achats/gommerie-2207.txt;10
+2026-11-10;AC;AC4;2207;401;Gommerie du Port 2207;;227,28;pieces/achats/gommerie-2207.txt;11
+2026-11-16;AC;AC5;F7719;6063;Pied d'atelier et clés dynamométriques;249,00;;pieces/achats/outilpro-F7719.txt;9
+2026-11-16;AC;AC5;F7719;44566;TVA déductible F7719;49,80;;pieces/achats/outilpro-F7719.txt;10
+2026-11-16;AC;AC5;F7719;401;OutilPro F7719 (HT + TVA, total imprimé faux);;298,80;pieces/achats/outilpro-F7719.txt;9+10
+2026-11-20;AC;AC6;T-90112;6064;Carnets et étiquettes;12,49;;pieces/achats/papeterie-ticket.txt;9
+2026-11-20;AC;AC6;T-90112;44566;TVA déductible T-90112;2,49;;pieces/achats/papeterie-ticket.txt;10
+2026-11-20;AC;AC6;T-90112;401;Papeterie Centrale T-90112;;14,98;pieces/achats/papeterie-ticket.txt;11
+2026-11-03;BQ;BQ1;L-2026-11;401;PRLV SCI DES FORGES LOYER 11;744,00;;releve-novembre.csv;3
+2026-11-03;BQ;BQ1;L-2026-11;512;PRLV SCI DES FORGES LOYER 11;;744,00;releve-novembre.csv;3
+2026-11-04;BQ;BQ2;88410;401;CB CYCLOPIECES 88410;377,40;;releve-novembre.csv;4
+2026-11-04;BQ;BQ2;88410;512;CB CYCLOPIECES 88410;;377,40;releve-novembre.csv;4
+2026-11-06;BQ;BQ3;RELEVE-2026-11;627;FRAIS DE TENUE DE COMPTE;7,90;;releve-novembre.csv;5
+2026-11-06;BQ;BQ3;RELEVE-2026-11;512;FRAIS DE TENUE DE COMPTE;;7,90;releve-novembre.csv;5
+2026-11-07;BQ;BQ4;FV-2026-112;512;VIR LESTRADE FV-2026-112;145,68;;releve-novembre.csv;6
+2026-11-07;BQ;BQ4;FV-2026-112;411;VIR LESTRADE FV-2026-112;;145,68;releve-novembre.csv;6
+2026-11-10;BQ;BQ5;VE-5521-11;401;PRLV VOLTEA ENERGIE;103,40;;releve-novembre.csv;7
+2026-11-10;BQ;BQ5;VE-5521-11;512;PRLV VOLTEA ENERGIE;;103,40;releve-novembre.csv;7
+2026-11-13;BQ;BQ6;2207;401;CB GOMMERIE DU PORT 2207;227,28;;releve-novembre.csv;8
+2026-11-13;BQ;BQ6;2207;512;CB GOMMERIE DU PORT 2207;;227,28;releve-novembre.csv;8
+2026-11-13;BQ;BQ7;FV-2026-114;512;CB MME VARENNE FV-2026-114;25,00;;releve-novembre.csv;9
+2026-11-13;BQ;BQ7;FV-2026-114;411;CB MME VARENNE FV-2026-114;;25,00;releve-novembre.csv;9
+2026-11-16;BQ;BQ8;RELEVE-2026-11;616;PRLV ASSURANCES MUTIO CONTRAT 4471;68,30;;releve-novembre.csv;10
+2026-11-16;BQ;BQ8;RELEVE-2026-11;512;PRLV ASSURANCES MUTIO CONTRAT 4471;;68,30;releve-novembre.csv;10
+2026-11-17;BQ;BQ9;FV-2026-111 + AV-2026-009;512;VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009;355,20;;releve-novembre.csv;11
+2026-11-17;BQ;BQ9;FV-2026-111 + AV-2026-009;411;VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009;;355,20;releve-novembre.csv;11
+2026-11-18;BQ;BQ10;F7719;401;CB OUTILPRO F7719;308,80;;releve-novembre.csv;12
+2026-11-18;BQ;BQ10;F7719;512;CB OUTILPRO F7719;;308,80;releve-novembre.csv;12
+2026-11-20;BQ;BQ11;T-90112;401;CB PAPETERIE CENTRALE;14,98;;releve-novembre.csv;13
+2026-11-20;BQ;BQ11;T-90112;512;CB PAPETERIE CENTRALE;;14,98;releve-novembre.csv;13
+2026-11-25;BQ;BQ12;FV-2026-115;512;VIR HOTEL VIEUX LAVOIR FV-2026-115;240,00;;releve-novembre.csv;14
+2026-11-25;BQ;BQ12;FV-2026-115;411;VIR HOTEL VIEUX LAVOIR FV-2026-115;;240,00;releve-novembre.csv;14
+2026-11-26;BQ;BQ13;FV-2026-116;512;CB MME VARENNE FV-2026-116;86,16;;releve-novembre.csv;15
+2026-11-26;BQ;BQ13;FV-2026-116;411;CB MME VARENNE FV-2026-116;;86,16;releve-novembre.csv;15
+2026-11-27;BQ;BQ14;RELEVE-2026-11;512;VIR REMISE ESPECES;60,00;;releve-novembre.csv;16
+2026-11-27;BQ;BQ14;RELEVE-2026-11;471;VIR REMISE ESPECES, origine à justifier;;60,00;releve-novembre.csv;16

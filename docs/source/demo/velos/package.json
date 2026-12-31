@@ -1,0 +1,7 @@
+{
+  "name": "velos-du-canal",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node serveur.js", "test": "node --test" }
+}

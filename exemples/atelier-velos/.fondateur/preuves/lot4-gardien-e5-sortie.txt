@@ -1,0 +1,12 @@
+essai 0 n 230 commande: (0, 'Réservation RT-6BDCVV effacée.')
+  supprimees 115 traces (nom,tel,prefixe) (0, 0, 115) fichiers ['s0.sqlite3']
+  tout supprime : traces (0, 0, 0) 73728
+essai 1 n 230 commande: (0, 'Réservation RT-FZB4UB effacée.')
+  supprimees 115 traces (nom,tel,prefixe) (0, 0, 115) fichiers ['s1.sqlite3']
+  tout supprime : traces (0, 0, 0) 73728
+essai 2 n 230 commande: (0, 'Réservation RT-GWXEW3 effacée.')
+  supprimees 115 traces (nom,tel,prefixe) (0, 0, 115) fichiers ['s2.sqlite3']
+  tout supprime : traces (0, 0, 0) 73728
+purge 230 (0, '230 réservation(s) effacée(s).') traces anciens (0, 0, 0) recents 60
+R8 2027-02-04 1 attendu 1
+R8 2027-02-05 0 attendu 0

@@ -1,0 +1,17 @@
+const {chromium}=require('<modules Node>/playwright'),{spawn}=require('child_process'),fs=require('fs'),net=require('net')
+const D=process.argv[2],F=D+'/n.json'
+;(async()=>{
+const port=await new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+const srv=spawn('node',[D+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:F}});await new Promise((ok,ko)=>{srv.stdout.once('data',ok);srv.once('exit',ko)})
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}),B='http://127.0.0.1:'+port
+try{
+const p=await b.newPage();await p.goto(B);await p.waitForSelector('#choix option',{state:'attached'})
+await p.fill('#nom','<img src=x onerror="document.title=\'EXECUTE\'">');await p.fill('#tel','0600');await p.dblclick('button');await p.waitForTimeout(500)
+console.log('double clic -> lignes:',JSON.parse(fs.readFileSync(F)).length,'| message:',await p.textContent('#etat'),'| restantes affichees:',await p.textContent('#cours tr td:nth-child(3)'))
+const a=await b.newPage();a.on('dialog',d=>d.accept('poterie'));await a.goto(B+'/atelier.html');await a.waitForTimeout(800)
+console.log('titre atelier:',await a.title());await a.screenshot({path:'.fondateur/preuves/casseur-xss-atelier.png'})
+srv.kill();await new Promise(r=>srv.once('exit',r))
+await p.evaluate(()=>etat.textContent='');await p.click('button');await p.waitForTimeout(800)
+console.log('serveur coupe -> message:',JSON.stringify(await p.textContent('#etat')))
+}finally{await b.close();srv.kill()}
+})()

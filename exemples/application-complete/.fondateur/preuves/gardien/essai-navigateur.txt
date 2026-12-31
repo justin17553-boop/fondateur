@@ -1,0 +1,32 @@
+## Liste, session de 12 h et effacement du samedi (horloge injectée dans le processus de test)
+ok    liste avec session -> 200 total=2
+ok    B toujours active après un refus -> total=2
+ok    session à 11 h 59 min 59 s
+ok    session à 12 h -> 401
+ok    vendredi 23 h 59 : prénoms présents -> {"p":2,"t":2,"n":2}
+ok    samedi 0 h : effacés -> {"p":0,"t":0,"n":2}
+ok    octets de la base après samedi
+
+## Plafond par adresse et par vendredi, à +25 h et la semaine suivante
+2027-01-04T09:00:00.000Z refus 429 TROP_DE_PANIERS (commande)
+ok    12 puis refus -> 201,201,201,429
+ok    +25 h, même vendredi -> 429 TROP_DE_PANIERS
+ok    vendredi suivant -> 201
+
+## Navigateur réel : gestion et application (serveur lancé à part)
+      pid 18909 http://127.0.0.1:41301
+      champs de saisie de l'application : ["Prénom","Téléphone"]
+      champs envoyés : cle,vendredi,petit,grand,lieu,prenom,telephone
+ok    appareil du client : ni prénom ni téléphone gardés -> {"l":{"lysande.references":"[\"-EJoFGTgEyf6N1sR\"]","lysande.cle_envoi":"{\"cle\":\"<aleatoire>\",\"vendredi\":null,\"enAttente\":false}","lysande.c_-EJoFGTgEyf6N1sR":"{\"secret\":\"<aleatoire>\",\"commande\":{\"reference\":\"-EJoFGTgEyf6N1sR\",\"vendredi\":\"2027-01-08\",\"petit\":1,\"grand\":0,\"totalCentimes\":1400,\"lieu\":\"ferme\",\"etat\":\"active\",\"annuleePar\":null,\"limiteAnnulation\":\"2027-01-06T19:00:00.000Z\",\"annulable\":true},\"lieu\":{\"id\":\"ferme\",\"nom\":\"À la ferme\",\"debut\":\"16:00\",\"fin\":\"19:00\"},\"luLe\":\"2026-12-31T10:14:12.402Z\",\"rappel\":null}"},"s":{},"c":""}
+ok    page de gestion sans session : aucune donnée
+ok    prénom piégé affiché comme texte, aucun élément créé
+ok    gestion : rien de lisible par script -> {"c":"","l":0,"s":0}
+      cookies : [{"name":"gestion","domain":"127.0.0.1","path":"/api","expires":1798755253.55111,"httpOnly":true,"secure":false,"sameSite":"Strict"}]
+ok    cookie vu par le navigateur -> httpOnly=true sameSite=Strict path=/api
+ok    après déconnexion : page sans prénom ni numéro
+ok    après rechargement
+ok    après retour arrière
+ok    cookie retiré du navigateur
+      champs de saisie sur le site : 0
+ok    aucun blocage CSP
+ok    aucune requête hors du serveur local

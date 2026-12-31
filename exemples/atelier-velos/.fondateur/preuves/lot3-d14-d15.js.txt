@@ -1,0 +1,19 @@
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+const ok = (c, m) => { console.log(`${c ? 'OK ' : 'ECHEC'} ${m}`); if (!c) process.exitCode = 1; };
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const p = await nav.newPage({ viewport: { width: 320, height: 844 }, locale: 'fr-FR' });
+  await p.goto(url);
+  await p.check('input[value=revision]'); await p.fill('#date', '2027-01-05'); await p.waitForSelector('.creneau');
+  await p.goto(url + 'logo.svg'); await p.goBack(); await p.waitForTimeout(1500);
+  const etat = await p.evaluate(() => [document.querySelector('#date').value, document.querySelectorAll('.creneau').length, document.querySelector('#fiche-prestation').textContent, document.querySelector('#fiche-jour').textContent]);
+  ok(etat[0] === '2027-01-05' && etat[1] === 5 && etat[2] === 'Révision complète' && etat[3] === 'mardi 5 janvier 2027', 'D14 après retour arrière : ' + JSON.stringify(etat));
+  await p.screenshot({ path: preuves + '/lot3-d14-retour.png', fullPage: true });
+  await p.goto(url); await p.fill('#telephone', '123'); await p.click('#envoyer'); await p.waitForSelector('#erreur-telephone:not([hidden])');
+  // Hauteurs distinctes occupées par le numéro d'exemple : 1 attendue.
+  const lignes = await p.$eval('#erreur-telephone', z => { const t = z.firstChild, s = t.textContent, m = s.match(/06\s39\s98\s00\s00/); const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length); return new Set([...r.getClientRects()].map(x => Math.round(x.top))).size; });
+  ok(lignes === 1, `D15 320 px : numéro d'exemple sur ${lignes} ligne(s)`);
+  await p.locator('#erreur-telephone').scrollIntoViewIfNeeded(); await p.screenshot({ path: preuves + '/lot3-d15-erreur-tel-320.png' });
+  await nav.close();
+})().catch(e => { console.log('ECHEC ' + e.message); process.exit(1); });

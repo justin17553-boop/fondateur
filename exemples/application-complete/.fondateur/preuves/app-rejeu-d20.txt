@@ -1,0 +1,2 @@
+active [ '14 € à payer sur place' ]
+annulée [ 'Commande annulée. Les paniers sont remis à disposition.' ]

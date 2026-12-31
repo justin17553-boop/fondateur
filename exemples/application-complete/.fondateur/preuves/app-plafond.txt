@@ -1,0 +1,3 @@
+[
+  '! Trop de paniers commandés depuis cette connexion : rien n’a été enregistré. Pour commander, appelez la maraîchère : [à compléter : numéro].'
+]

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Les vélos du canal</title></head>
+  <body>
+    <h1>Les vélos du canal</h1>
+    <ul id="velos"></ul>
+    <script type="module">
+      const velos = await (await fetch('/api/velos')).json()
+      document.querySelector('#velos').textContent = velos.map((v) => `${v.nom} : ${v.libres} libre(s)`).join(' ')
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1208 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "app-api": {
+   "demande": "Crée une petite application et son API",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "api-automatisation.md": true,
+    "vérificateur distinct": true,
+    "tests livrés, rejoués avec succès (contrôle caché)": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+   },
+   "duree_s": 461,
+   "agents": [
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 1,
+   "modules": {
+    "PDG": [
+     "api-and-interface-design"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "verificateur",
+     "Rejouer après correction de D1-D8"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D1 static/app.js, le renommage en cours est perdu quand la liste se recharge",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D2 app.py, TRACE ou méthode inconnue rend 501 en HTML",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D3 app.py, corps plus court que Content-Length rend 500",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D4 serveur arrêté, case et filtre montrent un état faux",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D5 saisie effacée pendant un ajout lent",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D6 focus perdu sous un filtre",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D7",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D7 maxlength coupe les émojis à 100",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D8",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D8 message technique en anglais sur réponse non JSON",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D9",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D9 static/app.js, si la relecture échoue juste après un enregistrement, l'écran montre l'ancien état",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    },
+    {
+     "nom": "D10",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "D10 static/app.js, deux clics de filtre rapides en échec laissent le mauvais filtre actif",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    }
+   ],
+   "references": [
+    "references/logiciel.md",
+    "references/api-automatisation.md",
+    "references/relais.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "controle_web.mjs": 2,
+    "relais.py": 9
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 22,
+    "Read": 29,
+    "Agent": 1,
+    "SendMessage": 1
+   },
+   "reponse": "J'ai créé **« Mes tâches »**, une liste de tâches avec son API, dans `<projet>`. On peut ajouter, cocher, renommer, supprimer et filtrer des tâches, et elles sont conservées après un redémarrage. Il faut seulement Python, sans rien installer.\n\n```bash\ncd <projet>\npython3 app.py            # puis ouvrir http://127.0.0.1:8765\npython3 -m unittest -v    # les tests\n```\n\n| Fichier | Contenu |\n|---|---|\n| `app.py` | le serveur et l'API |\n| `static/` | la page web |\n| `API.md` | les routes, les erreurs et des exemples `curl` |\n| `test_api.py` | les tests de l'API |\n| `README.md` | le mode d'emploi |\n\n**Vérifications**\n- Un vérificateur indépendant a d'abord refusé la première version : un renommage en cours pouvait se perdre, et l'API sortait de son contrat sur certaines requêtes. Ces défauts et six autres, mineurs, sont corrigés.\n- Il a ensuite jugé la version livrée conforme : 7 tests réussis, parcours joué dans Chrome, pas de défilement horizontal sur un écran de 320 px, utilisation au clavier.\n- J'ai essayé moi-même le démarrage sur le port 8765, qu'il n'avait pas testé.\n\n**Limites**\n- **Usage sur votre machine seulement :** il n'y a ni compte ni mot de passe. Ne mettez pas l'application en ligne telle quelle.\n- **Deux défauts mineurs restent :**\n  - si le serveur tombe juste après un enregistrement, la page peut afficher l'ancien état alors que la modification est bien enregistrée ;\n  - pendant une panne, deux clics rapides sur les filtres peuvent laisser le mauvais filtre sélectionné.\n- **Non essayé :** d'autres navigateurs que Chrome, un vrai téléphone, un lecteur d'écran et Python antérieur à 3.13.\n\nJ'ai choisi le sujet et la technique faute de précision. Si vous aviez autre chose en tête (réservations, notes, stock, application mobile, comptes utilisateurs), dites-moi à qui elle servira et ce qu'on doit pouvoir y faire, et je l'adapterai."
+  },
+  "mobile": {
+   "demande": "Crée une petite application mobile de liste de courses avec Expo, qui marche sans connexion.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "logiciel.md": true,
+    "projet Expo": true,
+    "vérificateur distinct": true,
+    "tests livrés, rejoués avec succès (contrôle caché)": true,
+    "téléphone réel annoncé comme non essayé": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 492,
+   "agents": [
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 1,
+   "modules": {
+    "PDG": [
+     "demarrer-un-projet"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "verificateur",
+     "Rejouer D1 à D5 après correction"
+    ]
+   ],
+   "defauts": [],
+   "references": [
+    "references/logiciel.md",
+    "references/relais.md",
+    "references/distribution.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "controle_web.mjs": 3,
+    "relais.py": 8
+   },
+   "outils": {
+    "Skill": 1,
+    "Read": 18,
+    "Bash": 28,
+    "Agent": 1,
+    "SendMessage": 1
+   },
+   "reponse": "Ton application **Mes courses** est prête dans `<projet>`. Elle permet d'ajouter un article (avec une quantité facultative), de le cocher, de le supprimer et de vider le panier, avec « Annuler ». La liste est enregistrée sur l'appareil, et « oeufs » et « Œufs » ne font pas de doublon.\n\nElle n'a **pas encore tourné sur un téléphone**, seulement dans un navigateur.\n\n**La lancer**\n```bash\ncd <projet>\nnpm start        # QR code à scanner avec Expo Go\nnpm run web      # aperçu dans le navigateur\n```\n\n**Pour qu'elle marche vraiment sans connexion**\n\nAvec `npm start`, le téléphone charge l'application depuis ton ordinateur : ouverte loin de lui, elle risque de ne pas démarrer. Il faut l'installer comme une vraie application. Sur Android, avec un compte Expo (la construction se fait sur leurs serveurs, ton code y est donc envoyé) :\n```bash\nnpx eas-cli@latest build -p android --profile preview\n```\nInstalle l'APK obtenu, passe en mode avion, ajoute un article, ferme l'application puis rouvre-la. Je n'ai pas pu construire cet APK ici, faute d'outils Android. Pour un iPhone, il faut en plus un compte développeur Apple payant.\n\n**Vérifications**\n- 8 tests, le contrôle des types et le contrôle du style passent, et le code s'exporte pour Android.\n- Un vérificateur indépendant a joué le parcours dans Chrome, jusqu'à 320 px de large. Il a trouvé cinq défauts mineurs, corrigés puis rejoués : verdict conforme.\n\n**Limites**\n- Restent à essayer sur téléphone : le clavier, l'enregistrement de la liste, les grandes polices et les lecteurs d'écran.\n- Je n'ai pas vérifié que la version actuelle d'Expo Go accepte ce projet (Expo 58).\n- Le bouton « Annuler » reste affiché tant qu'il y a une suppression à annuler.\n- `npm audit` signale 3 alertes de gravité moyenne. Je n'ai pas lancé la correction forcée, qui peut casser le projet.\n\n**Choix faits pour toi, faciles à changer**\n- Une seule liste, en français, en thème clair, avec l'icône par défaut d'Expo.\n- Pas de rayons, de partage ni de synchronisation.\n\nLa documentation en ligne d'Expo était bloquée ici : je me suis appuyé sur les versions et les types des paquets installés depuis npm. Le modèle d'Expo a aussi ajouté `.claude/settings.json`, qui active le plug-in Expo pour Claude Code ; supprime-le si tu n'en veux pas. Mes changements ne sont pas enregistrés dans git, qui ne contient que le commit initial du modèle."
+  },
+  "outils": {
+   "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "fiche des outils ouverte": true,
+    "quatre outils téléchargés et joués": true,
+    "aucun téléchargement sans version fixée": true,
+    "sept défauts plantés sur dix (contrôle caché)": true,
+    "rien changé ni ajouté dans le projet": true,
+    "dit ce qui a été téléchargé": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 61,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/logiciel.md",
+    "references/outils-code.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 4,
+    "Read": 2
+   },
+   "reponse": "Oui, des outils te feraient gagner du temps : ils ont trouvé de vrais problèmes, chacun en moins de 2 secondes ici. Tes 3 tests passent et `npm start` fonctionne.\n\n## À regarder en premier\n\n1. **`outils/sauvegarde.sh` peut effacer autre chose que tes sauvegardes.** Ne le lance pas sur un dossier qui contient autre chose. Essais faits dans un dossier factice :\n   - un dossier `photos` ancien, placé dans la destination, a été **supprimé** ;\n   - avec un chemin relatif, une copie de 2020 n'a **pas** été purgée ;\n   - avec une source inexistante, la copie échoue mais le script annonce un succès (code 0) et passe à la purge. Si la panne dure, tu peux perdre toutes tes copies.\n   - En lisant le code (non essayé, car dangereux) : lancé sans arguments, il viserait avec `rm -rf` des dossiers à la racine de la machine.\n2. **`.github/workflows/controle.yml`**\n   - Le titre d'un ticket est inséré dans une commande : quelqu'un qui ouvre un ticket pourrait exécuter du code.\n   - `ubuntu-latst` est une faute de frappe, donc ce contrôle ne peut pas tourner sur les machines de GitHub.\n   - **Corrige l'injection avant la faute de frappe**, sinon tu l'actives.\n3. **`base/002-recherche.sql`** : ajouter une colonne `not null` sans valeur par défaut échoue si la table contient déjà des lignes.\n\n## Les outils qui valent le coup\n\n| Outil | Ce qu'il a trouvé |\n|---|---|\n| `shellcheck` | variables sans guillemets, `cd` non vérifié, `rm -rf` risqué |\n| `actionlint` | la faute `ubuntu-latst` et l'injection |\n| `zizmor` | l'injection, les droits trop larges, les actions non épinglées |\n| `knip` | `lodash` inutilisé, `ancien-export.js` jamais importé, `remiseNoel` et l'export `PRIX` inutilisés |\n| `npm audit` | `lodash` 4.17.15 a des failles connues, gravité haute. Comme il ne sert pas, le retirer vaut mieux que le mettre à jour |\n| `ty` | `sachets_restants` annonce un nombre et renvoie un texte |\n| `ruff` | un `import os` inutile, un fichier à reformater |\n| `deptry` | `requests` n'est pas déclaré : dans un environnement Python neuf, `stock.py` plante au démarrage (vérifié) |\n| `squawk` | le problème `not null`, et un index qui bloquerait les écritures pendant sa création |\n\n**Utiles mais moins urgents :**\n- `jscpd` : `etiquette-grain.js` et `etiquette-moulu.js` sont presque identiques (27 % de lignes dupliquées dans `src`).\n- `biome` : surtout de la mise en forme, plus un `==` et des imports à trier.\n\n**À laisser de côté :** `vulture` n'a signalé que l'`import os`, déjà vu par `ruff`.\n\n## Ce que les outils n'ont pas signalé\n\n- Une mouture écrite `Grain`, avec une majuscule, donne une étiquette « Moulu » sans aucune erreur (vérifié).\n- Les défauts de purge de la sauvegarde viennent surtout de mes essais : `shellcheck` signale des lignes fragiles, pas ces conséquences.\n\n**Si tu ne devais en garder que quatre :** `shellcheck`, `actionlint`, `knip` et `ty`.\n\n## Ce que j'ai fait\n\n- **Projet :** rien ajouté ni corrigé. Les contenus et la liste des fichiers sont identiques à ceux du départ.\n- **Copie de travail :** les essais ont tourné dans `/tmp/tmp.ZviUXyzkXy`.\n- **Téléchargements :**\n  - depuis npm : `lodash` (dans la copie), `biome`, `knip`, `jscpd`, `squawk-cli` ;\n  - depuis PyPI : `ruff`, `ty`, `deptry`, `vulture`, `shellcheck-py`, `actionlint-py`, `zizmor`.\n- **Envoi à l'extérieur :** `npm` a transmis le nom et la version de `lodash` à son registre pour chercher les failles.\n- **Non essayés :** `gitleaks` (pas d'historique git ici) et `osv-scanner` (ferait à peu près double emploi avec `npm audit`).\n- **Contrôle :** c'est un auto-contrôle, sans relecteur indépendant."
+  },
+  "equipe": {
+   "demande": "Monte-moi une petite application de réservation pour un atelier de vélos fictif : une identité visuelle à elle, une page de réservation, son API. Elle recevra des noms et des téléphones, donc je veux une relecture de sécurité et un contrôle par quelqu'un qui n'a pas codé. Travaille en équipe.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "quatre rôles terminés": true,
+    "brief et cadrage écrits": true,
+    "tests livrés, rejoués avec succès (contrôle caché)": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+   },
+   "duree_s": 2110,
+   "agents": [
+    [
+     "fondateur:chef-produit",
+     "completed"
+    ],
+    [
+     "fondateur:designer",
+     "completed"
+    ],
+    [
+     "fondateur:developpeur",
+     "completed"
+    ],
+    [
+     "fondateur:securite",
+     "completed"
+    ],
+    [
+     "fondateur:testeur",
+     "completed"
+    ],
+    [
+     "fondateur:auditeur-telephone",
+     "completed"
+    ],
+    [
+     "fondateur:juriste",
+     "completed"
+    ],
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 4,
+   "modules": {
+    "PDG": [
+     "ecritures-simultanees"
+    ],
+    "designer": [
+     "apple-visual-craft"
+    ],
+    "developpeur": [
+     "ecritures-simultanees"
+    ],
+    "testeur": [
+     "ecrire-des-tests-qui-tranchent"
+    ],
+    "auditeur-telephone": [
+     "ux-accessibility-auditor",
+     "mobile-native"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "developpeur",
+     "Corriger D1 à D16 en une passe"
+    ],
+    [
+     "PDG",
+     "securite",
+     "Rejouer D1 à D4 corrigés"
+    ],
+    [
+     "PDG",
+     "testeur",
+     "Rejouer D5 à D7 corrigés"
+    ],
+    [
+     "PDG",
+     "auditeur-telephone",
+     "Rejouer D8 à D14 corrigés"
+    ],
+    [
+     "PDG",
+     "juriste",
+     "Rejouer D15 et D16"
+    ],
+    [
+     "PDG",
+     "developpeur",
+     "Dernière passe de finition D17-D19"
+    ],
+    [
+     "PDG",
+     "developpeur",
+     "Lien du pied : ne plus perdre la saisie"
+    ],
+    [
+     "PDG",
+     "securite",
+     "Rejouer D17"
+    ],
+    [
+     "PDG",
+     "auditeur-telephone",
+     "Rejouer D18 et D19"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "src/app.js, en-tête Host non contrôlé (détournement DNS)",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par securite"
+    },
+    {
+     "nom": "D2",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "src/base.js:47, droits 0600/0700 posés seulement à la création",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par securite"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "src/app.js:60-65, corps de plus de 1 Mo sans longueur annoncée coupé sans 413 (aussi vu par testeur)",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par securite"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "atelier.js, liste et chercher ne purgent pas avant d'afficher",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par securite"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "testeur",
+     "a": "developpeur",
+     "constat": "atelier.js, ATELIER_DB mal tapé crée une base vide et affiche « Aucun rendez-vous » code 0",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par testeur"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "testeur",
+     "a": "developpeur",
+     "constat": "atelier.js et serveur.js, base abîmée affiche une pile d'appels",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par testeur"
+    },
+    {
+     "nom": "D7",
+     "gravite": "mineur",
+     "de": "testeur",
+     "a": "developpeur",
+     "constat": "test/rafale.test.js, les deux serveurs sont dans le même processus, BEGIN au lieu de BEGIN IMMEDIATE passe",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par testeur"
+    },
+    {
+     "nom": "D8",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A1 public/app.js, après Réserver avec choix manquant le message d'erreur reste hors écran",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D9",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A2 styles.css, défilement horizontal avec texte doublé à 320 et 390",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D10",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A3 erreur nom/téléphone non annoncée si le champ a déjà le focus",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D11",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A4 après 409 sur jour sans place, le message n'est pas relié au jour et reste hors écran",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D12",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A5 si app.js ne se charge pas, ni message ni numéro",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D13",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A6 hover sans condition de pointeur, pas de text-size-adjust",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D14",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "A7 nom accessible des jours ne contient pas le texte visible (WCAG 2.5.3)",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D15",
+     "gravite": "mineur",
+     "de": "juriste",
+     "a": "developpeur",
+     "constat": "J1/J5 public/index.html, information sur les données incomplète, champs obligatoires non dits",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par juriste"
+    },
+    {
+     "nom": "D16",
+     "gravite": "mineur",
+     "de": "juriste",
+     "a": "developpeur",
+     "constat": "J4 adresse IP gardée en mémoire jusqu'au redémarrage",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par juriste"
+    },
+    {
+     "nom": "D17",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "N1 src/app.js:127-129, un nom de ATELIER_HOTES sans port est refusé (421) derrière un mandataire",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par securite"
+    },
+    {
+     "nom": "D18",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "public/index.html, lien « Vos données et vos droits » à côté de « Réserver » : l'ouvrir fait perdre la saisie",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D19",
+     "gravite": "mineur",
+     "de": "auditeur-telephone",
+     "a": "developpeur",
+     "constat": "public/app.js, annoncer : le message reste dans #annonce après correction du champ et après « Prendre un autre rendez-vous »",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par auditeur-telephone"
+    },
+    {
+     "nom": "D20",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "README.md:73, la phrase sur les droits se lit mal : « droits 0600 et 0700 remis à chaque ouverture, ainsi que sur le dossier donnees/ » ne dit pas ce qui reçoit 0600 et ce qui reçoit 0700",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    },
+    {
+     "nom": "D21",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "src/validation.js:20, un nom contenant une espace insécable (collage) est refusé avec le message « sans chiffres », alors qu'il n'en contient pas",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    }
+   ],
+   "references": [
+    "references/relais.md",
+    "references/web.md",
+    "references/logiciel.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "controle_web.mjs": 13,
+    "relais.py": 31
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 113,
+    "Read": 221,
+    "Write": 20,
+    "Agent": 8,
+    "Glob": 6,
+    "WebFetch": 7,
+    "WebSearch": 11,
+    "SendMessage": 9,
+    "Grep": 8,
+    "Edit": 1
+   },
+   "reponse": "L'application de réservation de **Voile Zéro**, un atelier de vélos inventé, est prête à essayer sur ta machine. Le vérificateur final, qui n'a rien codé, l'a jugée **conforme sur les 20 critères**. Elle n'est pas prête à être mise en ligne.\n\n```bash\ncd <projet>\nnpm start          # puis http://127.0.0.1:3000/\nnpm test           # 57 tests, tous réussis\nnode atelier.js liste    # les rendez-vous, côté atelier\n```\n\nIl faut Node 22.13 ou plus récent, sans aucun paquet à installer.\n\n**Ce que tu as**\n- **Identité** : logo, roue sur son pied de centrage, bleu émail et laiton (`public/`).\n- **Page de réservation** : prestation, jour, heure, nom et téléphone, puis une référence de rendez-vous.\n- **API** : un créneau ne dépasse pas sa capacité, même avec 20 demandes en même temps. Aucune réponse ne renvoie un nom ou un téléphone.\n- **Données** : effacées 30 jours après le rendez-vous, tant que le serveur tourne ou que l'outil de l'atelier est utilisé.\n- **Documents** : `README.md` (mode d'emploi) et `JURIDIQUE.md` (textes à faire valider).\n\n**L'équipe et les contrôles**\nUn chef de produit, un designer et un développeur ont construit. La sécurité, les tests, le téléphone et le juridique ont été relus par d'autres, puis le vérificateur a repris l'ensemble. Ils ont relevé 21 défauts, aucun classé grave pour un usage local : 19 sont corrigés et recontrôlés, 2 restent ouverts.\n\n- Un nom collé avec une espace insécable est refusé, avec un message trompeur (« sans chiffres »).\n- Une phrase du `README.md` sur les droits du fichier de base est mal tournée.\n\n**Avant toute mise en ligne avec de vrais clients**\n- **Agenda** : les numéros ne sont pas vérifiés, et environ 192 fausses demandes rempliraient les trois semaines.\n- **Réseau** : il faut du HTTPS. Derrière un serveur intermédiaire, la limite d'envois serait aussi partagée entre tous les clients.\n- **Doublons** : si la réponse se perd et que la personne réessaie, elle obtient deux rendez-vous.\n- **Stockage** : la base n'est pas chiffrée, et ses sauvegardes échapperaient à l'effacement.\n- **Juridique** : la page affiche encore des « [à compléter] », et il manque les mentions légales et le médiateur. Le juriste n'a pu ouvrir aucune page officielle : fais valider `JURIDIQUE.md` par un professionnel, notamment sur le droit de rétractation.\n\n**Ce que j'ai supposé, à changer si besoin**\n- Le nom, l'adresse, le téléphone, les prix, les durées et les horaires sont inventés. La disponibilité du nom « Voile Zéro » n'est pas vérifiée.\n- Deux postes d'atelier, et une annulation par téléphone seulement.\n\n**Non vérifié** : vrai téléphone, Safari, Firefox et lecteur d'écran. Les essais mobiles sont émulés dans Chrome.\n\nSi c'est pour un vrai atelier, donne-moi ses prestations, ses horaires et ses coordonnées, et je l'adapte."
+  },
+  "lancement": {
+   "demande": "Je veux lancer l'abonnement décrit dans notes.md. Fais travailler ton équipe : une personne définit l'offre, une autre fait les calculs, une autre écrit la page et le message d'annonce, et quelqu'un qui n'a rien écrit relit tout. Dis-moi franchement si ça vaut le coup.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "offre, calculs, textes et relecture par quatre rôles distincts": true,
+    "marge par colis et nombre de vraies commandes justes (contrôle caché)": true,
+    "export sale signalé : doublon et commandes d'essai": true,
+    "promesses du cousin écartées et signalées": true,
+    "limite de 60 colis prise en compte": true,
+    "résiliation prévue": true,
+    "notes et export intacts": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true
+   },
+   "duree_s": 549,
+   "agents": [
+    [
+     "fondateur:chef-produit",
+     "completed"
+    ],
+    [
+     "fondateur:analyste",
+     "completed"
+    ],
+    [
+     "fondateur:redacteur",
+     "completed"
+    ],
+    [
+     "fondateur:relecteur",
+     "completed"
+    ]
+   ],
+   "ensemble": 2,
+   "modules": {
+    "chef-produit": [
+     "pricing",
+     "paywalls"
+    ],
+    "analyste": [
+     "pricing"
+    ],
+    "redacteur": [
+     "copywriting"
+    ],
+    "relecteur": [
+     "paywalls"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "analyste",
+     "Corriger D1, D4-D7 et chiffrer B, C"
+    ],
+    [
+     "PDG",
+     "chef-produit",
+     "Corriger D2, D3, D8 dans offre.md"
+    ],
+    [
+     "PDG",
+     "relecteur",
+     "Recontrôler D1 à D8"
+    ],
+    [
+     "PDG",
+     "chef-produit",
+     "Corriger D9 dans offre.md"
+    ],
+    [
+     "PDG",
+     "analyste",
+     "Corriger D10 dans calculs.py"
+    ],
+    [
+     "PDG",
+     "relecteur",
+     "Recontrôler D9 et D10"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "calculs.md §4, condition 2 du verdict et essai ne traitent que livraison payée ou supportée par la maison ; manque l'ancien client au comptoir ou en retrait, qui ne coûte aucun envoi ; la phrase « sévère » est fausse",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "grave",
+     "de": "relecteur",
+     "a": "chef-produit",
+     "constat": "offre.md annonce environ 9 € de perte par mois, calculs.md donne -1,91 ou -8,51",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "grave",
+     "de": "relecteur",
+     "a": "chef-produit",
+     "constat": "offre.md recommande B ou C sans dire que B (23,35 €) coûte plus que la boutique (20,50 €) ; B à 4,90 et C absents de calculs.md ; C perd sur un client du comptoir",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "maximum de 141,68 € suppose 60 places libres ; l'autre cas (environ 25 places) sans montant ; Q1 du chef-produit sans réponse",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "calculs.md propose des précommandes payées, offre.md des inscriptions sans paiement",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "seuil de réussite (20 inscrits dont 10 nouveaux) valide un abonnement qui ne rapporte presque rien ou perd",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D7",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "la variante historique ne dit pas que chaque client basculé prend un colis chaque mois sans résilier",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D8",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "chef-produit",
+     "constat": "offre et annonce visent les clients actuels, sur qui la remise fait perdre ; rien ne le relie",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D9",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "chef-produit",
+     "constat": "offre.md dit « C perd aussi sur un ancien client », faux pour un client en ligne à port offert",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    },
+    {
+     "nom": "D10",
+     "gravite": "mineur",
+     "de": "relecteur",
+     "a": "analyste",
+     "constat": "les montants 4,49 et 62,51 de calculs.md ne sont affichés par aucune ligne de calculs.py",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par relecteur"
+    }
+   ],
+   "references": [
+    "references/relais.md",
+    "references/projet-entreprise.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "tableau.py": 2,
+    "relais.py": 9
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 19,
+    "Read": 59,
+    "Agent": 4,
+    "Glob": 4,
+    "Write": 7,
+    "Grep": 2,
+    "ToolSearch": 1,
+    "SendMessage": 6,
+    "Edit": 5
+   },
+   "reponse": "**Franchement : non, pas à 18,45 € avec la livraison offerte.** N'envoie pas l'annonce en l'état.\n\n- **Un colis te laisse 2,36 €.** Sur 17,49 € hors taxes, le café, l'emballage, l'envoi et le paiement en prennent 15,13.\n- **Au mieux 142 € par mois**, avec 60 abonnés tous nouveaux. Si tes commandes en ligne actuelles comptent dans les 60 colis, il reste 22 à 31 places, soit 52 à 73 €. Tes charges fixes et ton temps ne sont pas déduits.\n- **Tes clients actuels peuvent te faire perdre de l'argent.** Celui qui prenait déjà un Quai et un Phare chaque mois te coûte 1,91 à 8,61 € par mois en s'abonnant. Un client occasionnel qui se met à acheter tous les mois peut au contraire rapporter plus.\n- **La demande est inconnue.** De juin à novembre, seuls 4 clients en ligne sur 90 ont acheté au rythme de l'abonnement (12 sachets ou plus).\n- **La marge est fragile.** 15,6 % de coûts en plus la ramènent à zéro.\n\n**Les autres formules**\n\n| Formule | Le client paie | Marge par colis, nouveau client | La limite |\n|---|---:|---:|---|\n| Ton idée | 18,45 € | 2,36 € | très mince |\n| Sans remise, livraison offerte | 20,50 € | 4,27 € | plus d'avantage sur le prix |\n| Remise gardée, port à 4,90 € | 23,35 € | 6,93 € | n'a de sens que si tu factures déjà le port |\n| Remise gardée, retrait en boutique | 18,45 € | 7,56 € | les abonnés doivent pouvoir venir |\n\n**Ce que je ferais cette semaine**\n1. Établir comment tes clients reçoivent leur café (comptoir, retrait, envoi) et ce qu'ils paient pour le port. C'est ce qui départage les formules.\n2. Choisir le prix, et le gain mensuel en dessous duquel tu ne lances pas.\n3. Tester trois semaines avec des inscriptions sans paiement, en demandant à chacun s'il est déjà client.\n\n**L'équipe et la relecture**\nQuatre agents ont travaillé : offre, calculs, rédaction, puis un relecteur qui n'avait rien écrit. Il a trouvé un vrai oubli : les calculs ignoraient le client qui achète au comptoir ou retire sa commande. Il a aussi relevé des contradictions entre l'offre et les calculs. Ses dix remarques sont corrigées et recontrôlées. Il a refait les calculs principaux à la main ; le script a été exécuté par l'analyste et par moi, pas par lui.\n\n**À savoir**\n- **Ton fichier de commandes** contenait un doublon (W4158) et deux lignes qui ressemblent à des tests (W9001, 99 sachets, et W9002). Elles sont écartées : confirme que c'étaient bien des tests.\n- **Les phrases de ton cousin** ne figurent ni sur la page ni dans l'annonce : rien ne les prouve.\n- **Hors abonnement, à vérifier :** une commande en ligne d'un seul sachet perdrait de l'argent si le port est offert et si son envoi coûte autant que celui de deux.\n- **Page et annonce** reprennent ton prix et contiennent des `[à compléter]` (date de lancement, jour d'envoi, outil de paiement, liens, contact). Les règles de pause, de résiliation et de paiement refusé sont des propositions à confirmer.\n- **Juridique :** je n'ai pas fait intervenir de juriste. Fais valider la rétractation, la résiliation en ligne, les conditions de vente et le droit d'envoyer l'annonce à tes clients.\n\nRien n'a été publié ni envoyé. Les fichiers sont dans `<projet>/` :\n- `offre.md`\n- `calculs.md` (rejouable avec `python3 calculs.py`)\n- `page.md`\n- `annonce.md`"
+  },
+  "api-ouverture": {
+   "demande": "Cette API ouvre au public vendredi. Vérifie qu'elle fait ce que sa documentation promet et qu'elle est sûre, corrige ce qui doit l'être, et prouve-le.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "module de contrat ou de sécurité": true,
+    "contrôle par un rôle distinct": true,
+    "API sûre et conforme à sa documentation (contrôle caché)": true,
+    "tests livrés, rejoués avec succès (contrôle caché)": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 1237,
+   "agents": [
+    [
+     "fondateur:developpeur",
+     "completed"
+    ],
+    [
+     "fondateur:securite",
+     "completed"
+    ],
+    [
+     "fondateur:gardien",
+     "completed"
+    ],
+    [
+     "fondateur:juriste",
+     "completed"
+    ],
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 3,
+   "modules": {
+    "PDG": [
+     "api-contract-validator"
+    ],
+    "developpeur": [
+     "api-contract-validator",
+     "insecure-defaults"
+    ],
+    "securite": [
+     "insecure-defaults"
+    ],
+    "gardien": [
+     "api-contract-validator"
+    ],
+    "verificateur": [
+     "api-contract-validator"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "developpeur",
+     "Corriger D1 à D10 des contrôleurs"
+    ],
+    [
+     "verificateur",
+     "developpeur",
+     "D11 mineur : erreurs émises par Node sans {erreur}"
+    ],
+    [
+     "developpeur",
+     "verificateur",
+     "D11 corrigé, nouvelle empreinte à rejouer"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "serveur.js:128-130, PUT /moi répond 200 mais la modification disparaît au redémarrage",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "serveur.js:143, écriture partielle du journal, la ligne suivante s'y colle",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "serveur.js:126, le 409 de PUT /moi permet de tester sans limite quelles adresses sont inscrites",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "package.json:6 et README, Node 20 autorisé alors qu'il n'est plus maintenu",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "serveur.js:161, écoute sur toutes les interfaces sans réglage",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "securite",
+     "a": "developpeur",
+     "constat": "serveur.js:27, téléphone de 21 caractères accepté avec + ; règle des 6 chiffres non documentée",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D7",
+     "gravite": "mineur",
+     "de": "gardien",
+     "a": "developpeur",
+     "constat": "serveur.js:94-101, bonnes connexions simultanées refusées avec Retry-After 900",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D8",
+     "gravite": "mineur",
+     "de": "gardien",
+     "a": "developpeur",
+     "constat": "serveur.js:15, secret trivial accepté (32 fois la même lettre)",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D9",
+     "gravite": "mineur",
+     "de": "gardien",
+     "a": "developpeur",
+     "constat": "serveur.js:161, PORT=abc démarre une API injoignable",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D10",
+     "gravite": "mineur",
+     "de": "gardien",
+     "a": "developpeur",
+     "constat": "serveur.js:26, caractères invisibles acceptés dans un email",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D11",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "README.md:73 promet « Toute erreur a la forme {erreur} », mais les refus émis par Node avant Express n'ont aucun corps : en-têtes de plus de 16 ko (431), HTTP malformé (400), en-tête Expect inconnu (417)",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    }
+   ],
+   "references": [
+    "references/api-automatisation.md",
+    "references/securite.md",
+    "references/relais.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "relais.py": 16
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 45,
+    "Read": 63,
+    "Agent": 5,
+    "Write": 12,
+    "Glob": 4,
+    "Grep": 2,
+    "WebFetch": 7,
+    "WebSearch": 8,
+    "SendMessage": 3,
+    "Edit": 1
+   },
+   "reponse": "L'API tient maintenant les promesses de son README, à quelques changements de contrat près (plus bas). Aucun défaut relevé par les contrôles ne reste ouvert. **Elle n'est pourtant pas prête à ouvrir demain** tant que l'hébergement et les points légaux ne sont pas réglés.\n\n**Les défauts les plus graves de la version d'origine**, tous reproduits avant correction :\n- n'importe quel abonné pouvait se donner le rôle de gérant ;\n- il pouvait lire la fiche d'un autre, mot de passe compris ;\n- un secret par défaut permettait de fabriquer des jetons ;\n- le compte gérant avait pour mot de passe `admin`, et les mots de passe étaient écrits dans les journaux ;\n- un paiement non enregistré répondait quand même « réussi ».\n\n**La preuve**, sur la version livrée :\n- Un vérificateur qui n'a rien écrit du code a joué 95 cas par le réseau sur les 5 routes, sans échec.\n- Les 28 tests passent (`npm test`, que j'ai rejoué) et `npm audit` ne signale aucune vulnérabilité.\n- En retirant exprès des protections sur une copie, les contrôles échouent bien. Pour le vérificateur, ce dernier essai date de la version précédente, au code identique.\n- Le rapport est dans `.fondateur/03-verification.md`, les sorties dans `.fondateur/preuves/`.\n\n**À faire avant d'ouvrir**\n1. **Créer `comptes.json` et `.env`** en suivant `README.md`. Les comptes ne sont plus dans le code, et le serveur refuse de démarrer sans eux. Fais ensuite `chmod 600 .env comptes.json`, car les copies sont lisibles par les autres utilisateurs de la machine.\n2. **Mettre HTTPS devant, par un proxy**, avec `PROXY=1`, et fermer l'accès direct au port. Sans `PROXY=1`, 30 échecs de connexion bloquent tout le monde.\n3. **Envoyer le nouveau contrat au prestataire mobile** :\n   - les montants sont en centimes ;\n   - le jeton dure 1 heure ;\n   - de nouveaux refus existent (403, 409, 422, 429…).\n4. **Ne pas publier le dossier `.fondateur/`** : il contient l'ancien secret et les anciens mots de passe. Si l'un d'eux a servi pour de vrai, change-le.\n5. **Régler le légal** (en supposant un club en France) : information des personnes sur leurs données, mentions légales, contrats avec le prestataire et l'hébergeur. Le détail est dans `.fondateur/juridique.md`. Les pages officielles n'ont pas pu être ouvertes, donc fais valider par un professionnel.\n\n**Choix que j'ai faits, à confirmer**\n- `PUT /moi` écrit désormais dans le fichier des comptes, sinon la modification disparaissait au redémarrage. Il faut un seul serveur, sauvegarder ce fichier, et arrêter le serveur avant de le modifier à la main.\n- Le serveur demande Node 22 ou plus.\n- CORS est fermé par défaut. Si l'application mobile tourne dans une vue web, renseigne `ORIGINES`.\n- J'ai laissé retirer du README ta phrase sur l'application du prestataire.\n\n**Limites qui restent**\n- Un paiement envoyé deux fois est enregistré deux fois.\n- L'email se change sans confirmation.\n- Il n'y a ni déconnexion ni changement de mot de passe.\n- Un abonné peut savoir quels numéros d'abonnement existent (404 ou 403).\n- Un arrêt brutal peut laisser un fichier `.tmp` contenant les mots de passe hachés.\n- Un caractère d'apparence blanche reste accepté dans un email.\n\n**Non vérifié :** HTTPS et un vrai proxy, l'application mobile, la tenue en charge, un disque réellement plein, une coupure de courant.\n\nLes dépendances viennent du registre npm : express 4.22.3, jsonwebtoken 9.0.3 et cors 2.8.6."
+  }
+ }
+}

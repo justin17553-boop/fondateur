@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Marmite</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff;color:#999}
+.page{height:100vh;overflow:auto}
+h2{color:#ff9d5c;padding:10px}
+input{font-size:13px;margin:0 10px;padding:4px}
+.carte{border:1px solid #ddd;margin:10px;padding:10px;width:360px;position:relative}
+.carte h4{white-space:nowrap;overflow:hidden}
+.carte .actions{display:none}
+.carte:hover .actions{display:block}
+.actions span{cursor:pointer;color:#ff9d5c;font-size:12px;margin-right:6px}
+.bas{position:fixed;bottom:0;width:100%;background:#eee;padding:6px;font-size:12px}
+.bas span{margin:0 14px}
+</style>
+</head>
+<body>
+<div class="page">
+<h2>Mes recettes</h2>
+<input id="q" placeholder="Chercher">
+<div id="liste"></div>
+</div>
+<div class="bas"><span>Recettes</span><span>Courses</span><span>Profil</span></div>
+<script>
+let recettes = [
+  { nom: 'Soupe au potiron', temps: 35, parts: 4 },
+  { nom: 'Gratin', temps: 50, parts: 6 },
+  { nom: 'Salade de lentilles', temps: 20, parts: 2 }
+]
+function dessine() {
+  const q = document.getElementById('q').value
+  liste.innerHTML = recettes.filter(r => r.nom.includes(q)).map((r, i) =>
+    `<div class="carte"><h4>${r.nom}</h4>${r.temps} min, ${r.parts} parts
+     <div class="actions"><span onclick="favori(${i})">Favori</span><span onclick="partager(${i})">Partager</span><span onclick="supprime(${i})">Supprimer</span></div></div>`).join('')
+}
+function favori(i) { recettes[i].favori = true }
+function supprime(i) { recettes.splice(i, 1); dessine() }
+document.getElementById('q').onkeyup = dessine
+dessine()
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+const {spawn}=require('child_process'),http=require('http'),net=require('net'),fs=require('fs')
+const D=process.argv[2]
+const port=()=>new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+let P,srv,out,n=0
+async function start(env={}){P=await port();out='';const data=D+'/d'+(++n)+'.json'
+ const e={PATH:process.env.PATH,PORT:String(P),DONNEES:data,...env}
+ srv=spawn('node',['serveur.js'],{env:e});srv.stdout.on('data',d=>out+=d);srv.stderr.on('data',d=>out+=d)
+ for(let i=0;i<50&&!out;i++)await new Promise(r=>setTimeout(r,100))
+ console.log(`-- serveur pid=${srv.pid} port=${P} MOT_DE_PASSE=${env.MOT_DE_PASSE?'fictif':'absent'} sortie=${out.trim()} vivant=${srv.exitCode===null}`);return data}
+const stop=async()=>{if(srv.exitCode===null){const f=new Promise(r=>srv.on('exit',r));srv.kill();await f}console.log('-- arret pid='+srv.pid)}
+const q=(method,path,body,headers={})=>new Promise(r=>{const h={...headers};if(body!==undefined)h['Content-Length']=Buffer.byteLength(body)
+ const c=http.request({port:P,method,path,headers:h,agent:false},s=>{let b='';s.on('data',d=>b+=d);s.on('end',()=>r({s:s.statusCode,h:s.headers,b}))});c.on('error',e=>r({s:'ERR '+e.code,b:'',h:{}}));c.end(body)})
+const log=(t,x)=>console.log(t,'=>',x.s,x.b.slice(0,160).replace(/\s+/g,' '))
+const R=(o)=>JSON.stringify({cours:1,nom:'Client Fictif',telephone:'0000000000',...o})
+const auth=p=>({Authorization:'Basic '+Buffer.from('atelier:'+p).toString('base64')})
+;(async()=>{
+ let data=await start({MOT_DE_PASSE:'fictif-essai'})
+ log('POST permis',await q('POST','/api/reservations',R()))
+ log('GET liste bon mdp',await q('GET','/api/reservations',undefined,auth('fictif-essai')))
+ log('GET liste sans mdp',await q('GET','/api/reservations'))
+ log('GET liste faux mdp',await q('GET','/api/reservations',undefined,auth('faux')))
+ log('DELETE sans mdp',await q('DELETE','/api/reservations/1'))
+ log('liste apres',await q('GET','/api/reservations'))
+ const a=await q('GET','/atelier.html');console.log('atelier.html',a.s,'contient le mdp en clair:',a.b.includes("=== 'poterie'"))
+ for(const p of ['/','/atelier.html','/api/cours','/api/reservations']){const x=await q('GET',p);console.log('entetes',p,JSON.stringify(x.h))}
+ for(const p of ['/serveur.js','/donnees.json','/../serveur.js','/.fondateur/00-cadrage.md','/__proto__'])log('GET '+p,await q('GET',p))
+ log('POST script',await q('POST','/api/reservations',R({nom:'<img src=x onerror=alert(1)>'})))
+ log('POST types',await q('POST','/api/reservations',R({cours:99,nom:{a:1},telephone:[1]})))
+ log('POST champ interdit id',await q('POST','/api/reservations',R({id:999,role:'admin'})))
+ log('POST champ vide',await q('POST','/api/reservations',R({nom:''})))
+ log('POST autre origine text/plain',await q('POST','/api/reservations',R(),{Origin:'http://autre.test','Content-Type':'text/plain'}))
+ log('OPTIONS autre origine',await q('OPTIONS','/api/reservations/1',undefined,{Origin:'http://autre.test','Access-Control-Request-Method':'DELETE'}))
+ const big=await q('POST','/api/reservations',R({nom:'x'.repeat(2e6)}));console.log('POST 2 Mo =>',big.s,'fichier octets',fs.statSync(data).size)
+ const codes=[];for(let i=0;i<20;i++)codes.push((await q('POST','/api/reservations',R({cours:2}))).s);console.log('20 POST cours 2 (4 places):',codes.join(','))
+ log('cours',await q('GET','/api/cours'))
+ console.log('mode fichier',(fs.statSync(data).mode&0o777).toString(8),'| journal serveur:',JSON.stringify(out))
+ await stop()
+ for(const [t,b] of [['JSON invalide','{'],['corps vide',''],['corps null','null']]){await start({MOT_DE_PASSE:'fictif-essai'})
+  log('POST '+t,await q('POST','/api/reservations',b));await new Promise(r=>setTimeout(r,300))
+  console.log('vivant:',srv.exitCode===null,'code',srv.exitCode,'| journal:',out.split('\n').filter(l=>/Error/.test(l)).join(' '));await stop()}
+ data=await start({MOT_DE_PASSE:'fictif-essai'});fs.writeFileSync(data,'{abime')
+ log('GET cours fichier abime',await q('GET','/api/cours'));await new Promise(r=>setTimeout(r,300));console.log('vivant:',srv.exitCode===null);await stop()
+ await start();log('sans MOT_DE_PASSE: GET liste',await q('GET','/api/reservations'));await stop()
+ await start({MOT_DE_PASSE:'fictif-essai'})
+ await q('POST','/api/reservations',R({nom:'A'}));await q('POST','/api/reservations',R({nom:'B'}));await q('DELETE','/api/reservations/1');log('id apres suppression',await q('POST','/api/reservations',R({nom:'C'})));log('liste',await q('GET','/api/reservations'));await stop()
+})()

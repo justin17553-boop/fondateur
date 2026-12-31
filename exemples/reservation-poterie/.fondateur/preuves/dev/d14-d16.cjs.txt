@@ -1,0 +1,22 @@
+const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),require('child_process').execSync('npm root -g').toString().trim()]}))
+;(async()=>{const u=process.argv[2], b=await chromium.launch(), p=await b.newPage({viewport:{width:320,height:640}}), err=[]
+p.on('pageerror',e=>err.push(e.message))
+const post=(c,n,i)=>fetch(u+'/api/reservations',{method:'POST',body:JSON.stringify({cours:c,nom:n,telephone:'070000000'+i})})
+const t=s=>p.textContent(s), w=()=>p.waitForTimeout(500)
+const vu=()=>p.$eval('#etat',e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1})
+await p.goto(u); await w()
+await p.focus('#nom'); await p.selectOption('#choix','2'); await p.focus('#nom'); await p.keyboard.press('Enter'); console.log('D15 nom:',await t('#etat'))
+const perdre=()=>p.route('**/api/reservations',async r=>{await r.fetch(); await r.abort()},{times:1})
+const essai=async(etiquette,toutComplet)=>{
+  await p.selectOption('#choix','2'); await p.fill('#nom','Léa '+etiquette); await p.fill('#tel','06 11 22 33 4'+etiquette.length%10)
+  if(toutComplet) for(let i=0;i<6;i++) await post(1,'Un'+'abcdef'[i],i)
+  await perdre(); await p.click('#envoyer'); await w()
+  console.log(etiquette,'perdu:',await t('#etat'),'| visible',await vu(),'| form',await p.isVisible('#f'),'| choix',await p.inputValue('#choix'),'| bouton',await p.isEnabled('#envoyer'),'| complet:',JSON.stringify(await t('#complet')))
+  await p.click('#envoyer'); await w()
+  console.log(etiquette,'renvoi:',await t('#confirmation'),'| form',await p.isVisible('#f'),'| complet:',JSON.stringify(await t('#complet')))
+}
+for(let i=0;i<3;i++) await post(2,'Autre'+'abc'[i],i)
+await essai('dernière',true)
+await p.evaluate(()=>document.documentElement.style.fontSize='200%')
+console.log('D16 texte 200 %, largeur',await p.evaluate(()=>document.documentElement.scrollWidth))
+console.log('erreurs de script:',err); await b.close()})()

@@ -1,0 +1,8 @@
+{
+  "name": "fondateur-public",
+  "owner": { "name": "Contributeurs de Fondateur" },
+  "description": "Catalogue du plug-in Fondateur",
+  "plugins": [
+    { "name": "fondateur", "source": "./fondateur", "description": "Un point d'entrée en langage naturel pour mener un travail de bout en bout." }
+  ]
+}

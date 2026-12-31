@@ -1,0 +1,50 @@
+import {spawn} from 'node:child_process'
+import fs from 'node:fs'; import net from 'node:net'; import http from 'node:http'
+const D=process.argv[2], F=D+'/d.json', MDP='mot de passe é:fictif'
+const port=await new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+const B='http://127.0.0.1:'+port
+let srv,log='',mort=null
+async function start(pre){mort=null;log=''
+ srv=spawn('bash',['-c',`${pre||''} exec node ${D}/serveur.js`],{env:{...process.env,PORT:port,DONNEES:F,MOT_DE_PASSE:MDP}})
+ srv.stderr.on('data',d=>log+=d);srv.stdout.on('data',d=>log+=d);srv.on('exit',(c,s)=>mort=c??s)
+ await new Promise((ok,ko)=>{srv.stdout.once('data',ok);srv.once('exit',()=>ko(log))})
+ const ino=fs.readFileSync('/proc/net/tcp','utf8').split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>x[1]?.endsWith(':'+port.toString(16).toUpperCase().padStart(4,'0'))&&x[3]==='0A').map(x=>`socket:[${x[9]}]`)
+ if(!fs.readdirSync(`/proc/${srv.pid}/fd`).some(f=>{try{return ino.includes(fs.readlinkSync(`/proc/${srv.pid}/fd/${f}`))}catch{return false}}))throw 'pas mon serveur'}
+async function stop(sig){if(srv&&mort===null){const p=new Promise(r=>srv.once('exit',r));srv.kill(sig);await p}}
+const auth={authorization:'Basic '+Buffer.from('x:'+MDP).toString('base64')}
+async function call(m,u,body,h){try{const r=await fetch(B+u,{method:m,body,headers:h,signal:AbortSignal.timeout(20000)});return r.status+' '+(await r.text()).slice(0,400)}catch(e){return 'ECHEC '+(e.cause?.code||e.name)}}
+const post=b=>call('POST','/api/reservations',typeof b==='string'?b:JSON.stringify(b))
+const vie=()=>mort===null?'vivant':'MORT '+mort
+const clean=()=>{for(const s of ['','.bak','.tmp'])fs.rmSync(F+s,{force:true,recursive:true})}
+const reset=async c=>{await stop();clean();if(c!==undefined)fs.writeFileSync(F,c);await start()}
+const ok={cours:1,nom:'Zoé D\'Arc',telephone:'0600000000'}
+const lu=()=>JSON.parse(fs.readFileSync(F))
+const bilan=a=>a.reduce((o,r)=>(o[r.slice(0,3)]=(o[r.slice(0,3)]||0)+1,o),{})
+console.log('## rafale x5')
+for(let k=0;k<5;k++){await reset();const a=await Promise.all(Array.from({length:20},(_,i)=>post({...ok,cours:2,nom:'Client '+i})));console.log(bilan(a),'fichier',lu().reservations.length,'ids',lu().reservations.map(r=>r.id).join(),(await call('GET','/api/cours')).slice(-20))}
+await reset();console.log('identiques x20',bilan(await Promise.all(Array.from({length:20},()=>post(ok)))),lu().reservations.length)
+console.log('## corps');await reset()
+for(const b of ['abc','','null','{"cours":1,','nom=a&telephone=1','[]','42','{}','x'.repeat(5000)])console.log(JSON.stringify(b.slice(0,20)),await post(b),vie())
+let n=0;const chunk=Buffer.alloc(1<<20,97)
+const gros=await new Promise(res=>{const q=http.request(B+'/api/reservations',{method:'POST'},r=>res(r.statusCode));q.on('error',e=>res(e.code));const w=()=>{while(n<600){n++;if(!q.write(chunk))return q.once('drain',w)}q.end()};w()})
+console.log('600 Mo',gros,vie())
+console.log('## valeurs')
+for(const [k,v] of [['cours',99],['cours','abc'],['cours',-1],['cours',0],['cours',undefined],['cours',[1]],['nom','   '],['nom',{a:1}],['nom',true],['nom',-5],['nom',['a','b']],['nom','x'.repeat(81)],['telephone','abc'],['telephone',600000000]])console.log(k,JSON.stringify(v)?.slice(0,20),await post({...ok,[k]:v}))
+console.log('## acces');await reset();await post(ok)
+console.log(await call('GET','/api/reservations'),'|',await call('DELETE','/api/reservations/1'),'| faux',await call('GET','/api/reservations',undefined,{authorization:'Basic '+Buffer.from('x:poterie').toString('base64')}),'| bon',(await call('GET','/api/reservations',undefined,auth)).slice(0,20))
+console.log('## numeros');await reset();const del=i=>call('DELETE','/api/reservations/'+i,undefined,auth)
+for(const x of ['A','B','C'])await post({...ok,nom:x})
+await del(1);await post({...ok,nom:'D'});console.log(lu().reservations.map(r=>r.id+r.nom));console.log('del3',await del(3),lu().reservations.map(r=>r.id+r.nom),'del999',await del(999))
+await del(4);await del(2);await stop();await start();console.log('vide+redemarrage ->',await post(ok))
+console.log('ancien format doublons:');await reset(JSON.stringify([{id:3,cours:1,nom:'C',telephone:'06'},{id:3,cours:1,nom:'D',telephone:'07'},{id:4,cours:null,nom:{a:1},telephone:'x'}]));console.log(await call('GET','/api/reservations',undefined,auth),await post(ok))
+console.log('## fichier abime')
+for(const c of ['','[{"id":1,"cours":1','{}','null','[null]']){await reset(c);const g=await call('GET','/api/cours'),p=await post(ok);console.log(JSON.stringify(c),g.slice(0,3),p.slice(0,3),vie(),'intact',fs.readFileSync(F,'utf8')===c)}
+await reset();await post(ok);fs.rmSync(F);console.log('fichier disparu avec .bak',(await post(ok)).slice(0,40),fs.existsSync(F))
+console.log('## ecriture interrompue');await stop();clean();await start();for(let i=0;i<5;i++)await post({...ok,nom:'N'.repeat(70)+'abcde'[i]});await stop()
+const av=fs.readFileSync(F,'utf8');await start('ulimit -f 1;');console.log((await post(ok)).slice(0,40),vie(),'intact',fs.readFileSync(F,'utf8')===av);await stop()
+console.log('## kill -9 en pleine ecriture, 10 fois');clean();let casse=0,perdu=0
+for(let k=0;k<10;k++){await start();const acc=[];const env=Array.from({length:10},(_,i)=>post({...ok,nom:'K'+'abcdefghij'[k]+'abcdefghij'[i]}).then(r=>{if(r.startsWith('201'))acc.push(JSON.parse(r.slice(4)+'').id)}).catch(()=>{}));await new Promise(r=>setTimeout(r,15+k*5));await stop('SIGKILL');await Promise.all(env)
+ try{const d=fs.existsSync(F)?lu():{reservations:[]};perdu+=acc.filter(i=>!d.reservations.some(r=>r.id===i)).length}catch{casse++}
+ if(k%2)clean()}
+console.log('casse',casse,'confirmes perdus',perdu)
+await stop()

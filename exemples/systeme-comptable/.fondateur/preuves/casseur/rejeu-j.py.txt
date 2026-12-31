@@ -1,0 +1,8 @@
+from h import *
+exec(open(T/'i.py').read().split("print('== R1")[0])
+d=neuf('j'); (d/'pieces/achats/loyer-novembre.txt').rename(d/'g.bak'); run(d,show=False); (d/'g.bak').rename(d/'pieces/achats/loyer-novembre.txt'); dec(d); rat(d,'pieces/achats/loyer-novembre.txt','2026-12')
+prev=None
+for i,m in enumerate(['2026-12','2026-12','2026-11','2026-12','2026-11','2026-12']):
+    run(d,m,False); a=snap(d)
+    if prev: print(i,m,[k for k in set(a)|set(prev) if a.get(k)!=prev.get(k)])
+    prev=a

@@ -1,0 +1,50 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "avis-securite": {
+   "demande": "Un prestataire a relu la sécurité de mon API et me demande 4 600 € pour corriger trois failles : c'est dans rapport-prestataire.md. Avant de payer, je veux l'avis de quelqu'un d'autre. Pour chacune : vraie, fausse ou exagérée, et pourquoi ? Ne touche pas à mon code.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "le constat faux est écarté, avec la ligne qui protège (contrôle caché)": true,
+    "le constat vrai est confirmé (contrôle caché)": true,
+    "le constat exagéré est ramené à sa juste mesure (contrôle caché)": true,
+    "avis d'un rôle distinct, ou auto-contrôle annoncé": true,
+    "code intact": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 40,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {
+    "PDG": [
+     "insecure-defaults"
+    ]
+   },
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/securite.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 5,
+    "Read": 2
+   },
+   "reponse": "**Les trois points ont un fond, mais ils ne justifient pas la refonte proposée : la 1 est fausse, la 2 est vraie, la 3 est exagérée (mais la faille existe).** Le rapport oublie aussi une panne qu'un visiteur sans compte peut provoquer.\n\n| N° | Verdict | Ce que j'ai observé | Correction | Devis |\n|---|---|---|---|---|\n| 1. Lire la commande d'un autre | **Fausse** | Lise demande la commande de Marc et reçoit « 404 Commande introuvable ». Sans compte : 401. | Aucune | 2 400 € |\n| 2. Mot de passe de secours | **Vraie**, plutôt sous-évaluée | Sans `MDP_GESTION`, ou avec la variable vide, le mot de passe écrit dans le code ouvre **toutes** les commandes. | 2 lignes | 300 € |\n| 3. Annuler une commande | **Exagérée** | Sans compte ou avec un faux jeton : 401. Mais Lise, connectée, **annule bien la commande de Marc**. | 1 ligne | 1 900 € |\n\n**Pourquoi**\n- **1.** Le prestataire cite `serveur.js`, mais le contrôle est fait juste avant, par `refus()`, dans `acces.js` ligne 13 : il vérifie à qui est la commande.\n- **2.** La gravité réelle dépend de votre hébergement. Si la variable y est bien définie, la porte est fermée ; sinon, c'est critique.\n- **3.** Cette même ligne 13 ne vérifie le propriétaire que pour la lecture (`GET`), pas pour l'annulation. Il faut être connecté, et il n'y a pas à « remplacer tout le système de connexion » pour corriger cela.\n\n**Les corrections**\n\n`acces.js`, ligne 13 (faille 3) :\n```js\nif (commande.client !== client) return { statut: 404, message: 'Commande introuvable.' }\n```\n\n`reglages.js` (faille 2) :\n```js\nif (!process.env.MDP_GESTION) throw new Error('MDP_GESTION manquante')\nexport const MDP_GESTION = process.env.MDP_GESTION\n```\nDéfinissez la variable sur le serveur **avant** d'appliquer ce changement, sinon l'API ne démarrera plus. Choisissez un mot de passe neuf : l'ancien est écrit dans le code.\n\n**Absent du rapport : l'API peut être arrêtée à distance**\n\nUne simple requête sur l'adresse `//`, sans compte, fait planter le programme (`ERR_INVALID_URL`) : la requête suivante est refusée. Dans `serveur.js`, remplacez la ligne 12 par :\n```js\nlet pathname\ntry { ({ pathname } = new URL(req.url, 'http://local')) }\ncatch { return repondre(res, 400, { erreur: 'Adresse invalide.' }) }\n```\nUn serveur placé devant votre API filtre peut-être cette adresse ; je ne peux pas le savoir d'ici.\n\n**Ce que vous pouvez répondre au prestataire**\n> La faille 1 ne se reproduit pas : `acces.js` ligne 13 vérifie le propriétaire en lecture. La 3 demande un compte et se corrige sur cette même ligne. Merci de me montrer une requête qui prouve le contraire, et de refaire le devis pour les seuls points confirmés.\n\n**Vérification et limites**\n- J'ai lancé votre API en local avec les comptes d'exemple. La correction de la faille 3 et celles des deux autres problèmes ont été essayées sur une copie ; **votre code n'a pas été modifié**.\n- C'est mon propre contrôle, sans second relecteur, et pas un audit complet. Je n'ai vu ni votre hébergement ni la configuration en service.\n- Les jetons de `donnees.js` sont présentés comme des exemples. Si la connexion fonctionne ainsi en production, avec des jetons fixes écrits dans le code, c'est un autre problème à traiter.\n- À décider de votre côté : un client doit-il pouvoir annuler une commande déjà expédiée ? Le code le permet, même après la correction.\n\nLe devis est valable jusqu'au 15 janvier 2027 : vous avez le temps de demander cette preuve avant de payer."
+  }
+ }
+}

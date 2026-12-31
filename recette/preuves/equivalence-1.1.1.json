@@ -1,0 +1,9 @@
+{
+ "ancien": "865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2",
+ "nouveau": "97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc",
+ "projets": 150,
+ "commandes": 818,
+ "complets": 150,
+ "differentes": [],
+ "comment": "equivalence.py --depots : chaque projet produit par la recette de la 1.1.0, copié dans un dépôt git neuf avec un fichier modifié et un fichier ajouté"
+}

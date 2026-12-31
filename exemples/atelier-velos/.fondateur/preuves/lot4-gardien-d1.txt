@@ -1,0 +1,4 @@
+b'HTTP/1.0 500 Internal Server Error'
+{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}
+2026-12-31 09:56:02 erreur interne : AttributeError (serveur.py:157)
+2026-12-31 09:56:02 GET / 500

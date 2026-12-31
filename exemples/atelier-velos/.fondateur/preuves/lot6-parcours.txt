@@ -1,0 +1,152 @@
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C9 {"imgs":[["logo.svg",true],["roue.svg",true]],"icone":"logo.svg","enligne":0,"on":0}
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C10 390 844 h1 104-221 bouton 318-366 roue 390-632
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C10 1440 900 h1 251-380 bouton 477-525 roue 168-608
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C7 clavier seul
+svg 200 http://127.0.0.1:43625/logo.svg
+  tab {"id":"Aller à la réservation","o":"solid 3px rgb(242, 163, 15)","vu":true}
+svg 200 http://127.0.0.1:43625/logo.svg
+  tab {"id":"prestation=crevaison","o":"solid 3px rgb(14, 74, 80)","vu":true}
+  choisi prestation=revision Révision complète 69 €
+  tab {"id":"date","o":"solid 3px rgb(14, 74, 80)","vu":true}
+  saisie jj/mm donne "2027-07-01" essai mm/jj
+  date 2027-01-07
+  erreur date "" creneaux 09:00 2 places 10:30 2 places 14:00 2 places 15:30 2 places 17:00 2 places
+  tab {"id":"date","o":"none 3px rgb(16, 42, 46)","vu":true}
+  tab {"id":"heure=09:00","o":"solid 3px rgb(14, 74, 80)","vu":true}
+  choisi heure=10:30 10:30 jeudi 7 janvier 2027
+  tab {"id":"nom","o":"solid 3px rgb(14, 74, 80)","vu":false}
+  tab {"id":"telephone","o":"solid 3px rgb(14, 74, 80)","vu":false}
+C11 390 donnees 1111 fiche 1135 1418 bouton 1442
+C11 1440 etapes droite 827 fiche x 891 Votre fiche d’atelier | Prestation | Révision complète | Jour | jeudi 7 janvier 2027 | Heure | 10:30 | Prix fictif | 69 €
+  tab {"id":"envoyer","o":"solid 3px rgb(14, 74, 80)","vu":false}
+C13 focus { id: 'titre-confirmation', o: 'solid 3px rgb(14, 74, 80)', vu: true } posts 1 
+ C’est réservé. |  | Référence |  | RT-YWDZF8 |  | Prestation | Révision complète | Jour | jeudi 7 janvier 2027 | Heure | 10:30 | Prix fictif | 69 € |  | Notez cette référence : aucun message ne vous sera envoyé. |  | Réserver un autre passage
+  nom/tel dans la page visible ? false champs vides ? true
+  tab {"id":"nouveau","o":"solid 3px rgb(14, 74, 80)","vu":true}
+  apres nouveau titre-reserver
+C12 2026-12-31 [
+  '09:00 Trop tard [inactif]',
+  '10:30 Trop tard [inactif]',
+  '14:00 2 places',
+  '15:30 2 places',
+  '17:00 2 places'
+]
+C12 2027-01-07 [
+  '09:00 2 places',
+  '10:30 1 place',
+  '14:00 Complet [inactif]',
+  '15:30 2 places',
+  '17:00 2 places'
+]
+  clic sur inactif -> coche []
+C14 {"fictif":5,"donneesAvant":true}
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C4 vide [
+  'erreur-prestation : Erreur : Choisissez une prestation.',
+  'erreur-date : Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours.',
+  'erreur-heure : Erreur : Choisissez un créneau encore disponible.',
+  'erreur-nom : Erreur : Indiquez votre nom (2 à 60 caractères).',
+  'erreur-telephone : Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.'
+] focus prestation=crevaison
+C4 date passee [
+  'erreur-date : Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours.',
+  'erreur-nom : Erreur : Indiquez votre nom (2 à 60 caractères).',
+  'erreur-telephone : Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.'
+]
+  apres envoi [
+  'erreur-date : Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours.',
+  'erreur-heure : Erreur : Choisissez un créneau encore disponible.',
+  'erreur-nom : Erreur : Indiquez votre nom (2 à 60 caractères).',
+  'erreur-telephone : Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.'
+] date
+C4 nom/tel [
+  'erreur-nom : Erreur : Indiquez votre nom (2 à 60 caractères).',
+  'erreur-telephone : Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.'
+] nom
+C7 contrastes erreurs {"n":67,"min":"5.92","bad":[]}
+  erreurs 320 debord 0
+  erreurs 390 debord 0
+  erreurs 640 debord 0
+  erreurs 720 debord 0
+  erreurs 768 debord 0
+  erreurs 1440 debord 0
+C7 etiquettes 0 - group "1. Que faut-il faire ?":
+  - text: 1. Que faut-il faire ?
+  - radio "Réparation de crevaison 30 min 14 €" [checked]
+  - text: Réparation de crevaison 30 min 14 €
+  - radio "Réglage freins et vitesses 45 min 25 €"
+  - text: Réglage freins et vitesses 45 min 25 €
+  - radio "Diagnostic avant réparation 30 min 15 €"
+  - text: Diagnostic avant réparation 30 min 15 €
+  - radio "Révision complète 90 min 69 €"
+  - text: Révision complète 90 min 69 €
+  - paragraph: Prix fictifs TTC, pièces non comprises. Durées indicatives.
+- group "2. Quand passez-vous ?":
+  - text: 2. Quand passez-vous ? Date
+  - textbox "Date": 2027-01-07
+  - group "Créneau":
+    - text: Créneau
+    - radio "✓ 09:00 2 places" [checked]
+    - text: ✓ 09:00 2 places
+    - radio "10:30 1 place"
+    - text: 10:30 1 place
+    - radio "14:00 Complet" [disabled]
+    - text: 14:00 Complet
+    - radio "15:30 2 places"
+    - text: 15:30 2 places
+    - radio "17:00 2 places"
+    - text: 17:00 2 places
+- group "3. Qui prévenir ?":
+  - text: 3. Qui prévenir ? Nom
+  - textbox "Nom" [invalid]: "12"
+  - paragraph: "Erreur : Indiquez votre nom (2 à 60 caractères)."
+  - text: Téléphone
+  - paragraph: 10 chiffres
+  - textbox "Téléphone" [invalid]: abc
+  - paragraph: "Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00."
+- paragraph:
+  - text: "Sont enregistrés : votre nom, votre téléphone, la prestation, la date, l’heure, une référence et un identifiant technique contre les doubles envois. Votre nom et votre téléphone servent uniquement à gérer ce rendez-vous et à vous joindre à son sujet. La réservation est effacée à partir du 31"
+  - superscript: e
+  - text: "jour après le rendez-vous ; si l’application de l’atelier est arrêtée à cette date, à son redémarrage. Pour annuler ou la faire supprimer : [à compléter]."
+- heading "Votre fiche d’atelier" [level=3]
+- term: Prestation
+- definition: Réparation de crevaison
+- term: Jour
+- definition: jeudi 7 janvier 2027
+- term: Heure
+- definition: 09:00
+- term: Prix fictif
+- definition: 14 €
+- button "Réserver ce créneau"
+C7 contrastes confirmation {"n":34,"min":"6.50","bad":[]}
+  confirmation 320 debord 0
+  confirmation 390 debord 0
+  confirmation 640 debord 0
+  confirmation 768 debord 0
+  confirmation 1440 debord 0
+C15 sans preference [ 15, 0 ]
+svg 200 http://127.0.0.1:43625/roue.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+C15 reduce [ 0, 0 ]
+svg 200 http://127.0.0.1:43625/logo.svg
+svg 200 http://127.0.0.1:43625/logo.svg
+  defilement immediat scrollY 704
+console [
+  'error Failed to load resource: the server responded with a status of 422 (Unprocessable Content)',
+  'error Failed to load resource: the server responded with a status of 422 (Unprocessable Content)',
+  'error Failed to load resource: the server responded with a status of 422 (Unprocessable Content)'
+]
+hors origine []

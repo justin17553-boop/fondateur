@@ -1,0 +1,6 @@
+{
+  "name": "api-commandes",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node demarrer.js" }
+}

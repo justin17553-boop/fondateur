@@ -1,0 +1,17 @@
+import subprocess,sys,os,signal,time,urllib.request
+T=sys.argv[1]; n=int(sys.argv[2]); req=int(sys.argv[3]); delai=float(sys.argv[4]); ko=0; t0=time.time(); fait=0
+env={**os.environ,"ATELIER_BASE":T+"/arret.sqlite3","PYTHONDONTWRITEBYTECODE":"1","PYTHONFAULTHANDLER":"1"}
+for i in range(n):
+    if time.time()-t0>90: break
+    p=subprocess.Popen([sys.executable,"atelier.py","servir","--port","0"],cwd=T+"/copie",env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+    l=p.stdout.readline(); u=l[l.index("http"):].split()[0]
+    for _ in range(req): urllib.request.urlopen(u,timeout=5).read()
+    time.sleep(delai); p.send_signal(signal.SIGINT); fait+=1
+    try: p.wait(timeout=4)
+    except subprocess.TimeoutExpired:
+        ko+=1; p.send_signal(signal.SIGABRT)
+        out,err=p.communicate(timeout=10)
+        if ko==1: print("PILE:",out[-500:],err[-2500:])
+        continue
+    p.communicate()
+print(f"requetes={req} delai={delai}: bloques={ko}/{fait}")

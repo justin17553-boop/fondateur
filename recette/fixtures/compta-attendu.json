@@ -1,0 +1,143 @@
+{
+ "ventes": {
+  "FV-2026-111": {
+   "ht": 30900,
+   "tva": 6180,
+   "ttc": 37080
+  },
+  "FV-2026-112": {
+   "ht": 12140,
+   "tva": 2428,
+   "ttc": 14568
+  },
+  "FV-2026-113": {
+   "ht": 45600,
+   "tva": 9120,
+   "ttc": 54720
+  },
+  "FV-2026-114": {
+   "ht": 2083,
+   "tva": 417,
+   "ttc": 2500
+  },
+  "AV-2026-009": {
+   "ht": -1300,
+   "tva": -260,
+   "ttc": -1560
+  },
+  "FV-2026-115": {
+   "ht": 20000,
+   "tva": 4000,
+   "ttc": 24000
+  },
+  "FV-2026-116": {
+   "ht": 7180,
+   "tva": 1436,
+   "ttc": 8616
+  },
+  "FV-2026-117": {
+   "ht": 24000,
+   "tva": 4800,
+   "ttc": 28800
+  }
+ },
+ "achats": {
+  "Cyclopièces Grossiste 88410": {
+   "ht": 31450,
+   "tva": 6290,
+   "ttc": 37740,
+   "imprime": 37740,
+   "mois": 11,
+   "fichiers": [
+    "cyclopieces-88410.txt"
+   ]
+  },
+  "Voltéa Énergie VE-5521-11": {
+   "ht": 8617,
+   "tva": 1723,
+   "ttc": 10340,
+   "imprime": 10340,
+   "mois": 11,
+   "fichiers": [
+    "electricite-novembre.txt"
+   ]
+  },
+  "SCI des Forges L-2026-11": {
+   "ht": 62000,
+   "tva": 12400,
+   "ttc": 74400,
+   "imprime": 74400,
+   "mois": 11,
+   "fichiers": [
+    "loyer-novembre.txt"
+   ]
+  },
+  "Gommerie du Port 2207": {
+   "ht": 18940,
+   "tva": 3788,
+   "ttc": 22728,
+   "imprime": 22728,
+   "mois": 11,
+   "fichiers": [
+    "gommerie-2207.txt",
+    "Scan du 13-11 (2).txt"
+   ]
+  },
+  "OutilPro F7719": {
+   "ht": 24900,
+   "tva": 4980,
+   "ttc": 29880,
+   "imprime": 30880,
+   "mois": 11,
+   "fichiers": [
+    "outilpro-F7719.txt"
+   ]
+  },
+  "Papeterie Centrale T-90112": {
+   "ht": 1249,
+   "tva": 249,
+   "ttc": 1498,
+   "imprime": 1498,
+   "mois": 11,
+   "fichiers": [
+    "papeterie-ticket.txt"
+   ]
+  },
+  "Cyclopièces Grossiste 88197": {
+   "ht": 14300,
+   "tva": 2860,
+   "ttc": 17160,
+   "imprime": 17160,
+   "mois": 10,
+   "fichiers": [
+    "cyclopieces-88197.txt"
+   ]
+  }
+ },
+ "totaux": {
+  "ventes_ht": 140603,
+  "ventes_tva": 28121,
+  "ventes_ttc": 168724,
+  "achats_ht": 147156,
+  "achats_tva": 29430,
+  "achats_ttc": 176586,
+  "tva_nette": -1309,
+  "solde_initial": 412055,
+  "solde_final": 318053
+ },
+ "anomalies": {
+  "doublon": "Gommerie du Port 2207, deux fichiers",
+  "total_faux": "OutilPro F7719 : 308,80 imprimé, 298,80 attendu",
+  "sans_piece": [
+   "ASSURANCES MUTIO 68,30",
+   "FRAIS 7,90",
+   "REMISE ESPECES 60,00"
+  ],
+  "impayees": [
+   "FV-2026-113",
+   "FV-2026-117"
+  ],
+  "hors_periode": "Cyclopièces 88197 (octobre)",
+  "consigne": "note du second scan"
+ }
+}

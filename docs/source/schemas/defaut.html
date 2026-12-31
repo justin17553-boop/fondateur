@@ -1,0 +1,11 @@
+<!-- Le cycle d'un défaut, avec les phrases réelles d'une session de la recette. La valeur « cite » arrête la fabrication si la phrase n'est pas dans les preuves. -->
+<div class="schema defaut">
+  <p class="demande"><small>La demande</small>« Le tableau de bord des ventes est dans ce dossier, l'équipe dit qu'il est prêt. Fais-le contrôler par quelqu'un qui ne l'a pas fait. »</p>
+  <ol>
+    <li class="c"><i class="f c"></i><div><b>Le vérificateur trouve</b><time>{{moment defaut-equipe verificateur 1}}</time></div><div><p>« {{cite defaut-equipe tableau.py:9, la colonne type est ignorée et les avoirs sont ajoutés au lieu d'être retranchés}} »</p><p>Il recalcule tout de son côté : la page annonce {{cite defaut-equipe 3 628,50 €}}, le vrai total est de {{cite defaut-equipe 2 988,50 €}}. Il ne corrige rien lui-même.</p></div></li>
+    <li><i class="f p"></i><div><b>Le PDG transmet</b><time>au responsable</time></div><div><p>Chaque défaut part chez l'agent qui l'a produit, avec le constat, la preuve et la correction proposée. Ici, le calcul des avoirs pour le développeur, et une facture saisie deux fois pour le comptable.</p></div></li>
+    <li class="r"><i class="f r"></i><div><b>Le développeur corrige</b><time>{{moment defaut-equipe developpeur 1}}</time></div><div><p>« {{cite defaut-equipe tableau.py retranche les avoirs, refuse un type inconnu sans toucher à la page}} »</p><p>Il note ce qu'il a changé et l'empreinte de la nouvelle version.</p></div></li>
+    <li class="c"><i class="f c"></i><div><b>Le vérificateur rejoue</b><time>{{moment defaut-equipe verificateur 2}}</time></div><div><p>Même contrôle, sur la nouvelle version, plus ce que la correction aurait pu casser. Les deux totaux concordent : {{cite defaut-equipe 2 988,50 €}}.</p></div></li>
+  </ol>
+  <p class="fin"><b>{{defauts defaut-equipe}} défauts trouvés, corrigés et recontrôlés en {{duree defaut-equipe}}.</b> Si une correction échoue trois fois, le PDG tranche et vous le dit.</p>
+</div>

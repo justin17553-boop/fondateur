@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' }); page.setDefaultTimeout(5000);
+  await page.goto(url);
+  await page.focus('#date');
+  for (let i = 0; i < 6; i++) {
+    await page.waitForTimeout(500);
+    console.log('date/suite', i, await page.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e), r = e.getBoundingClientRect(); return `${e.id} fv=${e.matches(':focus-visible')} ${s.outlineStyle} visible=${r.top >= 0 && r.bottom <= innerHeight}`; }));
+    if (i === 3) await page.screenshot({ path: preuves + '/lot6-focus-calendrier.png' });
+    await page.keyboard.press('Tab');
+  }
+  for (const id of ['nom', 'telephone', 'envoyer', 'nom']) { await page.waitForTimeout(900); console.log(await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(); return `${e.id || e.className} visible=${r.top >= 0 && r.bottom <= innerHeight}`; })); await page.keyboard.press('Tab'); }
+  // retour arriere avec saisie en cours
+  await page.goto(url); await page.check('input[value=reglage]'); await page.fill('#date', '2027-01-07'); await page.waitForSelector('.creneau'); await page.check('input[value="09:00"]');
+  await page.goto(url + 'logo.svg'); await page.goBack(); await page.waitForTimeout(800);
+  console.log('retour', await page.evaluate(() => JSON.stringify([document.querySelector('#date').value, document.querySelector('input[name=prestation]:checked')?.value, document.querySelectorAll('.creneau').length, [...document.querySelectorAll('.fiche dd')].slice(0, 4).map(d => d.textContent)])));
+  // 429 et serveur injoignable vus sur la page
+  await page.goto(url); await page.check('input[value=reglage]'); await page.fill('#date', '2027-01-08'); await page.waitForSelector('.creneau'); await page.check('input[value="09:00"]'); await page.fill('#nom', 'Essai Coupe'); await page.fill('#telephone', '0639980050');
+  let premiere = true; const cles = [];
+  await page.route('**/api/reservations', async r => { cles.push(JSON.parse(r.request().postData()).cle_envoi); if (premiere) { premiere = false; await r.fetch(); await r.abort(); } else await r.continue(); });
+  await page.click('#envoyer'); await page.waitForSelector('#erreur-generale:not([hidden])'); console.log('reponse perdue', await page.textContent('#erreur-generale'));
+  await page.click('#envoyer'); await page.waitForSelector('#confirmation:not([hidden])'); console.log('reessai ref', await page.textContent('#confirmation-reference'), 'meme cle', cles[0] === cles[1]);
+  await nav.close();
+})().catch(e => { console.log('ARRET', e.message); process.exit(1); });

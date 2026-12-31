@@ -1,0 +1,92 @@
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const { chromium } = createRequire('<modules Node>/x.js')('playwright');
+const [D, P] = process.argv.slice(2);
+const MDP = 'essai-local-telephone';
+let srv, B, n = 0;
+const demarrer = () => new Promise(ok => { srv = spawn('node', [D + '/serveur.js'], { env: { ...process.env, PORT: '0', DONNEES: `${D}/d/r${n++}.json`, MOT_DE_PASSE: MDP } }); srv.stdout.on('data', d => { const m = String(d).match(/port (\d+)/); if (m) { B = `http://127.0.0.1:${m[1]}/`; ok(); } }); });
+const poster = (cours, nom, telephone) => fetch(B + 'api/reservations', { method: 'POST', body: JSON.stringify({ cours, nom, telephone }) }).then(r => r.status);
+await demarrer();
+let nav; try { nav = await chromium.launch(); } catch { nav = await chromium.launch({ channel: 'chrome' }); }
+const posts = [];
+const page = async (w, h = 640, chemin = '') => {
+  const c = await nav.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  const p = await c.newPage(); p.setDefaultTimeout(5000);
+  p.on('pageerror', e => console.log('  pageerror', e.message));
+  p.on('console', m => m.type() === 'error' && console.log('  console', m.text()));
+  p.on('request', r => r.method() !== 'GET' && posts.push(r.method()));
+  await p.goto(B + chemin); if (!chemin) await p.waitForSelector('#cours tr', { timeout: 3000 }).catch(() => {});
+  return p;
+};
+const mesurer = (p, etiquette) => p.evaluate(() => {
+  const rgb = c => (c.match(/[\d.]+/g) || []).map(Number);
+  const L = c => { const [r, g, b] = rgb(c).map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => (Math.max(L(a), L(b)) + .05) / (Math.min(L(a), L(b)) + .05);
+  const fond = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (rgb(c)[3] !== 0) return c; } return 'rgb(255,255,255)'; };
+  const vis = e => e.checkVisibility() && e.getBoundingClientRect().height > 0;
+  let min = [99, ''];
+  for (const e of document.querySelectorAll('body *')) if (vis(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) { const r = ratio(getComputedStyle(e).color, fond(e)); if (r < min[0]) min = [+r.toFixed(2), e.tagName + '#' + e.id]; }
+  const els = [...document.querySelectorAll('input,select,button,a')].filter(vis);
+  return { largeur: document.documentElement.scrollWidth, fenetre: innerWidth, texteMin: min,
+    petits: els.filter(e => { const r = e.getBoundingClientRect(); return r.height < 43.5 || r.width < 43.5; }).map(e => e.tagName + '#' + e.id),
+    cibles: [...new Set(els.map(e => { const r = e.getBoundingClientRect(); return `${e.tagName} ${Math.round(r.width)}x${Math.round(r.height)} ${getComputedStyle(e).fontSize}`; }))],
+    bords: [...new Set(els.filter(e => /INPUT|SELECT/.test(e.tagName)).map(e => +ratio(getComputedStyle(e).borderTopColor, fond(e.parentElement)).toFixed(2)))] };
+}).then(m => console.log(etiquette, JSON.stringify(m)));
+const texte = (p, s) => p.locator(s).textContent();
+const actif = p => p.evaluate(() => { const e = document.activeElement; return `${e.tagName}#${e.id} ${e.getAttribute('aria-label') || ''} outline ${getComputedStyle(e).outlineStyle} ${getComputedStyle(e).outlineWidth}`; });
+const dansEcran = (p, s) => p.locator(s).evaluate(e => { const r = e.getBoundingClientRect(); return { haut: Math.round(r.top), bas: Math.round(r.bottom), ecran: innerHeight, visible: r.top >= 0 && r.bottom <= innerHeight }; });
+const shot = (p, nom) => p.screenshot({ path: `${P}/${nom}.png`, fullPage: true });
+const saisir = async (p, c, nom, tel) => { await p.selectOption('#choix', c); await p.fill('#nom', nom); await p.fill('#tel', tel); };
+
+for (const w of [320, 390, 768]) { const p = await page(w); await mesurer(p, 'INDEX ' + w); await shot(p, 'index-' + w);
+  if (w === 320) { console.log('ARIA\n' + await p.locator('body').ariaSnapshot());
+    const t = []; for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); t.push(await actif(p)); } console.log('TAB', t);
+    await p.screenshot({ path: `${P}/index-320-focus.png` }); } }
+let p = await page(320);
+await p.tap('#envoyer'); console.log('VIDE', await texte(p, '#choix-erreur'), await actif(p)); await shot(p, 'index-320-erreur');
+await mesurer(p, 'INDEX erreur');
+await p.selectOption('#choix', '1'); await p.focus('#nom'); await p.keyboard.press('Enter');
+console.log('ENTREE nom vide', JSON.stringify(await texte(p, '#nom-erreur')), await actif(p), 'live avec texte:', await p.evaluate(() => [...document.querySelectorAll('[role=status],[role=alert],[aria-live]')].map(e => e.textContent).filter(Boolean)), await p.locator('#nom-erreur').evaluate(e => e.getAttribute('role') || e.getAttribute('aria-live')));
+console.log('ATTRS', await p.$$eval('input,select', l => l.map(e => `${e.id} required=${e.required} aria-required=${e.getAttribute('aria-required')} type=${e.type} autocomplete=${e.autocomplete}`)));
+await saisir(p, '1', 'Ana', '0600000001'); posts.length = 0;
+await p.route('**/api/reservations', async r => { await new Promise(s => setTimeout(s, 1500)); await r.continue(); });
+await p.tap('#envoyer'); await p.waitForTimeout(100);
+console.log('PENDANT', await texte(p, '#etat'), 'desactive', await p.locator('#envoyer').isDisabled());
+await p.tap('#envoyer', { force: true }); await p.focus('#tel'); await p.keyboard.press('Enter'); await p.waitForTimeout(2200);
+console.log('DOUBLE posts', posts.length, '|', await texte(p, '#confirmation'), '| table', await p.locator('#cours').innerText(), '| nom', JSON.stringify(await p.inputValue('#nom')), await actif(p), await dansEcran(p, '#confirmation'));
+await shot(p, 'index-320-confirmation'); await mesurer(p, 'INDEX confirmation'); await p.unroute('**/api/reservations');
+await saisir(p, '1', 'Ana', '0600000001'); await p.tap('#envoyer'); await p.waitForTimeout(600);
+console.log('DOUBLON', await texte(p, '#etat'), await dansEcran(p, '#etat')); await p.screenshot({ path: `${P}/index-320-doublon.png` });
+await p.route('**/api/reservations', r => r.abort()); await saisir(p, '1', 'Bob', '0600000002'); await p.tap('#envoyer'); await p.waitForTimeout(600);
+console.log('COUPURE', await texte(p, '#etat'), 'bouton desactive', await p.locator('#envoyer').isDisabled(), await dansEcran(p, '#etat')); await shot(p, 'index-320-coupure');
+p = await page(320); await p.route('**/api/cours', r => r.abort()); await p.reload(); await p.waitForTimeout(500);
+console.log('LISTE coupee', await texte(p, '#etat'), 'reessayer', await p.locator('#reessayer').isVisible()); await shot(p, 'index-320-liste-coupee'); await mesurer(p, 'INDEX liste coupee');
+await p.unroute('**/api/cours'); await p.tap('#reessayer'); await p.waitForTimeout(500); console.log('APRES reessai', JSON.stringify(await texte(p, '#etat')), await p.locator('#cours tr').count());
+// complet sous les yeux du client
+p = await page(320); await saisir(p, '2', 'Zoe', '0600000099');
+for (let i = 0; i < 4; i++) await poster(2, 'Client ' + 'abcd'[i], '060000001' + i);
+await p.tap('#envoyer'); await p.waitForTimeout(600);
+console.log('COMPLET', await texte(p, '#etat'), await p.locator('#cours').innerText(), await p.locator('#choix option').allTextContents(), await dansEcran(p, '#etat')); await shot(p, 'index-320-complet');
+for (let i = 0; i < 6; i++) await poster(1, 'Autre ' + 'abcdef'[i], '060000002' + i);
+await p.reload(); await p.waitForSelector('#cours tr'); console.log('TOUT complet', await texte(p, '#complet'), 'form visible', await p.locator('#f').isVisible()); await shot(p, 'index-320-tout-complet');
+for (const w of [320, 390]) { p = await page(w); const s = await p.context().newCDPSession(p); await s.send('Page.enable'); await s.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } }); await p.reload(); await p.waitForTimeout(500);
+  await mesurer(p, 'TEXTE200 index ' + w); await shot(p, `index-${w}-texte200`); }
+// atelier
+srv.kill(); await demarrer();
+await poster(1, 'Marie-Charlotte Delacroix-Villeneuve', '06 00 00 00 00'); await poster(1, 'Abcdefghij'.repeat(8), '+33 6 00 00 00 01'); await poster(2, 'Ana', '0600000002');
+for (const w of [320, 390, 768]) {
+  p = await page(w, 640, 'atelier.html'); await mesurer(p, 'ATELIER porte ' + w);
+  if (w === 320) { await shot(p, 'atelier-320-porte'); await p.fill('#mdp', 'faux'); await p.tap('text=Afficher les inscrits'); await p.waitForTimeout(500); console.log('REFUS', await texte(p, '#etat')); await shot(p, 'atelier-320-refus'); }
+  await p.fill('#mdp', MDP); await p.tap('text=Afficher les inscrits'); await p.waitForSelector('li'); await mesurer(p, 'ATELIER liste ' + w); await shot(p, 'atelier-' + w);
+}
+p = await page(320, 640, 'atelier.html'); await p.focus('#mdp'); await p.keyboard.type(MDP); await p.keyboard.press('Enter'); await p.waitForSelector('li');
+console.log('ARIA\n' + await p.locator('body').ariaSnapshot());
+const t = []; for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); t.push(await actif(p)); } console.log('TAB', t);
+const b = p.getByRole('button', { name: /Retirer Ana/ });
+posts.length = 0; p.once('dialog', d => { console.log('CONFIRM', d.message()); d.dismiss(); }); await b.tap(); await p.waitForTimeout(400); console.log('annule: requetes', posts.length, 'li', await p.locator('li').count());
+p.once('dialog', d => d.accept()); await b.tap(); await p.waitForTimeout(600); console.log('accepte:', await texte(p, '#etat'), 'li', await p.locator('li').count(), await actif(p)); await p.screenshot({ path: `${P}/atelier-320-retrait.png` });
+await p.route('**/api/**', r => r.abort()); await p.tap('text=Afficher les inscrits'); await p.waitForTimeout(500); console.log('PANNE', await texte(p, '#etat'));
+p = await page(320, 640, 'atelier.html'); const s = await p.context().newCDPSession(p); await s.send('Page.enable'); await s.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
+await p.fill('#mdp', MDP); await p.tap('text=Afficher les inscrits'); await p.waitForSelector('li'); await mesurer(p, 'TEXTE200 atelier 320'); await shot(p, 'atelier-320-texte200');
+await nav.close(); srv.kill();

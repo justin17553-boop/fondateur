@@ -1,0 +1,30 @@
+const R='<dossier temporaire>/server/';
+const {lireConfig}=await import(R+'config.mjs'); const {creerServeur}=await import(R+'serveur.mjs');
+import {readFileSync,readdirSync} from 'node:fs';
+let now=new Date('2027-01-04T09:00:00Z');
+const dbp=process.argv[2];
+const cfg=lireConfig({MOT_DE_PASSE_GESTION:'essai-verif-mdp-123',DB_PATH:dbp,PORT:'0',PROXY_DE_CONFIANCE:'1',LIMITE_COMMANDES_PAR_HEURE:'1000'});
+const mk=()=>new Promise(ok=>{const s=creerServeur(cfg,{maintenant:()=>now});s.serveur.listen(0,'127.0.0.1',()=>ok(s))});
+const A=await mk(), B=await mk(); const u=[A,B].map(s=>`http://127.0.0.1:${s.serveur.address().port}`);
+let i=0; const cle=()=>(''+(++i)).padStart(32,'k');
+const cmd=async(o={},ip,k=0,h={})=>{const n=++i; const sem=await (await fetch(u[k]+'/api/semaine')).json(); const r=await fetch(u[k]+'/api/commandes',{method:'POST',headers:{'content-type':'application/json','x-forwarded-for':ip||`10.0.${n>>8}.${n&255}`,...h},body:JSON.stringify({cle:cle(),vendredi:sem.vendredi,petit:1,grand:0,lieu:'ferme',prenom:'Ana',telephone:'06'+String(10000000+n),...o})}); return {s:r.status,...await r.json()}};
+// C2 : rafale de 60 demandes de 1 à 3 paniers sur deux processus
+const sem=await (await fetch(u[0]+'/api/semaine')).json();
+const res=await Promise.all(Array.from({length:60},(_,j)=>cmd({petit:1+j%3,vendredi:sem.vendredi},undefined,j%2)));
+const pris=res.filter(r=>r.s===201).reduce((a,r)=>a+r.commande.petit,0);
+console.log('C2 acceptés',pris,'base',A.db.prepare("select sum(petit+grand) n from commandes where etat='active' and vendredi=?").get(sem.vendredi).n, 'codes',JSON.stringify(res.reduce((a,r)=>(a[r.s+(r.erreur?.code||'')]=(a[r.s+(r.erreur?.code||'')]||0)+1,a),{})));
+console.log('semaine',JSON.stringify((({restants,complet})=>({restants,complet}))(await (await fetch(u[1]+'/api/semaine')).json())));
+// C3 limites et heures d'été
+for(const [nom,av,ap] of [['hiver','2027-01-13T18:59:59.999Z','2027-01-13T19:00:00Z'],['ete (après 28/03)','2027-03-31T17:59:59Z','2027-03-31T18:00:00Z'],['retour hiver (31/10)','2027-11-03T18:59:59Z','2027-11-03T19:00:00Z']]){
+  now=new Date(av); const a=await cmd(); now=new Date(ap);
+  const an=await fetch(`${u[0]}/api/commandes/${a.commande.reference}/annulation`,{method:'POST',headers:{authorization:'Bearer '+a.secret}});
+  const b=await cmd({vendredi:a.commande.vendredi}); const c=await cmd();
+  console.log('C3',nom,'avant',a.commande.vendredi,'| annulation après',an.status,(await an.json()).erreur?.code,'| ancienne date',b.s,b.erreur?.code,'| nouvelle',c.commande.vendredi)}
+// C5
+now=new Date('2027-01-11T09:00:00Z'); const z=await cmd({prenom:'Zoe-secret',telephone:'06 77 88 99 00'});
+const chemins=['/api/gestion/semaine','/api/gestion/semaine/','/api/GESTION/semaine','/api//gestion/semaine','/api/commandes','/api/commandes/'+z.commande.reference,'/api/semaine','/gestion/','/app/','/..%2f..%2f'+'base.db','/app/..%2f..%2fserver%2findex.mjs','/%2e%2e/base.db'];
+for(const c of chemins){const r=await fetch(u[0]+c,{headers:{cookie:'gestion='+'A'.repeat(43)}}); const t=await r.text(); console.log('C5',c,r.status,/Zoe-secret|77889900|77 88 99/.test(t)?'FUITE':'rien')}
+const r=await fetch(u[0]+'/api/commandes/'+z.commande.reference,{headers:{authorization:'Bearer '+z.secret}}); console.log('C5 propriétaire',r.status,/Zoe|7788/.test(await r.text())?'contient':'ni prénom ni tel');
+console.log('C4 colonnes',A.db.prepare('pragma table_info(commandes)').all().map(c=>c.name).join());
+await cmd({prenom:'Ex',email:'x@y.z',adresse:'12 rue'}); console.log('C4 champs inconnus dans la base', /x@y\.z|12 rue/.test(readFileSync(dbp,'latin1')));
+for(const s of [A,B]){s.serveur.close(); s.serveur.closeAllConnections();}

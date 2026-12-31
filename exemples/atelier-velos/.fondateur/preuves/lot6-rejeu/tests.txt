@@ -1,0 +1,5 @@
+# Contrôle de copie3
+OK        integre              0.0 s  0 défaut(s), 0 point(s) à regarder, 15 fichiers lus
+OK        tests               14.2 s  60 joué(s)
+OK        style                0.0 s
+3 contrôle(s) réussi(s) sur 3 joué(s), 14.3 s

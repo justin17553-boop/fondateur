@@ -1,0 +1,19 @@
+const { spawn } = require('child_process');
+const { chromium } = require(__dirname + '/node_modules/playwright');
+const MDP = require('fs').readFileSync(__dirname + '/mdp', 'utf8');
+(async () => {
+  const p = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/outils/serveur-horloge.mjs', '2027-01-04T10:00:00+01:00'], { env: { ...process.env, MOT_DE_PASSE_GESTION: MDP, PORT: '0' } });
+  const base = await new Promise((r) => p.stdout.on('data', (d) => { const m = /(http:\/\/127\.0\.0\.1:\d+)/.exec(d); if (m) r(m[1]); }));
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage();
+  try {
+    for (const [w, t] of [[320, 200], [390, 200], [320, 100], [390, 100], [1440, 100]]) {
+      await page.setViewportSize({ width: w, height: 800 }); await page.goto(base + '/'); await page.locator('#legende').waitFor();
+      await page.evaluate((t) => { document.documentElement.style.fontSize = t + '%'; }, t);
+      const l = await page.evaluate(() => [document.documentElement.scrollWidth, document.querySelector('h1').scrollWidth, document.querySelector('h1').clientWidth]);
+      const ok = l[0] <= w && l[1] <= l[2]; if (!ok) process.exitCode = 1;
+      console.log(`${ok ? 'ok   ' : 'ÉCHEC'} D16 accueil ${w} px, texte ${t} % : page ${l[0]}, h1 ${l[1]}/${l[2]}`);
+      if (w === 320 && t === 200) await page.screenshot({ path: '.fondateur/preuves/lot6-parcours/D16-320.png' });
+    }
+  } finally { p.kill(); await nav.close(); }
+})().catch((e) => { console.error(e); process.exit(1); });

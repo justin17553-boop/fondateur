@@ -1,0 +1,17 @@
+{
+  "cible": "http://127.0.0.1:34129/",
+  "date": "2026-12-31T10:02:24.457Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <button#reessayer> Réessayer",
+    "clavier à 1440 px : 4 arrêt(s) de tabulation pour 4 contrôle(s) visible(s)"
+  ]
+}

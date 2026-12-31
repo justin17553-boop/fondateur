@@ -1,0 +1,42 @@
+Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc  fondateur-1.1.1.zip
+Paquet : f1fd6cc9a88fe4ac649abcb05bede1392d3835b9ac22b09ebd3dac75747d14bf  fondateur-1.1.1-application.zip
+2.1.358 (Claude Code)
+
+== Format
+Claude Code, catalogue, mode strict : réussi | √ Validation passed
+Claude Code, profil de l'annuaire public : réussi | Plugin directory checks for catalogue/fondateur. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs. | √ These checks found nothing to report | The directory also runs a safety scan and a policy review that this command does not. | √ Validation passed
+Agent Skills, skills-ref : réussi | Valid skill: catalogue/fondateur
+Import d'un skill dans l'application, quick_validate : réussi | Skill is valid!
+ZIP de l'application : mêmes fichiers, 1 SKILL.md, 1 manifeste
+ZIP de l'application, mode strict : réussi | √ Validation passed
+
+== Installation, configuration vierge
+dossier skills/ personnel : skill ['fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+catalogue : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+essai sur une session, --plugin-dir : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+dossier .claude/skills/ d'un projet : skill ['fondateur'], 0 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+ZIP de l'application, --plugin-dir : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+
+== Outils réellement accordés à chaque agent
+analyste : Bash, Edit, Read, SendMessage, WebFetch, WebSearch, Write
+auditeur-telephone : Bash, Read, SendMessage
+casseur : Bash, Read, SendMessage
+chef-produit : Edit, Glob, Grep, Read, SendMessage, WebFetch, WebSearch, Write
+client-mystere : Bash, Read, SendMessage
+comptable : Bash, Edit, Read, SendMessage, WebFetch, WebSearch, Write
+contre-verificateur : Glob, Grep, Read
+coordinateur : Glob, Grep, Read
+deployeur : Bash, Edit, Read, SendMessage, WebFetch, WebSearch, Write
+designer : Edit, Glob, Grep, Read, SendMessage, Write
+developpeur : Bash, Edit, Read, SendMessage, Write
+gardien : Bash, Read, SendMessage
+juriste : Edit, Glob, Grep, Read, SendMessage, WebFetch, WebSearch, Write
+materiel : Glob, Grep, Read, SendMessage, WebFetch, WebSearch, Write
+prospecteur : Glob, Grep, Read, WebFetch, WebSearch, Write
+redacteur : Edit, Glob, Grep, Read, SendMessage, Write
+relecteur : Glob, Grep, Read, SendMessage
+securite : Glob, Grep, Read, SendMessage
+testeur : Bash, Edit, Read, SendMessage, Write
+verificateur : Bash, Read, SendMessage
+
+Glob et Grep sont déclarés pour tous les rôles. Cette version de Claude Code ne les liste pas quand Bash est accordé.

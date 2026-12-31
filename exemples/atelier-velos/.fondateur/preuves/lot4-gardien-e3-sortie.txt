@@ -1,0 +1,13 @@
+20 simultanees 09:00 Counter({409: 18, 201: 2}) en base [(2, '1,2')]
+20 simultanees 10:30 Counter({409: 18, 201: 2}) en base [(2, '1,2')]
+20 simultanees 14:00 Counter({409: 18, 201: 2}) en base [(2, '1,2')]
+meme cle x20 Counter({200: 19, 201: 1}) lignes [(1,)]
+meme cle, contenu different (409, '{"erreur": {"code": "cle_reutilisee", "message": "Rechargez la page et recommencez.", "champs": {}}}')
+meme cle majuscules 200 False False
+autre cle, meme contenu 201
+creneaux -> {"date": "2027-01-07", "ouvert": true, "creneaux": [{"heure": "09:00", "places": 0, "disponible": false}, {"heure": "10:30", "plac False
+--- injection
+"Robert'); DROP TABLE reservations;--" 201 False [("Robert'); DROP TABLE reservations;--",)]
+'<img src=x onerror=alert(1)>' 201 False [('<img src=x onerror=alert(1)>',)]
+"a' OR '1'='1" 201 False [("a' OR '1'='1",)]
+cle injection 422 table [(13,)]

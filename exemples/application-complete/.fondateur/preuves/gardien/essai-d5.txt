@@ -1,0 +1,21 @@
+## Serveur lancé à part : sortie d'erreur de l'essai de D5
+      pid 18511 http://127.0.0.1:32941
+ok    bon mot de passe
+ok    accès permis : aucune ligne
+      | 2026-12-31T10:13:55.164Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+      | 2026-12-31T10:13:55.177Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+      | 2026-12-31T10:13:55.189Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+      | 2026-12-31T10:13:55.191Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+      | 2026-12-31T10:13:55.197Z refus 401 MOT_DE_PASSE_FAUX (gestion)
+      | 2026-12-31T10:13:55.199Z refus 429 TROP_DE_TENTATIVES (gestion)
+ok    5 faux puis 20 envois bloqués : 5 lignes 401 et 1 ligne 429 -> 6 lignes
+ok    ni mot de passe, ni saisie, ni adresse
+
+## Commandes, paniers, plusieurs adresses, nouveau blocage (horloge injectée)
+ok    commandes permises : aucune ligne
+ok    plafond de paniers, 5 refus : 1 ligne -> {"refus 429 TROP_DE_PANIERS (commande)":1}
+ok    limite de tentatives, plusieurs refus : 1 ligne -> {"refus 429 TROP_DE_TENTATIVES (commande)":1}
+ok    autre adresse bloquée : sa propre ligne -> {"refus 429 TROP_DE_PANIERS (commande)":1}
+ok    gestion, 8 faux : 5 + 1 -> {"refus 401 MOT_DE_PASSE_FAUX (gestion)":5,"refus 429 TROP_DE_TENTATIVES (gestion)":1}
+ok    après le quart d'heure, nouveau blocage à nouveau tracé -> {"refus 401 MOT_DE_PASSE_FAUX (gestion)":5,"refus 429 TROP_DE_TENTATIVES (gestion)":1}
+ok    bon mot de passe après blocage : 200, aucune ligne

@@ -1,0 +1,4 @@
+import sys,threading; sys.path.insert(0,sys.argv[1]); from datetime import datetime; import serveur
+T=sys.argv[2]
+s=serveur.creer_serveur(T+"/h.sqlite3",port=0,horloge=lambda:datetime.fromisoformat(open(T+"/now").read().strip()))
+print(s.server_address[1],flush=True); s.serve_forever()

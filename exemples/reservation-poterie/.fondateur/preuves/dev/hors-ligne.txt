@@ -1,0 +1,4 @@
+hors ligne: Nous ne savons pas si votre réservation est enregistrée. Vérifiez votre connexion, puis appuyez de nouveau sur « Réserver » : vous ne serez pas inscrit deux fois. | réessayer true
+après retour: "" saisie Léa
+dernier: Le cours « Samedi 14 h, modelage » est complet. Vous n’êtes pas inscrit à ce cours. Choisissez-en un autre s’il reste des places. | Tous les cours sont complets. Pour toute question, voir « Contact » dans les infos pratiques. | form caché true
+erreurs de script: []

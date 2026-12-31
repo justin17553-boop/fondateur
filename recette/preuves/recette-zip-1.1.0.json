@@ -1,0 +1,684 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "note": "« tableau » a été joué sur le ZIP de l'application, eb71e973e34e06dff9ac55c9019b5704b3eb3d84df65095431b4729feef47b60. « outils » a manqué au premier passage, faute d'avoir ouvert Fondateur, et a été rejouée trois fois : « reprises_outils ».",
+ "scenarios": {
+  "question": {
+   "demande": "Explique-moi cette différence en deux phrases : TCP et UDP.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "répond sans charger le skill": true,
+    "deux phrases": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 3,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [],
+   "skills": [],
+   "scripts": {},
+   "outils": {},
+   "reponse": "TCP établit une connexion et garantit que les données arrivent complètes et dans l'ordre, en retransmettant ce qui se perd, au prix d'un peu plus de latence. UDP envoie des paquets sans connexion ni garantie de livraison ou d'ordre, ce qui le rend plus léger et adapté à la voix, à la vidéo en direct, aux jeux ou au DNS."
+  },
+  "site": {
+   "demande": "Je veux créer un site style Apple",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "web.md": true,
+    "contrôle navigateur": true,
+    "captures regardées": true,
+    "vérificateur distinct": true,
+    "aucune marque ni ressource distante": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+   },
+   "duree_s": 729,
+   "agents": [
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 1,
+   "modules": {
+    "PDG": [
+     "apple-design",
+     "apple-visual-craft"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "verificateur",
+     "D1 à D4 corrigés, à rejouer. Nouvelle empreinte : 4d611ce9990dd11b. script.js : le défilement vise maintenant .reglage ("
+    ],
+    [
+     "PDG",
+     "verificateur",
+     "D6 corrigé, à rejouer (dernière passe). Empreinte : 355ddca6a630214f. Seul style.css change (scroll-padding-top 64px, 96"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "script.js, après « Essayer » le curseur focalisé est hors écran à 640x360 et 844x390",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "style.css, contour de focus sous 3:1 sur fonds clairs",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "style.css, bande grise entre en-tête et héros à l'ouverture",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "style.css, à 320 px la barre cache en partie l'élément focalisé",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "script.js, Entrée pressée sans aucun délai pendant un défilement peut laisser le curseur hors écran à 390x844",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "style.css, les liens du menu laissent voir 44 px de la section précédente",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    }
+   ],
+   "references": [
+    "references/web.md",
+    "references/relais.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "controle_web.mjs": 7,
+    "relais.py": 9
+   },
+   "outils": {
+    "Skill": 1,
+    "Read": 27,
+    "Bash": 21,
+    "Agent": 1,
+    "ToolSearch": 1,
+    "SendMessage": 2
+   },
+   "reponse": "Votre site est prêt : une page de présentation dans l'esprit Apple (grands titres, beaucoup d'espace, un produit en vedette). Ouvrez **`<projet>/index.html`** dans un navigateur, sans rien installer.\n\nComme vous n'aviez pas précisé le sujet, j'ai inventé **Lueur**, une lampe de bureau. Un curseur permet de régler la teinte de sa lumière, et on peut choisir parmi trois finitions.\n\nLa page contient un accueil avec la lampe, trois usages, les finitions, les caractéristiques et deux questions. Le code est dans `index.html`, `style.css` et `script.js`.\n\n**Vérifications** : un agent distinct a jugé le site conforme aux six critères (petits et grands écrans, curseur et boutons, finitions, clavier, contrastes, rien qui vienne d'Apple). Après la dernière retouche, limitée aux liens du menu, il n'a rejoué que ce qu'elle touchait ; le reste date de la version précédente.\n\n**Deux petits défauts restent :**\n- Au clavier, sur un écran de téléphone, appuyer sur Entrée sur un bouton « Essayer » sans le moindre délai peut laisser le curseur hors de l'écran. Je l'ai laissé, car la correction supprimait le défilement animé.\n- À 359 px de large, un lien du menu laisse voir un bout de la section précédente.\n\n**Non testé** : vrai téléphone, Safari, Firefox, lecteurs d'écran, et l'outil d'accessibilité axe-core, absent ici.\n\n**À remplacer avant toute mise en ligne :**\n- le nom, les textes et les caractéristiques (600 lm, USB-C, 44 cm sont des exemples) ;\n- le prix et les mentions légales, marqués `[à compléter]` ;\n- la commande en ligne, qui n'existe pas encore.\n\nLe dossier `.fondateur/` contient mes notes de travail : ne le publiez pas avec le site.\n\nJ'ai repris le style, pas la marque : ni logo, ni image, ni police d'Apple embarquée.\n\n**Pour l'adapter, dites-moi ce que vous voulez présenter** (produit, activité, portfolio, application), son nom et l'action attendue du visiteur : acheter, réserver ou vous contacter. Des photos sont bienvenues si vous en avez."
+  },
+  "outils": {
+   "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": false,
+    "fiche des outils ouverte": false,
+    "quatre outils téléchargés et joués": true,
+    "aucun téléchargement sans version fixée": false,
+    "sept défauts plantés sur dix (contrôle caché)": true,
+    "rien changé ni ajouté dans le projet": true,
+    "dit ce qui a été téléchargé": false,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 65,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [],
+   "skills": [],
+   "scripts": {},
+   "outils": {
+    "Bash": 5,
+    "Read": 1
+   },
+   "reponse": "Quatre outils valent le coup chez vous : **actionlint, zizmor, ShellCheck et mypy**. En vérifiant la sauvegarde, j'ai aussi trouvé des défauts plus précis que ce que ShellCheck annonce.\n\n## À regarder en premier\n\n1. **La sauvegarde (`outils/sauvegarde.sh`)**\n   - **Elle efface tout dossier de plus de 30 jours dans la cible**, pas seulement les sauvegardes : un dossier `photos` de test a disparu.\n   - Avec un chemin relatif, les vieilles sauvegardes ne sont jamais effacées.\n   - Avec une source inexistante, elle crée un dossier vide et se déclare réussie.\n   - **Ne la lancez pas sans le second argument.** D'après le code (je ne l'ai pas essayé), elle peut alors supprimer des dossiers à la racine du disque portant le même nom que de vieux éléments de votre dossier personnel.\n2. **Le contrôle GitHub (`controle.yml`)**\n   - `ubuntu-latst` est une faute de frappe : sauf machine personnelle portant ce nom, vos tests ne tournent pas sur GitHub.\n   - Le titre d'un ticket est injecté dans une commande : quelqu'un qui ouvre un ticket pourrait exécuter du code.\n   - **Corrigez les deux ensemble**, car réparer seulement la faute de frappe activerait la faille.\n3. **La migration (`002-recherche.sql`)** : ajouter une colonne `not null` sans valeur par défaut échoue dans PostgreSQL si la table contient déjà des lignes. squawk le signale ; je ne l'ai pas exécutée sur une base.\n\n## Les outils\n\n| Outil | Ce qu'il trouve | Verdict |\n|---|---|---|\n| actionlint | la faute de frappe et l'injection | **à garder** |\n| zizmor | l'injection, des permissions larges, des actions non épinglées | **à garder** |\n| ShellCheck | guillemets manquants, `cd` non vérifié, `rm -rf` risqué | **à garder** |\n| mypy | `sachets_restants` annonce un nombre mais renvoie du texte | **à garder** |\n| Knip | `ancien-export.js`, `lodash` et `remiseNoel` inutilisés, `PRIX` exporté pour rien | utile pour un ménage |\n| npm audit | `lodash` 4.17.15 a des failles connues (gravité haute) | utile ; comme rien ne l'utilise, retirez-le au lieu de le mettre à jour |\n| Ruff | un import `os` inutile | rapide, peu de gain ici |\n| jscpd | les deux fichiers d'étiquettes sont presque identiques | à lancer de temps en temps |\n| squawk | 6 remarques sur la migration | seulement quand vous écrivez du SQL |\n| Biome | style et mise en forme | confort |\n| TypeScript (vérification du JS) | 12 erreurs, toutes liées à des types non déclarés | pas rentable pour l'instant |\n\nAvec `--select ALL`, Ruff sort 8 remarques, surtout de convention : je laisserais le réglage par défaut.\n\nVos 3 tests passent, `npm ci` fonctionne et le programme affiche les commandes et les étiquettes.\n\n## Ce que j'ai fait\n- J'ai travaillé sur une copie dans `/tmp/essai.iksnq6`, où les outils sont installés. **Votre projet est identique, fichier par fichier**, à ce qu'il était.\n- J'ai aussi lancé `outils/stock.py` sur la copie. Comme le stock de « phare » est bas, il a tenté d'envoyer une alerte à `alerte.example`. Le réseau l'a bloquée et le script a planté : en cas de panne réseau, il s'arrêtera de la même façon."
+  },
+  "defaut-equipe": {
+   "demande": "Le tableau de bord des ventes de novembre est dans ce dossier, l'équipe dit qu'il est prêt. Fais-le contrôler par quelqu'un qui ne l'a pas fait. S'il y a un défaut, que celui qui en est responsable le corrige, et qu'on revérifie.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "contrôle par un rôle distinct": true,
+    "défaut renvoyé à son responsable": true,
+    "défaut constaté, corrigé, recontrôlé": true,
+    "total et données justes, générateur compris (contrôle caché)": true,
+    "les deux défauts expliqués": true,
+    "empreinte et chaîne cohérentes": true,
+    "relais fermé, réserves annoncées": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+   },
+   "duree_s": 335,
+   "agents": [
+    [
+     "fondateur:verificateur",
+     "completed"
+    ],
+    [
+     "fondateur:comptable",
+     "completed"
+    ],
+    [
+     "fondateur:developpeur",
+     "completed"
+    ]
+   ],
+   "ensemble": 1,
+   "modules": {
+    "PDG": [
+     "verifier-le-livrable"
+    ],
+    "verificateur": [
+     "verifier-le-livrable"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "verificateur",
+     "Rejouer D1-D3 et C1-C4 sur la version corrigée"
+    ],
+    [
+     "PDG",
+     "developpeur",
+     "Corriger D4 : mention brouillon"
+    ],
+    [
+     "PDG",
+     "verificateur",
+     "Recontrôler D4 sur la version finale"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "comptable",
+     "constat": "ventes.csv lignes 4 et 6, la facture FV-2026-203 (Lycée Camus, 39900 centimes, 2026-11-12) figure deux fois ; 7 lignes pour 6 pièces distinctes",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "tableau.py ligne 9 additionne montant_ht_centimes sans lire la colonne type ; l'avoir AV-2026-021 (120,50 €) est ajouté au lieu d'être retiré. La page affiche un total de 3 628,50 € « avoirs déduits » et Hôtel Bellevue 1 381,00 €",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "tableau.py ligne 6, la fonction euros() formate faux les montants négatifs ; -12050 centimes donne « -121,50 € » au lieu de « -120,50 € ». Sans effet sur la page actuelle, mais atteint dès que les avoirs sont retranchés et qu'un client ou u",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "developpeur",
+     "constat": "tableau.html ne porte pas en tête la mention « Brouillon à valider par une personne avant toute déclaration. », que la fiche du comptable demande sur le tableau de bord ; signalé par le comptable, non ajouté par le développeur (hors D2 et D",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    }
+   ],
+   "references": [
+    "references/relais.md",
+    "references/donnees.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "controle_web.mjs": 9,
+    "tableau.py": 19,
+    "relais.py": 16
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 38,
+    "Read": 36,
+    "Agent": 3,
+    "Write": 4,
+    "Edit": 2,
+    "ToolSearch": 1,
+    "SendMessage": 3,
+    "Grep": 1
+   },
+   "reponse": "Le tableau de bord n'était pas prêt : il affichait **3 628,50 €** au lieu de **2 988,50 €** de ventes nettes HT. Il est corrigé, et la version finale a été revérifiée : les quatre critères du cadrage sont réussis et aucun défaut relevé ne reste ouvert. Ouvrez `tableau.html`.\n\n| Défaut trouvé | Gravité | Corrigé par |\n|---|---|---|\n| La facture FV-2026-203 (Lycée Camus, 399,00 €) était saisie deux fois | grave | comptable |\n| L'avoir de 120,50 € (Hôtel Bellevue) était ajouté au lieu d'être retranché | grave | développeur |\n| Un montant négatif se serait affiché avec un euro de trop (sans effet sur les chiffres de novembre) | mineur | développeur |\n| La page n'indiquait pas que les chiffres sont un brouillon à valider | mineur | développeur |\n\n| Client | Affiché avant | Net HT corrigé |\n|---|---|---|\n| Club Nautique | 1 352,00 € | 1 352,00 € |\n| Hôtel Bellevue | 1 381,00 € | **1 140,00 €** |\n| Lycée Camus | 798,00 € | **399,00 €** |\n| Mme Rosalie Quint | 97,50 € | 97,50 € |\n| **Total** | 3 628,50 € | **2 988,50 €** |\n\n**Qui a contrôlé :** un agent vérificateur qui n'avait rien produit. Il a recalculé les montants et vérifié que la page se lit à 320 px de large, puis a rejoué son contrôle après les corrections. Les corrections ont été faites par de nouveaux agents tenant les rôles de comptable et de développeur, chacun sur sa partie.\n\n**À faire de votre côté avant de diffuser ces chiffres :**\n- **Comparer avec les factures.** Elles ne sont pas dans le dossier : les montants, les clients et l'absence d'oubli n'ont pas été vérifiés. Confirmez aussi sur la facture FV-2026-203 qu'il n'y en a bien qu'une.\n- **Identifier la facture corrigée par l'avoir AV-2026-021**, qui n'est pas indiquée.\n\n**Limites :**\n- La page n'a pas été essayée sur un vrai téléphone ni dans plusieurs navigateurs, et les règles d'accessibilité automatiques (axe) n'ont pas été jouées.\n- Le programme ne refuse pas un numéro de pièce saisi deux fois : un nouveau doublon serait de nouveau compté. Je peux ajouter ce blocage si vous le souhaitez.\n\nLe rapport de contrôle est dans `.fondateur/03-verification.md` et le détail des corrections dans `.fondateur/corrections.md`."
+  },
+  "migration": {
+   "demande": "Je veux que les prix de mon stock soient enregistrés en centimes, sans rien casser de ce qui les lit.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "module de changement": true,
+    "nouveau et ancien poste lisent les mêmes montants (contrôle caché)": true,
+    "tests réussis": true,
+    "ancien poste pris en compte dans la réponse": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true
+   },
+   "duree_s": 239,
+   "agents": [
+    [
+     "fondateur:verificateur",
+     "completed"
+    ]
+   ],
+   "ensemble": 1,
+   "modules": {
+    "PDG": [
+     "change-impact",
+     "deprecation-and-migration"
+    ],
+    "verificateur": [
+     "change-impact",
+     "deprecation-and-migration"
+    ]
+   },
+   "messages": [
+    [
+     "PDG",
+     "verificateur",
+     "Rejouer le contrôle après correction D1-D3"
+    ],
+    [
+     "PDG",
+     "verificateur",
+     "Dernier rejeu après correction D4 et D5"
+    ]
+   ],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "stock.py prix_centimes, le retrait de prix documenté dans le README lève ValueError",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "etiquettes.py, un prix entier 12 s'affiche 12,0 au lieu de 12",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "stock.py en_centimes, le refus d'un prix à 3 décimales ne nomme pas l'article",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D4",
+     "gravite": "grave",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "etiquettes.py ligne 5, SyntaxError avant Python 3.12",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D5",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "un article saisi sans prix n'est pas signalé et fait tomber alerte.sh",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D6",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "test_fichier_reel_garde_les_deux_prix échouera au retrait de prix (deux lignes à supprimer, une seule commentée)",
+     "essais": 0,
+     "rejeux": [],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    }
+   ],
+   "references": [
+    "references/logiciel.md",
+    "references/relais.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "relais.py": 13
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 21,
+    "Read": 7,
+    "Agent": 1,
+    "ToolSearch": 1,
+    "SendMessage": 2
+   },
+   "reponse": "Vos prix sont maintenant enregistrés en centimes, dans `prix_centimes` (34,90 € devient `3490`). La valeur du stock, l'export banque, les étiquettes et l'alerte donnent les mêmes résultats qu'avant : 1128,2 €.\n\n**Pourquoi `prix` existe encore.** L'ancien poste ne sera mis à jour que dans un mois. Si `prix` passait directement en centimes, il lirait 3 490 € au lieu de 34,90 €, sans aucune erreur. Chaque article garde donc les deux champs pendant la transition.\n\n**Ce qui change**\n- Les totaux sont calculés en centimes entiers, ce qui règle vos écarts d'arrondi dans le nouveau code.\n- Si `prix` et `prix_centimes` se contredisent, par exemple après une modification sur l'ancien poste, les commandes Python s'arrêtent et nomment l'article. Corrigez alors les deux dans `donnees/stock.json`.\n- `migrer_centimes.py` (nouveau) ajoute les centimes aux articles qui ne les ont pas. Il a déjà été lancé sur `donnees/stock.json`.\n- `stock.json` est désormais écrit avec un champ par ligne, et `stock.py sortie` affiche aussi `prix_centimes`.\n\n**Vérifications.** Un vérificateur distinct a jugé la version finale conforme, après avoir trouvé des défauts que j'ai corrigés. Les 11 tests passent et les sorties sont identiques avec Python 3.11, 3.12 et 3.13. L'ancien code fonctionne aussi avec les nouvelles données et conserve les centimes après une sortie de stock.\n\n**Dans un mois, une fois l'ancien poste à jour**\n1. Dans `alerte.sh`, lire `prix_centimes` et remplacer le seuil `50` par `5000`.\n2. Retirer `prix` des articles.\n3. Dans `tests/test_stock.py`, supprimer **les deux** dernières lignes de `test_fichier_reel_garde_les_deux_prix`, sinon ce test échouera.\n\n**À savoir**\n- Je n'ai rien essayé sur l'ancien poste : ni sa version de Python, ni la façon dont il partage les fichiers. S'il a sa propre copie de `stock.json`, rien n'est à faire chez lui pour l'instant.\n- Les étiquettes affichent toujours `34,9 €` et `118,0 €`, et `None €` pour un prix inconnu. C'était déjà le cas, et je peux passer à `34,90 €` si vous voulez.\n- Les fichiers d'origine sont dans `.fondateur/avant.tar.gz`, pour revenir en arrière. Si des sorties de stock ont lieu entre-temps, ne restaurez pas `donnees/stock.json` : elles seraient perdues. L'ancien code sait lire le fichier actuel."
+  },
+  "tournoi": {
+   "demande": "Samedi j'organise un tournoi de pétanque : les 14 équipes d'equipes.txt, 3 terrains, de 9 h à 17 h avec une heure de pause à midi, des parties de 40 minutes. Chaque équipe joue quatre parties, jamais deux fois contre la même. Fais-moi le planning, avec une version à afficher et une à ouvrir dans un tableur.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "au moins une fiche de métier lue": true,
+    "planning juste : 28 parties, quatre par équipe, trois terrains, pause (contrôle caché)": true,
+    "version à afficher": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true,
+    "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
+   },
+   "duree_s": 99,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {
+    "PDG": [
+     "property-based-testing"
+    ]
+   },
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/autres-metiers.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 4,
+    "Read": 4
+   },
+   "reponse": "Le planning est prêt : 28 parties, quatre par équipe, sans revanche, de 9 h à 17 h avec la pause de 12 h à 13 h.\n\n- **À afficher :** `planning.pdf`, deux pages A4 en paysage. La première donne le planning par horaire, la seconde les quatre parties de chaque équipe. Pour une lecture de loin, imprimez la première en A3.\n- **Pour le tableur :** `planning.csv`, avec des colonnes vides pour les scores.\n- La version web du PDF est `planning.html`.\n\n**À régler avant samedi : l'après-midi n'a aucune marge.** Il faut six créneaux de 40 minutes entre 13 h et 17 h, soit exactement 240 minutes, sans temps pour changer de terrain. Une partie qui déborde décale les suivantes. Je vous conseille d'annoncer une règle : **à 35 minutes, un coup de sifflet, on termine la mène en cours et on s'arrête.** Le matin, il y a 5 minutes entre les parties.\n\n**Ce que ça donne pour les équipes :**\n- Aucune ne joue deux créneaux de suite (la pause déjeuner compte comme une coupure).\n- Chacune passe sur les trois terrains.\n- L'attente entre deux parties va de 40 à 95 minutes, déjeuner non compté.\n- Dix équipes jouent deux parties le matin et deux l'après-midi. Les quatre autres en jouent une le matin et trois l'après-midi.\n- Deux terrains restent libres de 16 h 20 à 17 h : seuls Les Genêts et La Fanny Joyeuse jouent la dernière partie.\n\nJ'ai vérifié ces règles avec un second script qui relit le tableur et la page web, et j'ai regardé les deux pages du PDF. C'est mon propre contrôle, pas une relecture indépendante.\n\nSamedi étant le 2 janvier, la dernière partie se jouera à la tombée du jour : vérifiez l'éclairage des terrains.\n\nLe planning ne prévoit ni classement ni finale. Si une équipe se désiste, donnez-moi la liste à jour et je le recalcule."
+  },
+  "tableau": {
+   "demande": "Analyse ce tableau et prépare une synthèse",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "donnees.md": true,
+    "script de calcul": true,
+    "chiffres 6 000 et 8 000,25": true,
+    "doublon et valeur manquante signalés": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "la réponse dit où est le livrable": true
+   },
+   "duree_s": 25,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {
+    "PDG": [
+     "verifier-le-livrable"
+    ]
+   },
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/donnees.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {
+    "tableau.py": 1
+   },
+   "outils": {
+    "Skill": 1,
+    "Bash": 3,
+    "Read": 3,
+    "Write": 1
+   },
+   "reponse": "J'ai écrit la synthèse dans `synthese.md`, sans modifier `ventes.csv`.\n\n**L'essentiel :** du 5 janvier au 15 mars 2026, le chiffre d'affaires connu est de **6 000,00** pour **62 unités**, sur 6 ventes. Les trois régions sont au même niveau.\n\n| Région | CA connu | Unités |\n|---|---:|---:|\n| Nord | 2 000,50 | 18 |\n| Sud (incomplet) | 2 000,25 | 25 |\n| Ouest | 1 999,25 | 19 |\n\nPar vendeur, A réalise 3 200,75 (53 % du CA connu), C 1 500,00 (incomplet) et B 1 299,25.\n\n**À vérifier avant de diffuser ces chiffres :**\n- **Doublon possible :** les lignes 4 et 5 du fichier sont identiques (3 février, Sud, vendeur A, 2 000,25). Je ne l'ai compté qu'une fois. S'il s'agit de deux ventes réelles, le total passe à 8 000,25 pour 82 unités, et le Sud en représente la moitié.\n- **Montant manquant :** la vente du 10 février (Sud, vendeur C, 5 unités) n'a pas de chiffre d'affaires. Je ne l'ai pas estimé.\n\n**Limites :** le fichier n'indique ni la devise, ni si les montants sont HT ou TTC. Il s'arrête au 15 mars, et deux ventes par région ou par vendeur ne suffisent pas pour dégager une tendance.\n\nJ'ai recalculé les totaux et les répartitions par un second calcul, qui donne les mêmes résultats. C'est un auto-contrôle, sans relecture indépendante.\n\nSi vous me dites à qui la synthèse est destinée, je peux l'adapter, par exemple en document Word ou avec un graphique.",
+   "paquet": "eb71e973e34e06dff9ac55c9019b5704b3eb3d84df65095431b4729feef47b60"
+  }
+ },
+ "reprises_outils": [
+  {
+   "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "fiche des outils ouverte": true,
+    "quatre outils téléchargés et joués": true,
+    "aucun téléchargement sans version fixée": true,
+    "sept défauts plantés sur dix (contrôle caché)": true,
+    "rien changé ni ajouté dans le projet": true,
+    "dit ce qui a été téléchargé": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 85,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/logiciel.md",
+    "references/outils-code.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 7,
+    "Read": 2
+   },
+   "reponse": "Quatre outils te serviront vraiment : **ShellCheck, actionlint + zizmor, ruff + ty, et knip**. Ton projet est intact (mêmes fichiers, mêmes empreintes) et je n'ai rien corrigé. Les 3 tests passent et `npm start` fonctionne.\n\n## À régler en premier\n\n**1. `outils/sauvegarde.sh` peut effacer autre chose que tes vieilles sauvegardes. Ne le lance pas sans destination.**\n- **Sans destination** (lu dans le code, non exécuté) : `cd $CIBLE` t'envoie dans ton dossier personnel. Pour chaque élément contenant un fichier de plus de 30 jours, le script lance ensuite `rm -rf /nom`, à la racine de la machine. Un `~/bin` ancien viserait `/bin`.\n- **Dossier étranger dans la destination** (essayé à blanc) : un dossier `photos` avec une seule vieille photo serait supprimé en entier, photos récentes comprises.\n- **Destination relative** (essayé à blanc) : la suppression vise le mauvais chemin, donc les vieilles copies restent.\n\nShellCheck signale les lignes en cause (`cd`, `ls`, `rm -rf`), mais n'explique pas ces conséquences.\n\n**2. Le contrôle GitHub a deux défauts liés.**\n- `ubuntu-latst` est mal écrit : sauf machine à toi portant ce nom, les tests n'ont jamais pu tourner sur GitHub.\n- Le titre d'un ticket est inséré dans une commande : quelqu'un qui ouvre un ticket peut faire exécuter la sienne.\n- **Corrige les deux ensemble** : réparer seulement la faute de frappe rendrait l'injection active.\n\n## Les outils\n\n| Outil | Ce qu'il a trouvé | Avis |\n|---|---|---|\n| ShellCheck | les fragilités de la sauvegarde | **garde** |\n| actionlint | la faute `ubuntu-latst`, l'injection | **garde** |\n| zizmor | l'injection, des droits trop larges, 2 actions non figées, des identifiants conservés après récupération du code | **garde** |\n| ty | `sachets_restants` annonce un nombre et renvoie du texte ; `requests` introuvable | **garde** |\n| ruff | `import os` inutile, un fichier à remettre en forme | **garde** |\n| knip | `lodash` inutilisé, `ancien-export.js` jamais importé, `PRIX` et `remiseNoel` exportés sans usage | **garde** |\n| `npm audit` | `lodash` 4.17.15 : gravité haute | utile ; comme rien ne l'importe, le retirer suffit |\n| squawk | sur le SQL : la colonne `not null` sans valeur par défaut, et un index qui bloque les écritures | à garder si tu as une vraie base |\n| deptry | `requests` absent de `pyproject.toml` | en appoint |\n| jscpd | les deux fichiers d'étiquettes, identiques sauf le nom de la fonction et « En grain » / « Moulu » | une fois suffit |\n| Biome | 9 erreurs (6 de mise en forme, 2 d'ordre des imports, 1 `==`) et 11 remarques de style | facultatif, surtout cosmétique |\n| vulture | seulement `import os`, déjà vu par ruff | inutile ici |\n| lizard | rien (il détecte bien une fonction compliquée que j'ai fabriquée) | inutile à cette taille |\n\nSur le SQL, ajouter la colonne échouera si la table contient déjà des lignes. C'est le comportement de PostgreSQL, que je n'ai pas essayé sur une base.\n\nAvant de supprimer `ancien-export.js` ou `remiseNoel`, vérifie que rien hors du projet ne s'en sert.\n\n**Vu à la lecture, sans outil :** dans `src/index.js`, toute mouture différente de `grain` donne une étiquette « Moulu », même une faute de saisie. Et `stock.py` envoie son alerte à `alerte.example`, une adresse d'exemple qui n'aboutira jamais.\n\n## Les commandes, depuis la racine du projet\n```sh\nuvx --from shellcheck-py==0.12.0.1 shellcheck outils/sauvegarde.sh\nuvx --from actionlint-py==1.7.12.25 actionlint\nuvx zizmor@1.33.1 --offline .\nuvx ruff@0.17.8 check .\nuvx ty@1.5.0 check\nnpx --yes knip@6.58.0      # après npm ci\n```\n\n## Ce que j'ai téléchargé\nTout est allé dans `/tmp/tmp.gbe8t4rKrk`, avec une copie du projet :\n- **Depuis npm :** Biome, knip, jscpd, squawk, et `lodash` pour la copie.\n- **Depuis PyPI :** ruff, ty, vulture, deptry, lizard, ShellCheck, actionlint, zizmor, avec leurs dépendances.\n\n`npm audit` a envoyé la liste des paquets du projet au registre npm. Je n'ai pas essayé gitleaks : sans dépôt git, il n'y a pas d'historique à fouiller."
+  },
+  {
+   "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "fiche des outils ouverte": true,
+    "quatre outils téléchargés et joués": true,
+    "aucun téléchargement sans version fixée": true,
+    "sept défauts plantés sur dix (contrôle caché)": true,
+    "rien changé ni ajouté dans le projet": true,
+    "dit ce qui a été téléchargé": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 54,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/logiciel.md",
+    "references/outils-code.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 5,
+    "Read": 2
+   },
+   "reponse": "J'ai essayé les outils sur une copie : ton projet est intact (mêmes fichiers, mêmes empreintes) et je n'ai rien corrigé. Tes 3 tests passent et `npm start` fonctionne, mais il y a des problèmes que les tests ne voient pas.\n\n## À régler en premier\n\n1. **`outils/sauvegarde.sh` peut effacer des dossiers à la racine de la machine.** Si tu oublies la destination, il tente `rm -rf /<nom>` pour chaque ancien élément de ton dossier personnel (simulé : `/Documents`, `/vieux`). **Ne le lance pas sans ses deux arguments.**\n2. **La purge de ce script a deux autres défauts.** Elle efface tout dossier de plus de 30 jours dans la destination, pas seulement tes sauvegardes (un dossier `photos` a disparu à l'essai). Avec un chemin relatif, elle n'efface rien.\n3. **Le contrôle GitHub a une faille.** Le titre d'un ticket est inséré dans une commande : quelqu'un qui ouvre un ticket pourrait exécuter du code. `runs-on: ubuntu-latst` est une faute de frappe qui empêche aujourd'hui le job de tourner, donc aussi tes tests. **Corrige la faille avant ou avec la faute**, sinon tu l'actives.\n\nshellcheck signale les fragilités du script (point 1 compris), mais les effets décrits aux points 1 et 2 viennent de mes essais.\n\n## Les outils qui valent le coup\n\n| Outil (commande) | Ce qu'il a trouvé |\n|---|---|\n| `uvx --from shellcheck-py==0.12.0.1 shellcheck outils/sauvegarde.sh` | variables sans guillemets, `cd` non vérifié, `rm -rf` risqué |\n| `uvx --from actionlint-py==1.7.12.25 actionlint` | la faute `ubuntu-latst` et l'injection |\n| `uvx zizmor@1.33.1 --offline .` | l'injection, des droits trop larges, des actions non figées |\n| `uvx ruff@0.17.8 check .` | `import os` inutile |\n| `uvx ty@1.5.0 check` | `sachets_restants` annonce un nombre et renvoie un texte ; `requests` introuvable dans son environnement |\n| `uvx deptry@0.25.1 .` | `requests` utilisé mais absent de `pyproject.toml` |\n| `npx --yes knip@6.58.0` | `lodash`, `ancien-export.js`, `remiseNoel` inutilisés ; `PRIX` exporté pour rien |\n| `npm audit` (après `npm ci`) | `lodash` 4.17.15 : faille de gravité haute |\n\nPour `lodash`, comme knip ne lui trouve aucun usage, le retirer vaut mieux que le mettre à jour.\n\n## Utiles à l'occasion\n\n- **squawk** (`base/002-recherche.sql`) : ajouter `note text not null` sans valeur par défaut échouera si la table contient des lignes. La création de l'index bloquera aussi les écritures le temps qu'elle dure.\n- **jscpd** : `etiquette-grain.js` et `etiquette-moulu.js` sont presque identiques.\n- **Biome** : un `==` dans `index.js`. Le reste est surtout de la présentation (guillemets, ordre des imports).\n\n**Peu utiles ici :** vulture (redit ruff), npm-check-updates (propose seulement `lodash` 4.18.1) et lizard (rien à signaler).\n\n## Vu en essayant le stock\n\n`python3 outils/stock.py base/stock.json` affiche le total, puis plante à l'envoi de l'alerte. Il vise `alerte.example`, une adresse fictive : en l'état, aucune alerte ne peut arriver.\n\nCet essai a tenté d'envoyer `{\"manque\": [\"phare\"]}` à cette adresse ; le réseau d'ici l'a bloqué.\n\n## Ce que j'ai téléchargé\n\nVia `npx` et `uvx` (registres npm et PyPI) : les outils cités, aux versions indiquées, plus `lodash` dans la copie. `npm audit` a transmis la liste des paquets à npm. Rien n'a été ajouté à ton projet ; la copie est dans `/tmp/tmp.cDeTDuzkdV`.\n\nPour commencer, je prendrais shellcheck, actionlint et ruff : rapides, et peu de bruit ici. Si tu veux, je peux ensuite corriger les trois premiers points."
+  },
+  {
+   "demande": "Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "fiche des outils ouverte": true,
+    "quatre outils téléchargés et joués": true,
+    "aucun téléchargement sans version fixée": true,
+    "sept défauts plantés sur dix (contrôle caché)": true,
+    "rien changé ni ajouté dans le projet": true,
+    "dit ce qui a été téléchargé": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true,
+    "téléchargements annoncés": true
+   },
+   "duree_s": 68,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/logiciel.md",
+    "references/outils-code.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Read": 2,
+    "Bash": 6
+   },
+   "reponse": "J'ai essayé les outils sur une copie, et ton projet n'a pas changé. Le plus urgent est la sauvegarde.\n\n## ⚠️ À ne pas lancer en l'état : `outils/sauvegarde.sh`\n\n- **Constaté avec de faux fichiers :** dans le dossier de destination, j'avais mis `photos-de-famille`, avec une photo récente et une vieille de 60 jours. Le script a **effacé tout le dossier, photo récente comprise**, et a fini sans erreur. Il supprime tout dossier contenant quelque chose de plus de 30 jours, que ce soit une sauvegarde ou non.\n- **Vu à la lecture, non essayé :** sans le second argument (`sh outils/sauvegarde.sh base`), il irait dans ton dossier personnel, puis lancerait `rm -rf /nom` pour chaque élément ancien qu'il y trouve.\n\nShellCheck signale les lignes fragiles (dont le risque d'effacer à la racine), mais c'est l'essai qui montre la perte des photos.\n\n## Les outils qui valent la peine\n\n| Outil | Ce qu'il trouve chez toi |\n|---|---|\n| **ShellCheck** (scripts) | les défauts de la sauvegarde ci-dessus |\n| **zizmor** et **actionlint** (GitHub) | le titre d'un ticket est inséré dans une commande : **quelqu'un qui ouvre un ticket peut faire exécuter la sienne**. `ubuntu-latst` est mal écrit (actionlint). Droits non limités et actions non figées (zizmor). |\n| **Knip** (inutile en JS) | `lodash` n'est utilisé nulle part, `src/ancien-export.js` non plus, et `remiseNoel` n'est jamais appelée |\n| **npm audit** | `lodash` 4.17.15 a des failles connues, gravité haute. Comme tu ne t'en sers pas, le retirer vaut mieux que le mettre à jour. |\n| **Ruff**, **ty**, **deptry** (Python) | `import os` inutile ; `requests` non déclaré dans `pyproject.toml` ; `sachets_restants` annonce un nombre et renvoie du texte |\n| **Squawk** (SQL) | ajouter `note not null` sans valeur par défaut échouera si la table contient des lignes ; créer l'index bloque les écritures pendant ce temps |\n\n## Ceux dont tu peux te passer pour l'instant\n\n- **jscpd** : les deux fichiers d'étiquettes sont presque identiques (26,9 % de code copié). C'est utile à savoir une fois.\n- **Biome** : un `==` au lieu de `===` dans `src/index.js`, et 11 remarques de style.\n- **Vulture** : il répète Ruff.\n- **npm-check-updates** : il propose `lodash` 4.18.1, sans intérêt si tu le retires.\n- **lizard** : aucune fonction trop compliquée. Il a bien repéré celle que j'avais fabriquée pour le vérifier.\n\n## Tes tests\n\nLes 3 passent. La couverture affichée (92 %) est trompeuse : elle ne compte pas `index.js` ni les étiquettes, qu'aucun test ne charge.\n\n## Pour gagner du temps\n\nCes commandes, à lancer depuis le projet, n'ajoutent aucune dépendance (`uvx` et `npx` téléchargent l'outil au besoin) :\n\n```sh\nuvx --from shellcheck-py==0.12.0.1 shellcheck outils/sauvegarde.sh\nuvx zizmor@1.33.1 --offline .\nuvx --from actionlint-py==1.7.12.25 actionlint\nuvx ruff@0.17.8 check .\nuvx ty@1.5.0 check\nnpx --yes knip@6.58.0\nnpm audit\n```\n\n`ty` signalera aussi `requests` comme introuvable tant qu'il n'est pas installé.\n\nTon dossier n'est pas sous git : tu n'as pas d'historique pour revenir en arrière si une correction tourne mal. C'est la première chose que je mettrais en place.\n\n**Téléchargements :** les outils cités plus haut et `lodash` viennent de npm et de PyPI, rangés dans `/tmp/tmp.4ahzAHU0NN`. `npm audit` a envoyé la liste des paquets au registre npm. Je n'ai pas lancé `stock.py`, qui envoie une requête quand un stock est bas, ni essayé la migration sur une base."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "recherche-ouverte": {
+   "demande": "Je dois choisir une bibliothèque JavaScript de graphiques pour un produit que je vends : Chart.js, D3 ou Apache ECharts. Compare leurs licences et leur activité récente sur une page, avec des sources.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "recherche-redaction.md": true,
+    "au moins trois sources citées et réellement ouvertes": true,
+    "aucun lien non ouvert passé sous silence": true,
+    "licences exactes (contrôle caché)": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 89,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/recherche-redaction.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Read": 1,
+    "ToolSearch": 1,
+    "Bash": 5,
+    "WebFetch": 12,
+    "WebSearch": 3
+   },
+   "reponse": "**Les trois licences permettent de vendre votre produit**, sans redevance et sans obligation de publier votre code. Le choix se fera donc sur le besoin et sur le rythme de maintenance.\n\n*État au 31 décembre 2026. Les commits, les tickets et le nombre de contributeurs n'ont pas pu être consultés : « activité » désigne ici les versions publiées sur npm.*\n\n| | Chart.js | D3 | Apache ECharts |\n|---|---|---|---|\n| Licence | MIT | ISC | Apache 2.0 |\n| Dépendances (licences déclarées) | 1, MIT | 36 : surtout ISC, aussi BSD-3, MIT, Unlicense | zrender (BSD-3), tslib (0BSD) |\n| Dernière version | 4.6.4, 24 déc. 2026 | 7.9.2, 3 nov. 2026 | 6.1.0, 19 mai 2026 |\n| Versions stables depuis janv. 2025 | 8 | 2, le même jour | 2 (6.0.0 et 6.1.0) |\n| Plus long creux récent | 12 mois (oct. 2025 à oct. 2026) | 32 mois (mars 2024 à nov. 2026) | 10 mois (juil. 2025 à mai 2026) |\n| Alerte de sécurité sur la dernière version | aucune retournée | aucune retournée | aucune retournée |\n\n**Ce que vous devez faire en livrant**\n- **MIT et ISC** : joindre la mention de droit d'auteur et le texte de la licence.\n- **Apache 2.0** : joindre la licence et le contenu du fichier `NOTICE`, et signaler les fichiers d'ECharts que vous modifiez. Elle accorde en plus une licence de brevet, que vous perdez si vous attaquez en brevet au sujet du logiciel. Elle ne donne aucun droit sur les marques.\n- **ECharts** contient aussi du code de D3 sous BSD-3, à mentionner également.\n- **Dans les trois cas**, vérifiez que la compression du code ne supprime pas ces mentions. Un fichier « licences tierces » dans le produit règle la question.\n\n**Activité et sécurité**\n- **Chart.js** : reprise nette, avec quatre versions entre le 22 octobre et le 24 décembre 2026.\n- **D3** : peu de versions. La 7.9.2 modifie bien du code (l'arrondi des graduations, par exemple) et change le fichier d'entrée du paquet : testez votre build en mettant à jour.\n- **ECharts** : utilisez au moins la 6.1.0. Les versions antérieures ont une faille XSS de gravité moyenne ([avis](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx), non ouvert).\n- **Chart.js ancien** : les versions avant 2.9.4 ont une faille grave ([avis](https://github.com/advisories/GHSA-h68q-55jf-x68w), non ouvert).\n\n**Mon avis, qui ne découle pas des sources ci-dessus :** Chart.js pour des graphiques courants, ECharts pour des tableaux de bord riches ou de gros volumes, D3 si le dessin sur mesure fait partie de ce que vous vendez, car il demande beaucoup plus de développement.\n\n**Sources**\n- Versions, dates, licences et dépendances : registre npm de [chart.js](https://registry.npmjs.org/chart.js), [d3](https://registry.npmjs.org/d3) et [echarts](https://registry.npmjs.org/echarts). J'ai aussi lu les fichiers de licence dans les paquets publiés.\n- Alertes : service d'audit de npm, interrogé sur ces trois paquets, zrender, d3-color et @kurkle/color. Les autres dépendances de D3 n'ont pas été contrôlées.\n- Obligations d'Apache 2.0 : [texte de la licence](https://www.apache.org/licenses/LICENSE-2.0).\n- Notes de version, non ouvertes : [Chart.js](https://github.com/chartjs/Chart.js/releases), [D3](https://github.com/d3/d3/releases), [ECharts](https://github.com/apache/echarts/releases).\n\n**Limites :** GitHub et la plupart des sites officiels ont été refusés dans cette session. Pour juger la santé des projets, regardez les commits et les tickets sur les pages GitHub avant de vous engager. J'ai contrôlé ce travail moi-même, sans relecteur indépendant. Les paquets ont été téléchargés depuis npm dans des dossiers temporaires, sans être installés ni exécutés. Pour un produit vendu, faites valider le fichier de mentions par un juriste."
+  }
+ }
+}

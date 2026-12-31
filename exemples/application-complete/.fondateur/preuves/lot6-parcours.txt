@@ -1,0 +1,104 @@
+ok    premier affichage : pas de « Reconnectez-vous »
+ok    focus sur le mot de passe
+ok    mot de passe vide signalé
+ok    erreur reliée au champ
+ok    axe connexion en erreur : aucune violation
+ok    focus sur le titre après connexion
+Vendredi 8 janvier | Commandes ouvertes | 0 panier sur 40 : 0 petit, 0 grand | Aucune commande pour vendredi 8 janvier. | À la ferme, 16 h – 19 h | Aucune commande à retirer ici. | Café Le Zinc Vert, 17 h – 20 h | Aucune commande à retirer ici.
+Liste actualisée. | Vendredi 8 janvier | Commandes ouvertes | 7 paniers sur 40 : 4 petits, 3 grands | À la ferme, 16 h – 19 h | 4 paniers (1 petit, 3 grands), 80 € à encaisser | Alex | 06 00 00 00 02 | 1 petit, 2 grands | 58 € | Annuler cette commande | Camille | 06 00 00 00 01 | 1 grand | 22 € | Annuler cette commande | Café Le Zinc Vert, 17 h – 20 h | 3 paniers (3 petits, 0 grand), 42 € à encaisser | <img src=x onerror=alert(1)> | 06 00 00 00 03 | 1 petit | 14 € | Annuler cette commande | Abcdefghijklmnopqrstuvwxyzabcdefghijklmn | 06 00 00 00 04 | 2 petits | 28 € | Annuler cette commande
+ok    prénom avec balise affiché comme texte
+ok    lien d’appel tel:
+ok    liste remplie 320 px : débordement 0
+ok    liste remplie 390 px : débordement 0
+ok    liste remplie 768 px : débordement 0
+ok    liste remplie 1440 px : débordement 0
+ok    axe liste remplie : aucune violation
+- banner:
+  - text: Les Paniers de Lysande
+  - button "Actualiser"
+  - button "Se déconnecter"
+- main:
+  - status: Liste actualisée.
+  - alert
+  - heading "Vendredi 8 janvier" [level=1]
+  - paragraph: Commandes ouvertes
+  - paragraph:
+    - strong: 7 paniers sur 40
+    - text: ": 4 petits, 3 grands"
+  - region "À la ferme, 16 h – 19 h":
+    - heading "À la ferme, 16 h – 19 h" [level=2]
+    - paragraph: 4 paniers (1 petit, 3 grands), 80 € à encaisser
+    - list:
+      - listitem:
+        - text: Alex
+        - link "06 00 00 00 02":
+          - /url: tel:+33600000002
+        - text: 1 petit, 2 grands 58 €
+        - button "Annuler cette commande de Alex, 06 00 00 00 02, 1 petit, 2 grands, À la ferme": Annuler cette commande
+      - listitem:
+        - text: Camille
+        - link "06 00 00 00 01":
+          - /url: tel:+33600000001
+        - text: 1 grand 22 €
+        - button "Annuler cette commande de Camille, 06 00 00 00 01, 1 grand, À la ferme": Annuler cette commande
+  - region "Café Le Zinc Vert, 17 h – 20 h":
+    - heading "Café Le Zinc Vert, 17 h – 20 h" [level=2]
+    - paragraph: 3 paniers (3 petits, 0 grand), 42 € à encaisser
+    - list:
+      - listitem:
+        - text: <img src=x onerror=alert(1)>
+        - link "06 00 00 00 03":
+          - /url: tel:+33600000003
+        - text: 1 petit 14 €
+        - button "Annuler cette commande de <img src=x onerror=alert(1)>, 06 00 00 00 03, 1 petit, Café Le Zinc Vert": Annuler cette commande
+      - listitem:
+        - text: Abcdefghijklmnopqrstuvwxyzabcdefghijklmn
+        - link "06 00 00 00 04":
+          - /url: tel:+33600000004
+        - text: 2 petits 28 €
+        - button "Annuler cette commande de Abcdefghijklmnopqrstuvwxyzabcdefghijklmn, 06 00 00 00 04, 2 petits, Café Le Zinc Vert": Annuler cette commande
+tabulation : A# 06 00 00 00 02 / BUTTON# Annuler cette commande de Alex, 06 00 00 00 02, 1 petit, 2 grands, À la ferme / A# 06 00 00 00 01 / BUTTON# Annuler cette commande de Camille, 06 00 00 00 01, 1 grand, À la ferme / A# 06 00 00 00 03 / BUTTON# Annuler cette commande de <img src=x onerror=alert(1)>, 06 00 00 00 03, 1 petit, Café Le Zinc Vert / A# 06 00 00 00 04 / BUTTON# Annuler cette commande de Abcdefghijklmnopqrstuvwxyzabcdefghijklmn, 06 00 00 00 04, 2 petits, Café Le Zinc Vert / BODY# Les Paniers de Lysande
+    
+      Actual
+ok    fenêtre : focus sur « La garder »
+ok    fenêtre nommée
+ok    axe fenêtre : aucune violation
+ok    fenêtre à 320 × 256 : boutons atteignables par défilement
+ok    Échap ferme et rend le focus au bouton
+ok    échec : la fenêtre reste ouverte
+ok    focus sur le titre après annulation
+ok    Camille retirée de la page
+ok    total : 6 paniers sur 40 : 4 petits, 2 grands
+ok    plaque : 6 prises, « 34 paniers libres sur 40 »
+Je suis maraîchère à Saint-Aubry-les-Prés. Commandez avant mercredi 6 janvier à 20 h. Retrait vendredi 8 janvier. Paiement sur place.
+ok    axe accueil avec données : aucune violation
+ok    accueil avec données 320 px sans débordement
+ok    plaque « Complet » ; Je suis maraîchère à Saint-Aubry-les-Prés. Complet pour vendredi 8 janvier. Les commandes pour le vendredi 15 janvier ouvrent mercredi 6 janvier à 20 h.
+ok    plaque « 1 panier libre sur 40 » ; Je suis maraîchère à Saint-Aubry-les-Prés. Commandez avant mercredi 6 janvier à 20 h. Retrait vendredi 8 janvier. Paiement sur place.
+ok    sans réponse : texte général, sans légende
+ok    sans JavaScript : 40 cases et texte général
+ok    sans réponse : la liste reste affichée
+ok    session perdue : « Reconnectez-vous », aucun prénom dans la page
+ok    déconnexion : aucun numéro dans la page
+ok    après rechargement : toujours déconnecté
+ok    429 : Trop d’essais. Réessayez dans un quart d’heure.
+ok    serveur arrêté : message de connexion
+Vendredi 8 janvier | Liste arrêtée | 1 panier sur 40 : 0 petit, 1 grand | Déjà 1 panier pour le vendredi 15 janvier | À la ferme, 16 h – 19 h | 1 panier (0 petit, 1 grand), 22 € à encaisser | Sacha | 06 00 00 00 05 | 1 grand | 22 € | Annuler cette commande | Café Le Zinc Vert, 17 h – 20 h | Aucune commande à retirer ici.
+ok    liste arrêtée et ligne de la semaine suivante, sans noms
+ok    axe liste arrêtée : aucune violation
+console : [
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: net::ERR_FAILED',
+  'Failed to load resource: net::ERR_FAILED',
+  'Failed to load resource: net::ERR_FAILED',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 401 (Unauthorized)',
+  'Failed to load resource: the server responded with a status of 429 (Too Many Requests)',
+  'Failed to load resource: the server responded with a status of 429 (Too Many Requests)',
+  'Failed to load resource: net::ERR_CONNECTION_REFUSED'
+]

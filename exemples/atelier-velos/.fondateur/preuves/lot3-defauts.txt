@@ -1,0 +1,19 @@
+OK  D5 avant minuit 2026-12-31 2027-01-30
+OK  D5 après minuit, au focus 2027-01-01 2027-01-31
+OK  D5 au retour sur la page 2027-01-02 2027-02-01
+OK  D10 créneaux annoncés : 5 créneaux disponibles.
+OK  D10 jour fermé annoncé
+OK  D10 date hors horizon annoncée, focus inchangé
+OK  D10 erreur annoncée quand le focus reste : Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.
+OK  D9 aria-invalid gardé sur les créneaux redessinés
+OK  D7 radio en erreur et focalisé : 3px rgb(14, 74, 80)
+OK  D8 320 texte 200 % : excès 0 px
+OK  D8 320 lien d'évitement hors vue sans focus
+OK  D8 320 formulaire avec créneaux : excès 0 px
+OK  D8 320 confirmation : excès 0 px, référence dans la fiche true
+OK  D8 390 texte 200 % : excès 0 px
+OK  D8 390 lien d'évitement hors vue sans focus
+OK  D8 390 formulaire avec créneaux : excès 0 px
+OK  D8 390 confirmation : excès 0 px, référence dans la fiche true
+OK  lien d'évitement visible au focus
+OK  D11 sans JavaScript : écart 24 px

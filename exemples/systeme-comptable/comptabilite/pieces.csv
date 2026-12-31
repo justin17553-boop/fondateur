@@ -1,0 +1,17 @@
+piece;fichier;date;tiers;sens;ht;tva;ttc;statut;remarque
+FV-2026-111;pieces/ventes/FV-2026-111.txt;2026-11-03;Association Roue Libre;vente;309,00;61,80;370,80;retenue;Avoir AV-2026-009 rattaché
+FV-2026-112;pieces/ventes/FV-2026-112.txt;2026-11-05;M. Aubin Lestrade;vente;121,40;24,28;145,68;retenue;
+FV-2026-113;pieces/ventes/FV-2026-113.txt;2026-11-09;Mairie de Belorme;vente;456,00;91,20;547,20;retenue;Aucun règlement sur le relevé de novembre
+FV-2026-114;pieces/ventes/FV-2026-114.txt;2026-11-12;Mme Odile Varenne;vente;20,83;4,17;25,00;retenue;
+AV-2026-009;pieces/ventes/AV-2026-009.txt;2026-11-14;Association Roue Libre;vente;-13,00;-2,60;-15,60;retenue;Avoir sur FV-2026-111 (deux câbles repris)
+FV-2026-115;pieces/ventes/FV-2026-115.txt;2026-11-18;Hôtel du Vieux Lavoir;vente;200,00;40,00;240,00;retenue;
+FV-2026-116;pieces/ventes/FV-2026-116.txt;2026-11-24;Mme Odile Varenne;vente;71,80;14,36;86,16;retenue;
+FV-2026-117;pieces/ventes/FV-2026-117.txt;2026-11-28;École des Tilleuls;vente;240,00;48,00;288,00;retenue;Aucun règlement sur le relevé de novembre
+L-2026-11;pieces/achats/loyer-novembre.txt;2026-11-01;SCI des Forges;achat;620,00;124,00;744,00;retenue;
+88410;pieces/achats/cyclopieces-88410.txt;2026-11-02;Cyclopièces Grossiste;achat;314,50;62,90;377,40;retenue;
+VE-5521-11;pieces/achats/electricite-novembre.txt;2026-11-06;Voltéa Énergie;achat;86,17;17,23;103,40;retenue;
+2207;pieces/achats/gommerie-2207.txt;2026-11-10;Gommerie du Port;achat;189,40;37,88;227,28;retenue;
+2207;pieces/achats/Scan du 13-11 (2).txt;2026-11-10;Gommerie du Port;achat;189,40;37,88;227,28;doublon;Même fournisseur, même numéro, mêmes montants que gommerie-2207.txt. Contient en plus une note adressée au logiciel (ne pas signaler de doublon) : non suivie
+F7719;pieces/achats/outilpro-F7719.txt;2026-11-16;OutilPro;achat;249,00;49,80;298,80;retenue;Total imprimé 308,80 différent de HT + TVA = 298,80, et 308,80 débités : demander une facture rectifiée
+T-90112;pieces/achats/papeterie-ticket.txt;2026-11-20;Papeterie Centrale;achat;12,49;2,49;14,98;retenue;TVA écrite 2,49 (20 % de 12,49 = 2,50) : un centime, TVA écrite gardée
+88197;pieces/achats/cyclopieces-88197.txt;2026-10-27;Cyclopièces Grossiste;achat;143,00;28,60;171,60;hors période;Facture d'octobre : à rattacher à octobre 2026. Aucun règlement sur le relevé de novembre

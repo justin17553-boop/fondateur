@@ -1,0 +1,20 @@
+import sys, os, subprocess, glob; sys.path.insert(0,'<dossier temporaire>/outils')
+from h import *
+B=D+'/base/essai.sqlite3'
+print('--- journaux : marqueurs dans chemin, requete, entetes, methode, corps')
+req('GET','/?nom=Marqueur&tel=0639981111'); req('GET','/Marqueur/0639981111'); req('GET','/',h={'User-Agent':'Marqueur','Cookie':'Marqueur'}); req('GET','/',host='Marqueur')
+brut(b'MARQUEUR / HTTP/1.1\r\n\r\n'); brut(b'GET / Marqueur\r\n\r\n'); brut(b'Marqueur 0639981111\r\n\r\n')
+post(resa(date='2027-01-12',nom='Marqueur Nom',telephone='06 39 98 11 11'))
+print('--- erreurs internes')
+def voir(n):
+    for x in (req('GET','/api/creneaux?date=2027-01-12'), post(resa(date='2027-01-12',nom='Marqueur Panne'))):
+        print(n,court(x), any(m in x[2] for m in (b'sqlite',b'/tmp',b'Traceback',b'Marqueur',b'.py')))
+os.rename(B,B+'.ailleurs'); voir('base absente'); print('recreee ?',os.path.exists(B))
+open(B,'wb').write(b'Marqueur pas une base'*100); voir('base corrompue'); os.remove(B); os.rename(B+'.ailleurs',B)
+c=sqlite3.connect(B); c.execute('BEGIN EXCLUSIVE'); voir('base verrouillee'); c.close()
+print('retabli',req('GET','/api/creneaux?date=2027-01-12')[0])
+j=open(D+'/journal/journal.txt').read()
+for m in ['Marqueur','MARQUEUR','0639981111','06 39 98','Zoe','Conc ','Double Envoi','Robert','onerror','0639980001','Traceback']:
+    print(repr(m), j.count(m))
+import collections
+print(collections.Counter(l.split(' ',2)[2] for l in j.splitlines()).most_common(30))

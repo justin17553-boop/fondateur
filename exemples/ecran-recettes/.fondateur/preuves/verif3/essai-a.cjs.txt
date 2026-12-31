@@ -1,0 +1,42 @@
+const {chromium,devices}=require('<modules Node>/playwright');
+const P='.fondateur/preuves/verif3/';
+(async()=>{
+const b=await chromium.launch(); const errs=[];
+async function page(w,h,opt={}){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,...opt});const p=await c.newPage();p.on('console',m=>{if(['error','warning'].includes(m.type()))errs.push(m.text())});p.on('pageerror',e=>errs.push(e.message));await p.goto('index.html');return p}
+const names=p=>p.$$eval('#liste h2',e=>e.map(x=>x.textContent).join(' | '));
+const msg=p=>p.evaluate(()=>({visible:!message.hidden,texte:document.getElementById('message-texte').textContent,annuler:!document.getElementById('annuler').hidden}));
+const del=async(p,n)=>{await p.tap(`[aria-label="Actions : ${n}"]`);await p.tap('#supprimer')};
+// 1 successive
+let p=await page(390,844);
+await del(p,'Soupe au potiron');await del(p,'Gratin');await p.tap('#annuler');
+console.log('2 suppr + annuler:',await names(p),JSON.stringify(await msg(p)));
+// 2 share after delete, share present / cancel / absent
+for(const mode of ['ok','abort','absent']){
+ p=await page(390,844);
+ await p.evaluate(m=>{const v=m==='absent'?undefined:async()=>{if(m==='abort')throw new DOMException('x','AbortError')};Object.defineProperty(navigator,'share',{value:v,configurable:true})},mode);
+ await del(p,'Gratin');
+ await p.tap('[aria-label="Actions : Soupe au potiron"]');await p.tap('#partager');await p.waitForTimeout(300);
+ const m=await msg(p);console.log('partage',mode,'après suppression:',JSON.stringify(m));
+ if(m.visible&&m.annuler){await p.screenshot({path:P+'annuler-muet-'+mode+'.png'});await p.tap('#annuler');console.log('  tap Annuler ->',await names(p),JSON.stringify(await msg(p)))}
+}
+// 3 search
+p=await page(390,844);
+for(const q of ['GRATIN','grâtin','LENTILLES','  soupe ']){await p.fill('#q',q);console.log('q',JSON.stringify(q),await names(p))}
+await p.fill('#q','salade');await p.tap('.favori');await p.tap('.plus');console.log('feuille:',await p.textContent('#feuille-titre'));
+await p.tap('#supprimer');await p.fill('#q','gratin');await p.tap('#annuler');await p.fill('#q','');console.log('annul après recherche changée:',await names(p),await p.$$eval('.favori',e=>e.map(x=>x.getAttribute('aria-pressed'))));
+// 4 swipe
+p=await page(390,844);const cdp=await p.context().newCDPSession(p);
+const sw=async(i,dx,dy=0)=>{const r=await p.locator('.carte .plat').nth(i).boundingBox();const x=r.x+r.width-30,y=r.y+r.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let k=1;k<=12;k++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*k/12,y:y+dy*k/12}]});await p.waitForTimeout(16)}await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(400)};
+await sw(1,-260);console.log('balayage:',await names(p),JSON.stringify(await msg(p)));await p.tap('#annuler');console.log(' annulé:',await names(p));
+await sw(1,-30);console.log('petit balayage:',await names(p));
+// 5 keyboard
+p=await page(1000,700,{isMobile:false,hasTouch:false});
+const act=()=>p.evaluate(()=>{const a=document.activeElement;const s=getComputedStyle(a);return (a.getAttribute('aria-label')||a.id||a.textContent.trim()).slice(0,30)+' ['+s.outlineStyle+' '+s.outlineWidth+']'});
+const seq=[];for(let i=0;i<13;i++){await p.keyboard.press('Tab');seq.push(await act())}console.log(seq.join('\n'));
+await p.focus('[aria-label="Actions : Gratin"]');await p.keyboard.press('Enter');console.log('dialog focus',await act());await p.keyboard.press('Escape');console.log('après Echap',await act());
+await p.keyboard.press('Enter');await p.keyboard.press('Tab');await p.keyboard.press('Enter');console.log('clavier suppr:',await names(p),await act());await p.keyboard.press('Enter');console.log('annulé:',await names(p),await act());
+await p.focus('[aria-label="Favori : Gratin"]');await p.keyboard.press('Space');console.log('favori',await p.getAttribute('[aria-label="Favori : Gratin"]','aria-pressed'));
+// 6 delete then nav
+p=await page(390,844);await del(p,'Gratin');await p.tap('[data-vue=courses]');await p.tap('[data-vue=recettes]');console.log('suppr+onglet:',await names(p),JSON.stringify(await msg(p)));
+console.log('errs',JSON.stringify(errs));
+await b.close()})();

@@ -1,0 +1,6 @@
+ok    D21 connexion 320 px, texte 200 % : largeur 320
+ok    D21 connexion en erreur 320 px, texte 200 % : largeur 320
+ok    D21 liste vide 320 px, texte 200 % : largeur 320
+ok    D21 connexion 390 px, texte 200 % : largeur 390
+ok    D21 connexion en erreur 390 px, texte 200 % : largeur 390
+ok    D21 liste vide 390 px, texte 200 % : largeur 390

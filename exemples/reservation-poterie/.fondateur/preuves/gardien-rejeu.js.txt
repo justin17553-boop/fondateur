@@ -1,0 +1,38 @@
+const {spawn}=require('child_process'),http=require('http'),net=require('net'),fs=require('fs')
+const D=process.argv[2],wait=t=>new Promise(r=>setTimeout(r,t)),MDP='fictif-essai-é-2026'
+const port=()=>new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+let P,srv,out,n=0
+async function start(mdp=MDP,contenu){P=await port();out='';const dir=D+'/d'+(++n);fs.mkdirSync(dir);const data=dir+'/r.json';if(contenu!==undefined)fs.writeFileSync(data,contenu)
+ const env={PATH:process.env.PATH,PORT:String(P),DONNEES:data};if(mdp!==null)env.MOT_DE_PASSE=mdp
+ srv=spawn('node',['serveur.js'],{env});srv.stdout.on('data',d=>out+=d);srv.stderr.on('data',d=>out+=d)
+ for(let i=0;i<50&&!out&&srv.exitCode===null;i++)await wait(100);await wait(150);return data}
+const stop=async()=>{if(srv.exitCode===null){const f=new Promise(r=>srv.on('exit',r));srv.kill();await f}console.log('-- arret pid',srv.pid)}
+const q=(method,path,body,headers={})=>new Promise(r=>{const h={...headers};if(body!==undefined)h['Content-Length']=Buffer.byteLength(body)
+ const c=http.request({port:P,method,path,headers:h,agent:false},s=>{let b='';s.on('data',d=>b+=d);s.on('end',()=>r({s:s.statusCode,h:s.headers,b}))});c.on('error',e=>r({s:'ERR '+e.code,b:'',h:{}}));c.end(body)})
+const log=(t,x)=>console.log(t,'=>',x.s,x.b.slice(0,130).replace(/\s+/g,' '))
+let k=0;const R=o=>JSON.stringify({cours:1,nom:'Client Fictif '+'abcdefghijklmnopqrstuvwxyz'[k++%26],telephone:'0600000000',...o})
+const A=p=>({Authorization:'Basic '+Buffer.from('atelier:'+p).toString('base64')})
+;(async()=>{
+ for(const [t,m] of [['absent',null],['vide',''],['11 car.','abcdefghijk']]){await start(m);await wait(200);console.log('mdp',t,'code',srv.exitCode,out.trim());await stop()}
+ await start('abcdefghijkl');console.log('mdp 12 car. vivant',srv.exitCode===null);await stop()
+ let data=await start();console.log('pid',srv.pid,out.trim())
+ log('POST permis',await q('POST','/api/reservations',R({nom:'Zoe Temoin',telephone:'0611223344'})))
+ log('GET bon mdp',await q('GET','/api/reservations',undefined,A(MDP)))
+ for(const [t,h] of [['sans',{}],['faux',A('faux-faux-faux')],['vide',A('')],['Bearer',{Authorization:'Bearer '+Buffer.from(':'+MDP).toString('base64')}]]){log('GET '+t,await q('GET','/api/reservations',undefined,h));log('DELETE '+t,await q('DELETE','/api/reservations/1',undefined,h))}
+ for(const p of ['/api/reservations/','/API/reservations','//api/reservations','/api/reservations?x=1','/api/reservations/1'])log('GET sans mdp '+p,await q('GET',p))
+ log('DELETE permis',await q('DELETE','/api/reservations/1',undefined,A(MDP)));log('DELETE deja retire',await q('DELETE','/api/reservations/1',undefined,A(MDP)))
+ log('numero suivant',await q('POST','/api/reservations',R()))
+ for(const p of ['/','/atelier.html']){const x=await q('GET',p);console.log('page',p,x.s,'mdp dans la page:',x.b.includes(MDP)||x.b.includes('poterie\''),JSON.stringify(x.h))}
+ console.log('entetes api',JSON.stringify((await q('GET','/api/reservations')).h))
+ for(const p of ['/serveur.js','/donnees.json','/r.json','/r.json.bak','/test.js','/../serveur.js','/.fondateur/00-cadrage.md','/__proto__','/constructor'])log('GET '+p,await q('GET',p))
+ for(const [t,b] of [['JSON invalide','{'],['vide',''],['null','null'],['nombre','5'],['tableau','[]'],['cours 99',R({cours:99})],['cours tableau',R({cours:[1]})],['nom objet',R({nom:{a:1}})],['nom 81',R({nom:'x'.repeat(81)})],['nom controle',R({nom:'ab\u0000c'})],['tel tableau',R({telephone:[1]})],['tel lettres',R({telephone:'abcdefghij'})],['5000 o',R({nom:'x'.repeat(5000)})],['2 Mo',R({nom:'x'.repeat(2e6)})]])log('POST '+t,await q('POST','/api/reservations',b))
+ log('POST champs interdits',await q('POST','/api/reservations',R({id:999,role:'admin',creeLe:'x',__proto__x:1})))
+ log('OPTIONS autre origine',await q('OPTIONS','/api/reservations/1',undefined,{Origin:'http://autre.test'}))
+ const c=[];for(let i=0;i<7;i++)c.push((await q('POST','/api/reservations',R({cours:2}))).s);console.log('7 POST cours 2 (4 places):',c.join(','));log('cours',await q('GET','/api/cours'))
+ log('doublon anonyme (nom+tel deja pris)',await q('POST','/api/reservations',JSON.stringify({cours:1,nom:'doublon temoin',telephone:'0699999999'})));log('  meme demande',await q('POST','/api/reservations',JSON.stringify({cours:1,nom:'DOUBLON  temoin',telephone:'06 99 99 99 99'})))
+ console.log('vivant',srv.exitCode===null,'modes',[data,data+'.bak'].map(f=>(fs.statSync(f).mode&0o777).toString(8)))
+ console.log('journal: lignes',out.split('\n').length,'| fuite nom/tel/mdp:',/Client|Temoin|temoin|0600000000|0611|0699|fictif-essai|xxxx/i.test(out),'| codes',[...new Set(out.match(/ \d{3}$/gm))].join(''));console.log(out.split('\n').slice(1,4).join('\n'));await stop()
+ for(const [t,contenu] of [['abime','{abime SECRET-NOM'],['forme','{"a":1}']]){data=await start(MDP,contenu)
+  log(t+' GET cours',await q('GET','/api/cours'));log(t+' POST',await q('POST','/api/reservations',R()));log(t+' GET liste',await q('GET','/api/reservations',undefined,A(MDP)))
+  console.log('vivant',srv.exitCode===null,'fichier intact',fs.readFileSync(data,'utf8')===contenu,'journal cite le contenu',out.includes('SECRET-NOM'));await stop()}
+})()

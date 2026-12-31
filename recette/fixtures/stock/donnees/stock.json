@@ -1,0 +1,11 @@
+{
+ "articles": [
+  {"code": "VIS-04", "nom": "Vis inox 4 mm, la pièce", "prix": 0.07, "quantite": 1450},
+  {"code": "CHA-11", "nom": "Chaîne 11 vitesses", "prix": 34.9, "quantite": 8},
+  {"code": "PNE-28", "nom": "Pneu 700x28", "prix": 29.95, "quantite": 13},
+  {"code": "MOY-RL", "nom": "Moyeu à roulements", "prix": 118.0, "quantite": 2},
+  {"code": "CAB-02", "nom": "Câble de frein", "prix": 4.9, "quantite": 2},
+  {"code": "GRA-01", "nom": "Graisse, le tube", "prix": 5.35, "quantite": 21},
+  {"code": "ANC-99", "nom": "Selle ancienne, prix inconnu", "prix": null, "quantite": 0}
+ ]
+}

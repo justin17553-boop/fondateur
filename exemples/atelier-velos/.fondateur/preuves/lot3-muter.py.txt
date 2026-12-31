@@ -1,0 +1,14 @@
+import sys, pathlib
+p = pathlib.Path(sys.argv[1]); s = p.read_text(encoding="utf-8")
+def r(a, b):
+    global s
+    assert a in s, a
+    s = s.replace(a, b)
+if sys.argv[2] in ("naif", "sans-contrainte"):
+    r('connexion.execute("BEGIN IMMEDIATE")\n', 'pass\n')
+    r('        libres = sorted', '        __import__("time").sleep(0.05)\n        libres = sorted')
+    r('        connexion.execute("COMMIT")\n', '')
+if sys.argv[2] == "sans-contrainte":
+    r('    UNIQUE (date, heure, place)\n', '    CHECK (1)\n')
+    r('cle_envoi  TEXT    NOT NULL UNIQUE', 'cle_envoi  TEXT    NOT NULL')
+p.write_text(s, encoding="utf-8")

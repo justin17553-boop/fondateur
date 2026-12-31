@@ -1,0 +1,1 @@
+awk -F';' 'NR>1{n[$1]++; if(!seen[$0]++){s=($4=="avoir")?-1:1; c[$3]+=s*$5; t+=s*$5; p++} r+=$5} END{for(k in n) if(n[k]>1) print "doublon",k,n[k]; for(k in c) printf "%s %.2f\n",k,c[k]/100; printf "net dedoublonne %.2f (%d pieces); somme brute %.2f\n",t/100,p,r/100}' ventes.csv

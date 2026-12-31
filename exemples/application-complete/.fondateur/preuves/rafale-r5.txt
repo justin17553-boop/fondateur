@@ -1,0 +1,21 @@
+== copie sans protection (ni transaction ni declencheur, pause de 40 ms) ==
+not ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+    + actual - expected
+    +   '201': 2,
+    +   '409': 18
+    -   '201': 1,
+    -   '409': 19
+  expected:
+    201: 1
+    409: 19
+  actual:
+    201: 2
+    409: 18
+# pass 0
+# fail 1
+== code livre, 5 fois ==
+ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+ok 1 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40

@@ -1,0 +1,16 @@
+ArrowDown ["Café Le Zinc Vert, 17 h à 20 h","false/-1 true/0"]
+ArrowUp ["À la ferme, 16 h à 19 h","true/0 false/-1"]
+ArrowRight ["Café Le Zinc Vert, 17 h à 20 h","false/-1 true/0"]
+ArrowLeft ["À la ferme, 16 h à 19 h","true/0 false/-1"]
+tab ["Prénom","true/0 false/-1"]
+space2 ["Café Le Zinc Vert, 17 h à 20 h","false/-1 true/0"]
+vide focus ["Ajouter un petit panier","false/0 false/-1"] Retrait vendredi 8 janvier|Commandez avant mercredi 6 janvier à 20 h. Paiement sur place.|39 paniers libres sur 40|Réservés|Libres|Votre choix|Vos paniers|Petit panier, 14 €|−|0|Petit panier : 0|+|Grand panier, 22 €|−|0|Grand panier : 0|+|! Choisissez au moins un panier.|Lieu de retrait|À la ferme · 16 h à 19 h|Café Le Zinc Vert · 17 h à 20 h|! Choisissez un lieu de retrait.|Prénom|! Indiquez votre prénom.|Téléphone|Exemple : 06 00 00 00 00|! Ce numéro semble incomplet. Exemple : 06 00 00 00 00.|Votre prénom et votre téléphone servent à préparer votre commande et à vous prévenir en cas d’imprévu. Ils sont effacés le samedi qui suit le retrait. Confidentialité|Total : 0 € TTC à payer sur place|Retrait vendredi 8 janvier.|Pas de droit de rétractation : produits frais. Conditions de commande|Commander avec obligation de paiement
+axe erreurs [ 'region moderate 1' ]
+320  320 200% 320
+320 app/ 320 200% 320
+320 app/ma-commande 320 200% 320
+320 gestion/ 320 200% 395
+320 confidentialite.html 320 200% 320
+320 conditions.html 320 200% 320
+320 aide.html 320 200% 320
+320 mentions.html 320 200% 320

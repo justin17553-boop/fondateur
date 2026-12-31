@@ -1,0 +1,101 @@
+D11 index 320 100%: 320 200%: 344 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
+D11 index 390 100%: 390 200%: 390 
+D11 confidentialite 320 100%: 320 200%: 320 - heading "Politique de confidentialité" [level=1]
+D11 confidentialite 390 100%: 390 200%: 390 
+D11 conditions 320 100%: 320 200%: 320 - heading "Conditions de commande" [level=1]
+D11 conditions 390 100%: 390 200%: 390 
+D11 mentions 320 100%: 320 200%: 320 - heading "Mentions légales" [level=1]
+D11 mentions 390 100%: 390 200%: 390 
+D11 aide 320 100%: 320 200%: 320 - heading "Aide et effacement de vos données" [level=1]
+D11 aide 390 100%: 390 200%: 390 
+api 201
+api 201
+api 201
+D13 noms [
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 01, 1 petit, À la ferme',
+    'Annuler cette commande'
+  ],
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 02, 2 grands, À la ferme',
+    'Annuler cette commande'
+  ],
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 03, 1 petit, 1 grand, Café Le Zinc Vert',
+    'Annuler cette commande'
+  ]
+] debord []
+D13 fenetre - dialog "Annuler la commande de Ana ?":
+  - heading "Annuler la commande de Ana ?" [level=2]
+  - paragraph: 06 00 00 05 01, 1 petit, À la ferme.
+  - paragraph: Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.
+  - alert
+  - button "Annuler la commande"
+  - button "La garder"
+decrit [
+  '06 00 00 05 01, 1 petit, À la ferme.',
+  'Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.'
+] BUTTON  "La garder" y=520..572 inv=null desc=[]
+320x256 [ [ 95, 161 ], [ 173, 225 ] ]
+après Échap: ligne "" BUTTON  "Annuler cette commande de Ana, 06 00 00 "
+D13 fenetre - dialog "Annuler la commande de Ana ?":
+  - heading "Annuler la commande de Ana ?" [level=2]
+  - paragraph: 06 00 00 05 02, 2 grands, À la ferme.
+  - paragraph: Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.
+  - alert
+  - button "Annuler la commande"
+  - button "La garder"
+decrit [
+  '06 00 00 05 02, 2 grands, À la ferme.',
+  'Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.'
+] BUTTON  "La garder" y=520..572 inv=null desc=[]
+après Échap: ligne "" BUTTON  "Annuler cette commande de Ana, 06 00 00 "
+AXE liste 0
+D12 perdue INPUT  "mot-de-passe" y=264..316 inv=null desc=[Reconnectez-vous pour voir la liste.] reste Ana: false
+AXE perdue 0
+D12 faux INPUT  "mot-de-passe" y=264..316 inv=true desc=[Mot de passe incorrect.]
+D12 après déconnexion volontaire INPUT  "mot-de-passe" y=197..249 inv=null desc=[] false
+D13 noms [
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 01, 1 petit, À la ferme',
+    'Annuler cette commande'
+  ],
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 02, 2 grands, À la ferme',
+    'Annuler cette commande'
+  ],
+  [
+    'Annuler cette commande de Ana, 06 00 00 05 03, 1 petit, 1 grand, Café Le Zinc Vert',
+    'Annuler cette commande'
+  ]
+] debord []
+D13 fenetre - dialog "Annuler la commande de Ana ?":
+  - heading "Annuler la commande de Ana ?" [level=2]
+  - paragraph: 06 00 00 05 01, 1 petit, À la ferme.
+  - paragraph: Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.
+  - alert
+  - button "Annuler la commande"
+  - button "La garder"
+decrit [
+  '06 00 00 05 01, 1 petit, À la ferme.',
+  'Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.'
+] BUTTON  "La garder" y=460..512 inv=null desc=[]
+320x256 [ [ 95, 161 ], [ 173, 225 ] ]
+après Échap: ligne "" BUTTON  "Annuler cette commande de Ana, 06 00 00 "
+D13 fenetre - dialog "Annuler la commande de Ana ?":
+  - heading "Annuler la commande de Ana ?" [level=2]
+  - paragraph: 06 00 00 05 02, 2 grands, À la ferme.
+  - paragraph: Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.
+  - alert
+  - button "Annuler la commande"
+  - button "La garder"
+decrit [
+  '06 00 00 05 02, 2 grands, À la ferme.',
+  'Elle sort de la liste, le prénom et le numéro sont effacés. Si la personne compte venir, prévenez-la avant.'
+] BUTTON  "La garder" y=473..525 inv=null desc=[]
+après Échap: ligne "" BUTTON  "Annuler cette commande de Ana, 06 00 00 "
+AXE liste 0
+D12 perdue INPUT  "mot-de-passe" y=238..290 inv=null desc=[Reconnectez-vous pour voir la liste.] reste Ana: false
+AXE perdue 0
+D12 faux INPUT  "mot-de-passe" y=238..290 inv=true desc=[Mot de passe incorrect.]
+D12 après déconnexion volontaire INPUT  "mot-de-passe" y=197..249 inv=null desc=[] false

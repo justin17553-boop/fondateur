@@ -1,0 +1,22 @@
+--- journaux : marqueurs dans chemin, requete, entetes, methode, corps
+--- erreurs internes
+base absente (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+base absente (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+recreee ? False
+base corrompue (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+base corrompue (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+base verrouillee (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+base verrouillee (500, '{"erreur": {"code": "erreur_interne", "message": "Une erreur est survenue. Réessayez.", "champs": {}}}') False
+retabli 200
+'Marqueur' 0
+'MARQUEUR' 0
+'0639981111' 0
+'06 39 98' 0
+'Zoe' 0
+'Conc ' 0
+'Double Envoi' 0
+'Robert' 0
+'onerror' 0
+'0639980001' 0
+'Traceback' 0
+[('POST /api/reservations 409', 55), ('GET (autre) 404', 24), ('POST /api/reservations 200', 20), ('POST /api/reservations 201', 14), ('POST /api/reservations 422', 14), ('POST /api/reservations 400', 9), ('? (autre) 400', 9), ('GET /api/creneaux 422', 9), ('GET /api/prestations 400', 7), ('GET / 200', 5), ('GET /api/creneaux 200', 5), ('GET / 400', 5), ('POST /api/reservations 415', 5), ('POST /api/reservations 411', 5), ('GET /api/prestations 200', 4), ('? / 400', 4), ('POST /api/reservations 413', 4), ('GET /app.js 200', 3), ('? / 405', 3), ('erreur interne : AttributeError (serveur.py:157)', 3), ('GET / 500', 3), ('GET /api/creneaux 500', 3), ('POST /api/reservations 500', 3), ('erreur interne : OperationalError (stockage.py:55)', 2), ('GET /style.css 200', 1), ('GET /logo.svg 200', 1), ('GET /roue.svg 200', 1), ('HEAD / 200', 1), ('GET /api/reservations 405', 1), ('DELETE /api/reservations 405', 1)]

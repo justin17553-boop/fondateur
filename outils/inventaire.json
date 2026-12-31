@@ -1,0 +1,1915 @@
+{
+ "depot": "justin17553-boop/fondateur",
+ "nombre_attendu": 75,
+ "roles_attendus": 27,
+ "competences": [
+  {
+   "nom": "chantier",
+   "domaine": "Organiser et suivre",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Cadrer un lot et ses jalons",
+   "declencheur": "la demande touche plusieurs métiers ou dépasse une séance ; « par où on commence ? », « fais-moi le plan du projet »",
+   "specialiste": "coordinateur",
+   "executant": "coordinateur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique écrite à partir de l'usage décrit dans l'inventaire",
+   "sources": []
+  },
+  {
+   "nom": "writing-plans",
+   "domaine": "Organiser et suivre",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Figer critères, interfaces et dépendances",
+   "declencheur": "quelqu'un d'autre fera le travail ou plusieurs morceaux doivent s'emboîter : « détaille le plan », « écris-moi les étapes »",
+   "specialiste": "coordinateur",
+   "executant": "coordinateur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/writing-plans/SKILL.md",
+   "repris": "carte des fichiers avant les lots, contraintes communes recopiées à l'identique, rubriques « Reçoit » et « Produit », étape à une seule façon de faire, cinq situations non couvertes, relecture des noms d'un lot à l'autre",
+   "ecart": "l'original range le plan dans `docs/superpowers/plans/`, prévoit un commit par tâche et fait valider chaque plan par l'utilisateur, avec le choix du mode d'exécution ; le module range le plan dans `.fondateur/`, ne prévoit aucun commit et ne demande l'accord que si un plan était demandé ou si la suite engage",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "executing-plans",
+   "domaine": "Organiser et suivre",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Faire avancer un plan existant",
+   "declencheur": "un plan écrit existe et il faut l'avancer : « vas-y, suis le plan », « continue le plan », « on en était au lot 3 »",
+   "specialiste": "PDG",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/executing-plans/SKILL.md, skills/executing-plans/scripts/",
+   "repris": "confrontation des interfaces avant de commencer, trois issues par vérification, quatre conditions pour fermer un lot, décision notée avec son coût si elle est fausse, quatre cas d'arrêt, défauts classés par effet sur une personne",
+   "ecart": "l'original tient un journal avec deux scripts bash liés à git, ne fait pas relire après la passe finale de corrections et supprime son dossier de travail à la fin ; le module écrit une note par lot, garde ces notes et fait rejouer les corrections par `verificateur`",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "dispatching-parallel-agents",
+   "domaine": "Organiser et suivre",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Vérifier l’indépendance avant délégation",
+   "declencheur": "plusieurs tâches semblent n'avoir aucun lien : « fais tout en même temps », « va plus vite », « occupe-toi des trois »",
+   "specialiste": "coordinateur",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/dispatching-parallel-agents/SKILL.md",
+   "repris": "quand lancer en parallèle et quand s'en abstenir, mission avec périmètre, contexte, limites et retour attendu, lancement dans un seul message, au retour lecture, recherche de conflits, contrôle complet et sondage",
+   "ecart": "l'original ne donne ni grille d'indépendance ni conduite à tenir quand un agent ne rend rien ; la grille en six terrains, la comparaison des fichiers prévus et réels et la confrontation des décisions sont écrites pour Fondateur",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "subagent-driven-development",
+   "domaine": "Organiser et suivre",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Attribuer une tâche isolée et la faire relire",
+   "declencheur": "un plan a des lots séparés dont une erreur coûterait cher : « mets quelqu'un sur chaque morceau », « fais relire au fur et à mesure »",
+   "specialiste": "PDG",
+   "executant": "developpeur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/subagent-driven-development/SKILL.md, implementer-prompt.md, task-reviewer-prompt.md, re-review-prompt.md, references/, scripts/",
+   "repris": "un agent neuf par lot, fiche comme seule source des valeurs, lecture du retour selon son statut, relecture à deux verdicts, compte rendu traité comme une déclaration, retouches semblables groupées, une seule vague de corrections finale",
+   "ecart": "l'original va jusqu'à cinq passages de correction par lot, avec un modèle plus fort aux deux derniers, impose le modèle à chaque lancement et un commit par tâche ; le module suit la limite de trois essais de `references/relais.md`, laisse le modèle de la session et ne crée aucun commit sans accord",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "conseil",
+   "domaine": "Organiser et suivre",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Comparer les propositions par parcours",
+   "declencheur": "plusieurs façons de faire et il faut choisir : « tu ferais comment ? », deux maquettes, deux parcours",
+   "specialiste": "designer",
+   "executant": "designer",
+   "controleur": "client-mystere",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique écrite à partir de l'usage décrit dans l'inventaire",
+   "sources": []
+  },
+  {
+   "nom": "handoff",
+   "domaine": "Organiser et suivre",
+   "role_historique": "direction",
+   "usage_d_origine": "Restituer les décisions et le prochain geste sûr",
+   "declencheur": "le travail change de mains ou de session : « on reprend demain », « fais un point pour mon collègue », « note où on en est »",
+   "specialiste": "PDG",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/productivity/handoff/SKILL.md",
+   "repris": "document daté, vrai au moment de l'écriture, chemins plutôt que copies, secrets et données personnelles retirés, méthodes à ouvrir, contenu orienté vers la session suivante",
+   "ecart": "l'original tient en quelques lignes, ne se lance qu'à la main et range la page dans le dossier temporaire du système ; le module la range dans `.fondateur/REPRISE.md` et ajoute le relevé de l'état réel, le choix du prochain geste sûr et l'essai par un lecteur neuf, écrits pour Fondateur",
+   "sources": [
+    {
+     "depot": "mattpocock/skills",
+     "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "apprendre",
+   "domaine": "Organiser et suivre",
+   "role_historique": "direction",
+   "usage_d_origine": "Capitaliser une erreur vérifiée dans le carnet",
+   "declencheur": "une erreur vérifiée pourrait revenir ; « note-le pour la prochaine fois », « ne refais plus ça »",
+   "specialiste": "PDG",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "skills/ce-compound/SKILL.md",
+   "repris": "critère « serait-elle refaite sans trace ? » et forme la moins chère qui empêche le retour",
+   "ecart": "aucun original public de ce nom : méthode écrite ici, sans sous-agents ni base de solutions",
+   "sources": [
+    {
+     "depot": "EveryInc/compound-engineering-plugin",
+     "commit": "7528e550e570ba83e49897b8872cf934d34d1537",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "find-skills",
+   "domaine": "Organiser et suivre",
+   "role_historique": "direction",
+   "usage_d_origine": "Chercher les compétences pertinentes",
+   "declencheur": "il manque un savoir-faire : « existe-t-il un skill pour… », « ajoute-toi la capacité de… », besoin qui revient sans module",
+   "specialiste": "PDG",
+   "executant": "PDG",
+   "controleur": "securite",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/find-skills/SKILL.md",
+   "repris": "besoin nommé avant de chercher, seuils de 1 000 installations et de 100 étoiles, contrôle de la source avant toute recommandation, options présentées à l'utilisateur, aucune installation sans accord, portée limitée au projet",
+   "ecart": "l'original commence par le classement de skills.sh et la commande `npx skills` ; le module commence par ce qui est déjà installé, fait examiner la candidate par `securite` avec le commit noté et propose toujours une colonne « Sans rien ajouter »",
+   "sources": [
+    {
+     "depot": "vercel-labs/skills",
+     "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "scanner-skills",
+   "domaine": "Organiser et suivre",
+   "role_historique": "secu-agents",
+   "usage_d_origine": "Vérifier la provenance et les prérequis d’une extension",
+   "declencheur": "installer un skill, un plug-in, un connecteur ou un script trouvé en ligne ; « je peux lui faire confiance ? »",
+   "specialiste": "securite",
+   "executant": "PDG",
+   "controleur": "contre-verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique ; lecture seulement, aucune analyse dynamique",
+   "sources": []
+  },
+  {
+   "nom": "apple-design",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Concevoir les gestes et transitions de l’interface",
+   "declencheur": "la demande dit « style Apple », « fluide » ou « comme sur iPhone », ou l'écran a un geste, une transition, une surface translucide",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "auditeur-telephone",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/apple-design/SKILL.md, skills/emil-design-eng/SKILL.md",
+   "repris": "retour à l'appui, suivi au doigt, ressorts et courbes chiffrés, élan et butées, matériaux translucides, préférences de mouvement et de transparence",
+   "ecart": "l'original détaille davantage le code des ressorts et cite des vidéos d'Apple ; le module ajoute la décision « faut-il animer ? », le repli opaque et l'interdiction de reprendre logo, polices et écrans",
+   "sources": [
+    {
+     "depot": "emilkowalski/skills",
+     "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "apple-visual-craft",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Affiner la hiérarchie, les formes et les matériaux",
+   "declencheur": "la demande dit « style Apple », « épuré », « haut de gamme » ou « trop générique », ou un écran manque de hiérarchie ou de finition",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "SKILL.md (naplesblue/apple-design-skill), SKILL.md (qiaoxun08/apple-ui-craft-skill), SKILL.md (dickwu/apple-design-skill)",
+   "repris": "contrat de hiérarchie à trois niveaux, bandes ouvertes, rayons concentriques, ombre à deux couches, tests des yeux plissés et du retrait des boîtes",
+   "ecart": "aucun original public de ce nom : méthode rapprochée de trois skills publics. Leurs jetons complets, leurs scripts d'audit et les textes d'Apple recopiés par l'un d'eux ne sont pas repris",
+   "sources": [
+    {
+     "depot": "naplesblue/apple-design-skill",
+     "commit": "060f4d3eee6a6bc432eeb959c3ae87a4075519dd",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    },
+    {
+     "depot": "qiaoxun08/apple-ui-craft-skill",
+     "commit": "830fe907e8923c87161589fe7a63c20dcd66acb0",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    },
+    {
+     "depot": "dickwu/apple-design-skill",
+     "commit": "1a49b2289d23e34be196334786c8d176827586a5",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "mobile-native",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Adapter la web app au clavier et aux zones système",
+   "declencheur": "sur téléphone, « ça fait site web » : clavier, encoche, zoom des champs, barre du bas, survol collé, application web à installer",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "auditeur-telephone",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/mobile-native/SKILL.md",
+   "repris": "tableau symptôme vers correction, socle CSS, zones de sécurité, hauteurs dvh et svh, interdits",
+   "ecart": "explications longues et exemples Tailwind retirés ; claviers par champ, installation et reprise hors ligne ajoutés",
+   "sources": [
+    {
+     "depot": "emilkowalski/skills",
+     "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "telephone-terrain",
+   "domaine": "Design et interface",
+   "role_historique": "auditeur-telephone",
+   "usage_d_origine": "Vérifier le parcours mobile en conditions de terrain",
+   "declencheur": "usage debout, dehors, d'une main, avec un mauvais réseau ; « sur téléphone c'est pénible »",
+   "specialiste": "auditeur-telephone",
+   "executant": "developpeur",
+   "controleur": "client-mystere",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique ; l'essai sur vrai téléphone reste à l'utilisateur",
+   "sources": []
+  },
+  {
+   "nom": "ux-accessibility-auditor",
+   "domaine": "Design et interface",
+   "role_historique": "auditeur-telephone",
+   "usage_d_origine": "Vérifier focus, sémantique et accès aux commandes",
+   "declencheur": "accessibilité, clavier, lecteur d'écran, malvoyants, ou site et application livrés au public",
+   "specialiste": "auditeur-telephone",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "agents/accessibility-auditor.md",
+   "repris": "zones de contrôle : clavier, lecteur d'écran, contrastes, formulaires, structure",
+   "ecart": "un projet public porte ce nom mais n'a pas de licence : non repris. Le module ne délivre pas d'attestation de conformité",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "break-ui",
+   "domaine": "Design et interface",
+   "role_historique": "casseur",
+   "usage_d_origine": "Éprouver les limites avec des données fictives extrêmes",
+   "declencheur": "un écran affiche des données et n'a été vu qu'avec de jolis exemples ; « est-ce que ça tient avec de vraies données ? »",
+   "specialiste": "casseur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/break-ui/SKILL.md, skills/break-ui/CATALOG.md",
+   "repris": "carte des valeurs, catalogue de valeurs plausibles, signatures de casse et corrections, choix entre couper et passer à la ligne",
+   "ecart": "le catalogue est condensé ; l'original s'arrête toujours avant de corriger, le module corrige ce que la demande couvre",
+   "sources": [
+    {
+     "depot": "emilkowalski/skills",
+     "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "revue-affichage",
+   "domaine": "Design et interface",
+   "role_historique": "testeur",
+   "usage_d_origine": "Comparer les rendus jour et nuit aux largeurs réelles",
+   "declencheur": "l'interface a changé d'aspect ou propose un thème sombre ; « vérifie que ça s'affiche bien partout »",
+   "specialiste": "testeur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique",
+   "sources": []
+  },
+  {
+   "nom": "click-path-audit",
+   "domaine": "Design et interface",
+   "role_historique": "casseur",
+   "usage_d_origine": "Suivre le geste jusqu’à son effet réel",
+   "declencheur": "« le bouton ne fait rien », « ça affiche enregistré mais rien n'est enregistré », « il faut cliquer deux fois »",
+   "specialiste": "casseur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/click-path-audit/SKILL.md (affaan-m/everything-claude-code)",
+   "repris": "promesse du libellé comparée à l'état final, carte des états partagés et des remises à zéro, six motifs de rupture, format du constat, étendue selon le cas",
+   "ecart": "l'original se fait par lecture du code, pour React et Zustand, et ne rejoue pas le geste ; le module suit la chaîne jusqu'au stockage et au rechargement, rejoue le geste dans un navigateur et ajoute deux motifs, la réussite annoncée trop tôt et le double envoi",
+   "sources": [
+    {
+     "depot": "affaan-m/everything-claude-code",
+     "commit": "3811632ed105eec8e4767e44ac5a667bc7ca6b7d",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "writing-error-messages",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Expliquer l’état et le prochain geste à l’utilisateur",
+   "declencheur": "« les gens ne comprennent pas ce message », ou un écran, un formulaire, une connexion peut échouer devant quelqu'un",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/writing-error-messages/SKILL.md, references/domain-patterns.md, references/rewrite-examples.md (joshuadavidthomas/agent-skills)",
+   "repris": "ordre de priorité quand deux règles s'opposent, forme du message, questions du lecteur, textes neutres pour les comptes, état vide distinct d'une erreur, exemples avant et après, refus du message général",
+   "ecart": "l'original écrit en anglais et s'arrête au texte ; le module donne des exemples français, relève les cas dans le code, fournit le branchement accessible, demande de provoquer chaque message et compare aussi statut et longueur pour un compte connu et inconnu",
+   "sources": [
+    {
+     "depot": "joshuadavidthomas/agent-skills",
+     "commit": "4a8434ea53aad8bd9018ece4231f93ac133c6bbf",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "performance-budget-monitor",
+   "domaine": "Design et interface",
+   "role_historique": "testeur",
+   "usage_d_origine": "Mesurer la variation sur un parcours reproductible",
+   "declencheur": "« c'est lent », « ça rame », ou un poids ou un temps à ne pas dépasser, avant et après une modification",
+   "specialiste": "testeur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "agents/web-performance-auditor.md ; skills/.curated/validating-performance-budgets/SKILL.md",
+   "repris": "seuils Core Web Vitals, règle « lire du code ne mesure rien », comparaison à un budget",
+   "ecart": "aucun original public de ce nom : méthode écrite ici. Lighthouse et les données de terrain ne sont pas requis, donc pas mesurés par défaut",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    },
+    {
+     "depot": "jeremylongshore/claude-code-plugins-plus-skills",
+     "commit": "de66670968524375187a73735fc6f9b7a1d8b620",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "signup",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Évaluer les étapes de création de compte",
+   "declencheur": "la demande porte sur un formulaire d'inscription, une création de compte, la connexion avec Google ou des abandons",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "client-mystere",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/signup/SKILL.md",
+   "repris": "tri des champs un par un, une ou plusieurs étapes, connexion avec un compte existant, erreurs près du champ, écran d'après l'envoi, mesures, constats classés en trois lots",
+   "ecart": "l'original liste des dizaines d'essais A/B et renvoie vers l'enrichissement des données d'entreprise ; le module ne les reprend pas et ajoute la suppression du compte, l'adresse déjà inscrite sur un sujet sensible, la liaison de comptes et les repères de la CNIL",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "onboarding",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Conduire à la première action utile",
+   "declencheur": "les inscrits ne reviennent pas, le premier écran est vide, ou il faut un accueil, une visite guidée ou un premier pas",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "client-mystere",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/onboarding/SKILL.md, skills/onboarding/references/activation-models.md, skills/onboarding/references/minimum-path-to-value.md, skills/onboarding/references/experiments.md",
+   "repris": "première action utile vérifiée par un retour plus tardif, inventaire puis retrait des étapes, trois formes d'entrée, écrans vides, liste de départ, envie-facilité-signal, perte par étape",
+   "ecart": "l'original couvre aussi des séquences d'e-mails, dix composants d'accueil et des séries d'essais A/B ; le module ne garde qu'un rappel en brouillon, refuse la visite automatique par défaut et laisse le choix du modèle d'essai à `pricing`",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "paywalls",
+   "domaine": "Design et interface",
+   "role_historique": "concepteur",
+   "usage_d_origine": "Préciser les limites de l’offre et les choix disponibles",
+   "declencheur": "il faut limiter une version gratuite, proposer de payer, gérer une fin d'essai ou ajouter un abonnement dans une application",
+   "specialiste": "designer",
+   "executant": "developpeur",
+   "controleur": "client-mystere",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/paywalls/SKILL.md, skills/paywalls/references/experiments.md, skills/paywalls/references/mobile-subscription-paywalls.md",
+   "repris": "moments où montrer l'offre, contenu de l'écran, fréquence limitée, rappels à 7, 3 et 1 jour de la fin d'essai, pratiques trompeuses à éviter",
+   "ecart": "la référence mobile de l'original place l'offre dans l'accueil et propose un rabais à la fermeture, et ses essais testent l'urgence et le prix par jour ; le module impose un tableau des limites, une sortie visible, un contrôle côté serveur et la vérification des règles d'achat intégré à la source officielle",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "api-and-interface-design",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Concevoir un contrat compatible avec les clients existants",
+   "declencheur": "un contrat est à dessiner ou à changer : route d'API, webhook, fichier d'échange, composant partagé avec d'autres",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "gardien",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/api-and-interface-design/SKILL.md (addyosmani/agent-skills)",
+   "repris": "contrat avant le code, tout ce qui s'observe finit par servir, ajouter plutôt que modifier, entrée et sortie séparées, conventions de nommage, clé d'idempotence réservée par une contrainte d'unicité, trois issues d'un appel",
+   "ecart": "l'original traite aussi la forme des erreurs et la validation à l'entrée (déjà dans references/api-automatisation.md), les identifiants typés et deux autres réponses à une demande en cours (attendre, 202) ; le module n'en retient que 409. Il ajoute le tableau de ce qui casse à l'envoi et à la réception, et la clé unique par compte",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "api-contract-validator",
+   "domaine": "Code et API",
+   "role_historique": "gardien",
+   "usage_d_origine": "Vérifier authentification, entrées et réponses Express",
+   "declencheur": "on demande si une API est bien protégée et respecte son contrat, ou une API Express avec des comptes va être livrée",
+   "specialiste": "gardien",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "starter-kit/template/.claude/skills/api-contract-validator/SKILL.md, references/contract-testing-guide.md, references/openapi-best-practices.md, references/versioning-strategy.md (j0KZ/mcp-agents)",
+   "repris": "contrat OpenAPI validé, champs en trop refusés, entrée et réponse séparées, comparaison avec la version précédente et avec les clients",
+   "ecart": "l'original teste avec Pact, génère des types et des simulations, et publie les contrats depuis l'intégration continue ; le module ne le fait pas. Il ajoute la vérification route par route d'une API Express : matrice, script local, champs hors contrat, écriture malgré un refus. Sur un point il s'écarte de l'original : une valeur ajoutée à une liste fermée dans une réponse peut casser un client.",
+   "sources": [
+    {
+     "depot": "j0KZ/mcp-agents",
+     "commit": "1d796f6ad811c32e40e8a7efec3095f83a7cdb12",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "change-impact",
+   "domaine": "Code et API",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Recenser les consommateurs et les effets voisins",
+   "declencheur": "on va changer ce que d'autres utilisent : fonction, champ, base, colonne de tableau, modèle de document, tarif",
+   "specialiste": "coordinateur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/change-impact/SKILL.md (affaan-m/everything-claude-code)",
+   "repris": "carte d'impact en lecture seule avant de modifier, preuves tirées d'une recherche réelle, six questions (code, données, échanges, preuves, documents, mise en service), inconnues marquées « non vérifié », comparaison finale du prévu et du réel",
+   "ecart": "l'original confie la suite à quatre autres skills et tient à jour les documents internes du dépôt (MAP, STATUS, LOG, ADR) ; le module ne le fait pas. Il ajoute le changement hors code, un script de recherche dans un classeur, le changement de sens sous le même nom et la liste « Ne doit pas changer »",
+   "sources": [
+    {
+     "depot": "affaan-m/everything-claude-code",
+     "commit": "3811632ed105eec8e4767e44ac5a667bc7ca6b7d",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "deprecation-and-migration",
+   "domaine": "Code et API",
+   "role_historique": "chef-production",
+   "usage_d_origine": "Prévoir la transition, les versions compatibles et le retour arrière",
+   "declencheur": "l'ancien et le nouveau doivent vivre ensemble un moment : colonne renommée, version retirée, outil remplacé",
+   "specialiste": "coordinateur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/deprecation-and-migration/SKILL.md (addyosmani/agent-skills)",
+   "repris": "questions avant de retirer, fin conseillée ou obligatoire, adaptateur, paliers, interrupteur, élargir puis réduire, copie par lots, commande de retour jouée, retrait après un usage nul mesuré",
+   "ecart": "l'original donne les exemples TypeScript de l'adaptateur et de l'interrupteur et va jusqu'au retrait ; le module garde ces formes en tableau, prépare et essaie sur une copie, puis attend l'accord. Il ajoute la grille des versions qui cohabitent, la requête d'écart, les en-têtes de fin de vie, l'avis en brouillon et la coupure d'essai",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "diagnosing-bugs",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Reproduire puis départager les hypothèses",
+   "declencheur": "la cause d'un défaut n'est pas évidente : intermittent, lent, déjà corrigé sans succès, « ça marchait avant »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/engineering/diagnosing-bugs/SKILL.md, scripts/hitl-loop.template.sh (mattpocock/skills)",
+   "repris": "une commande qui échoue sur ce défaut avant toute théorie, dix façons de la construire, réduction élément par élément, trois à cinq hypothèses avec prévision, traces étiquetées, test au bon niveau avant la correction, nettoyage",
+   "ecart": "l'original relance cent fois sans borne de temps, lit un glossaire et des décisions d'architecture, et fournit un script bash qui guide une personne ; le module borne la répétition à deux minutes, donne le nombre d'essais utile après correction et un exemple chiffré où trois causes expliquent le même écart",
+   "sources": [
+    {
+     "depot": "mattpocock/skills",
+     "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "diagnostic-avant-hypothese",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Localiser la première divergence mesurée",
+   "declencheur": "quelque chose ne marche plus et plusieurs pièces se suivent, ou on s'apprête à corriger « au feeling »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "skills/systematic-debugging/SKILL.md",
+   "repris": "observer ce qui entre et sort à chaque frontière, comparer au cas qui marche",
+   "ecart": "aucun original public de ce nom : méthode écrite ici, centrée sur la première divergence mesurée",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "test-driven-development",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Produire la première preuve rouge avant le correctif",
+   "declencheur": "un défaut revient ou une règle s'ajoute : « ce bug revient », « corrige-le une bonne fois », « ajoute cette règle »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/test-driven-development/SKILL.md, skills/test-driven-development/writing-good-tests.md",
+   "repris": "test vu en échec pour la bonne raison, code minimal, suite entière avec chaque échec nommé, erreur que le test attrape, valeur attendue calculée à la main, doublures complètes et réservées au lent ou à l'extérieur",
+   "ecart": "l'original ordonne de supprimer tout code écrit avant son test, sans exception, et illustre en TypeScript ; le module met ce code de côté, prouve l'échec sur une copie, garde la trace rouge et montre le même geste sur un tableau, un filtre et un dossier",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "property-based-testing",
+   "domaine": "Code et API",
+   "role_historique": "recette-logique",
+   "usage_d_origine": "Tester invariants, bornes et cas générés",
+   "declencheur": "un calcul, un tri, un import ou une conversion doit rester juste pour toutes les entrées, pas seulement pour deux exemples",
+   "specialiste": "testeur",
+   "executant": "testeur",
+   "controleur": "casseur",
+   "origine": "original public adapté",
+   "chemins_lus": "plugins/property-based-testing/skills/property-based-testing/SKILL.md, plugins/property-based-testing/skills/property-based-testing/references/generating.md, plugins/property-based-testing/skills/property-based-testing/references/interpreting-failures.md, plugins/property-based-testing/skills/property-based-testing/references/libraries.md, plugins/property-based-testing/skills/property-based-testing/references/refactoring.md, plugins/property-based-testing/skills/property-based-testing/references/reviewing.md",
+   "repris": "catalogue de règles et échelle de force, contraintes dans le générateur, bords épinglés, tests qui ne prouvent rien, verdicts sur un échec, gestes qui rendent une règle testable",
+   "ecart": "l'original couvre aussi les contrats Solidity avec Echidna et Medusa ; le module ne les reprend pas. Il ajoute un repli sans bibliothèque (boucle de 200 tirages à graine fixe) et le contrôle par altération du code sur une copie",
+   "sources": [
+    {
+     "depot": "trailofbits/skills",
+     "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+     "licence": "CC BY-SA 4.0",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "ecrire-des-tests-qui-tranchent",
+   "domaine": "Code et API",
+   "role_historique": "casseur",
+   "usage_d_origine": "Prouver que la sonde détecte précisément l’ancien défaut",
+   "declencheur": "un test vient d'être écrit pour un défaut, ou « tous les tests passent » et le problème est toujours là",
+   "specialiste": "casseur",
+   "executant": "testeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique, altérations faites à la main sans outil dédié",
+   "sources": []
+  },
+  {
+   "nom": "ai-regression-testing",
+   "domaine": "Code et API",
+   "role_historique": "testeur",
+   "usage_d_origine": "Écrire une non-régression indépendante de la génération du code",
+   "declencheur": "« ce bug est revenu », ou du code écrit ou corrigé par un agent part sans test écrit par quelqu'un d'autre",
+   "specialiste": "testeur",
+   "executant": "testeur",
+   "controleur": "casseur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/ai-regression-testing/SKILL.md (affaan-m/everything-claude-code)",
+   "repris": "celui qui écrit et relit garde la même erreur, deux chemins dont un seul corrigé, champ oublié dans la requête, anciennes données sous une erreur, retour après échec, tests avant relecture, test au nom du défaut",
+   "ecart": "l'original fournit la configuration Vitest, Next.js et Supabase, un mode démonstration sans base et une commande /bug-check ; le module est indépendant de la pile. Il ajoute l'origine de la valeur attendue, l'auteur du test distinct de celui de la correction, l'échec prouvé sur la version d'avant et trois altérations",
+   "sources": [
+    {
+     "depot": "affaan-m/everything-claude-code",
+     "commit": "3811632ed105eec8e4767e44ac5a667bc7ca6b7d",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "comme-codex",
+   "domaine": "Code et API",
+   "role_historique": "casseur",
+   "usage_d_origine": "Rejouer les variantes proches et les autres appelants",
+   "declencheur": "une correction vient d'être faite ; « et ailleurs, on a le même problème ? »",
+   "specialiste": "casseur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique ; aucun appel à un second modèle",
+   "sources": []
+  },
+  {
+   "nom": "code-review-and-quality",
+   "domaine": "Code et API",
+   "role_historique": "relecteur",
+   "usage_d_origine": "Examiner le diff et formuler les constats prouvés",
+   "declencheur": "un changement est à examiner : « relis ce code », « qu'est-ce qui a changé entre ces deux versions ? », « c'est propre ? »",
+   "specialiste": "relecteur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/code-review-and-quality/SKILL.md",
+   "repris": "cinq axes, tests lus en premier, condition inversée pour éprouver les tests, constat retiré s'il est démenti, zéro constat accepté, défauts anciens à part, tailles de 100, 300 et 1 000 lignes, questions sur une dépendance, accord avant de retirer du code",
+   "ecart": "l'original suppose git et une demande de fusion, fait relire par plusieurs modèles et fixe un délai de réponse d'un jour ouvré ; le module compare aussi des dossiers, des tableaux et des documents, garde trois classes de gravité et confie les essais à `verificateur`",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "requesting-code-review",
+   "domaine": "Code et API",
+   "role_historique": "relecteur",
+   "usage_d_origine": "Préparer une revue indépendante ciblée",
+   "declencheur": "un travail important se termine ou l'utilisateur dit « fais relire », « un deuxième avis », « c'est bon pour livrer ? »",
+   "specialiste": "PDG",
+   "executant": "relecteur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/requesting-code-review/SKILL.md, skills/requesting-code-review/code-reviewer.md",
+   "repris": "moments où demander, contexte limité au travail et jamais à l'historique, relecture en lecture seule, silence de la demande qui n'est pas une permission, points écartés listés, réussites précises, verdict en trois formules",
+   "ecart": "l'original compare deux commits et suppose un dépôt git et un relecteur qui lance des commandes ; le module prépare l'écart dans un fichier, y ajoute les fichiers nouveaux, une version identifiée par empreinte et une à cinq questions ciblées, et fonctionne pour un budget ou un texte",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "receiving-code-review",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Reproduire chaque retour avant correction",
+   "declencheur": "des remarques arrivent sur un travail : « voilà les retours », « corrige ce qu'ils ont signalé », « le client a des remarques »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/receiving-code-review/SKILL.md",
+   "repris": "tout lire avant d'agir, reformuler, vérifier contre le projet, cinq questions pour un relecteur extérieur, chercher qui utilise la partie visée, corriger une remarque à la fois dans l'ordre bloquant, simple, complexe, contester avec une preuve",
+   "ecart": "l'original arrête tout dès qu'une remarque est obscure et interdit tout remerciement ; le module ne bloque que les remarques liées, ajoute les cinq issues d'un essai et le tableau de suivi, et prépare les réponses sans les envoyer",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "observability-and-instrumentation",
+   "domaine": "Code et API",
+   "role_historique": "gardien",
+   "usage_d_origine": "Rendre les pannes observables sans exposer de données",
+   "declencheur": "« ça plante parfois et on ne sait pas pourquoi », ou un programme va tourner sans surveillance : service, tâche, envoi",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "gardien",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/observability-and-instrumentation/SKILL.md, references/shared/observability-checklist.md (addyosmani/agent-skills)",
+   "repris": "deux à quatre questions avant d'instrumenter, rôle des mesures, traces et journaux, événement au nom stable, référence et porte d'entrée sur chaque ligne, étiquettes à valeurs fermées, alertes sur ce que l'utilisateur subit, fiche de panne en trois lignes, signaux éprouvés",
+   "ecart": "l'original donne le code de prom-client et d'OpenTelemetry et règle l'échantillonnage des traces ; le module ne pose aucun outil. Il ajoute un journal Express à liste blanche, la sonde qui cherche une fuite, la coupure du client et l'alerte sur l'absence de signal",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "write-swift",
+   "domaine": "Code et API",
+   "role_historique": "implementeur",
+   "usage_d_origine": "Appliquer les conventions Swift et vérifier la concurrence",
+   "declencheur": "du code Swift est à écrire, relire ou passer à Swift 6, l'écran se fige, ou le compilateur parle de Sendable ou de MainActor",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/write-swift/SKILL.md (emilkowalski/skills)",
+   "repris": "le plus simple d'abord, progression vers la concurrence, réglages de Swift 6.2, règle de `@concurrent`, ordre de correction d'une course, tâches structurées, Swift Testing, masquage du journal, passage à Swift 6 cible par cible",
+   "ecart": "l'original couvre aussi les macros, les types non copiables, le code non sûr, le C et l'Objective-C, le débogueur et le détail des performances ; le module les laisse de côté. Il ajoute ce qui se vérifie sans Mac, avec Xcode ou sur appareil, et les commandes de contrôle",
+   "sources": [
+    {
+     "depot": "emilkowalski/skills",
+     "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "stripe-best-practices",
+   "domaine": "Code et API",
+   "role_historique": "gardien",
+   "usage_d_origine": "Référence Stripe sur invocation manuelle uniquement",
+   "declencheur": "invocation manuelle : l'utilisateur nomme Stripe et demande cette aide ; un paiement dans le projet ne suffit pas",
+   "specialiste": "gardien",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/stripe-best-practices/SKILL.md, skills/stripe-best-practices/references/payments.md, skills/stripe-best-practices/references/billing.md, skills/stripe-best-practices/references/security.md, skills/stripe-best-practices/references/tax.md, skills/stripe-best-practices/references/connect.md",
+   "repris": "choix de l'intégration, API à remplacer, livraison sur message signé selon `payment_status`, un produit par formule, clés limitées, piège de la taxe sans enregistrement, modèles Connect",
+   "ecart": "l'original se déclenche sur tout projet avec paiement, fait créer un bac à sable avec l'adresse électronique de l'utilisateur, ajoute d'office une note sur Stripe Tax et recommande Metronome ; le module attend une demande nommée, n'appelle rien sans accord et reste neutre. Atlas et Treasury ne sont pas repris",
+   "sources": [
+    {
+     "depot": "stripe/ai",
+     "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ],
+   "manuel": true
+  },
+  {
+   "nom": "upgrade-stripe",
+   "domaine": "Code et API",
+   "role_historique": "gardien",
+   "usage_d_origine": "Étudier une montée de version Stripe sur invocation manuelle",
+   "declencheur": "invocation manuelle : l'utilisateur nomme Stripe et demande d'étudier un changement de version ; étude seulement",
+   "specialiste": "gardien",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/upgrade-stripe/SKILL.md",
+   "repris": "choix de la version visée et sa source, tri des changements avec ou sans rupture, cas des langages typés, de Stripe.js, des mobiles et des webhooks, essai par en-tête, retour en 72 heures",
+   "ecart": "ce skill a été retiré du dépôt officiel stripe/ai le 19/11/2026 (commit 801ec2174acd) ; la copie vient du commit précédent, 72e7e79e08e2, et ne sera plus mise à jour par Stripe. L'original applique la mise à jour ; le module s'arrête à une note d'étude",
+   "sources": [
+    {
+     "depot": "stripe/ai",
+     "commit": "72e7e79e08e245063e87d61f60340e55e54c68f4",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ],
+   "manuel": true
+  },
+  {
+   "nom": "carte-du-projet",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : comprendre un code existant avant de le modifier",
+   "declencheur": "on arrive dans un code inconnu ou oublié : « comment ça marche, tout ça ? », « où se trouve… ? », « je reprends l'application de quelqu'un », « fais-moi un schéma du projet »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "relecteur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "skills/floorplan/SKILL.md",
+   "repris": "parties nommées en mots simples, échanges entre fichiers et routes, plusieurs niveaux de détail",
+   "ecart": "l'original dessine une page interactive à ouvrir dans un navigateur ; le module part d'un relevé automatique écrit pour Fondateur (scripts/projet.py), tient sur une page de texte, et chaque flèche est contrôlée par un relecteur",
+   "sources": [
+    {
+     "depot": "haydenschmitty/floorplan",
+     "commit": "94f81b463b7617e06d873ac71323ce71644c8399",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "demarrer-un-projet",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : partir de zéro avec un projet qui marche chez quelqu'un d'autre",
+   "declencheur": "on part de zéro : « crée-moi un projet », « quelle technologie choisir ? », « prépare le dossier proprement »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "plugins/vibesubin/skills/project-conventions/SKILL.md (vibesubin) ; README.md et modèle (simple-modern-uv)",
+   "repris": "une commande par geste, versions fixées, dossiers par sujet, aucun chemin de la machine ; projet Python bâti sur uv",
+   "ecart": "les originaux ne donnent ni choix de technologie ni créateur de projet ; le module ajoute six commandes jouées sans question, la vérification de chaque paquet et l'essai depuis une copie vide",
+   "sources": [
+    {
+     "depot": "subinium/vibesubin",
+     "commit": "c5535c254598eef53908b0e8e0b43aa206a46973",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    },
+    {
+     "depot": "jlevy/simple-modern-uv",
+     "commit": "f5532a5facba2c4473f0bc0c684e484db08e7955",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "git-et-github",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : enregistrer, annuler, partager et numéroter",
+   "declencheur": "on parle d'enregistrer, d'annuler ou de partager du code : « enregistre mon travail », « j'ai un conflit », « j'ai tout cassé, reviens en arrière », « prépare la demande de fusion », « sors une nouvelle version »",
+   "specialiste": "deployeur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "plugins/vibesubin/skills/ship-cycle/SKILL.md (vibesubin) ; README.md et règles (cc-safety-net)",
+   "repris": "cycle branche, enregistrement, demande de fusion, étiquette ; liste des commandes qui détruisent",
+   "ecart": "l'original enchaîne jusqu'à la publication ; le module s'arrête et attend l'accord avant tout envoi, donne le geste inverse de chaque geste et rappelle que « ours » change de sens pendant un rebase",
+   "sources": [
+    {
+     "depot": "subinium/vibesubin",
+     "commit": "c5535c254598eef53908b0e8e0b43aa206a46973",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "kenryu42/cc-safety-net",
+     "commit": "13ad120bc542d83a4b20e292a25c7aa8bbf340a5",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "integration-continue",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : faire jouer les contrôles à chaque envoi",
+   "declencheur": "les vérifications doivent tourner sans y penser : « teste automatiquement à chaque modification », « mets en place GitHub Actions », « c'est rouge sur GitHub mais ça marche chez moi »",
+   "specialiste": "deployeur",
+   "executant": "developpeur",
+   "controleur": "gardien",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "plugins/devops/skills/github-actions-workflow-pro/SKILL.md (Bret Fisher) ; plugins/vibesubin/skills/setup-ci/SKILL.md (vibesubin)",
+   "repris": "droits au minimum, actions fixées par leur empreinte, délais et annulation, déploiement séparé des contrôles",
+   "ecart": "le module part des commandes du projet, fournit un seul fichier accepté par deux vérificateurs, et exige un test faussé exprès pour prouver que le contrôle peut échouer",
+   "sources": [
+    {
+     "depot": "BretFisher/skills",
+     "commit": "1b46e4af8cfa1ca595c0bcdfc1f0b9f5664e3bde",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "subinium/vibesubin",
+     "commit": "c5535c254598eef53908b0e8e0b43aa206a46973",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "base-de-donnees",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : dessiner des tables et les modifier sans casse",
+   "declencheur": "des données doivent durer : « crée la base », « il me faut un nouveau champ », « la liste met dix secondes à s'ouvrir », « j'ai des doublons »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "skills/db-migration/SKILL.md, skills/data-integrity/SKILL.md (backendskills) ; SKILL.md et backends/ (database-sentinel)",
+   "repris": "règles tenues par la base, migration avec retour, gestes qui bloquent, accès direct depuis un navigateur",
+   "ecart": "chaque durée et chaque blocage a été mesuré à nouveau sur PostgreSQL 16 et SQLite ; le module ajoute l'essai aller, retour, aller et les réglages propres à SQLite",
+   "sources": [
+    {
+     "depot": "globalmpc/backendskills",
+     "commit": "f1e2139bb8ba98c6534b6af3fb63d1240dc9bfac",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "Farenhytee/database-sentinel",
+     "commit": "8ee8883591ceb02e21f2c50521966a3ff5c9d5f3",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "ecritures-simultanees",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : éviter la survente et l'action en double",
+   "declencheur": "un nombre limité se partage ou une action ne doit avoir lieu qu'une fois : stock, places, solde, paiement ; « deux clients ont eu la dernière place », « il a été débité deux fois »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "casseur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "skills/data-integrity/SKILL.md",
+   "repris": "condition dans l'écriture, clé d'idempotence, intention enregistrée avant l'appel extérieur, événements reçus deux fois",
+   "ecart": "le module ajoute SQLite, un script de rafale et des mesures : 20 demandes acceptées pour 5 places avant correction, 5 après",
+   "sources": [
+    {
+     "depot": "globalmpc/backendskills",
+     "commit": "f1e2139bb8ba98c6534b6af3fb63d1240dc9bfac",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "nettoyer-le-code",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : retirer et ranger sans rien changer pour l'utilisateur",
+   "declencheur": "le code gêne ceux qui y travaillent : « c'est devenu un bazar », « enlève ce qui ne sert plus », « ce fichier fait 2 000 lignes », « simplifie sans rien casser »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "testeur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "plugins/vibesubin/skills/fight-repo-rot/SKILL.md, plugins/vibesubin/skills/refactor-verify/SKILL.md (vibesubin) ; skills/cyclomatic-complexity/SKILL.md",
+   "repris": "degrés de confiance avant de supprimer, un genre de geste par enregistrement, preuve d'un déplacement, repères de complexité",
+   "ecart": "le module nomme un outil par recherche, limite la liste à dix points et refuse le compteur de complexité comme seul but",
+   "sources": [
+    {
+     "depot": "subinium/vibesubin",
+     "commit": "c5535c254598eef53908b0e8e0b43aa206a46973",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "saurabhkumar8112/cyclomatic-complexity-skill",
+     "commit": "567886f485063c5f5f94503d5712ef75cbcbbd94",
+     "licence": "Apache-2.0",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "expliquer-le-code",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : faire comprendre un code, ou apprendre à en écrire",
+   "declencheur": "la personne veut comprendre du code ou progresser : « explique-moi ce que tu as fait », « c'est quoi cette fonction ? », « je débute », « apprends-moi »",
+   "specialiste": "redacteur",
+   "executant": "redacteur",
+   "controleur": "relecteur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "SKILL.md, templates/deep-dive.md (antivibe) ; skills/learn/SKILL.md, skills/learn/behavior.md (vibe-wise)",
+   "repris": "pourquoi plutôt que quoi, ce qu'on aurait pu choisir d'autre, aide par degrés, l'élève écrit lui-même",
+   "ecart": "un seul module pour les deux usages, explication dans la réponse et non dans un fichier imposé, trajet d'un exemple avec de vraies valeurs, exactitude contrôlée ligne par ligne",
+   "sources": [
+    {
+     "depot": "mohi-devhub/antivibe",
+     "commit": "9991d12ec52bc0b90eeab893fef27398be1ef616",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "nykooi1/vibe-wise",
+     "commit": "eefb53df406ab89e31444684ff32c1df205221f8",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "application-ia",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.1.0",
+   "usage_d_origine": "hors inventaire d'origine : ajouter une fonction d'IA qui se mesure",
+   "declencheur": "le produit doit comprendre ou écrire du texte à la place de quelqu'un : « ajoute un assistant à mon site », « un robot qui répond avec mes documents », « trie mes messages tout seul »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "casseur",
+   "origine": "ajout de la 1.1.0, d'après des sources publiques",
+   "chemins_lus": "skills/eval-rubric/SKILL.md, skills/eval-guide/SKILL.md, skills/eval-code/SKILL.md, skills/eval-coach/references/reader/",
+   "repris": "règles jugeables par oui ou non, exemples croisés par dimensions, contrôle par du code d'abord, note d'un modèle comparée à celle d'une personne",
+   "ecart": "l'original est un cours pour équipes produit ; le module ajoute la construction, les textes piégés, le plafond de dépense, la panne du fournisseur et un script de mesure",
+   "sources": [
+    {
+     "depot": "Calibre-Labs/reforge-ai-evals",
+     "commit": "ad2640ee2a7ec0b6c3da4285dbbee7850d6735fa",
+     "licence": "CC BY 4.0",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "security-audit",
+   "domaine": "Sécurité défensive",
+   "role_historique": "gardien",
+   "usage_d_origine": "Vérifier les frontières de confiance et les permissions",
+   "declencheur": "« fais un audit de sécurité », « qui a accès à quoi ? », avant d'ouvrir au public comptes, paiements ou données",
+   "specialiste": "securite",
+   "executant": "developpeur",
+   "controleur": "contre-verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/security-audit/SKILL.md, skills/security-audit/THREAT-MODEL.md, skills/security-audit/RECONNAISSANCE.md, skills/security-audit/HUNTING.md, skills/security-audit/UNIT-REVIEW.md, skills/security-audit/VALIDATION-AND-REPORTING.md, skills/security-audit/FRAMEWORK-DEFAULTS.md, skills/security-audit/unit-review/entry-inventory.md, skills/security-audit/unit-review/lifecycle-inventory.md, skills/security-audit/unit-review/verify.md",
+   "repris": "coûts mesurés par l'auteur, fiche de menaces, carte des entrées et leurs huit contrôles, droits qui se terminent, éléments exigés d'un constat, seconde lecture, échelle de gravité, conditions d'essai isolé",
+   "ecart": "l'original va jusqu'à 120 à 150 agents, avec des scripts Node et des catalogues détaillés de classes d'attaque ; rien de cela n'est repris. Le module annonce le coût, propose une revue proportionnée et s'en tient à des essais ordinaires sur copie locale",
+   "sources": [
+    {
+     "depot": "cloudflare/security-audit-skill",
+     "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "insecure-defaults",
+   "domaine": "Sécurité défensive",
+   "role_historique": "secu-analyste",
+   "usage_d_origine": "Examiner les valeurs de repli et les refus attendus",
+   "declencheur": "« que se passe-t-il s'il manque un réglage ? », avant de mettre en service un projet avec clés, comptes ou options",
+   "specialiste": "securite",
+   "executant": "developpeur",
+   "controleur": "contre-verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "plugins/insecure-defaults/commands/audit.md, plugins/insecure-defaults/workflows/audit.js, plugins/insecure-defaults/references/fallback-secrets.md, plugins/insecure-defaults/references/default-credentials.md, plugins/insecure-defaults/references/fail-open-security.md, plugins/insecure-defaults/references/weak-crypto.md, plugins/insecure-defaults/references/permissive-access.md, plugins/insecure-defaults/references/debug-features.md",
+   "repris": "deux formes de valeur de repli, six familles avec ce qu'il faut laisser, cinq étapes pour écarter un candidat, gravité selon le déploiement, couverture par famille",
+   "ecart": "l'original lance un enchaînement automatique d'au moins neuf agents et ne fait que lire ; le module tient en une revue contre-vérifiée, avec corrections, et y ajoute des essais de refus et de cas permis sur une copie locale",
+   "sources": [
+    {
+     "depot": "trailofbits/skills",
+     "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+     "licence": "CC BY-SA 4.0",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "differential-review",
+   "domaine": "Sécurité défensive",
+   "role_historique": "gardien",
+   "usage_d_origine": "Examiner les effets du changement sur les garanties",
+   "declencheur": "« cette modification casse-t-elle une protection ? », avant d'accepter un changement qui touche accès, argent ou données",
+   "specialiste": "securite",
+   "executant": "developpeur",
+   "controleur": "contre-verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "plugins/differential-review/skills/differential-review/SKILL.md, plugins/differential-review/skills/differential-review/methodology.md, plugins/differential-review/skills/differential-review/patterns.md, plugins/differential-review/skills/differential-review/reporting.md",
+   "repris": "raccourcis à refuser, classement par risque et taille du projet, histoire des lignes retirées, seuils du nombre d'appels, priorités, motifs de régression, plan du rapport",
+   "ecart": "la phase 5 de l'original (modèle d'attaquant, scénarios d'exploitation, agent `adversarial-modeler`) est exclue ; le module la remplace par le même essai ordinaire joué sur les deux versions. L'original revient en arrière avec `git checkout` ; le module lit l'ancienne version par `git show` et `git archive`",
+   "sources": [
+    {
+     "depot": "trailofbits/skills",
+     "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+     "licence": "CC BY-SA 4.0",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "supply-chain-risk-auditor",
+   "domaine": "Sécurité défensive",
+   "role_historique": "secu-dependances",
+   "usage_d_origine": "Examiner les versions et limites de l’analyse des dépendances",
+   "declencheur": "« mes dépendances sont-elles à jour et sûres ? », avant une livraison ou l'ajout d'un paquet, ou après une alerte",
+   "specialiste": "securite",
+   "executant": "developpeur",
+   "controleur": "contre-verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/SKILL.md, plugins/supply-chain-risk-auditor/README.md, plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/scripts/model.py, plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/scripts/collect.py",
+   "repris": "donnée absente et mesure manquée tenues à part, trois états, origine de la version, seuils (deux ans sans activité, un seul publieur, script d'installation), mesure séparée du jugement",
+   "ecart": "les scripts `collect.py` et `render.py` ne sont pas embarqués : ni note OpenSSF Scorecard, ni téléchargements, ni archivage du dépôt relevés automatiquement. Le module passe par npm audit, npm view, pip-audit et osv-scanner, lancés par le PDG ou le gardien",
+   "sources": [
+    {
+     "depot": "trailofbits/skills",
+     "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+     "licence": "CC BY-SA 4.0",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "controle",
+   "domaine": "Vérifier et livrer",
+   "role_historique": "client-mystere",
+   "usage_d_origine": "Jouer le parcours complet du site sur jumeau local",
+   "declencheur": "un site ou une application est prêt et doit être parcouru « comme un vrai client » avant d'être montré",
+   "specialiste": "client-mystere",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique, sur une copie locale seulement",
+   "sources": []
+  },
+  {
+   "nom": "verification-before-completion",
+   "domaine": "Vérifier et livrer",
+   "role_historique": "chef-recette",
+   "usage_d_origine": "Contrôler la fraîcheur des preuves avant clôture",
+   "declencheur": "le bilan va dire « c'est fait » ou « ça marche », ou l'utilisateur demande « tu es sûr ? », « tu as vraiment testé ? »",
+   "specialiste": "PDG",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/verification-before-completion/SKILL.md",
+   "repris": "aucune affirmation sans preuve fraîche, tableau affirmation, preuve exigée, preuve insuffisante, mots d'alerte, rouge puis vert pour un test de retour, écart relu plutôt que compte rendu cru",
+   "ecart": "l'original ne lie pas la preuve à une version et ne prévoit pas de contrôleur distinct ; le module lie chaque preuve à une empreinte, dit ce qui la périme, ajoute trois statuts et deux passages, le PDG d'abord puis `verificateur`",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "verifier-le-livrable",
+   "domaine": "Vérifier et livrer",
+   "role_historique": "verificateur",
+   "usage_d_origine": "Comparer le résultat observable à la livraison attendue",
+   "declencheur": "un travail est annoncé fini et va être remis, quel que soit son genre",
+   "specialiste": "verificateur",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "",
+   "repris": "",
+   "ecart": "aucun original public de ce nom : méthode générique",
+   "sources": []
+  },
+  {
+   "nom": "publication",
+   "domaine": "Vérifier et livrer",
+   "role_historique": "deployeur",
+   "usage_d_origine": "Préparer les conditions de publication soumise à l’utilisateur",
+   "declencheur": "« on peut publier ? », « mets-le en ligne », « prépare la sortie », ou un livrable va devenir visible par d'autres",
+   "specialiste": "deployeur",
+   "executant": "deployeur",
+   "controleur": "gardien",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "skills/shipping-and-launch/SKILL.md",
+   "repris": "liste de contrôle par zone, paliers, seuils de retour arrière",
+   "ecart": "aucun original public de ce nom : méthode écrite ici ; elle prépare et demande l'accord, elle ne publie pas",
+   "sources": [
+    {
+     "depot": "addyosmani/agent-skills",
+     "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  },
+  {
+   "nom": "product-marketing",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Préciser le public, la valeur et les preuves",
+   "declencheur": "la demande porte sur le public visé, la différence ou la présentation de l'offre, ou un premier texte commercial arrive",
+   "specialiste": "chef-produit",
+   "executant": "redacteur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/product-marketing/SKILL.md, skills/product-marketing/references/brand-voice.md",
+   "repris": "fiche de contexte versionnée avec journal et leçons, ébauche tirée de l'existant puis corrigée, forces du changement, valeurs avec leur coût, voix décrite par ce qu'elle veut dire et ne veut pas dire",
+   "ecart": "l'original range la fiche dans `.agents/product-marketing.md` et y ajoute glossaire, publicité payante, ton par contexte et voix par personne ; le module la nomme `contexte-produit.md`, donne un statut à chaque ligne et éprouve chaque différence avec le nom d'un concurrent",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "customer-research",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Rassembler des observations et signaler les inconnues",
+   "declencheur": "la demande porte sur ce que veulent les clients, des avis à analyser, des entretiens à préparer ou un client type",
+   "specialiste": "analyste",
+   "executant": "analyste",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/customer-research/SKILL.md, skills/customer-research/references/interviews-and-surveys.md, skills/customer-research/references/source-guides.md",
+   "repris": "trois façons de chercher, ordre de lecture des avis, thèmes à relever, entretiens sur des faits passés, échelle de confiance, fraîcheur des sources, cinq observations au moins avant un portrait",
+   "ecart": "l'original conseille de ne pas dire qu'il s'agit d'une étude, fixe 50 $ par appel et 5 $ par réponse, et s'appuie sur SparkToro et des outils d'extraction ; le module annonce le vrai but, laisse le dédommagement à l'utilisateur, n'aspire rien et sépare observé, déclaré et supposé",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "pricing",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Comparer les offres et préparer une décision tarifaire",
+   "declencheur": "la demande porte sur un prix à fixer ou à changer, des formules, un abonnement, un essai gratuit ou une page de tarifs",
+   "specialiste": "analyste",
+   "executant": "redacteur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/pricing/SKILL.md, skills/pricing/references/pricing-models.md, skills/pricing/references/research-methods.md, skills/pricing/references/tier-structure.md, skills/pricing/references/pricing-page-teardown.md, skills/onboarding/references/activation-models.md",
+   "repris": "prix entre la meilleure alternative et la valeur, choix de l'unité facturée, une à trois formules, questions de Van Westendorp, premier prix pour apprendre, hausse par vagues de 5 à 10 %, essai jugé de visiteur à payant",
+   "ecart": "l'original conseille l'ancrage et l'effet de leurre et note une page de prix sur dix critères ; le module écarte les leurres, ajoute un calcul rejouable de la marge, du seuil et des ventes nécessaires, et renvoie au contrat et au droit avant une hausse sur les clients en cours",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "copywriting",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Rédiger selon le public et les preuves disponibles",
+   "declencheur": "« écris le texte de mon site », « trouve-moi un titre », « présente mon activité », « ma page ne donne pas envie »",
+   "specialiste": "redacteur",
+   "executant": "redacteur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/copywriting/SKILL.md, skills/copywriting/references/copy-frameworks.md, skills/copywriting/references/ai-tells.md",
+   "repris": "diagnostic en trois cas, trois questions par ligne, refus utile d'une affirmation et quatre façons dont elle revient, blocs de page, bouton qui mène quelque part",
+   "ecart": "La liste anglaise des tics d'IA est remplacée par un renvoi à « Écrire un français naturel ». Les chiffres de conversion et la liste de transitions ne sont pas repris ; le tri des mentions réglementées en France est ajouté",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "retieedra-profound/skills-marketing-library",
+     "commit": "0c52eaafdf001ff5f82f3194615d056c12260e49",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "copy-editing",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "relecteur",
+   "usage_d_origine": "Relire clarté, précision et cohérence",
+   "declencheur": "« relis mon texte », « corrige les fautes », « est-ce que c'est clair ? », « c'est trop long », page à mettre à jour",
+   "specialiste": "relecteur",
+   "executant": "redacteur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/copy-editing/SKILL.md, skills/copy-editing/references/checklist.md, skills/copy-editing/references/content-refresh.md",
+   "repris": "relecture par passes, retouche limitée au passage demandé, vague remplacé par un fait, essai « mieux ou seulement différent ? », rythme de mise à jour des pages",
+   "ecart": "Le jury d'experts simulés notés jusqu'à 8 sur 10 et la grille des pages concurrentes ne sont pas repris ; la passe « émotion » est fondue dans la voix. Langue, cohérence, décision de l'auteur et comparaison mécanique des deux versions sont ajoutées",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    },
+    {
+     "depot": "retieedra-profound/skills-marketing-library",
+     "commit": "0c52eaafdf001ff5f82f3194615d056c12260e49",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "seo-audit",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Diagnostiquer l’indexation et les pages à corriger",
+   "declencheur": "« mon site n'apparaît pas dans Google », « mes visites ont chuté », pages non indexées, site à contrôler avant sa sortie",
+   "specialiste": "analyste",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/seo-audit/SKILL.md, skills/seo-audit/references/technical-seo.md, skills/seo-audit/references/on-page-and-content.md, skills/seo-audit/references/title-tags.md, skills/seo-audit/references/rankings-push.md, skills/seo-audit/references/local-seo.md",
+   "repris": "ordre exploration, indexation, technique, page, confiance ; échantillon par modèle de page ; un seul changement puis trois à quatre semaines ; constat, preuve, correction",
+   "ecart": "Les langues tiennent en une ligne ; suites payantes, recherche par IA et bouton de favoris ne sont pas repris. Le module ajoute l'étiquette fichiers, public ou compte et un script d'inventaire des pages. Contenu mixte (http dans une page https) non traité.",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "schema",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Vérifier le balisage structuré du site",
+   "declencheur": "« mon prix ou mes horaires dans Google », données structurées, erreur de balisage signalée, site à mettre en ligne",
+   "specialiste": "redacteur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/schema/SKILL.md, skills/schema/references/schema-examples.md",
+   "repris": "fidélité au contenu visible, JSON-LD avec @graph et @id, limite d'une lecture sans navigateur, affichages retirés par Google, contrôle du vocabulaire puis de Google",
+   "ecart": "Le tableau des champs obligatoires est corrigé d'après la documentation de Google et un script de contrôle local est ajouté. Les exemples complets par type et les extensions WordPress nommées ne sont pas repris",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "programmatic-seo",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer le modèle de pages et éprouver les variantes",
+   "declencheur": "« une page par ville », « une page par métier », des centaines de pages à partir d'un tableau, une série qui stagne",
+   "specialiste": "redacteur",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/programmatic-seo/SKILL.md, skills/programmatic-seo/references/playbooks.md, skills/programmatic-seo/references/implementation-platforms.md",
+   "repris": "valeur propre à chaque page, force des données, familles de pages, page centrale et voisines, premier lot de 20 à 50 pages",
+   "ecart": "L'original ne chiffre aucun seuil d'arrêt : le module ajoute les siens, signalés comme valeurs de départ, et un script qui mesure la ressemblance. Le comparatif de plateformes n'est pas repris",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "directory-submissions",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer une fiche pour un annuaire",
+   "declencheur": "« inscris-moi dans des annuaires », « remplis ma fiche Google », fiche d'application à écrire, offre d'annuaire payante reçue",
+   "specialiste": "redacteur",
+   "executant": "redacteur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/directory-submissions/SKILL.md, skills/directory-submissions/references/listing-kit.md, skills/directory-submissions/references/positioning-variations.md",
+   "repris": "page prête avant toute fiche, dossier unique aux longueurs comptées, première phrase différente selon l'annuaire, journal à statuts, lecture du lien dans le HTML",
+   "ecart": "L'original fait remplir les formulaires par l'agent dans un navigateur, fournit une longue liste de sites et un plan de lancement Product Hunt ; le module s'arrête avant toute saisie. Il ajoute la fiche locale, les limites de texte de Google Play et de l'App Store, et l'alerte sur les faux annuaires. Avis sur les comparateurs, communautés, pages de destination et registres pour agents non repris.",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "lead-magnets",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer une ressource utile et son parcours de collecte",
+   "declencheur": "« je veux récupérer des e-mails », « quoi offrir en échange d'une adresse ? », guide, liste ou quiz à télécharger",
+   "specialiste": "redacteur",
+   "executant": "developpeur",
+   "controleur": "juriste",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/lead-magnets/SKILL.md, skills/lead-magnets/references/format-guide.md",
+   "repris": "un problème précis par ressource, formats et leurs mesures, trois niveaux d'accès, champs réduits, ordre de la page, remise immédiate, un seul prochain pas",
+   "ecart": "Publicité payante, fenêtres surgissantes, moyennes de conversion et transformation de contenus en skill ne sont pas repris. Toute la collecte loyale (case séparée et décochée, ressource remise sans accord, mentions, preuve, durée) est ajoutée d'après la CNIL. Plan de diffusion et essais comparés non repris.",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "sales-enablement",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Construire les réponses commerciales documentées",
+   "declencheur": "« que répondre à \"c'est trop cher\" ? », « fais-moi un argumentaire », « compare-nous à ce concurrent », devis perdus",
+   "specialiste": "prospecteur",
+   "executant": "redacteur",
+   "controleur": "relecteur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/sales-enablement/SKILL.md, skills/sales-enablement/references/objection-library.md, skills/sales-enablement/references/one-pager-templates.md, skills/sales-enablement/references/win-loss-analysis.md",
+   "repris": "affirmations défendables et sourcées, objection en cinq cases, objection en direct, comparatif en huit rubriques, fiche d'une page, analyse des devis gagnés et perdus",
+   "ecart": "Présentations diapositive par diapositive, scripts de démonstration et d'appel à froid, manuels de vente et fiches de personnages ne sont pas repris. Registre de preuves numérotées et règles françaises (publicité comparative, appels aux particuliers, devis) ajoutés. Fiches de cas clients non reprises.",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "prospecting",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer la qualification avec des règles de qualification",
+   "declencheur": "« trouve-moi des clients », « qui démarcher en premier ? », « qualifie cette liste », recherche d'un signal d'achat",
+   "specialiste": "prospecteur",
+   "executant": "prospecteur",
+   "controleur": "juriste",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/prospecting/SKILL.md",
+   "repris": "quatre démarches, notes chaud, tiède, froid, écarté, citation exacte du signal, niveaux de confiance, garde-fous",
+   "ecart": "outils payants d'enrichissement, tailles de cohortes, vérification d'adresses et campagnes d'envoi retirés : le module s'arrête à la feuille qualifiée",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "cold-email",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "juriste",
+   "usage_d_origine": "Préparer un brouillon et le faire contrôler avant contact",
+   "declencheur": "un premier message, une relance ou un objet à écrire ou à relire ; « pourquoi personne ne répond ? »",
+   "specialiste": "prospecteur",
+   "executant": "prospecteur",
+   "controleur": "juriste",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/cold-email/SKILL.md et references/",
+   "repris": "règle des trois mots exacts, une seule demande, formes de message, objets, deux ou trois relances, essai d'échange",
+   "ecart": "envoi, domaines, délivrabilité, essais à grande échelle et LinkedIn retirés ; contrôle juridique avant contact ajouté ; longueur de 60 à 120 mots au lieu de 35 à 75",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "churn-prevention",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Vérifier la sortie, le recouvrement et les états de compte",
+   "declencheur": "la demande porte sur des résiliations, un bouton Résilier, une carte refusée, un impayé, une pause ou l'état d'un compte",
+   "specialiste": "analyste",
+   "executant": "redacteur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/churn-prevention/SKILL.md, skills/churn-prevention/references/cancel-flow-patterns.md, skills/churn-prevention/references/dunning-playbook.md",
+   "repris": "départ voulu ou subi, proposition selon la raison, pause d'un à trois mois, types d'échec de paiement, essais espacés, rappels avant expiration, délai de grâce, signes d'alerte, taux séparés",
+   "ecart": "l'original place questionnaire et offre avant la confirmation, prévoit un score de santé et, dans une référence, bloque la résiliation en ligne au-delà de 2 000 $ par mois ; le module rend question et offre facultatives, garde la même sortie pour tous et ajoute les états de compte et les règles françaises à vérifier. Suivi par cohortes et essais comparés non repris.",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "analytics",
+   "domaine": "Clients, vente et visibilité",
+   "role_historique": "direction",
+   "usage_d_origine": "Définir un plan de mesure et ses critères",
+   "declencheur": "la demande porte sur des statistiques, la provenance des clients, ce qu'il faut suivre ou un chiffre dont on doute",
+   "specialiste": "analyste",
+   "executant": "developpeur",
+   "controleur": "verificateur",
+   "origine": "original public adapté",
+   "chemins_lus": "skills/analytics/SKILL.md, skills/analytics/references/event-library.md, skills/analytics/references/ga4-implementation.md, skills/analytics/references/gtm-implementation.md",
+   "repris": "mesure au service d'une décision, plan d'événements, nommage objet puis action, règles des liens étiquetés, revenu par visiteur, contrôle des doublons, visites des assistants IA comptées comme un minimum",
+   "ecart": "l'original détaille la pose dans Google Analytics 4 et Google Tag Manager, une bibliothèque d'événements et des connecteurs tiers ; le module commence par compter sans traceur, n'envoie rien avant l'accord du visiteur et n'ajoute aucun outil sans accord",
+   "sources": [
+    {
+     "depot": "coreyhaines31/marketingskills",
+     "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+     "licence": "MIT",
+     "part": "original adapté"
+    }
+   ]
+  },
+  {
+   "nom": "aides-publiques-entreprise",
+   "domaine": "Financement",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer les pistes de financement public",
+   "declencheur": "« quelles aides pour mon projet ? », « on m'a parlé d'une subvention », prêt d'honneur, crédit d'impôt, aide à l'embauche",
+   "specialiste": "analyste",
+   "executant": "redacteur",
+   "controleur": "comptable",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "aucun original public de ce nom ; fiches officielles F35240, F24024, F11677, F35930, F23556, F23533, F35494, règlement (UE) 2023/2831 ; skill aides-entreprise-existante-fr d'originlabs-app/originskill lu en comparaison",
+   "repris": "rien du texte d'un autre skill",
+   "ecart": "aucun original public de ce nom : méthode écrite d'après les fiches officielles, avec l'ordre des gestes, le besoin recalculé, quatre passes de recherche et le cumul",
+   "sources": []
+  },
+  {
+   "nom": "levee-de-fonds",
+   "domaine": "Financement",
+   "role_historique": "direction",
+   "usage_d_origine": "Préparer le dossier de financement",
+   "declencheur": "« je veux lever des fonds », « combien demander ? », « quelle part je cède ? », présentation pour des investisseurs, lettre d'intention reçue",
+   "specialiste": "analyste",
+   "executant": "redacteur",
+   "controleur": "comptable",
+   "origine": "méthode générique, aucun original public de ce nom",
+   "chemins_lus": "skills/fundraising-narrative/SKILL.md, skills/investor-relations/SKILL.md (tjboudreaux/cc-skills-vc-fundraising), seed-dataroom/SKILL.md, seed-deck/SKILL.md, seed-model/SKILL.md (Jakeschincariol/seed-skill)",
+   "repris": "trame de présentation, questions difficiles, dossier de pièces, contrôles croisés entre fichiers",
+   "ecart": "aucun original public de ce nom : méthode écrite pour la France, avec le tri « faut-il lever ? », le calcul de dilution et les limites de l'offre au public ; instruments américains, relances d'investisseurs et statistiques sans source non repris",
+   "sources": [
+    {
+     "depot": "tjboudreaux/cc-skills-vc-fundraising",
+     "commit": "dc227c825356ef5aeab1fe7ce4928c2cd21becec",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    },
+    {
+     "depot": "Jakeschincariol/seed-skill",
+     "commit": "fde88957238bd3bc28e80e1fe0b252a64507b108",
+     "licence": "MIT",
+     "part": "repères adaptés"
+    }
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "nom": "auditeur-telephone",
+   "agents": [
+    "auditeur-telephone"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "casseur",
+   "agents": [
+    "casseur"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "chef-production",
+   "agents": [
+    "coordinateur"
+   ],
+   "note": "le découpage et les dépendances ; le lancement et le suivi reviennent au PDG"
+  },
+  {
+   "nom": "chef-recette",
+   "agents": [
+    "verificateur"
+   ],
+   "note": "le coordinateur peut aussi juger une recette à partir des preuves"
+  },
+  {
+   "nom": "client-mystere",
+   "agents": [
+    "client-mystere"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "client-terrain",
+   "agents": [
+    "client-mystere"
+   ],
+   "note": "même rôle, avec le module telephone-terrain"
+  },
+  {
+   "nom": "comptable",
+   "agents": [
+    "comptable"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "concepteur",
+   "agents": [
+    "designer"
+   ],
+   "note": "et chef-produit pour les parcours"
+  },
+  {
+   "nom": "deployeur",
+   "agents": [
+    "deployeur"
+   ],
+   "note": "prépare et s'arrête avant la publication"
+  },
+  {
+   "nom": "echecs-silencieux",
+   "agents": [
+    "casseur"
+   ],
+   "note": "une étape de sa fiche"
+  },
+  {
+   "nom": "gardien",
+   "agents": [
+    "gardien"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "implementeur",
+   "agents": [
+    "developpeur"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "juriste",
+   "agents": [
+    "juriste"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "recette-logique",
+   "agents": [
+    "testeur"
+   ],
+   "note": "avec property-based-testing"
+  },
+  {
+   "nom": "redacteur-contrats",
+   "agents": [
+    "coordinateur",
+    "juriste"
+   ],
+   "note": "nom ambigu : contrats entre lots et d'API pour le premier, textes juridiques pour le second"
+  },
+  {
+   "nom": "relecteur",
+   "agents": [
+    "relecteur"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "secu-agents",
+   "agents": [
+    "securite"
+   ],
+   "note": "avec scanner-skills"
+  },
+  {
+   "nom": "secu-analyste",
+   "agents": [
+    "securite"
+   ],
+   "note": "avec insecure-defaults"
+  },
+  {
+   "nom": "secu-contre-verif",
+   "agents": [
+    "contre-verificateur"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "secu-dependances",
+   "agents": [
+    "securite"
+   ],
+   "note": "avec supply-chain-risk-auditor"
+  },
+  {
+   "nom": "secu-entetes-passif",
+   "agents": [
+    "gardien"
+   ],
+   "note": "en-têtes relevés sur la copie locale"
+  },
+  {
+   "nom": "secu-logique-metier",
+   "agents": [
+    "securite"
+   ],
+   "note": "une étape de sa fiche ; le gardien rejoue les refus"
+  },
+  {
+   "nom": "secu-pentest-jumeau",
+   "agents": [
+    "gardien"
+   ],
+   "note": "réduit à la vérification fonctionnelle des protections sur une copie locale, sans technique d'attaque"
+  },
+  {
+   "nom": "secu-secrets",
+   "agents": [
+    "securite"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "testeur",
+   "agents": [
+    "testeur"
+   ],
+   "note": ""
+  },
+  {
+   "nom": "verif-objectif",
+   "agents": [
+    "verificateur"
+   ],
+   "note": "et la conclusion du PDG"
+  },
+  {
+   "nom": "verificateur",
+   "agents": [
+    "verificateur"
+   ],
+   "note": ""
+  }
+ ],
+ "controle_par_nature": [
+  "verifier-le-livrable"
+ ],
+ "droits_interdits": {
+  "coordinateur": "Write|Edit|Bash|Web|Send",
+  "contre-verificateur": "Write|Edit|Bash|Web|Send",
+  "securite": "Write|Edit|Bash|Web",
+  "relecteur": "Write|Edit|Bash|Web",
+  "verificateur": "Write|Edit|Web",
+  "gardien": "Write|Edit|Web",
+  "casseur": "Write|Edit|Web",
+  "client-mystere": "Write|Edit|Web",
+  "auditeur-telephone": "Write|Edit|Web",
+  "prospecteur": "Bash|Send|Edit",
+  "juriste": "Bash",
+  "designer": "Bash|Web",
+  "materiel": "Bash",
+  "redacteur": "Bash|Web",
+  "developpeur": "Web",
+  "testeur": "Web",
+  "chef-produit": "Bash"
+ },
+ "mots_proches_d_un_role": [
+  "concepteur",
+  "implementeur",
+  "auditeur",
+  "commercial",
+  "direction",
+  "redactrice",
+  "tester",
+  "securité"
+ ],
+ "fichiers_du_projet": [
+  "00-cadrage.md",
+  "01-brief.md",
+  "02-realisation.md",
+  "03-verification.md",
+  "REPRISE.md",
+  "CARNET.md",
+  "corrections.md",
+  "plan.md",
+  "relecture.md",
+  "produit.md",
+  "contexte-produit.md",
+  "plan-de-mesure.md",
+  "sorties-et-impayes.md",
+  "recherche-clients.md",
+  "tarifs.md",
+  "ressemblance.py",
+  "pages.py",
+  "CHANGELOG.md",
+  "etat.md",
+  "google-play.md",
+  "app-store.md",
+  "donnees.md",
+  "a-valider.md",
+  "aides.md",
+  "levee.md",
+  "CLAUDE.md",
+  "AGENTS.md",
+  "CONTRIBUTING.md"
+ ]
+}

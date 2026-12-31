@@ -1,0 +1,19 @@
+import { monde, verifier, voir, remplir, envoyer, connecter, bilan } from './e2e.mjs';
+console.log('## Plafond de 12 paniers par adresse et par vendredi, réglage par défaut');
+const m = await monde('2027-01-04T10:00:00+01:00', { LIMITE_PANIERS_PAR_ADRESSE: '12' });
+let n = 0;
+const nouvelle = async (p) => { n++; await p.goto(m.url + '/app/'); await remplir(p, { grand: 4, tel: `06 00 00 02 0${n}` }); await envoyer(p); };
+const p = await m.page();
+for (let i = 0; i < 3; i++) { await nouvelle(p); await voir(p, `commande ${i + 1} de 4 acceptée`, /C’est noté/); }
+await nouvelle(p);
+await voir(p, '13e panier refusé, avec la marche à suivre', /Trop de paniers commandés depuis cette connexion : rien n’a été enregistré\. Pour commander, appelez la maraîchère/);
+verifier('12 en base', m.lignes().length === 3, m.lignes().length);
+console.log('## La maraîchère connectée saisit les commandes reçues au téléphone (même navigateur)');
+const g = await p.context().newPage();
+await connecter(g, m.url);
+for (let i = 0; i < 2; i++) { await nouvelle(p); await voir(p, `saisie ${i + 1} après connexion acceptée`, /C’est noté/); }
+verifier('20 paniers en base', m.lignes().reduce((t, l) => t + l.petit + l.grand, 0) === 20);
+await g.locator('#actualiser').click();
+await voir(g, 'les cinq dans la liste', /20 paniers sur 40/);
+await m.fermer();
+await bilan();

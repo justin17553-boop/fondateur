@@ -1,0 +1,55 @@
+import { spawn } from 'node:child_process';
+import { creerServeur } from 'server/serveur.mjs';
+import { lireConfig } from 'server/config.mjs';
+import { randomBytes } from 'node:crypto';
+const T = '<dossier temporaire>', MDP = randomBytes(18).toString('base64url');
+const ok = (c, m, d = '') => console.log((c ? 'ok    ' : 'ECHEC ') + m + (d !== '' ? ' -> ' + d : ''));
+const lignes = []; const warn = console.warn; console.warn = (...a) => lignes.push(a.join(' '));
+let h = Date.parse('2027-01-04T10:00:00+01:00'), proc;
+const cle = () => randomBytes(16).toString('hex');
+async function post(u, chemin, body, headers = {}) {
+  const r = await fetch(u + chemin, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) });
+  return r.status;
+}
+const prises = () => lignes.splice(0).map((l) => l.replace(/^\S+Z /, ''));
+const compte = (l) => JSON.stringify(l.reduce((o, x) => (o[x] = (o[x] ?? 0) + 1, o), {}));
+try {
+  console.log('## Serveur lancé à part : sortie d\'erreur de l\'essai de D5');
+  proc = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/index.mjs'], { cwd: T, env: { PATH: process.env.PATH, HOME: T, DB_PATH: `${T}/d5-${Date.now()}.db`, PORT: '0', MOT_DE_PASSE_GESTION: MDP } });
+  let err = '';
+  proc.stderr.on('data', (d) => (err += d));
+  const base = await new Promise((r) => proc.stdout.on('data', (d) => { const m = /(http:\/\/127\.0\.0\.1:\d+)/.exec(d); if (m) r(m[1]); }));
+  console.log('      pid', proc.pid, base);
+  ok(await post(base, '/api/gestion/session', { motDePasse: MDP }) === 200, 'bon mot de passe');
+  await new Promise((r) => setTimeout(r, 200)); ok(err === '', 'accès permis : aucune ligne');
+  for (let i = 0; i < 5; i++) await post(base, '/api/gestion/session', { motDePasse: 'saisie-secrete-' + i });
+  for (let i = 0; i < 20; i++) await post(base, '/api/gestion/session', { motDePasse: MDP });
+  await new Promise((r) => setTimeout(r, 300));
+  console.log(err.trim().split('\n').map((l) => '      | ' + l).join('\n'));
+  const l = err.trim().split('\n');
+  ok(l.length === 6 && l.filter((x) => / refus 401 MOT_DE_PASSE_FAUX \(gestion\)$/.test(x)).length === 5 && / refus 429 TROP_DE_TENTATIVES \(gestion\)$/.test(l[5]), '5 faux puis 20 envois bloqués : 5 lignes 401 et 1 ligne 429', l.length + ' lignes');
+  ok(!err.includes(MDP) && !err.includes('saisie-secrete') && !err.includes('127.0.0.1'), 'ni mot de passe, ni saisie, ni adresse');
+
+  console.log('\n## Commandes, paniers, plusieurs adresses, nouveau blocage (horloge injectée)');
+  const s = creerServeur(lireConfig({ DB_PATH: `${T}/d5b-${Date.now()}.db`, PORT: '0', MOT_DE_PASSE_GESTION: MDP, PROXY_DE_CONFIANCE: '1' }), { maintenant: () => new Date(h) });
+  await new Promise((r) => s.serveur.listen(0, '127.0.0.1', r));
+  const u = `http://127.0.0.1:${s.serveur.address().port}`; let n = 0;
+  const vendredi = async () => (await (await fetch(u + '/api/semaine')).json()).vendredi;
+  const commander = async (ip, petit) => post(u, '/api/commandes', { cle: cle(), vendredi: await vendredi(), petit, grand: 0, lieu: 'ferme', prenom: 'Fictif', telephone: `06 00 04 00 ${String(++n).padStart(2, '0')}` }, { 'x-forwarded-for': ip });
+  const ip = '198.51.100.7';
+  for (let i = 0; i < 3; i++) await commander(ip, 4);
+  ok(!prises().length, 'commandes permises : aucune ligne');
+  const pl = []; for (let i = 0; i < 5; i++) pl.push(await commander(ip, 1));
+  let l2 = prises(); ok(pl.every((c) => c === 429) && l2.length === 1 && l2[0] === 'refus 429 TROP_DE_PANIERS (commande)', 'plafond de paniers, 5 refus : 1 ligne', compte(l2));
+  for (let i = 0; i < 20; i++) await post(u, '/api/commandes', '{oups', { 'x-forwarded-for': ip });
+  l2 = prises(); ok(l2.length === 1 && l2[0] === 'refus 429 TROP_DE_TENTATIVES (commande)', 'limite de tentatives, plusieurs refus : 1 ligne', compte(l2));
+  await commander('198.51.100.8', 4); for (let i = 0; i < 3; i++) await commander('198.51.100.8', 4);
+  l2 = prises(); ok(l2.length === 1, 'autre adresse bloquée : sa propre ligne', compte(l2));
+  const login = (m) => post(u, '/api/gestion/session', { motDePasse: m }, { 'x-forwarded-for': ip });
+  for (let i = 0; i < 8; i++) await login('faux-' + i);
+  l2 = prises(); ok(l2.length === 6, 'gestion, 8 faux : 5 + 1', compte(l2));
+  h += 16 * 60_000; for (let i = 0; i < 8; i++) await login('faux-' + i);
+  l2 = prises(); ok(l2.length === 6, 'après le quart d\'heure, nouveau blocage à nouveau tracé', compte(l2));
+  h += 16 * 60_000; ok(await login(MDP) === 200 && !prises().length, 'bon mot de passe après blocage : 200, aucune ligne');
+  s.serveur.closeAllConnections(); await new Promise((f) => s.serveur.close(f));
+} finally { proc?.kill(); console.warn = warn; }

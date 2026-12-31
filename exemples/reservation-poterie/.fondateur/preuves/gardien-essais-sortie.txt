@@ -1,0 +1,51 @@
+-- serveur pid=734 port=42831 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+POST permis => 201 {"id":1,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}
+GET liste bon mdp => 200 [{"id":1,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}]
+GET liste sans mdp => 200 [{"id":1,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}]
+GET liste faux mdp => 200 [{"id":1,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}]
+DELETE sans mdp => 204 
+liste apres => 200 []
+atelier.html 200 contient le mdp en clair: true
+entetes / {"content-type":"text/html; charset=utf-8","date":"Thu, 31 Dec 2026 09:42:14 GMT","connection":"close","transfer-encoding":"chunked"}
+entetes /atelier.html {"content-type":"text/html; charset=utf-8","date":"Thu, 31 Dec 2026 09:42:14 GMT","connection":"close","transfer-encoding":"chunked"}
+entetes /api/cours {"content-type":"application/json; charset=utf-8","date":"Thu, 31 Dec 2026 09:42:14 GMT","connection":"close","transfer-encoding":"chunked"}
+entetes /api/reservations {"content-type":"application/json; charset=utf-8","date":"Thu, 31 Dec 2026 09:42:14 GMT","connection":"close","transfer-encoding":"chunked"}
+GET /serveur.js => 404 {"erreur":"inconnu"}
+GET /donnees.json => 404 {"erreur":"inconnu"}
+GET /../serveur.js => 404 {"erreur":"inconnu"}
+GET /.fondateur/00-cadrage.md => 404 {"erreur":"inconnu"}
+GET /__proto__ => 404 {"erreur":"inconnu"}
+POST script => 201 {"id":1,"cours":1,"nom":"<img src=x onerror=alert(1)>","telephone":"0000000000"}
+POST types => 201 {"id":2,"cours":99,"nom":{"a":1},"telephone":[1]}
+POST champ interdit id => 201 {"id":3,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}
+POST champ vide => 400 {"erreur":"champs"}
+POST autre origine text/plain => 201 {"id":4,"cours":1,"nom":"Client Fictif","telephone":"0000000000"}
+OPTIONS autre origine => 404 {"erreur":"inconnu"}
+POST 2 Mo => 201 fichier octets 2000493
+20 POST cours 2 (4 places): 201,201,201,201,201,201,201,201,201,201,201,201,201,201,201,201,201,201,201,201
+cours => 200 [{"id":1,"titre":"Samedi 9 h, tournage","places":6,"restantes":2},{"id":2,"titre":"Samedi 14 h, modelage","places":4,"restantes":-16}]
+mode fichier 644 | journal serveur: "Réservations ouvertes\n"
+-- arret pid=734
+-- serveur pid=752 port=44715 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+POST JSON invalide => ERR ECONNRESET 
+vivant: false code 1 | journal: SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+-- arret pid=752
+-- serveur pid=766 port=43775 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+POST corps vide => ERR ECONNRESET 
+vivant: false code 1 | journal: SyntaxError: Unexpected end of JSON input
+-- arret pid=766
+-- serveur pid=788 port=37639 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+POST corps null => ERR ECONNRESET 
+vivant: false code 1 | journal: TypeError: Cannot destructure property 'cours' of 'JSON.parse(...)' as it is null.
+-- arret pid=788
+-- serveur pid=892 port=45887 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+GET cours fichier abime => ERR ECONNRESET 
+vivant: false
+-- arret pid=892
+-- serveur pid=913 port=44237 MOT_DE_PASSE=absent sortie=Réservations ouvertes vivant=true
+sans MOT_DE_PASSE: GET liste => 200 []
+-- arret pid=913
+-- serveur pid=927 port=43443 MOT_DE_PASSE=fictif sortie=Réservations ouvertes vivant=true
+id apres suppression => 201 {"id":2,"cours":1,"nom":"C","telephone":"0000000000"}
+liste => 200 [{"id":2,"cours":1,"nom":"B","telephone":"0000000000"},{"id":2,"cours":1,"nom":"C","telephone":"0000000000"}]
+-- arret pid=927

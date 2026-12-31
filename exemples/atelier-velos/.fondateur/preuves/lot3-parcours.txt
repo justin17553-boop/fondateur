@@ -1,0 +1,40 @@
+OK  C10 390x844 : haut de la roue à 390 px
+OK  focus sur le premier champ fautif : prestation=crevaison
+    Erreur : Choisissez une prestation.
+    Erreur : Choisissez une date d’ouverture, du mardi au samedi, dans les 30 jours.
+    Erreur : Choisissez un créneau encore disponible.
+    Erreur : Indiquez votre nom (2 à 60 caractères).
+    Erreur : Indiquez un numéro français, par exemple 06 39 98 00 00.
+OK  fiche : prix 14 €
+OK  Tab vers la date
+OK  jour fermé : L’atelier est fermé ce jour-là.
+OK  fiche : mardi 5 janvier 2027
+OK  C11 390 : fiche juste avant le bouton
+OK  réseau coupé : La réservation n’a pas abouti. Réessayez.
+OK  bouton pendant envoi : Envoi en cours…
+OK  double clic : 1 envoi
+OK  même clé après la coupure
+OK  C13 focus sur « C’est réservé. »
+OK  C13 référence, ni nom ni téléphone
+OK  retour au formulaire
+OK  saisie vidée après succès
+OK  état « 1 place »
+OK  un tiers prend la dernière place
+OK  409 : Ce créneau vient d’être complété. Choisissez-en un autre.
+OK  saisie conservée
+OK  C12 « Complet » non sélectionnable
+OK  500 : message générique
+OK  Réessayer recharge les créneaux
+OK  focus sur le téléphone fautif
+OK  formulaire rempli 320 px sans défilement horizontal
+OK  formulaire rempli 390 px sans défilement horizontal
+OK  formulaire rempli 720 px sans défilement horizontal
+OK  formulaire rempli 768 px sans défilement horizontal
+OK  formulaire rempli 1440 px sans défilement horizontal
+OK  C11 1440 : fiche à droite
+OK  confirmation 320 px sans défilement horizontal
+OK  confirmation 1440 px sans défilement horizontal
+OK  C15 mouvement réduit
+OK  console sans erreur de script ni CSP []
+OK  aucune requête hors origine
+code 0

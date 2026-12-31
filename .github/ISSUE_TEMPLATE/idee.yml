@@ -1,0 +1,15 @@
+name: Une idée
+description: Une méthode, un outil ou un métier qui manque
+labels: [enhancement]
+body:
+  - type: textarea
+    id: demande
+    attributes: { label: "Une vraie demande que Fondateur devrait savoir traiter", description: "Écrivez-la comme vous la diriez à Claude." }
+    validations: { required: true }
+  - type: textarea
+    id: resultat
+    attributes: { label: "À quoi ressemble un bon résultat ?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Une source publique à lire, si vous en connaissez une", description: "Avec sa licence, si elle est indiquée." }

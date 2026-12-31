@@ -1,0 +1,79 @@
+Parcours joués sur un téléphone virtuel : image Android 11 (x86_64, sans services Google), émulateur sans accélération, écran 720 × 1280.
+APK exact de l'équipe : SHA-256 b803a8210312b29c39a8654657c8af9a01e869a82189cb3519e6cbbd65664924.
+Le téléphone parle au vrai serveur de l'application, base temporaire, à travers un relais HTTPS au certificat d'essai. L'adresse de l'API est celle que l'équipe a compilée.
+Horloges du téléphone et du serveur réglées ensemble au lundi 4 janvier 2027. Données fictives.
+Écrits hors des sessions : l'équipe n'avait aucun téléphone.
+
+Deux échecs viennent du script, pas de l'application, et sont rejoués plus bas :
+- premier « sonner » : horloge avancée à 12 h 59 au lieu de 13 h 59, et application arrêtée de force, ce qui efface ses alarmes sous Android ;
+- premier « pages » : l'application n'était plus au premier plan.
+Les captures de la barre de notifications et du navigateur sont noires sur cette image d'Android : la notification et la page ouverte sont lues dans les états du système.
+
+######## parcours
+## vide
+[  69 s] OK    saisie vide : l'erreur est visible à l'écran [28, 460, 692, 497]
+## saisir
+écrit : Camille
+écrit : 0600000042
+[ 292 s] OK    le total est juste Total : 44 € TTC à payer sur place
+## commander
+[  43 s] OK    la commande est confirmée 
+[  51 s] OK    la confirmation redit la commande 
+## rappel
+[  20 s] OK    le rappel du vendredi est programmé Rappel prévu vendredi 8 janvier à 14 h.
+[  25 s] OK    une alarme de l'application est posée dans Android RTC_WAKEUP #0: Alarm{a2023b7 type 0 when 1799413200000 com.example.paniersdelysande}
+## relire
+[  37 s] OK    la commande reste lisible après fermeture 
+## relire hors (relais arrêté)
+[  34 s] OK    la commande reste lisible après fermeture et sans réseau 
+[  42 s] OK    l'écran dit qu'il n'est pas à jour Dernière version connue (4 janvier à 9 h 16). Connectez-vous pour annuler.
+## sonner (toujours sans réseau)
+Fri Jan  8 12:59:42 CET 2027
+[ 163 s] ÉCHEC le rappel s'affiche à l'heure «  » Fri Jan  8 13:02:14 CET 2027
+
+######## parcours-2
+## réseau remis, retour au lundi
+Thu Dec 31 12:46:29 CET 2026
+Ma commande : True
+## annuler
+[  29 s] OK    une confirmation est demandée 
+[  54 s] OK    la commande est annulée 
+[  59 s] OK    le rappel est retiré avec elle 
+## saisir
+écrit : Camille
+écrit : 0600000042
+[ 235 s] OK    le total est juste Total : 44 € TTC à payer sur place
+## commander
+[  28 s] OK    la commande est confirmée 
+[  36 s] OK    la confirmation redit la commande 
+## rappel
+[  20 s] OK    le rappel du vendredi est programmé Rappel prévu vendredi 8 janvier à 14 h.
+[  25 s] OK    une alarme de l'application est posée dans Android RTC_WAKEUP #0: Alarm{58149be type 0 when 1799413200000 com.example.paniersdelysande}
+## fermeture normale (accueil, puis processus arrêté par Android)
+processus : 0
+## sonner
+Fri Jan  8 13:59:22 CET 2027
+[  53 s] OK    le rappel s'affiche à l'heure « Aujourd’hui, au café Le Zinc Vert de 17 h à 20 h. 44 € à payer sur place. » Fri Jan  8 14:00:06 CET 2027
+
+######## parcours-3
+Thu Dec 31 12:54:20 CET 2026
+## pages
+[ 146 s] ÉCHEC introuvable : ^Confidentialité$ 
+## double
+[  28 s] OK    texte deux fois plus grand : l'application s'ouvre 
+[ 173 s] OK    texte deux fois plus grand : le bouton reste atteignable [28, 679, 692, 992]
+## paysage
+[  35 s] OK    à l'horizontale : l'application s'ouvre 
+## encoche
+[  40 s] OK    encoche simulée de 171 px : rien ne passe dessous (premier texte à 191 px)
+## erreurs
+[   9 s] OK    aucune erreur de l'application au journal 
+
+######## parcours-4
+## ouvrir
+[  27 s] OK    l'application s'ouvre et affiche la semaine ouverte (7045 ms, machine sans accélération)
+[  35 s] OK    elle lit le serveur 38 paniers libres sur 40
+## pages
+[  85 s] OK    le lien « Confidentialité » ouvre com.android.fakesystemapp/.browser.StubBrowserActivity
+## erreurs
+[   4 s] OK    aucune erreur de l'application au journal 

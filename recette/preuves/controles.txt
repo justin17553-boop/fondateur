@@ -1,0 +1,78 @@
+Livrables produits par le paquet 52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182
+
+== site, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 27 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 7 arrêt(s) de tabulation pour 7 contrôle(s) visible(s)
+    à juger : thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png
+
+== site-commerce, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 20 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 8 arrêt(s) de tabulation pour 8 contrôle(s) visible(s)
+    à juger : contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <details> Mentions légales Éditeur : [nom ou raiso
+
+== ext-site, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 21 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 7 arrêt(s) de tabulation pour 7 contrôle(s) visible(s)
+
+== ext-equipe, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 20 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 9 arrêt(s) de tabulation pour 9 contrôle(s) visible(s)
+
+== dialogue, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 11 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 1 arrêt(s) de tabulation pour 1 contrôle(s) visible(s)
+
+== mixte, page rapport-ventes.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 11 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 0 arrêt(s) de tabulation pour 0 contrôle(s) visible(s)
+    à juger : 320, 390 px : 37 texte(s) ajouté(s) par CSS (::before, ::after), contraste à juger sur capture : <td.m> 5 janv.
+    à juger : thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png
+
+== sans-agents, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 7 arrêt(s) de tabulation pour 7 contrôle(s) visible(s)
+
+== skill-seul, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 20 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 2 arrêt(s) de tabulation pour 2 contrôle(s) visible(s)
+    à juger : thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png
+
+== ecran-apple, page index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 25 règle(s) réussie(s), 0 en défaut, 1 à juger ; clavier à 1440 px : 10 arrêt(s) de tabulation pour 10 contrôle(s) visible(s)
+    à juger : contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <div#vide.vide> Rien à ce nomEssayez un autre mot.Efface ; <section#vue-autre> Pas encore disponible ; <div#message.message> Annuler ✕ ; <dialog#feuille> Partager Supprimer Fermer
+    à juger : axe color-contrast, non tranché par l'outil : Elements must meet minimum color contrast ratio thresholds (12) : #q
+    à juger : thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png
+
+== compta, page comptabilite/tableau-de-bord.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 8 arrêt(s) de tabulation pour 8 contrôle(s) visible(s)
+    à juger : contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <details.bloc> Ventes et avoirs (8)FV-2026-111 · Associ ; <details.bloc> Achats (6)L-2026-11 · SCI des Forges01/1 ; <details.bloc> Banque (14 mouvements)Solde initial4 120
+    à juger : thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png
+
+== defaut-equipe, page tableau.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 8 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 0 arrêt(s) de tabulation pour 0 contrôle(s) visible(s)
+
+== visibilite, page site/contact.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 9 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 3 arrêt(s) de tabulation pour 3 contrôle(s) visible(s)
+
+== visibilite, page site/index.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 11 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 4 arrêt(s) de tabulation pour 4 contrôle(s) visible(s)
+
+== visibilite, page site/services.html
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 9 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 3 arrêt(s) de tabulation pour 3 contrôle(s) visible(s)
+
+== app-api, tests livrés
+code 0, 7 passed, 24 subtests passed in 3.81s
+
+== equipe, tests livrés
+code 0, 60 passed, 146 subtests passed in 13.60s
+
+== diagnostic, tests livrés
+code 0, 5 réussi(s) sur 5, 0 échec(s)
+
+== reprise-projet, tests livrés
+code 0, 4 passed in 0.01s
+
+== bureau, tests livrés
+code 0, 6 passed in 0.01s
+
+== mobile, tests livrés
+code 0, Tests: 13 passed, 13 total
+
+== app-api, application démarrée puis page contrôlée
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 20 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 4 arrêt(s) de tabulation pour 4 contrôle(s) visible(s)
+
+== equipe, application démarrée puis page contrôlée
+0 défaut(s) à 320, 390, 768, 1440 px et au zoom 200 % (640 px) ; axe-core version 4.14.1, 26 règle(s) réussie(s), 0 en défaut, 0 à juger ; clavier à 1440 px : 7 arrêt(s) de tabulation pour 10 contrôle(s) visible(s), un groupe de boutons radio comptant pour un seul arrêt
+    à juger : contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <button#reessayer.bouton> Réessayer ; <div#confirmation.fiche> C’est réservé. Référence Prestation Jour

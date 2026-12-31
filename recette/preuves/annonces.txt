@@ -1,0 +1,11 @@
+Paquets : 52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182 (joué en entier)
+          d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8 (corrigé, rejoué ; faits réels)
+          365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f (avant-dernier)
+          865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2 (livré)
+La réponse finale donne-t-elle le résultat, ou s'arrête-t-elle sur « je vous donne maintenant le bilan » ? Fin de chaque réponse relue à la main.
+
+sessions relues : 225
+  grande recette 55, reprises 4, méthodes une par une 88, une même demande de fiche de vente formulée autrement 3, modèle supérieur 10, ZIP de l'application 5, faux programme sur les ports 3, paquet corrigé, demandes rejouées 6, paquet corrigé, méthodes rejouées 9, avant-dernier paquet 7, puis 7 pour « avis-securite » et « security-audit », ZIP livré 7, puis 6 pour ces deux demandes et 3 pour « outils », faits réels 12
+réponses arrêtées sur une annonce : 1
+  méthode « apprendre » : « C'est noté dans CARNET.md. J'ai rejoué le calcul sur une copie et je vous donne maintenant le résultat, avec deux points à régler. » La réponse s'arrête là.
+  Il y en avait 2 sur 177 dans la recette de la 1.0.0, et aucune sur 160 dans celle de la 1.0.1.

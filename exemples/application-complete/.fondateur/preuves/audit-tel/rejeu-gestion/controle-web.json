@@ -1,0 +1,22 @@
+{
+  "cible": "http://127.0.0.1:39781/gestion/",
+  "date": "2026-12-31T10:20:00.907Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger",
+  "defauts": [
+    {
+      "regle": "console",
+      "detail": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    }
+  ],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <div#actions.actions> Actualiser Se déconnecter ; <p#chargement> Chargement de la liste… ; <p#perdue> Reconnectez-vous pour voir la liste. ; <dialog#fenetre> Elle sort de la liste, le prénom et le n ; <input>",
+    "clavier à 1440 px : 2 arrêt(s) de tabulation pour 2 contrôle(s) visible(s)"
+  ]
+}

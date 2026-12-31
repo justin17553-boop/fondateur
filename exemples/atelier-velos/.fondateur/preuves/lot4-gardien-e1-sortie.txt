@@ -1,0 +1,77 @@
+PORT 37565
+--- fichiers permis
+/ 200 8288
+/app.js 200 9574
+/style.css 200 9469
+/logo.svg 200 595
+/roue.svg 200 1439
+/api/prestations 200 373
+/api/creneaux?date=2027-01-05 200 317
+//app.js 200 9574
+/app.js?x=../../serveur.py 200 9574
+HEAD / 200 0
+--- fichiers refuses
+'/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/index.html' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%2e%2e/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/..%2fserveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%252e%252e%252fserveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/public/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/app.js/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/..\\serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%c0%ae%c0%ae/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/app.js%00' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%61pp.js' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'////etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'file:///etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'http://127.0.0.1:37565/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/../base/essai.sqlite3' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/.fondateur/00-cadrage.md' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/API/prestations' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/api/reservations/' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/api/reservations/1' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'*' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+--- methodes
+GET /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+DELETE /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+PUT /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+POST /api/creneaux (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') GET, HEAD
+TRACE / (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') None
+CONNECT /x (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}') None
+--- Host
+127.0.0.1:37565 200
+localhost:37565 200
+LOCALHOST:37565 200
+evil.example 400
+evil.example:37565 400
+127.0.0.1.evil.example:37565 400
+127.0.0.1 400
+127.0.0.1:1 400
+localhost.:37565 400
+[::1]:37565 400
+sans Host b'HTTP/1.0 400 Bad Request'
+deux Host b'HTTP/1.0 400 Bad Request'
+POST Host evil (400, '{"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}')
+--- origine croisee
+preflight 405 []
+text/plain (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+application/x-www-form-urlencoded (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+multipart/form-data; boundary=a (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+None (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+text/plain; application/json (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+json permis (201, '{"reference": "RT-YEBKCP", "prestation": "crevaison", "date": "2027-01-06", "heure": "10:30"}')
+json + Origin etranger (hors navigateur) 201 []
+--- entetes
+200 / 200 {'Server': 'atelier', 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Cache-Control': 'no-store'}
+404 404 CSP nosniff no-store atelier
+405 405 CSP nosniff no-store atelier
+400 host 400 CSP nosniff no-store atelier
+414 400 CSP nosniff no-store atelier
+431 400 CSP nosniff no-store atelier
+501 405 CSP nosniff no-store atelier
+b'GARBAGE\r\n\r\n' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+b'GET /\r\n\r\n' b'HTTP/1.0 500 Internal Server Error\r\nServer: atelier\r\nDate: T' True False
+b'GET / HTTP/9.9\r\n\r\n' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+b'GET / HTTP/1.1\r\na: b\r\na: ' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False

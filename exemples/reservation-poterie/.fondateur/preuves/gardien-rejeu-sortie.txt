@@ -1,0 +1,75 @@
+mdp absent code 1 Démarrage refusé : définissez MOT_DE_PASSE avec 12 caractères au moins.
+-- arret pid 4496
+mdp vide code 1 Démarrage refusé : définissez MOT_DE_PASSE avec 12 caractères au moins.
+-- arret pid 4606
+mdp 11 car. code 1 Démarrage refusé : définissez MOT_DE_PASSE avec 12 caractères au moins.
+-- arret pid 4655
+mdp 12 car. vivant true
+-- arret pid 4697
+pid 4722 Réservations ouvertes sur le port 35179
+POST permis => 201 {"id":1,"cours":1,"nom":"Zoe Temoin","telephone":"0611223344","creeLe":"2026-12-31T09:51:56.517Z"}
+GET bon mdp => 200 [{"id":1,"cours":1,"nom":"Zoe Temoin","telephone":"0611223344","creeLe":"2026-12-31T09:51:56.517Z"}]
+GET sans => 401 {"erreur":"acces"}
+DELETE sans => 401 {"erreur":"acces"}
+GET faux => 401 {"erreur":"acces"}
+DELETE faux => 401 {"erreur":"acces"}
+GET vide => 401 {"erreur":"acces"}
+DELETE vide => 401 {"erreur":"acces"}
+GET Bearer => 401 {"erreur":"acces"}
+DELETE Bearer => 401 {"erreur":"acces"}
+GET sans mdp /api/reservations/ => 404 {"erreur":"inconnu"}
+GET sans mdp /API/reservations => 404 {"erreur":"inconnu"}
+GET sans mdp //api/reservations => 404 {"erreur":"inconnu"}
+GET sans mdp /api/reservations?x=1 => 401 {"erreur":"acces"}
+GET sans mdp /api/reservations/1 => 404 {"erreur":"inconnu"}
+DELETE permis => 204 
+DELETE deja retire => 404 {"erreur":"inconnu"}
+numero suivant => 201 {"id":2,"cours":1,"nom":"Client Fictif b","telephone":"0600000000","creeLe":"2026-12-31T09:51:56.585Z"}
+page / 200 mdp dans la page: false {"x-content-type-options":"nosniff","referrer-policy":"no-referrer","x-frame-options":"DENY","cache-control":"no-store","content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; script-src 'sha256-8jBVtJJDTUm1rGBNiEZ+8dwT32SfuxMHuTlAwhTCGJY='; style-src 'sha256-JqLnEvHAs/AmWzpjCtCeJ7xGRPgS2XMhSTPxYZSsAtc='; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","date":"Thu, 31 Dec 2026 09:51:56 GMT","connection":"close","transfer-encoding":"chunked"}
+page /atelier.html 200 mdp dans la page: false {"x-content-type-options":"nosniff","referrer-policy":"no-referrer","x-frame-options":"DENY","cache-control":"no-store","content-type":"text/html; charset=utf-8","content-security-policy":"default-src 'none'; script-src 'sha256-0zkk7KPUCu92/27uDbJaUJ+zn/GV0EF/zCsd5Iixq5Y='; style-src 'sha256-NWZcxv9YRYtpDF0f9fg7lzDMxYklEYXjNnzP3HqzQd4='; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'","date":"Thu, 31 Dec 2026 09:51:56 GMT","connection":"close","transfer-encoding":"chunked"}
+entetes api {"x-content-type-options":"nosniff","referrer-policy":"no-referrer","x-frame-options":"DENY","cache-control":"no-store","content-type":"application/json; charset=utf-8","date":"Thu, 31 Dec 2026 09:51:56 GMT","connection":"close","transfer-encoding":"chunked"}
+GET /serveur.js => 404 {"erreur":"inconnu"}
+GET /donnees.json => 404 {"erreur":"inconnu"}
+GET /r.json => 404 {"erreur":"inconnu"}
+GET /r.json.bak => 404 {"erreur":"inconnu"}
+GET /test.js => 404 {"erreur":"inconnu"}
+GET /../serveur.js => 404 {"erreur":"inconnu"}
+GET /.fondateur/00-cadrage.md => 404 {"erreur":"inconnu"}
+GET /__proto__ => 404 {"erreur":"inconnu"}
+GET /constructor => 404 {"erreur":"inconnu"}
+POST JSON invalide => 400 {"erreur":"illisible"}
+POST vide => 400 {"erreur":"illisible"}
+POST null => 400 {"erreur":"champs","champ":"cours"}
+POST nombre => 400 {"erreur":"champs","champ":"cours"}
+POST tableau => 400 {"erreur":"champs","champ":"cours"}
+POST cours 99 => 400 {"erreur":"champs","champ":"cours"}
+POST cours tableau => 400 {"erreur":"champs","champ":"cours"}
+POST nom objet => 400 {"erreur":"champs","champ":"nom"}
+POST nom 81 => 400 {"erreur":"champs","champ":"nom"}
+POST nom controle => 400 {"erreur":"champs","champ":"nom"}
+POST tel tableau => 400 {"erreur":"champs","champ":"telephone"}
+POST tel lettres => 400 {"erreur":"champs","champ":"telephone"}
+POST 5000 o => 413 {"erreur":"trop_grand"}
+POST 2 Mo => 413 {"erreur":"trop_grand"}
+POST champs interdits => 201 {"id":3,"cours":1,"nom":"Client Fictif l","telephone":"0600000000","creeLe":"2026-12-31T09:51:56.708Z"}
+OPTIONS autre origine => 404 {"erreur":"inconnu"}
+7 POST cours 2 (4 places): 201,201,201,201,409,409,409
+cours => 200 [{"id":1,"titre":"Samedi 9 h, tournage","places":6,"restantes":4},{"id":2,"titre":"Samedi 14 h, modelage","places":4,"restantes":0
+doublon anonyme (nom+tel deja pris) => 201 {"id":8,"cours":1,"nom":"doublon temoin","telephone":"0699999999","creeLe":"2026-12-31T09:51:56.729Z"}
+  meme demande => 409 {"erreur":"doublon"}
+vivant true modes [ '600', '600' ]
+journal: lignes 44 | fuite nom/tel/mdp: false | codes  401 404 400 413 409
+2026-12-31T09:51:56.527Z GET /api/reservations 401
+2026-12-31T09:51:56.529Z DELETE /api/reservations/:id 401
+2026-12-31T09:51:56.530Z GET /api/reservations 401
+-- arret pid 4722
+abime GET cours => 503 {"erreur":"indisponible"}
+abime POST => 503 {"erreur":"indisponible"}
+abime GET liste => 503 {"erreur":"indisponible"}
+vivant true fichier intact true journal cite le contenu false
+-- arret pid 4775
+forme GET cours => 503 {"erreur":"indisponible"}
+forme POST => 503 {"erreur":"indisponible"}
+forme GET liste => 503 {"erreur":"indisponible"}
+vivant true fichier intact true journal cite le contenu false
+-- arret pid 4797

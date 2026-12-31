@@ -1,0 +1,32 @@
+import csv,sys,collections as C
+R=list(csv.DictReader(open('commandes.csv',encoding='utf-8-sig'),delimiter=';'))
+P={'Quai':9.5,'Phare':11,'Brume':12.5};K={'Quai':3.1,'Phare':3.9,'Brume':4.6}
+seen=set();N=[]
+for r in R:
+    t=tuple(r.values())
+    if t in seen or r['client']=='0':continue
+    seen.add(t);r['n']=int(r['sachets']);r['t']=float(r['montant_ttc'].replace(',','.'));N.append(r)
+print(len(R),len(N),len({r['client'] for r in N}),sum(r['n'] for r in N),sum(r['t'] for r in N))
+ids=C.Counter(r['commande'] for r in R);print('ids dup',[k for k,v in ids.items() if v>1])
+m=C.Counter(r['date'][:7] for r in N);print(sorted(m.items()))
+g=C.Counter((r['client'],r['date']) for r in N);print('meme client meme jour',{k:v for k,v in g.items() if v>1})
+def fee(t):return .015*t+.25
+def marge(ttc,env=6.7,h=1):return ttc/1.055-(7+.9+env+fee(ttc))*h
+a=18.45;M=marge(a);bout=20.5/1.055-7.9
+print('M',M,'bout',bout,'A',bout-fee(20.5),'B',bout-fee(20.5)-6.7)
+print('px-10',marge(a*.9),'cost+15',marge(a,h=1.15),'both',marge(a*.9,h=1.15))
+cl=C.defaultdict(list)
+for r in N:cl[r['client']].append(r)
+reg=[k for k,v in cl.items() if len({o['date'][:7] for o in v if o['cafe']!='Brume'})>=3]
+def om(o,off):return o['t']/1.055-o['n']*(K[o['cafe']]+.45)-fee(o['t'])-(6.7 if off else 0)
+for off in (0,1):
+    per=[sum(om(o,off) for o in cl[k] if o['cafe']!='Brume')/6 for k in reg]
+    tot=sum(per);print('off',off,len(reg),tot/len(reg),'perte',tot-len(reg)*M,'neufs',(tot-len(reg)*M)/M)
+    print('  reguliers qui perdent',sum(p>M for p in per),'gagnent',sum(p<=M for p in per),'pire cas basc. les seuls perdants',-sum(p-M for p in per if p>M))
+q=[sum(o['n'] for o in cl[k] if o['cafe']!='Brume')/6 for k in reg];print('sachets/mois',sorted(round(x,2) for x in q),sum(x>2 for x in q))
+print('deux',sum({'Quai','Phare'}<={o['cafe'] for o in cl[k]} for k in reg))
+seen=set();
+for mm in sorted(m):
+    i={r['client'] for r in N if r['date'][:7]==mm};print(mm,len(i-seen),sum(r['n'] for r in N if r['date'][:7]==mm));seen|=i
+for name,v in (('notes',M),('retrait',marge(a,env=0)),('port paye',marge(a+6.7*1.055,env=6.7))):
+    print('boutique->abo',name,v,v-bout)

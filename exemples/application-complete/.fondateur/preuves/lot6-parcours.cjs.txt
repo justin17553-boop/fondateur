@@ -1,0 +1,164 @@
+const fs = require('fs'), { spawn } = require('child_process');
+const { chromium } = require(__dirname + '/node_modules/playwright');
+const axe = fs.readFileSync(require.resolve(__dirname + '/node_modules/axe-core/axe.min.js'), 'utf8');
+const P = '.fondateur/preuves/lot6-parcours';
+const MDP = fs.readFileSync(__dirname + '/mdp', 'utf8');
+fs.mkdirSync(P, { recursive: true });
+const ok = (c, m) => { console.log((c ? 'ok    ' : 'ÉCHEC ') + m); if (!c) process.exitCode = 1; };
+function serveur(heure) {
+  const p = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/outils/serveur-horloge.mjs', heure],
+    { env: { ...process.env, MOT_DE_PASSE_GESTION: MDP, PORT: '0', LIMITE_COMMANDES_PAR_HEURE: '1000' } });
+  return new Promise((r) => p.stdout.on('data', (d) => { const m = /(http:\/\/127\.0\.0\.1:\d+)/.exec(d); if (m) r({ p, base: m[1] }); }));
+}
+let n = 0;
+async function commander(base, c) {
+  const s = await (await fetch(base + '/api/semaine')).json();
+  const r = await fetch(base + '/api/commandes', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ cle: 'essai'.padEnd(30, 'x') + String(n++).padStart(4, '0'), vendredi: s.vendredi, petit: 0, grand: 0, lieu: 'ferme', telephone: `06 00 00 00 ${String(n).padStart(2, '0')}`, ...c }) });
+  if (r.status !== 201) throw new Error(await r.text());
+}
+const axeSur = async (page, nom) => {
+  await page.evaluate(axe);
+  const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
+  ok(!r.violations.length, `axe ${nom} : ${r.violations.map((v) => v.id + ' ' + v.nodes.map((x) => x.target).join()).join(' ; ') || 'aucune violation'}`);
+};
+const large = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const actif = (page) => page.evaluate(() => { const e = document.activeElement; return `${e.tagName}#${e.id} ${e.getAttribute('aria-label') || e.textContent.trim().slice(0, 40)}`; });
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const A = await serveur('2027-01-04T10:00:00+01:00');
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 } });
+  const console_ = []; page.on('console', (m) => m.type() === 'error' && console_.push(m.text())); page.on('pageerror', (e) => console_.push('PAGE ' + e.message));
+  page.on('dialog', (d) => { ok(false, 'alerte script ouverte : ' + d.message()); d.dismiss(); });
+
+  // Semaine vide
+  await page.goto(A.base + '/gestion/'); await page.locator('#connexion').waitFor();
+  ok(await page.locator('#perdue').isHidden(), 'premier affichage : pas de « Reconnectez-vous »');
+  ok((await actif(page)).startsWith('INPUT#mot-de-passe'), 'focus sur le mot de passe');
+  await page.keyboard.press('Enter');
+  ok(await page.locator('#erreur-connexion').textContent() === 'Saisissez le mot de passe.', 'mot de passe vide signalé');
+  await page.keyboard.type('faux-mot-de-passe'); await page.keyboard.press('Enter');
+  await page.getByText('Mot de passe incorrect.').waitFor();
+  ok(await page.locator('#mot-de-passe').getAttribute('aria-describedby') === 'erreur-connexion', 'erreur reliée au champ');
+  await axeSur(page, 'connexion en erreur');
+  await page.screenshot({ path: `${P}/1-connexion-erreur-390.png`, fullPage: true });
+  await page.fill('#mot-de-passe', MDP); await page.keyboard.press('Enter');
+  await page.locator('#liste').waitFor();
+  ok((await actif(page)).startsWith('H1#titre-liste'), 'focus sur le titre après connexion');
+  console.log((await page.locator('main').innerText()).replace(/\n+/g, ' | '));
+  await page.screenshot({ path: `${P}/2-liste-vide-390.png`, fullPage: true });
+
+  // Commandes fictives
+  await commander(A.base, { prenom: 'Camille', grand: 1 });
+  await commander(A.base, { prenom: 'Alex', petit: 1, grand: 2 });
+  await commander(A.base, { prenom: '<img src=x onerror=alert(1)>', petit: 1, lieu: 'cafe' });
+  await commander(A.base, { prenom: 'Abcdefghijklmnopqrstuvwxyzabcdefghijklmn', petit: 2, lieu: 'cafe' });
+  await page.getByRole('button', { name: 'Actualiser' }).click();
+  await page.getByText('Liste actualisée.').waitFor();
+  console.log((await page.locator('main').innerText()).replace(/\n+/g, ' | '));
+  ok(await page.locator('#lieux img').count() === 0, 'prénom avec balise affiché comme texte');
+  ok(await page.locator('a[href="tel:+33600000001"]').count() === 1, 'lien d’appel tel:');
+  for (const [w, h] of [[320, 700], [390, 844], [768, 900], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: h });
+    ok(await large(page) <= 0, `liste remplie ${w} px : débordement ${await large(page)}`);
+    await page.screenshot({ path: `${P}/3-liste-${w}.png`, fullPage: true });
+  }
+  await axeSur(page, 'liste remplie');
+  console.log(await page.locator('body').ariaSnapshot());
+
+  // Clavier : parcours de la liste, puis fenêtre
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#titre-liste').focus();
+  const arrets = [];
+  for (let i = 0; i < 9; i++) { await page.keyboard.press('Tab'); arrets.push(await actif(page)); }
+  console.log('tabulation :', arrets.join(' / '));
+  const opener = page.getByRole('button', { name: 'Annuler cette commande de Camille' });
+  await opener.focus(); await page.keyboard.press('Enter');
+  ok((await actif(page)).startsWith('BUTTON#garder'), 'fenêtre : focus sur « La garder »');
+  ok(await page.getByRole('dialog', { name: 'Annuler la commande de Camille ?' }).count() === 1, 'fenêtre nommée');
+  await axeSur(page, 'fenêtre');
+  await page.screenshot({ path: `${P}/4-fenetre-390.png` });
+  await page.setViewportSize({ width: 320, height: 256 });
+  await page.locator('#confirmer').scrollIntoViewIfNeeded(); await page.locator('#garder').scrollIntoViewIfNeeded();
+  const b = await page.locator('#garder').boundingBox();
+  ok(b.y >= 0 && b.y + b.height <= 256 && await large(page) <= 0, 'fenêtre à 320 × 256 : boutons atteignables par défilement');
+  await page.screenshot({ path: `${P}/5-fenetre-320x256.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.keyboard.press('Escape');
+  ok((await actif(page)).includes('de Camille'), 'Échap ferme et rend le focus au bouton');
+
+  // Échec puis succès
+  await page.route('**/annulation', (r) => r.abort());
+  await opener.click(); await page.click('#confirmer');
+  await page.getByText('L’annulation n’a pas été enregistrée. Réessayez.').waitFor();
+  ok(await page.locator('#fenetre').evaluate((d) => d.open), 'échec : la fenêtre reste ouverte');
+  await page.screenshot({ path: `${P}/6-echec-annulation-390.png` });
+  await page.unroute('**/annulation');
+  await page.click('#confirmer'); await page.getByText('Commande annulée.').waitFor();
+  ok((await actif(page)).startsWith('H1#titre-liste'), 'focus sur le titre après annulation');
+  ok(!(await page.content()).includes('Camille'), 'Camille retirée de la page');
+  ok((await page.locator('#resume').innerText()).replace(/\u00a0/g, ' ').startsWith('6 paniers sur 40'), 'total : ' + await page.locator('#resume').innerText());
+
+  // Accueil avec des paniers pris
+  const acc = await nav.newPage({ viewport: { width: 1440, height: 900 } });
+  await acc.goto(A.base + '/'); await acc.getByText('paniers libres').waitFor();
+  ok(await acc.locator('.cases span.prise').count() === 6 && (await acc.locator('#compte').innerText()).replace(/\u00a0/g, ' ') === '34 paniers libres sur 40', 'plaque : 6 prises, « ' + await acc.locator('#compte').innerText() + ' »');
+  console.log(await acc.locator('#semaine').innerText());
+  await axeSur(acc, 'accueil avec données');
+  await acc.screenshot({ path: `${P}/7-accueil-1440.png`, fullPage: true });
+  await acc.setViewportSize({ width: 390, height: 844 }); await acc.screenshot({ path: `${P}/8-accueil-390.png` });
+  await acc.setViewportSize({ width: 320, height: 700 }); ok(await large(acc) <= 0, 'accueil avec données 320 px sans débordement');
+  // Complet, et une seule place
+  for (const [restants, attendu] of [[0, 'Complet'], [1, '1 panier libre sur 40']]) {
+    await acc.route('**/api/semaine', async (r) => { const j = await (await r.fetch()).json(); r.fulfill({ json: { ...j, restants, complet: !restants } }); });
+    await acc.reload(); await acc.locator('#legende').waitFor();
+    ok((await acc.locator('#compte').innerText()).replace(/\u00a0/g, ' ') === attendu, `plaque « ${attendu} » ; ${await acc.locator('#semaine').innerText()}`);
+    await acc.unroute('**/api/semaine');
+  }
+  await acc.route('**/api/semaine', (r) => r.abort()); await acc.reload(); await acc.waitForTimeout(500);
+  ok((await acc.locator('#semaine').innerText()).includes('avant le mercredi') && await acc.locator('#legende').isHidden(), 'sans réponse : texte général, sans légende');
+  const sansJs = await nav.newContext({ javaScriptEnabled: false }); const s = await sansJs.newPage(); await s.goto(A.base + '/');
+  ok(await s.locator('.cases span').count() === 40 && (await s.locator('#compte').innerText()).includes('au plus'), 'sans JavaScript : 40 cases et texte général');
+  // Liens
+  for (const u of ['/', '/confidentialite.html', '/mentions.html', '/conditions.html', '/aide.html']) {
+    await acc.goto(A.base + u);
+    for (const h of await acc.locator('a[href^="/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')))])) {
+      const st = (await fetch(A.base + h)).status;
+      if (st !== 200) console.log(`lien ${u} -> ${h} : ${st}`);
+    }
+  }
+
+  // Actualiser sans serveur, session perdue, déconnexion, 429
+  await page.route('**/api/gestion/**', (r) => r.abort());
+  await page.click('#actualiser'); await page.getByText('Le serveur ne répond pas. Réessayez.').waitFor();
+  ok(await page.locator('#liste').isVisible(), 'sans réponse : la liste reste affichée');
+  await page.click('#deconnecter'); await page.getByText('La déconnexion n’a pas été confirmée').waitFor();
+  await page.unroute('**/api/gestion/**');
+  await page.context().clearCookies(); await page.click('#actualiser');
+  await page.locator('#perdue').waitFor();
+  ok(await page.locator('#lieux li').count() === 0 && !(await page.content()).includes('Alex'), 'session perdue : « Reconnectez-vous », aucun prénom dans la page');
+  await page.fill('#mot-de-passe', MDP); await page.click('#se-connecter'); await page.locator('#liste').waitFor();
+  await page.click('#deconnecter'); await page.locator('#connexion').waitFor();
+  ok(!(await page.content()).includes('06 00 00'), 'déconnexion : aucun numéro dans la page');
+  await page.reload(); await page.locator('#connexion').waitFor(); ok(await page.locator('#liste').isHidden(), 'après rechargement : toujours déconnecté');
+  for (let i = 0; i < 6; i++) { await page.fill('#mot-de-passe', 'faux-mot-de-passe'); await page.click('#se-connecter'); await page.waitForTimeout(250); }
+  ok((await page.locator('#erreur-connexion').textContent()) === 'Trop d’essais. Réessayez dans un quart d’heure.', '429 : ' + await page.locator('#erreur-connexion').textContent());
+  A.p.kill(); 
+  await page.fill('#mot-de-passe', 'faux-mot-de-passe'); await page.click('#se-connecter');
+  await page.getByText('Le serveur ne répond pas. Réessayez.').waitFor(); ok(true, 'serveur arrêté : message de connexion');
+
+  // Liste arrêtée et semaine suivante
+  const B = await serveur('2027-01-06T19:59:56+01:00');
+  await commander(B.base, { prenom: 'Sacha', grand: 1 });
+  await new Promise((r) => setTimeout(r, 5000));
+  await commander(B.base, { prenom: 'Charlie', petit: 1, lieu: 'cafe' });
+  const q = await nav.newPage({ viewport: { width: 1440, height: 900 } });
+  await q.goto(B.base + '/gestion/'); await q.fill('#mot-de-passe', MDP); await q.click('#se-connecter'); await q.locator('#liste').waitFor();
+  const t = await q.locator('#liste').innerText(); console.log(t.replace(/\n+/g, ' | '));
+  ok(t.includes('Liste arrêtée') && /Déjà 1.panier pour le vendredi 15.janvier/.test(t) && !t.includes('Charlie'), 'liste arrêtée et ligne de la semaine suivante, sans noms');
+  await axeSur(q, 'liste arrêtée');
+  await q.screenshot({ path: `${P}/9-liste-arretee-1440.png`, fullPage: true });
+  B.p.kill();
+  console.log('console :', console_);
+  await nav.close();
+})().catch((e) => { console.error(e); process.exit(1); });

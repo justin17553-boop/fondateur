@@ -1,0 +1,11 @@
+POST piege 201 pid 4839
+/ lignes cours 2 style applique rgb(251, 246, 239)
+/ confirmation: Réservation confirmée : Samedi 9 h, tournage, au nom de Lea Navigateur. Numéro 2, à noter.
+/ usage normal: violations CSP [] console []
+ temoin injecte: script execute false titre Atelier Terre-Plein, cours de poterie violations ["script-src-attr","script-src-elem"]
+atelier faux mdp: Mot de passe incorrect. | lignes 0
+atelier bon mdp: 2 inscrit(s). | titre Inscrits, Atelier Terre-Plein | img dans la liste 0 | texte <img src=x onerror="document.title='SCRIPT-EXECUTE'"> (n° 1, réservé le 31/12/2026 09:51:57)
+retirer: Réservation n° 1 retirée. 1 inscrit(s). | lignes 1
+atelier usage normal: violations CSP [] console []
+ temoin injecte: script execute false titre Inscrits, Atelier Terre-Plein violations ["script-src-attr","script-src-elem"]
+arretes pid 4839 4855

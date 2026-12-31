@@ -1,0 +1,145 @@
+== R1 facture d octobre tardive : suivre le conseil
+$ --mois 2026-12 -> code 0
+BROUILLON décembre 2026, à valider avant toute déclaration.
+Pièces : 1 retenue
+Journal : 2 écritures, 5 lignes, débit = crédit = 1090,00
+Banque : 3180,53 + mouvements = 3170,53, 1 mouvements
+TVA du mois : crédit 180,00
+Points à régler : 5 (voir le tableau de bord)
+- MODIFIÉ pieces.csv : 1 ligne(s) retirée(s), 1 ajoutée(s). Ancienne version : anciennes-versions/pieces-231f6bd8.csv
+- MODIFIÉ journal.csv : 0 ligne(s) retirée(s), 3 ajoutée(s). Ancienne version : anciennes-versions/journal-e19ef23b.csv
+- MODIFIÉ comptes.csv : 0 ligne(s) retirée(s), 3 ajoutée(s). Ancienne version : anciennes-versions/comptes-7562ef38.csv
+- MODIFIÉ export-comptable.txt : 0 ligne(s) retirée(s), 3 ajoutée(s). Ancienne version : anciennes-versions/export-comptable-2f69e202.txt
+- MODIFIÉ tableau-de-bord.html : 7 ligne(s) retirée(s), 8 ajoutée(s). Ancienne version : anciennes-versions/tableau-de-bord-55e377b5.html
+- Libellé de banque inconnu « CB X » (-10,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB X;NUMERO;motif.
+- pieces/achats/oct.txt : 900,00 HT en petit équipement, c'est peut-être du matériel durable : à voir avec le comptable.
+Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+
+    2026-12-01;AC;AC7;F100;6063;Pneus et chambres à air;900,00;;pieces/achats/oct.txt;9
+    2026-12-01;AC;AC7;F100;44566;TVA déductible F100;180,00;;pieces/achats/oct.txt;10
+    2026-12-01;AC;AC7;F100;401;OutilPro F100;;1080,00;pieces/achats/oct.txt;11
+stable True
+== R2 facture payée tardive (loyer) rattachée : relances et janvier
+    2026-12-01;AC;AC6;L-2026-11;6132;Loyer atelier novembre;620,00;;pieces/achats/loyer-novembre.txt;9
+    2026-12-01;AC;AC6;L-2026-11;44566;TVA déductible L-2026-11;124,00;;pieces/achats/loyer-novembre.txt;10
+    2026-12-01;AC;AC6;L-2026-11;401;SCI des Forges L-2026-11;;744,00;pieces/achats/loyer-novembre.txt;11
+    2026-12-31;OD;OD1;L-2026-11;401;Mouvement du 03/11/2026 rattaché à la facture L-2026-11;744,00;;releve-novembre.csv;3
+    2026-12-31;OD;OD1;L-2026-11;471;Mouvement du 03/11/2026 rattaché à la facture L-2026-11;;744,00;releve-novembre.csv;3
+$ --mois 2026-11 -> code 0
+BROUILLON novembre 2026, à valider avant toute déclaration.
+Pièces : 13 retenue, 1 doublon, 1 hors période
+Journal : 27 écritures, 70 lignes, débit = crédit = 5504,40
+Banque : 4120,55 + mouvements = 3180,53, 14 mouvements
+TVA du mois : crédit 28,29
+Points à régler : 10 (voir le tableau de bord)
+- MODIFIÉ tableau-de-bord.html : 2 ligne(s) retirée(s), 2 ajoutée(s). Ancienne version : anciennes-versions/tableau-de-bord-b7bbeed5.html
+- Libellé de banque inconnu « PRLV SCI DES FORGES LOYER 11 » (-744,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;PRLV SCI DES FORGES LOYER 11;NUMERO;motif.
+Écrit dans : comptabilite/ (ouvrir tableau-de-bord.html)
+
+stable False journal nov inchangé True
+$ --mois 2027-01 -> code 0
+BROUILLON janvier 2027, à valider avant toute déclaration.
+Pièces : 
+Journal : 1 écritures, 2 lignes, débit = crédit = 5,00
+Banque : 3170,53 + mouvements = 3165,53, 1 mouvements
+TVA du mois : à payer 0,00
+Points à régler : 4 (voir le tableau de bord)
+- Libellé de banque inconnu « CB Y » (-5,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB Y;NUMERO;motif.
+Écrit dans : comptabilite/2027-01/ (ouvrir tableau-de-bord.html)
+
+== R3 facture payée tardive, libellé sans nom du fournisseur
+$ --mois 2026-12 -> code 0
+BROUILLON décembre 2026, à valider avant toute déclaration.
+Pièces : 1 retenue
+Journal : 2 écritures, 5 lignes, débit = crédit = 754,00
+Banque : 3180,53 + mouvements = 3170,53, 1 mouvements
+TVA du mois : à payer 0,00
+Points à régler : 6 (voir le tableau de bord)
+- Libellé de banque inconnu « CB X » (-10,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB X;NUMERO;motif.
+- L-2026-11 (SCI des Forges) : un mouvement du 03/11/2026 « PRLV 884512 », du même montant, est resté sans pièce. Si c'est son paiement : rapprocher;PRLV 884512;L-2026-11;motif dans decisions.csv.
+Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+
+    2026-12-01;AC;AC6;L-2026-11;6132;Loyer atelier novembre;620,00;;pieces/achats/loyer-novembre.txt;9
+    2026-12-01;AC;AC6;L-2026-11;4458;TVA en attente du règlement L-2026-11;124,00;;pieces/achats/loyer-novembre.txt;10
+    2026-12-01;AC;AC6;L-2026-11;401;SCI des Forges L-2026-11;;744,00;pieces/achats/loyer-novembre.txt;11
+À payer</h2><div class="bloc"><ul class="liste"><li class=""><span>L-2026-11 · SCI des Forges<small>Du 01/11/2026, 60 jours (31 à 60 jours).</small></span><span class="n">744,00 €</span></li><li class="total"><span>Total à payer sur les pièces comptées</span><span class="n">744,00 €</span></li></ul><p><strong>À vérifier à part</strong></p><ul class="liste"><li class=""><span>88197 · Cyclopièces Grossiste<small>Du 27/10/2026, non comptée : aucun paiement vu, à vérifier.</small></span><span class=
+$ --mois 2026-12 -> code 0
+BROUILLON décembre 2026, à valider avant toute déclaration.
+Pièces : 1 retenue
+Journal : 3 écritures, 7 lignes, débit = crédit = 1498,00
+Banque : 3180,53 + mouvements = 3170,53, 1 mouvements
+TVA du mois : crédit 124,00
+Points à régler : 4 (voir le tableau de bord)
+- MODIFIÉ pieces.csv : 1 ligne(s) retirée(s), 1 ajoutée(s). Ancienne version : anciennes-versions/pieces-275d668d.csv
+- MODIFIÉ journal.csv : 1 ligne(s) retirée(s), 3 ajoutée(s). Ancienne version : anciennes-versions/journal-b0ce53f4.csv
+- MODIFIÉ comptes.csv : 1 ligne(s) retirée(s), 1 ajoutée(s). Ancienne version : anciennes-versions/comptes-fbd48ef8.csv
+- MODIFIÉ export-comptable.txt : 1 ligne(s) retirée(s), 3 ajoutée(s). Ancienne version : anciennes-versions/export-comptable-8257efc9.txt
+- MODIFIÉ tableau-de-bord.html : 5 ligne(s) retirée(s), 5 ajoutée(s). Ancienne version : anciennes-versions/tableau-de-bord-372cc6c8.html
+- Libellé de banque inconnu « CB X » (-10,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB X;NUMERO;motif.
+Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+
+== R4 assurance : prélèvement classé en 616 en novembre, facture arrivée ensuite
+$ --mois 2026-12 -> code 0
+BROUILLON décembre 2026, à valider avant toute déclaration.
+Pièces : 1 retenue
+Journal : 3 écritures, 6 lignes, débit = crédit = 146,60
+Banque : 3180,53 + mouvements = 3170,53, 1 mouvements
+TVA du mois : à payer 0,00
+Points à régler : 4 (voir le tableau de bord)
+- Libellé de banque inconnu « CB X » (-10,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB X;NUMERO;motif.
+Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+
+    2026-12-01;AC;AC7;4471;616;Assurance;68,30;;pieces/achats/mutio.txt;11
+    2026-12-01;AC;AC7;4471;401;Assurances Mutio 4471;;68,30;pieces/achats/mutio.txt;11
+    2026-12-31;OD;OD1;4471;401;Mouvement du 16/11/2026 rattaché à la facture 4471;68,30;;releve-novembre.csv;10
+    2026-12-31;OD;OD1;4471;616;Mouvement du 16/11/2026 rattaché à la facture 4471;;68,30;releve-novembre.csv;10
+== R5 rattacher après que décembre a déjà été produit, sur janvier
+$ --mois 2027-01 -> code 2
+ARRÊT : rien n'a été écrit pour 2027-01.
+- Les comptes de novembre 2026 déjà produits (journal.csv) ne correspondent plus aux originaux : une pièce, le relevé ou une décision a changé depuis, ou un fichier a été retouché à la main.
+    Fichier(s) arrivé(s) depuis : pieces/achats/tard.txt
+    Si ce mois n'est pas encore remis au comptable : relancez d'abord --mois 2026-11.
+    Sinon, pour une facture arrivée en retard, ajoutez dans comptabilite/decisions.csv : rattacher;pieces/achats/tard.txt;2027-01;motif
+    puis relancez --mois 2027-01.
+
+$ --mois 2027-01 -> code 0
+BROUILLON janvier 2027, à valider avant toute déclaration.
+Pièces : 1 retenue
+Journal : 2 écritures, 5 lignes, débit = crédit = 125,00
+Banque : 3170,53 + mouvements = 3165,53, 1 mouvements
+TVA du mois : crédit 20,00
+Points à régler : 5 (voir le tableau de bord)
+- Libellé de banque inconnu « CB Y » (-5,00) : mis en compte d'attente 471. Si c'est une dépense connue, ajoutez dans decisions.csv : compte_banque;MOT DU LIBELLÉ;COMPTE;motif. Si elle règle une facture : rapprocher;CB Y;NUMERO;motif.
+Écrit dans : comptabilite/2027-01/ (ouvrir tableau-de-bord.html)
+
+    2027-01-01;AC;AC1;F8000;6063;Pneus et chambres à air;100,00;;pieces/achats/tard.txt;9
+    2027-01-01;AC;AC1;F8000;44566;TVA déductible F8000;20,00;;pieces/achats/tard.txt;10
+    2027-01-01;AC;AC1;F8000;401;OutilPro F8000;;120,00;pieces/achats/tard.txt;11
+== R6 virement d un autre au montant exact
+$ --mois 2026-12 -> code 0
+BROUILLON décembre 2026, à valider avant toute déclaration.
+Pièces : 
+Journal : 1 écritures, 2 lignes, débit = crédit = 547,20
+Banque : 3180,53 + mouvements = 3727,73, 1 mouvements
+TVA du mois : à payer 0,00
+Points à régler : 4 (voir le tableau de bord)
+- « VIR CLUB CYCLO DE BELORME » (547,20) : le nom ressemble à un tiers, mais aucun montant ne correspond à coup sûr, mis en attente. Si c'est bien une facture : rapprocher;VIR CLUB CYCLO DE BELORME;NUMERO;motif
+Écrit dans : comptabilite/2026-12/ (ouvrir tableau-de-bord.html)
+
+date;libelle;montant;piece;statut;remarque;fichier;ligne
+2026-12-05;VIR CLUB CYCLO DE BELORME;547,20;;sans pièce;Facture possible mais montant différent ou plusieurs choix : à désigner (voir MODE-EMPLOI);releve-decembre.csv;3
+
+== R7 homonymes : même n° et montants, date différente, autre client
+$ --mois 2026-11 -> code 1
+BROUILLON novembre 2026, à valider avant toute déclaration.
+Pièces : 14 retenue, 1 doublon, 1 hors période, 1 à vérifier
+Journal : 28 écritures, 73 lignes, débit = crédit = 6248,40
+Banque : 4120,55 + mouvements = 3180,53, 14 mouvements
+TVA du mois : crédit 152,29
+Points à régler : 10 (voir le tableau de bord)
+- MODIFIÉ pieces.csv : 0 ligne(s) retirée(s), 1 ajoutée(s). Ancienne version : anciennes-versions/pieces-156a4d38.csv
+- MODIFIÉ tableau-de-bord.html : 2 ligne(s) retirée(s), 2 ajoutée(s). Ancienne version : anciennes-versions/tableau-de-bord-6e2b99cc.html
+- MODIFIÉ empreintes.txt : 0 ligne(s) retirée(s), 1 ajoutée(s). Ancienne version : anciennes-versions/empreintes-e19ff9c1.txt
+NON COMPTÉ : pieces/ventes/y.txt : le numéro de vente FV-2026-114 est déjà pris par pieces/ventes/FV-2026-114.txt : un numéro ne sert qu'une fois, corriger l'une des deux factures
+Écrit dans : comptabilite/ (ouvrir tableau-de-bord.html)
+

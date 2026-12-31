@@ -1,0 +1,16 @@
+name: controle
+on:
+  push:
+  issues:
+    types: [opened]
+jobs:
+  test:
+    runs-on: ubuntu-latst
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: echo "Nouveau ticket ${{ github.event.issue.title }}"

@@ -1,0 +1,38 @@
+import sys; sys.path.insert(0,'<dossier temporaire>/outils')
+from h import *
+H=f'127.0.0.1:{PORT}'
+def tete(x): return (f'POST /api/reservations HTTP/1.1\r\nHost: {H}\r\nContent-Type: application/json\r\n'+x+'\r\n').encode()
+def etat(r): 
+    a=r.split(b'\r\n')[0]; return (a, r.partition(b'\r\n\r\n')[2][:200].decode('utf-8','replace'))
+def pad(n):
+    b=json.dumps(resa(nom='x')).encode(); return b+b' '*(n-len(b))
+print('4096', court(post(pad(4096))))
+print('4097', court(post(pad(4097))))
+t=time.time(); print('3 Mo', court(post(b'a'*3_000_000)), round(time.time()-t,2))
+for n,x in [('sans CL',''),('CL -1','Content-Length: -1\r\n'),('CL abc','Content-Length: 1e3\r\n'),('CL enorme','Content-Length: 99999999999\r\n'),('CL 5000 chiffres','Content-Length: '+'9'*5000+'\r\n'),('chunked','Transfer-Encoding: chunked\r\n'),('deux CL','Content-Length: 2\r\nContent-Length: 2\r\n')]:
+    print(n,etat(brut(tete(x)+b'{}')))
+for n,b in [('casse',b'{"a":'),('liste',b'[]'),('nul',b'null'),('profond',b'['*4000),('chiffres',b'{"nom":'+b'1'*4000+b'}'),('latin1',b'{"nom":"\xe9"}'),('vide',b''),('BOM',b'\xef\xbb\xbf{}'),('NaN',b'{"nom":NaN}'),('substitut',json.dumps(resa(nom='ab\ud800')).encode()),('ctrl',json.dumps(resa(nom='ab\x1b[2J')).encode()),('bidi',json.dumps(resa(nom='ab\u202ecd')).encode()),('nom 61',json.dumps(resa(nom='a'*61)).encode()),('types',json.dumps({k:[1] for k in resa()}).encode()),('champ interdit',json.dumps(resa(place=3,reference='RT-AAAAAA')).encode()),('passe',json.dumps(resa(date='2026-12-30')).encode()),('fermé',json.dumps(resa(date='2027-01-04')).encode()),('J+31',json.dumps(resa(date='2027-01-31')).encode()),('secret echo',json.dumps(resa(nom='Q',telephone='SECRETTEL',**{'NOMSECRET':1})).encode())]:
+    x=post(b); print(n,x[0],x[2][:230].decode())
+for q in ['','?date=','?date=a&date=b','?date=9999-12-31','?date=0001-01-01','?date=2027-02-30',"?date=2027-01-05'%20OR%201=1--",'?date=<script>alert(1)</script>','?date=%00','?date=2027-01-05&'+'a=1&'*3000]:
+    x=req('GET','/api/creneaux'+q); print(q[:40],x[0],b'script>' in x[2], b'Traceback' in x[2])
+print('--- lent')
+def lent(debut, goutte, intervalle, n):
+    s=socket.create_connection(('127.0.0.1',PORT)); t=time.time(); s.sendall(debut); s.settimeout(intervalle)
+    r=b''
+    while time.time()-t<45:
+        try:
+            c=s.recv(4096)
+            if not c: break
+            r+=c
+        except TimeoutError:
+            try: s.sendall(goutte)
+            except OSError: break
+        except OSError: break
+    return round(time.time()-t,1), r.split(b'\r\n')[0]
+print('corps jamais envoye', lent(tete('Content-Length: 100\r\n'), b'', 1, 0))
+print('corps goutte a goutte', lent(tete('Content-Length: 4000\r\n'), b' ', 3, 0))
+print('entetes goutte a goutte', lent(b'GET / HTTP/1.1\r\n', b'a', 3, 0))
+socks=[socket.create_connection(('127.0.0.1',PORT)) for _ in range(64)]
+time.sleep(1); print('65e avec 64 inactives:', req('GET','/')[0])
+time.sleep(11); print('apres 11 s:', req('GET','/')[0])
+for s in socks: s.close()

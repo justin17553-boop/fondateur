@@ -1,0 +1,96 @@
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { randomBytes } from 'node:crypto';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { creerServeur } from 'server/serveur.mjs';
+import { lireConfig } from 'server/config.mjs';
+const { chromium } = createRequire(import.meta.url)('/usr/local/lib/node_modules_global/playwright');
+const T = '<dossier temporaire>', P = '';
+const MDP = randomBytes(18).toString('base64url');
+const ok = (c, m, d = '') => console.log((c ? 'ok    ' : 'ECHEC ') + m + (d !== '' ? ' -> ' + d : ''));
+let proc, nav;
+const cle = () => randomBytes(16).toString('hex');
+async function json(base, chemin, { method = 'GET', body, cookie } = {}) {
+  const r = await fetch(base + chemin, { method, headers: { ...(body ? { 'content-type': 'application/json' } : {}), ...(cookie ? { cookie } : {}) }, body: body && JSON.stringify(body) });
+  return { s: r.status, j: await r.json(), c: r.headers.get('set-cookie')?.split(';')[0] };
+}
+try {
+  console.log('## Liste, session de 12 h et effacement du samedi (horloge injectée dans le processus de test)');
+  let heure = Date.parse('2027-01-04T10:00:00+01:00');
+  const config = lireConfig({ DB_PATH: `${T}/h6.db`, MOT_DE_PASSE_GESTION: MDP, PORT: '0' });
+  const { serveur, db } = creerServeur(config, { maintenant: () => new Date(heure) });
+  await new Promise((r) => serveur.listen(0, '127.0.0.1', r));
+  const b = `http://127.0.0.1:${serveur.address().port}`;
+  const v = (await json(b, '/api/semaine')).j.vendredi;
+  const poser = (prenom, telephone) => json(b, '/api/commandes', { method: 'POST', body: { cle: cle(), vendredi: v, petit: 1, grand: 0, lieu: 'cafe', prenom, telephone } });
+  await poser('Aprenom', '06 11 11 11 11'); const B = await poser('Bprenom', '06 22 22 22 22');
+  let { c } = await json(b, '/api/gestion/session', { method: 'POST', body: { motDePasse: MDP } });
+  let r = await json(b, '/api/gestion/semaine', { cookie: c });
+  const noms = JSON.stringify(r.j);
+  ok(r.s === 200 && noms.includes('Aprenom') && noms.includes('+33622222222') && r.j.total === 2, 'liste avec session', `${r.s} total=${r.j.total}`);
+  r = await json(b, `/api/commandes/${B.j.commande.reference}/annulation`, { method: 'POST' });
+  r = await json(b, '/api/gestion/semaine', { cookie: c }); ok(r.j.total === 2, 'B toujours active après un refus', 'total=' + r.j.total);
+  heure += 12 * 3600_000 - 1000; ok((await json(b, '/api/gestion/semaine', { cookie: c })).s === 200, 'session à 11 h 59 min 59 s');
+  heure += 1000; r = await json(b, '/api/gestion/semaine', { cookie: c }); ok(r.s === 401, 'session à 12 h', r.s);
+  const compter = () => db.prepare('SELECT COUNT(prenom) p, COUNT(telephone) t, COUNT(*) n FROM commandes').get();
+  heure = Date.parse('2027-01-08T23:59:59+01:00'); await json(b, '/api/semaine'); ok(compter().p === 2, 'vendredi 23 h 59 : prénoms présents', JSON.stringify(compter()));
+  heure += 1000; await json(b, '/api/semaine'); ok(compter().p === 0 && compter().t === 0, 'samedi 0 h : effacés', JSON.stringify(compter()));
+  ok(!readFileSync(`${T}/h6.db`).includes('Aprenom') && !readFileSync(`${T}/h6.db`).includes('+33622222222'), 'octets de la base après samedi');
+  serveur.closeAllConnections(); await new Promise((f) => serveur.close(f));
+
+  console.log('\n## Plafond par adresse et par vendredi, à +25 h et la semaine suivante');
+  {
+    let h = Date.parse('2027-01-04T10:00:00+01:00');
+    const s = creerServeur(lireConfig({ DB_PATH: `${T}/pl-${Date.now()}.db`, PORT: '0', LIMITE_COMMANDES_PAR_HEURE: '100' }), { maintenant: () => new Date(h) });
+    await new Promise((r) => s.serveur.listen(0, '127.0.0.1', r));
+    const u = `http://127.0.0.1:${s.serveur.address().port}`; let i = 0;
+    const quatre = async () => json(u, '/api/commandes', { method: 'POST', body: { cle: cle(), vendredi: (await json(u, '/api/semaine')).j.vendredi, petit: 4, grand: 0, lieu: 'ferme', prenom: 'Fictif', telephone: `06 00 05 00 ${String(++i).padStart(2, '0')}` } });
+    const a = []; for (let k = 0; k < 4; k++) a.push((await quatre()).s); ok(a.join() === '201,201,201,429', '12 puis refus', a.join());
+    h += 25 * 3600_000; let r = await quatre(); ok(r.s === 429, '+25 h, même vendredi', `${r.s} ${r.j.erreur?.code}`);
+    h = Date.parse('2027-01-06T20:00:01+01:00'); r = await quatre(); ok(r.s === 201, 'vendredi suivant', r.s);
+    s.serveur.closeAllConnections(); await new Promise((f) => s.serveur.close(f));
+  }
+  console.log('\n## Navigateur réel : gestion et application (serveur lancé à part)');
+  const dir = `${T}/nav5`; mkdirSync(dir, { recursive: true });
+  proc = spawn('node', ['--disable-warning=ExperimentalWarning', `${P}/server/outils/serveur-horloge.mjs`, '2027-01-04T10:00:00+01:00'], { cwd: dir, env: { PATH: process.env.PATH, HOME: dir, TMPDIR: dir, PORT: '0', MOT_DE_PASSE_GESTION: MDP } });
+  const base = await new Promise((res) => proc.stdout.on('data', (d) => { const m = /(http:\/\/127\.0\.0\.1:\d+)/.exec(d); if (m) res(m[1]); }));
+  console.log('      pid', proc.pid, base);
+  nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const dehors = new Set(), csp = [];
+  const ouvrir = async () => { const ctx = await nav.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); ctx.on('request', (q) => { if (!q.url().startsWith(base)) dehors.add(new URL(q.url()).host || q.url().slice(0, 20)); }); p.on('console', (m) => /Content Security/i.test(m.text()) && csp.push(m.text())); p.on('dialog', (d) => { ok(false, 'script exécuté : ' + d.message()); d.dismiss(); }); return p; };
+  const app = await ouvrir();
+  await app.goto(base + '/app/');
+  await app.getByRole('heading', { level: 1, name: /Retrait/ }).waitFor();
+  console.log('      champs de saisie de l\'application :', JSON.stringify(await app.locator('input, textarea, select').evaluateAll((l) => l.map((e) => e.getAttribute('aria-label') || e.name || e.type))));
+  await app.getByRole('button', { name: 'Ajouter un petit panier' }).click();
+  await app.getByRole('radio', { name: /ferme/ }).click();
+  const PIEGE = '<img src=x onerror=alert(1)>';
+  await app.getByRole('textbox', { name: 'Prénom' }).fill(PIEGE);
+  await app.getByRole('textbox', { name: 'Téléphone' }).fill('06 00 00 00 33');
+  const envoi = app.waitForRequest((q) => q.method() === 'POST' && q.url().endsWith('/api/commandes'));
+  await app.getByRole('button', { name: 'Commander avec obligation de paiement' }).click();
+  console.log('      champs envoyés :', Object.keys((await envoi).postDataJSON()).join(','));
+  await app.getByRole('heading', { name: 'C’est noté.' }).waitFor();
+  const stock = await app.evaluate(() => JSON.stringify({ l: { ...localStorage }, s: { ...sessionStorage }, c: document.cookie }));
+  ok(!/img src|00 00 33|33600000033|prenom|telephone/.test(stock), 'appareil du client : ni prénom ni téléphone gardés', stock.replace(/[A-Za-z0-9_-]{32,}/g, '<aleatoire>'));
+  const g = await ouvrir();
+  await g.goto(base + '/gestion/');
+  await g.locator('#connexion').waitFor();
+  ok(!(await g.content()).includes('00 00 33'), 'page de gestion sans session : aucune donnée');
+  await g.locator('#mot-de-passe').fill(MDP); await g.keyboard.press('Enter');
+  await g.locator('.commandes li').first().waitFor();
+  ok(await g.locator('.prenom').textContent() === PIEGE && await g.locator('#lieux img').count() === 0, 'prénom piégé affiché comme texte, aucun élément créé');
+  const vu = await g.evaluate(() => ({ c: document.cookie, l: localStorage.length, s: sessionStorage.length })); ok(!vu.c && !vu.l && !vu.s, 'gestion : rien de lisible par script', JSON.stringify(vu)); console.log('      cookies :', JSON.stringify((await g.context().cookies()).map(({ value, ...x }) => x)));
+  const ck = (await g.context().cookies())[0]; ok(ck.httpOnly && ck.sameSite === 'Strict', 'cookie vu par le navigateur', `httpOnly=${ck.httpOnly} sameSite=${ck.sameSite} path=${ck.path}`);
+  await g.locator('#deconnecter').click(); await g.locator('#connexion').waitFor();
+  ok(!(await g.content()).includes('00 00 33') && !(await g.content()).includes('onerror'), 'après déconnexion : page sans prénom ni numéro');
+  await g.reload(); await g.locator('#connexion').waitFor(); ok(!(await g.content()).includes('00 00 33'), 'après rechargement');
+  await g.goto(base + '/'); await g.goBack(); await g.locator('#connexion').waitFor(); ok(!(await g.content()).includes('00 00 33'), 'après retour arrière');
+  ok((await g.context().cookies()).length === 0, 'cookie retiré du navigateur');
+  const s = await ouvrir(); for (const u of ['/', '/aide', '/conditions', '/confidentialite', '/mentions']) await s.goto(base + u);
+  console.log('      champs de saisie sur le site :', await s.locator('input, textarea, select').count());
+  ok(!csp.length, 'aucun blocage CSP', csp.join(' | '));
+  ok(!dehors.size, 'aucune requête hors du serveur local', [...dehors].join());
+} finally {
+  await nav?.close(); proc?.kill();
+}

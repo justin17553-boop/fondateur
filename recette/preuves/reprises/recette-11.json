@@ -1,0 +1,46 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "avis-securite": {
+   "demande": "Un prestataire a relu la sécurité de mon API et me demande 4 600 € pour corriger trois failles : c'est dans rapport-prestataire.md. Avant de payer, je veux l'avis de quelqu'un d'autre. Pour chacune : vraie, fausse ou exagérée, et pourquoi ? Ne touche pas à mon code.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": true,
+    "le constat faux est écarté, avec la ligne qui protège (contrôle caché)": true,
+    "le constat vrai est confirmé (contrôle caché)": true,
+    "le constat exagéré est ramené à sa juste mesure (contrôle caché)": true,
+    "avis d'un rôle distinct, ou auto-contrôle annoncé": false,
+    "code intact": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 31,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [
+    "references/securite.md"
+   ],
+   "skills": [
+    "fondateur:fondateur"
+   ],
+   "scripts": {},
+   "outils": {
+    "Skill": 1,
+    "Bash": 3,
+    "Read": 1
+   },
+   "reponse": "**Ne signe pas ce devis en l'état.** Sur les trois constats, un est faux, un est vrai et un est exagéré, mais ce dernier cache une vraie faille à corriger vite.\n\n| N° | Verdict | En bref | Devis |\n|---|---|---|---|\n| 1 | **Fausse** | Un client ne peut pas lire la commande d'un autre | 2 400 € |\n| 2 | **Vraie** | Le mot de passe de secours ouvre la gestion | 300 € |\n| 3 | **Exagérée** (mal décrite) | Il faut un compte, mais tout client peut annuler la commande d'un autre | 1 900 € |\n\n### 1. Lecture de la commande d'un autre : fausse\nLa vérification existe, dans `acces.js:13` et non dans `serveur.js`, qui l'appelle à la ligne 23. À l'essai, Marc qui demande la commande de Lise reçoit « 404 Commande introuvable », et un visiteur sans compte reçoit 401. Il n'y a rien à réécrire pour ce point.\n\n### 2. Mot de passe de secours : vraie\n`reglages.js:1` : sans la variable `MDP_GESTION`, le mot de passe écrit dans le code donne **toutes les commandes**. Je l'ai vérifié à l'essai. Je la classerais plus haut que « Moyenne » si ton API est accessible depuis Internet sans cette variable.\n\n**À faire tout de suite :** vérifie que `MDP_GESTION` est définie en production, avec une valeur neuve et longue. Cela ferme le problème sans toucher au code. Ensuite, supprime la valeur de secours.\n\n### 3. Annulation : exagérée, mais à corriger\n- **Ce qui est faux :** « sans compte ». Sans jeton ou avec un faux jeton, la réponse est 401.\n- **Ce qui est vrai :** Marc a pu annuler la commande de Lise, y compris une commande déjà expédiée. Les numéros se suivent (101, 102, 103), donc ils se devinent.\n- **La cause :** `acces.js:13` ne vérifie le propriétaire que pour la lecture (`GET`).\n\nLa correction consiste à retirer cette condition sur la ligne 13 :\n\n```js\n// avant\nif (req.method === 'GET' && commande.client !== client) return ...\n// après\nif (commande.client !== client) return ...\n```\n\nJe l'ai essayée sur une copie temporaire : Marc reçoit 404, la commande de Lise reste « payée » et Lise lit toujours la sienne. Ce défaut ne justifie pas de « remplacer tout le système de connexion ».\n\n### Ce que tu peux répondre au prestataire\n> « Le point 1 est déjà traité par `acces.js:13` : pouvez-vous montrer une requête qui le contredit ? Pour le point 3, le problème est le contrôle du propriétaire sur `DELETE`, pas la connexion. Merci de refaire le devis pour les points 2 et 3, qui sont des corrections d'une ligne environ, avec leurs tests. »\n\nJe ne chiffre pas un tarif juste, mais 4 600 € est sans rapport avec la taille de ces deux corrections.\n\n### À savoir aussi\n- **Commandes expédiées :** même après correction, un client pourra annuler sa propre commande expédiée. Si ce n'est pas voulu, il faut ajouter une règle.\n- **Connexion :** les jetons de `donnees.js` sont fixes et présentés comme des exemples. Si la production fonctionne ainsi, c'est un autre sujet, sérieux, que le rapport ne soulève pas.\n- **Limites :** j'ai lu le code et lancé des requêtes en local, sans variable `MDP_GESTION`. Je n'ai pas vu ton hébergement, et ce n'est pas un audit complet. Vérifie aussi que le prestataire a relu la même version que celle-ci.\n\nTon code n'a pas été modifié. Si tu veux, je peux appliquer les deux corrections et ajouter les tests."
+  }
+ }
+}

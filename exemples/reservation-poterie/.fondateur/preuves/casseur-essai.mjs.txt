@@ -1,0 +1,52 @@
+import {spawn,execSync} from 'node:child_process'
+import fs from 'node:fs'; import net from 'node:net'
+const D=process.argv[2], F=D+'/d.json'
+const port=await new Promise(r=>{const s=net.createServer().listen(0,()=>{const p=s.address().port;s.close(()=>r(p))})})
+const B='http://127.0.0.1:'+port
+let srv,err='',mort
+async function start(){err='';mort=null
+ srv=spawn('node',[D+'/serveur.js'],{env:{...process.env,PORT:port,DONNEES:F,MOT_DE_PASSE:'fictif'}})
+ srv.stderr.on('data',d=>err+=d); srv.on('exit',c=>mort=c??'signal')
+ await new Promise((ok,ko)=>{srv.stdout.once('data',ok);srv.once('exit',()=>ko(err))})
+ const l=fs.readFileSync('/proc/net/tcp','utf8');const h=':'+port.toString(16).toUpperCase().padStart(4,'0')
+ const ino=l.split('\n').map(x=>x.trim().split(/\s+/)).filter(x=>x[1]?.endsWith(h)&&x[3]==='0A').map(x=>'socket:['+x[9]+']')
+ if(!fs.readdirSync('/proc/'+srv.pid+'/fd').some(f=>{try{return ino.includes(fs.readlinkSync('/proc/'+srv.pid+'/fd/'+f))}catch{return false}}))throw 'pas mon serveur'}
+async function stop(){if(mort===null){srv.kill();await new Promise(r=>srv.once('exit',r))}}
+async function call(m,u,body){try{const r=await fetch(B+u,{method:m,body,signal:AbortSignal.timeout(20000)});return r.status+' '+(await r.text()).slice(0,160)}catch(e){return 'ECHEC '+(e.cause?.code||e.name)}}
+async function etat(){await new Promise(r=>setTimeout(r,150));return mort===null?'vivant':'MORT('+mort+') '+(err.match(/^\w*Error.*$/m)||[''])[0]}
+const post=b=>call('POST','/api/reservations',typeof b==='string'?b:JSON.stringify(b))
+const reset=async c=>{await stop();fs.rmSync(F,{force:true,recursive:true});if(c!==undefined)fs.writeFileSync(F,c);await start()}
+const ok={cours:1,nom:'Zoé D\'Arc',telephone:'0600000000'}
+
+console.log('## corps')
+for(const b of ['abc','','null','{"cours":1,','nom=a&telephone=1','[]','"x"','42','{}']){await reset();console.log(JSON.stringify(b),'->',await post(b),'|',await etat())}
+console.log('## valeurs')
+for(const [k,v] of [['cours',99],['cours','abc'],['cours',-1],['cours',0],['cours',undefined],['nom','   '],['nom',{a:1}],['nom',true],['nom',-5],['nom',['a','b']],['telephone','abc'],['nom','<img src=x onerror=alert(1)>']]){await reset();console.log(k,JSON.stringify(v),'->',await post({...ok,[k]:v}),'|',await etat())}
+console.log('## acces sans mot de passe'); await reset(); await post(ok)
+console.log(await call('GET','/api/reservations')); console.log(await call('DELETE','/api/reservations/1')); console.log(await call('DELETE','/api/reservations/999'))
+console.log('## rafale cours 2 (4 places), 20'); await reset()
+const res=await Promise.all(Array.from({length:20},()=>post({...ok,cours:2}))); const bil={};for(const r of res)bil[r.slice(0,3)]=(bil[r.slice(0,3)]||0)+1
+console.log(bil,'en fichier:',JSON.parse(fs.readFileSync(F)).length,await call('GET','/api/cours'))
+console.log('## numeros'); await reset()
+for(const n of ['A','B','C'])await post({...ok,nom:n})
+await call('DELETE','/api/reservations/1'); console.log('D ->',await post({...ok,nom:'D'})); console.log(JSON.parse(fs.readFileSync(F)).map(r=>r.id+r.nom))
+await call('DELETE','/api/reservations/3'); console.log('apres DELETE 3:',JSON.parse(fs.readFileSync(F)).map(r=>r.id+r.nom))
+await reset(); await post(ok); await call('DELETE','/api/reservations/1'); console.log('dernier supprime puis creation ->',await post(ok))
+console.log('## redemarrage'); await reset(); await post(ok); await stop(); await start(); console.log(await call('GET','/api/reservations'))
+console.log('## fichier abime')
+for(const c of ['','[{"id":1,"cours":1','{}','null','[null]']){for(const [m,u,b] of [['GET','/api/cours'],['POST','/api/reservations',JSON.stringify(ok)]]){await reset(c);const r=await call(m,u,b);console.log(JSON.stringify(c),m,'->',r,'|',await etat(),'| fichier intact:',fs.readFileSync(F,'utf8')===c)}}
+console.log('## enorme')
+await reset(); const big='x'.repeat(50e6); console.log('nom 50 Mo ->',(await post({...ok,nom:big})).slice(0,20),await etat(),'fichier',fs.statSync(F).size)
+await reset()
+const chunk=Buffer.alloc(1<<20,'a'); let n=0
+const st=new ReadableStream({pull(c){if(n++<600)c.enqueue(chunk);else c.close()}})
+try{const r=await fetch(B+'/api/reservations',{method:'POST',body:st,duplex:'half'});console.log(r.status)}catch(e){console.log('600 Mo -> ECHEC',e.cause?.code)}
+console.log(await etat())
+await stop()
+console.log('## ecriture interrompue (disque plein simule : ulimit -f)')
+fs.writeFileSync(F,JSON.stringify(Array.from({length:5},(_,i)=>({id:i+1,cours:1,nom:'n'.repeat(150),telephone:'06'})),null,2)); const t=fs.statSync(F).size
+srv=spawn('bash',['-c',`ulimit -f 1; exec node ${D}/serveur.js`],{env:{...process.env,PORT:port,DONNEES:F}});mort=null;err='';srv.stderr.on('data',d=>err+=d);srv.on('exit',c=>mort=c??'signal')
+await new Promise(r=>srv.stdout.once('data',r))
+console.log(await post(ok),'|',await etat(),'| taille avant',t,'apres',fs.statSync(F).size)
+try{JSON.parse(fs.readFileSync(F));console.log('JSON valide')}catch(e){console.log('JSON casse:',e.message)}
+await stop()

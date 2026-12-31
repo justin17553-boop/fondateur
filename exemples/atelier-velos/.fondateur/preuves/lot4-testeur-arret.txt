@@ -1,0 +1,17 @@
+# code livré, SIGINT juste après une demande (arguments : dossier contenant copie/, essais, demandes, attente s)
+PILE:  2026-12-31 09:58:26 GET / 200
+2026-12-31 09:58:26 erreur de connexion : ValueError
+Fatal Python error: Aborted
+
+Current thread 0x00007f564c049740 (most recent call first):
+  File "/usr/local/lib/python3.13/selectors.py", line 398 in select
+  File "/usr/local/lib/python3.13/socketserver.py", line 235 in serve_forever
+  File "<dossier temporaire>/copie/atelier.py", line 60 in servir
+  File "<dossier temporaire>/copie/atelier.py", line 74 in main
+  File "<dossier temporaire>/copie/atelier.py", line 99 in <module>
+
+Extension modules: _sqlite3_patched (total: 1)
+
+requetes=1 delai=0.0: bloques=5/100
+# correction except Exception (copie)
+requetes=1 delai=0.0: bloques=0/100

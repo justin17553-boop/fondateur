@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /services.html
+
+Sitemap: https://courtelande.example/sitemap.xml

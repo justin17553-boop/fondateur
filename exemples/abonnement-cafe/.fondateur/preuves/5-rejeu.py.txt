@@ -1,0 +1,8 @@
+def fee(t): return .015*t+.25
+def m(ttc, env): return ttc/1.055-(7.9+env+fee(ttc))
+bout=20.5/1.055-7.9
+V={'notes':m(18.45,6.7),'-5%':m(19.475,6.7),'0%':m(20.5,6.7),'demi':m(18.45+3.35*1.055,6.7),'port paye':m(18.45+6.7*1.055,6.7),'retrait':m(18.45,0)}
+for k,v in V.items(): print(k,round(v,2),'boutique',round(v-bout,2),'compense',round((bout-v)/v,2))
+pp=V['port paye'];d=pp-bout
+print('12n+3b',round(12*pp+3*d,2),'12n+3reg',round(15*pp-3*7.655713,2),'15reg',round(15*pp-15*7.655713,2))
+print('20 boutique',round(20*(V['notes']-bout),2),round(20*d,2))

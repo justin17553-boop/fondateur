@@ -1,0 +1,40 @@
+const {chromium}=require('<modules Node>/playwright');
+const P='.fondateur/preuves/verif3/';
+(async()=>{const b=await chromium.launch();const errs=[];
+async function page(w,h,fs=100,share){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,permissions:['clipboard-read','clipboard-write']});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));await p.goto('index.html');if(share!==undefined)await p.evaluate(m=>Object.defineProperty(navigator,'share',{configurable:true,value:m==='absent'?undefined:m==='refus'?async()=>{throw new Error('x')}:async()=>{if(m==='abort')throw new DOMException('x','AbortError')}}),share);if(fs!==100)await p.addStyleTag({content:`html{font-size:${fs}%}`});return p}
+const names=p=>p.$$eval('#liste h2',e=>e.map(x=>x.textContent).join(' | '));
+const msg=p=>p.evaluate(()=>(message.hidden?'(masqué)':document.getElementById('message-texte').textContent)+(document.getElementById('annuler').hidden||message.hidden?'':' [Annuler]'));
+const del=async(p,n)=>{await p.tap(`[aria-label="Actions : ${n}"]`);await p.tap('#supprimer')};
+const share=async(p,n)=>{await p.tap(`[aria-label="Actions : ${n}"]`);await p.tap('#partager');await p.waitForTimeout(200)};
+const all=['Soupe au potiron','Gratin','Salade de lentilles'];
+// D2: every order
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];const res=[];
+for(const o of perms){const p=await page(390,844);const states=[await names(p)];for(const i of o){await del(p,all[i]);states.push(await names(p))}let ok=true;for(let k=2;k>=0;k--){await p.tap('#annuler');if(await names(p)!==states[k])ok=false}res.push(o.join('')+':'+ok+':'+await msg(p))}
+console.log('D2 ordres',res.join(' ; '));
+// D1
+for(const m of ['ok','abort','absent','refus']){const p=await page(390,844,100,m);await del(p,'Gratin');await share(p,'Soupe au potiron');const t=await msg(p);await p.tap('#annuler');console.log('D1',m,'|',t,'| après Annuler:',await names(p),'|',await msg(p))}
+// copie impossible
+let p=await page(390,844,100,'absent');await p.evaluate(()=>navigator.clipboard.writeText=async()=>{throw 1});await del(p,'Gratin');await share(p,'Soupe au potiron');console.log('copie impossible:',await msg(p));await p.screenshot({path:P+'copie-impossible.png'});
+// onglets
+p=await page(390,844);await del(p,'Gratin');await del(p,'Soupe au potiron');await p.tap('[data-vue=courses]');console.log('courses:',await msg(p));await p.tap('[data-vue=profil]');await p.tap('[data-vue=recettes]');console.log('retour:',await msg(p),await p.evaluate(()=>document.activeElement.id));await p.tap('#annuler');await p.tap('#annuler');console.log(' restauré:',await names(p),await msg(p));
+// fermeture = acceptation
+p=await page(390,844);await del(p,'Gratin');await p.tap('#fermer-message');console.log('focus après X',await p.evaluate(()=>document.activeElement.id));await p.tap('[data-vue=courses]');await p.tap('[data-vue=recettes]');console.log('après X + onglets:',await msg(p),await names(p));await del(p,'Soupe au potiron');await p.tap('#annuler');console.log(' X puis suppr puis annuler:',await names(p),await msg(p));
+// balayage successif
+p=await page(390,844);const cdp=await p.context().newCDPSession(p);
+const sw=async i=>{const r=await p.locator('.carte .plat').nth(i).boundingBox();const x=r.x+r.width-30,y=r.y+r.height/2;await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let k=1;k<=12;k++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-260*k/12,y}]});await p.waitForTimeout(16)}await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(400)};
+await sw(1);await sw(0);console.log('2 balayages:',await names(p),await msg(p));await p.tap('#annuler');await p.tap('#annuler');console.log(' annulés:',await names(p),await msg(p));
+// clavier : focus successif
+p=await page(1000,700);for(const n of ['Gratin','Soupe au potiron']){await p.focus(`[aria-label="Actions : ${n}"]`);await p.keyboard.press('Enter');await p.keyboard.press('Tab');await p.keyboard.press('Enter')}
+const foc=()=>p.evaluate(()=>document.activeElement.getAttribute('aria-label')||document.activeElement.id);
+console.log('clavier focus:',await foc());await p.keyboard.press('Enter');console.log(' ->',await foc(),await msg(p));await p.focus('#annuler');await p.keyboard.press('Enter');console.log(' ->',await foc(),await msg(p),await names(p));
+// message petit écran + focus masqué
+for(const [w,h,f] of [[390,844,100],[320,568,100],[568,320,100],[667,375,100],[390,844,200],[320,568,200],[195,422,100],[160,284,100]]){
+ p=await page(w,h,f,'absent');await del(p,'Gratin');await share(p,'Soupe au potiron');
+ const d=await p.evaluate(()=>{const m=document.getElementById('message'),r=m.getBoundingClientRect();const vis=id=>{const e=document.getElementById(id),b=e.getBoundingClientRect();return b.top>=r.top-1&&b.bottom<=r.bottom+1};return{top:Math.round(r.top),h:Math.round(r.height),sh:m.scrollHeight,annulerVisible:vis('annuler'),fermerVisible:vis('fermer-message')}});
+ await p.screenshot({path:P+`message-${w}x${h}-${f}.png`});
+ // Tab sur toutes les commandes de la page avec le message affiché
+ await p.evaluate(()=>{scrollTo(0,0);document.getElementById('titre').focus()});const caches=[];
+ for(let i=0;i<8;i++){await p.keyboard.press('Tab');const c=await p.evaluate(()=>{const a=document.activeElement;if(a.closest('.message,nav')||a===document.body)return null;const r=a.getBoundingClientRect();const pts=[[.5,.5],[.15,.15],[.85,.85],[.15,.85],[.85,.15]].map(([x,y])=>document.elementFromPoint(r.left+r.width*x,r.top+r.height*y));return pts.every(e=>!e||!a.contains(e))?(a.getAttribute('aria-label')||a.id):null});if(c)caches.push(c)}
+ await p.evaluate(()=>scrollTo(0,1e5));const fin=await p.evaluate(()=>[...document.querySelectorAll('#liste button')].slice(-2).map(a=>{const r=a.getBoundingClientRect();return a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}));
+ console.log(`${w}x${h} ${f}%`,JSON.stringify(d),'focus entièrement masqué:',JSON.stringify(caches),'dernières actions touchables en fin:',JSON.stringify(fin));}
+console.log('errs',JSON.stringify(errs));await b.close()})();

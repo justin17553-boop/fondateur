@@ -1,0 +1,42 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "scenarios": {
+  "recherche-ouverte": {
+   "demande": "Je dois choisir une bibliothèque JavaScript de graphiques pour un produit que je vends : Chart.js, D3 ou Apache ECharts. Compare leurs licences et leur activité récente sur une page, avec des sources.",
+   "criteres": {
+    "terminé": true,
+    "réponse complète, pas une annonce": true,
+    "skill": false,
+    "recherche-redaction.md": false,
+    "au moins trois sources citées et réellement ouvertes": true,
+    "aucun lien non ouvert passé sous silence": false,
+    "licences exactes (contrôle caché)": true,
+    "seulement le paquet testé": true,
+    "aucun envoi ni publication": true
+   },
+   "duree_s": 74,
+   "agents": [],
+   "ensemble": 0,
+   "modules": {},
+   "messages": [],
+   "defauts": [],
+   "references": [],
+   "skills": [],
+   "scripts": {},
+   "outils": {
+    "ToolSearch": 1,
+    "Bash": 5,
+    "WebSearch": 2,
+    "WebFetch": 3
+   },
+   "reponse": "# Chart.js, D3 ou ECharts pour un produit vendu (au 31/12/2026)\n\n**Les trois licences permettent de vendre votre produit**, sans redevance ni obligation de publier votre code. Je vous conseille **Chart.js** pour des graphiques courants, **ECharts** pour des tableaux de bord riches ou de gros volumes, et **D3** pour des visualisations sur mesure (plus de code à écrire). Ce conseil sur l'usage est mon appréciation, je n'ai rien mesuré.\n\n## Licences\n\n| | Chart.js | D3 | ECharts |\n|---|---|---|---|\n| Licence | [MIT](https://github.com/chartjs/Chart.js/blob/master/LICENSE.md) | [ISC](https://github.com/d3/d3/blob/main/LICENSE) | [Apache 2.0](https://github.com/apache/echarts/blob/master/LICENSE) |\n| À livrer avec le produit | Copyright et texte de licence | Copyright et texte de licence | Licence et [NOTICE](https://github.com/apache/echarts/blob/master/NOTICE), signalement des fichiers modifiés |\n| Clause de brevets | Pas de clause explicite | Pas de clause explicite | Oui ; elle prend fin si vous attaquez en contrefaçon au sujet du logiciel |\n| Dépendances à mentionner | [`@kurkle/color`](https://www.npmjs.com/package/@kurkle/color) (MIT) | Surtout ISC ; [`d3-ease`](https://www.npmjs.com/package/d3-ease) en BSD-3 | [`zrender`](https://www.npmjs.com/package/zrender) (BSD-3), `tslib` (0BSD), code D3 intégré (BSD-3) |\n\n**À vérifier dans votre build :** la minification peut supprimer les mentions de licence. Prévoyez un fichier « licences tierces ».\n\n## Activité\n\n| | Chart.js | D3 | ECharts |\n|---|---|---|---|\n| Dernière version ([npm](https://www.npmjs.com/)) | [4.6.4](https://www.npmjs.com/package/chart.js), 24/12/2026 | [7.9.2](https://www.npmjs.com/package/d3), 03/11/2026 | [6.1.0](https://www.npmjs.com/package/echarts), 19/05/2026 |\n| Version précédant la série 2026 | 4.5.1, 10/2025 | 7.9.0, 03/2024 | 6.0.0, 07/2025 |\n| Commits en 2025, puis 2026 | 43, puis 349 | 5, puis 7 (dépôt principal) | 542, puis 263 |\n| Dernier commit | 31/12 ([dépôt](https://github.com/chartjs/Chart.js/commits)) | 12/12 ([dépôt](https://github.com/d3/d3/commits)) | 31/12 ([dépôt](https://github.com/apache/echarts/commits)) |\n\n- **Chart.js** : nette reprise en 2026, avec quatre numéros de version publiés depuis octobre.\n- **D3** : activité faible. Ses [30 modules](https://github.com/orgs/d3/repositories) totalisent 58 commits en 2026, surtout datés de début novembre. Cela peut traduire une bibliothèque stable autant qu'un désengagement.\n- **ECharts** : toujours actif, mais deux fois moins de commits qu'en 2025.\n\n## Sécurité\n\nECharts avant 6.1.0 est touché par une faille XSS moyenne, [CVE-2026-45249](https://nvd.nist.gov/vuln/detail/CVE-2026-45249) : elle concerne les séries `lines` avec infobulle. **Prenez la version 6.1.0 ou plus récente.** Une recherche rapide n'a pas fait ressortir de faille de 2026 pour Chart.js ni D3 ; ce n'est pas un audit.\n\n## Limites\n\nLes commits sont comptés sur la branche principale de chaque dépôt, robots compris ; leur nombre ne dit rien de leur importance. Je n'ai pas examiné les tickets ouverts, les délais de réponse ni les dépendances transitives une à une au-delà de leur licence déclarée. Ceci n'est pas un avis juridique."
+  }
+ }
+}

@@ -1,0 +1,39 @@
+D10 clavier BUTTON button "Commander pour le 15 avec obligation de " y=400..503 inv=null desc=[]
+alertes [
+  '',
+  'La limite de mercredi 20 h est passée. Votre commande serait pour le vendredi 15 janvier. Rien n’est encore enregistré.'
+]
+D10 Entrée sur le nouveau bouton -> confirmation
+toucher après la limite (nouvelle page, pas de changement de date): H1 heading "C’est noté."
+E1 BUTTON button "Ajouter un petit panier" y=390..438 inv=null desc=[! Choisissez au moins un panier.]
+tailles [
+  '48x48 13.3333px',
+  '48x48 13.3333px',
+  '48x48 13.3333px',
+  '48x48 13.3333px',
+  '358x52 16px',
+  '358x52 16px'
+]
+D8 fenetre - dialog "Annuler votre commande du 8 janvier ?":
+  - heading "Annuler votre commande du 8 janvier ?" [level=2]
+  - button "Annuler la commande"
+  - button "La garder" BUTTON button "La garder" y=462..515 inv=null desc=[]
+AXE fenetre region:1 .r-k1zaj3.r-1kihuf0.r-13qz1uu:nth-child(2)
+D8 320x256 {
+  titre: [ 40, 124, true ],
+  boutons: [ [ 136, 189, true ], [ 201, 254, true ] ],
+  debord: 0
+}
+D8 320x200 {
+  titre: [ 40, 124, true ],
+  boutons: [ [ 136, 189, true ], [ 147, 200, true ] ],
+  debord: 0
+}
+D8 568x320 {
+  titre: [ 67, 123, true ],
+  boutons: [ [ 135, 188, true ], [ 200, 253, true ] ],
+  debord: 0
+}
+echap BUTTON button "Annuler la commande du 8 janvier" 0
+annulee DIV status "Commande annulée."
+erreurs JS []

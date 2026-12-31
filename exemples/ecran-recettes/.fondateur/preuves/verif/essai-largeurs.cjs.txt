@@ -1,0 +1,27 @@
+const {chromium}=require('<modules Node>/playwright');
+const P='.fondateur/preuves/verif/';
+(async()=>{
+const b=await chromium.launch();
+for(const [w,h,fs,scheme] of [[320,568,100,'light'],[390,844,100,'dark'],[768,1024,100,'light'],[1440,900,100,'light'],[720,450,100,'light'],[195,422,100,'light'],[160,284,100,'light'],[568,320,100,'light'],[667,375,100,'dark'],[320,568,200,'light'],[390,844,200,'light']]){
+const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,colorScheme:scheme});const p=await c.newPage();await p.goto('index.html');
+if(fs!==100)await p.addStyleTag({content:`html{font-size:${fs}%}`});
+const tag=`${w}x${h}-${fs}-${scheme}`;
+const m=()=>p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth}));
+const r=await m();
+const small=await p.$$eval('button,input',e=>e.filter(x=>x.offsetParent||x.closest('nav')).map(x=>{const r=x.getBoundingClientRect();return [x.getAttribute('aria-label')||x.id||x.textContent,Math.round(r.width),Math.round(r.height)]}).filter(a=>a[1]&&(a[1]<44||a[2]<44)));
+const navclip=await p.$$eval('nav button',e=>e.map(x=>[x.scrollWidth-x.clientWidth,x.scrollHeight-x.clientHeight]));
+await p.evaluate(()=>scrollTo(0,1e5));
+const end=await p.evaluate(()=>({card:Math.round([...document.querySelectorAll('.ligne')].at(-1).getBoundingClientRect().bottom),nav:Math.round(document.querySelector('nav').getBoundingClientRect().top)}));
+await p.screenshot({path:P+tag+'-fin.png'});
+await p.evaluate(()=>scrollTo(0,0));
+await p.locator('.plus').first().tap();await p.waitForTimeout(400);
+const d=await p.evaluate(()=>{const f=feuille.getBoundingClientRect();return{top:Math.round(f.top),bot:Math.round(f.bottom),sh:feuille.scrollHeight,ch:feuille.clientHeight,sw:feuille.scrollWidth,cw:feuille.clientWidth}});
+await p.screenshot({path:P+tag+'-feuille.png'});
+await p.tap('#supprimer');await p.waitForTimeout(200);
+const msg=await p.evaluate(()=>{const r=document.getElementById('message').getBoundingClientRect();return{top:Math.round(r.top),h:Math.round(r.height),w:Math.round(r.width),sw:document.getElementById('message').scrollWidth}});
+await p.screenshot({path:P+tag+'-message.png'});
+await p.evaluate(()=>scrollTo(0,1e5));
+const end2=await p.evaluate(()=>Math.round([...document.querySelectorAll('.ligne')].at(-1).getBoundingClientRect().bottom));
+console.log(tag,JSON.stringify({r,r2:await m(),small,navclip,end,d,msg,cardBottomAvecMessage:end2}));
+await c.close()}
+await b.close()})();

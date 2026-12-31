@@ -1,0 +1,57 @@
+## corps
+"abc" -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Unexpected token 'a', "abc" is not valid JSON
+"" -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Unexpected end of JSON input
+"null" -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: Cannot destructure property 'cours' of 'JSON.parse(...)' as it is null.
+"{\"cours\":1," -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Expected double-quoted property name in JSON at position 11 (line 1 column 12)
+"nom=a&telephone=1" -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Unexpected token 'o', "nom=a&telephone=1" is not valid JSON
+"[]" -> 400 {"erreur":"champs"} | vivant
+"\"x\"" -> 400 {"erreur":"champs"} | vivant
+"42" -> 400 {"erreur":"champs"} | vivant
+"{}" -> 400 {"erreur":"champs"} | vivant
+## valeurs
+cours 99 -> 201 {"id":1,"cours":99,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant
+cours "abc" -> 201 {"id":1,"cours":null,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant
+cours -1 -> 201 {"id":1,"cours":-1,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant
+cours 0 -> 201 {"id":1,"cours":0,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant
+cours undefined -> 201 {"id":1,"cours":null,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant
+nom "   " -> 201 {"id":1,"cours":1,"nom":"   ","telephone":"0600000000"} | vivant
+nom {"a":1} -> 201 {"id":1,"cours":1,"nom":{"a":1},"telephone":"0600000000"} | vivant
+nom true -> 201 {"id":1,"cours":1,"nom":true,"telephone":"0600000000"} | vivant
+nom -5 -> 201 {"id":1,"cours":1,"nom":-5,"telephone":"0600000000"} | vivant
+nom ["a","b"] -> 201 {"id":1,"cours":1,"nom":["a","b"],"telephone":"0600000000"} | vivant
+telephone "abc" -> 201 {"id":1,"cours":1,"nom":"Zoé D'Arc","telephone":"abc"} | vivant
+nom "<img src=x onerror=alert(1)>" -> 201 {"id":1,"cours":1,"nom":"<img src=x onerror=alert(1)>","telephone":"0600000000"} | vivant
+## acces sans mot de passe
+200 [{"id":1,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000"}]
+204 
+204 
+## rafale cours 2 (4 places), 20
+{ '201': 20 } en fichier: 20 200 [{"id":1,"titre":"Samedi 9 h, tournage","places":6,"restantes":6},{"id":2,"titre":"Samedi 14 h, modelage","places":4,"restantes":-16}]
+## numeros
+D -> 201 {"id":3,"cours":1,"nom":"D","telephone":"0600000000"}
+[ '2B', '3C', '3D' ]
+apres DELETE 3: [ '2B' ]
+dernier supprime puis creation -> 201 {"id":1,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000"}
+## redemarrage
+200 [{"id":1,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000"}]
+## fichier abime
+"" GET -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Unexpected end of JSON input | fichier intact: true
+"" POST -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Unexpected end of JSON input | fichier intact: true
+"[{\"id\":1,\"cours\":1" GET -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Expected ',' or '}' after property value in JSON at position 18 (line 1 column 19) | fichier intact: true
+"[{\"id\":1,\"cours\":1" POST -> ECHEC UND_ERR_SOCKET | MORT(1) SyntaxError: Expected ',' or '}' after property value in JSON at position 18 (line 1 column 19) | fichier intact: true
+"{}" GET -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: liste.filter is not a function | fichier intact: true
+"{}" POST -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: liste.push is not a function | fichier intact: true
+"null" GET -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: Cannot read properties of null (reading 'filter') | fichier intact: true
+"null" POST -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: Cannot read properties of null (reading 'length') | fichier intact: true
+"[null]" GET -> ECHEC UND_ERR_SOCKET | MORT(1) TypeError: Cannot read properties of null (reading 'cours') | fichier intact: true
+"[null]" POST -> 201 {"id":2,"cours":1,"nom":"Zoé D'Arc","telephone":"0600000000"} | vivant | fichier intact: false
+## enorme
+nom 50 Mo -> 201 {"id":1,"cours": vivant fichier 50000085
+600 Mo -> ECHEC ECONNRESET
+MORT(1) RangeError: Invalid string length
+## ecriture interrompue (disque plein simule : ulimit -f)
+ECHEC UND_ERR_SOCKET | MORT(1) Error: EFBIG: file too large, write | taille avant 1127 apres 1024
+JSON casse: Unterminated string in JSON at position 1024 (line 29 column 90)
+double clic -> lignes: 2 | message: OK | restantes affichees: 6
+titre atelier: EXECUTE
+serveur coupe -> message: ""

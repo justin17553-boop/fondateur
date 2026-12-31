@@ -1,0 +1,99 @@
+const { chromium } = require('playwright');
+const [,, url, preuves] = process.argv;
+const ok = (c, m) => { console.log(`${c ? 'OK ' : 'ECHEC'} ${m}`); if (!c) process.exitCode = 1; };
+(async () => {
+  const nav = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+  const page = await nav.newPage({ viewport: { width: 390, height: 844 }, locale: 'fr-FR' });
+  const consoles = [], externes = [], posts = [];
+  page.on('console', m => { if (['error', 'warning'].includes(m.type())) consoles.push(m.text()); });
+  page.on('pageerror', e => consoles.push('pageerror ' + e.message));
+  page.on('request', r => { if (!r.url().startsWith(url)) externes.push(r.url()); if (r.method() === 'POST') posts.push(JSON.parse(r.postData())); });
+  await page.goto(url);
+  const actif = () => page.evaluate(() => { const e = document.activeElement; return e.id || `${e.name}=${e.value}` ; });
+  const texte = s => page.locator(s).innerText();
+  const roue = await page.locator('.roue').boundingBox();
+  ok(roue.y < 844, `C10 390x844 : haut de la roue à ${Math.round(roue.y)} px`);
+  // envoi vide au clavier
+  await page.focus('#envoyer'); await page.keyboard.press('Enter');
+  await page.waitForSelector('#erreur-nom:not([hidden])');
+  ok(await actif() === 'prestation=crevaison', 'focus sur le premier champ fautif : ' + await actif());
+  for (const c of ['prestation', 'date', 'heure', 'nom', 'telephone']) console.log('   ', await texte('#erreur-' + c));
+  await page.screenshot({ path: preuves + '/lot3-erreurs-390.png', fullPage: true });
+  // parcours clavier
+  await page.keyboard.press('Space');
+  ok(await texte('#fiche-prix') === '14\u00a0€' || (await texte('#fiche-prix')).includes('14'), 'fiche : prix ' + await texte('#fiche-prix'));
+  await page.keyboard.press('Tab');
+  ok(await actif() === 'date', 'Tab vers la date');
+  await page.fill('#date', '2027-01-10'); await page.waitForFunction(() => document.querySelector('#etat-creneaux').textContent.includes('fermé'));
+  ok(true, 'jour fermé : ' + await texte('#etat-creneaux'));
+  await page.fill('#date', '2027-01-05'); await page.waitForSelector('.creneau');
+  ok(await texte('#fiche-jour') === 'mardi 5 janvier 2027', 'fiche : ' + await texte('#fiche-jour'));
+  await page.focus('input[name=heure][value="10:30"]'); await page.keyboard.press('Space');
+  await page.screenshot({ path: preuves + '/lot3-creneau-focus-390.png' });
+  await page.fill('#nom', 'Personne Fictive'); await page.fill('#telephone', '06 39 98 00 00');
+  const f = await page.locator('form .fiche').boundingBox(), b = await page.locator('#envoyer').boundingBox();
+  ok(f.y + f.height <= b.y, 'C11 390 : fiche juste avant le bouton');
+  // réseau coupé puis reprise : même clé
+  await page.route('**/api/reservations', r => r.abort());
+  await page.click('#envoyer'); await page.waitForSelector('#erreur-generale:not([hidden])');
+  ok((await texte('#erreur-generale')).includes('pas abouti'), 'réseau coupé : ' + await texte('#erreur-generale'));
+  await page.unroute('**/api/reservations');
+  // réponse lente + double clic
+  await page.route('**/api/reservations', async r => { await new Promise(s => setTimeout(s, 500)); await r.continue(); });
+  const avant = posts.length;
+  await page.click('#envoyer'); await page.click('#envoyer', { force: true });
+  ok(await texte('#envoyer') === 'Envoi en cours…', 'bouton pendant envoi : ' + await texte('#envoyer'));
+  await page.waitForSelector('#confirmation:not([hidden])');
+  await page.unroute('**/api/reservations');
+  ok(posts.length === avant + 1, `double clic : ${posts.length - avant} envoi`);
+  ok(posts[avant].cle_envoi === posts[avant - 1].cle_envoi, 'même clé après la coupure');
+  ok(await actif() === 'titre-confirmation', 'C13 focus sur « C’est réservé. »');
+  const conf = await texte('#confirmation');
+  ok(/RT-[2-9A-Z]{6}/.test(conf) && !conf.includes('Personne') && !conf.includes('39 98'), 'C13 référence, ni nom ni téléphone');
+  await page.screenshot({ path: preuves + '/lot3-confirmation-390.png' });
+  // nouveau passage : nouvelle clé, créneau à 1 place
+  await page.click('#nouveau'); ok(await actif() === 'titre-reserver', 'retour au formulaire');
+  ok(await page.inputValue('#nom') === '', 'saisie vidée après succès');
+  const remplir = async heure => { await page.check('input[value=revision]'); await page.fill('#date', '2027-01-05'); await page.locator('#date').dispatchEvent('change'); await page.waitForSelector('.creneau'); await page.check(`input[name=heure][value="${heure}"]`); await page.fill('#nom', 'Autre Fictive'); await page.fill('#telephone', '0639980001'); };
+  await remplir('10:30');
+  ok((await texte('#creneaux')).includes('1 place'), 'état « 1 place »');
+  // créneau pris entre-temps
+  const autre = () => page.request.post(url + 'api/reservations', { headers: { 'content-type': 'application/json' }, data: { prestation: 'reglage', date: '2027-01-05', heure: '10:30', nom: 'Tiers Fictif', telephone: '0639980002', cle_envoi: crypto.randomUUID() } });
+  ok((await autre()).status() === 201, 'un tiers prend la dernière place');
+  await page.click('#envoyer'); await page.waitForSelector('#erreur-generale:not([hidden])'); await page.waitForSelector('input[value="10:30"]:disabled');
+  ok((await texte('#erreur-generale')).includes('complété'), '409 : ' + await texte('#erreur-generale'));
+  ok(await page.inputValue('#nom') === 'Autre Fictive', 'saisie conservée');
+  ok((await texte('#creneaux')).includes('Complet') && await page.isDisabled('input[value="10:30"]'), 'C12 « Complet » non sélectionnable');
+  await page.screenshot({ path: preuves + '/lot3-complet-390.png', fullPage: true });
+  // erreur 500 simulée, puis échec de chargement des créneaux
+  await page.check('input[name=heure][value="14:00"]');
+  await page.route('**/api/reservations', r => r.fulfill({ status: 500, contentType: 'application/json', body: '{"erreur":{"code":"erreur_interne","message":"x","champs":{}}}' }));
+  await page.click('#envoyer'); await page.waitForSelector('#erreur-generale:not([hidden])');
+  ok((await texte('#erreur-generale')).includes('pas abouti'), '500 : message générique');
+  await page.route('**/api/creneaux*', r => r.abort());
+  await page.locator('#date').dispatchEvent('change'); await page.waitForSelector('#reessayer:not([hidden])');
+  await page.unroute('**/api/creneaux*'); await page.click('#reessayer'); await page.waitForSelector('.creneau');
+  ok(await page.isHidden('#reessayer'), 'Réessayer recharge les créneaux');
+  await page.fill('#telephone', '123'); await page.check('input[name=heure][value="14:00"]');
+  await page.unroute('**/api/reservations'); await page.click('#envoyer'); await page.waitForSelector('#erreur-telephone:not([hidden])');
+  ok(await actif() === 'telephone', 'focus sur le téléphone fautif');
+  // largeurs avec les états ouverts
+  for (const l of [320, 390, 720, 768, 1440]) {
+    await page.setViewportSize({ width: l, height: 900 });
+    ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `formulaire rempli ${l} px sans défilement horizontal`);
+  }
+  const f2 = await page.locator('form .fiche').boundingBox(), e = await page.locator('.etapes').boundingBox();
+  ok(f2.x > e.x + e.width, 'C11 1440 : fiche à droite');
+  await page.screenshot({ path: preuves + '/lot3-rempli-1440.png', fullPage: true });
+  await page.fill('#telephone', '0639980001'); await page.click('#envoyer'); await page.waitForSelector('#confirmation:not([hidden])');
+  for (const l of [320, 1440]) { await page.setViewportSize({ width: l, height: 900 }); ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `confirmation ${l} px sans défilement horizontal`); }
+  await page.screenshot({ path: preuves + '/lot3-confirmation-1440.png' });
+  // C15
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  ok(await page.evaluate(() => [...document.querySelectorAll('*')].every(x => { const s = getComputedStyle(x); return s.transitionDuration === '0s' && s.animationName === 'none' && s.scrollBehavior === 'auto'; })), 'C15 mouvement réduit');
+  // les erreurs réseau attendues (coupure, 409, 422, 500) sont écartées, le reste est montré
+  const autres = consoles.filter(m => !/Failed to load resource/.test(m));
+  ok(autres.length === 0, 'console sans erreur de script ni CSP ' + JSON.stringify(autres));
+  ok(externes.length === 0, 'aucune requête hors origine');
+  await nav.close();
+})().catch(e => { console.log('ECHEC ' + e.message); process.exit(1); });

@@ -1,0 +1,144 @@
+b'GET /\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET /\r\nHost: 127.0.0.1:41333\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET /api/creneaux?date=2027-01-05\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET /serveur.py\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET / HTTP/0.9\r\nHost: 127.0.0.1:41333\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET / HTTP/1.0\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'POST /api/reservations\r\n\r\n' ('HTTP/1.0 400 Bad Request', True)
+b'GET / HTTP/1.0\r\nHost: 127.0.0.1:41333\r\n\r\n' ('HTTP/1.0 200 OK', True)
+04/02 present (True, True)
+verrou : serveur repond 200
+journal purge impossible, nouvel essai dans 60 s : OperationalError
+05/02 present (False, False)
+65e fermee
+apres liberation 70 /70 places 63
+Ctrl+C avec connexion ouverte : code 0 0.2 s Arrêt. False
+port ferme
+--- journal
+0
+--- e1
+PORT 41333
+--- fichiers permis
+/ 200 8722
+/app.js 200 11002
+/style.css 200 9976
+/logo.svg 200 595
+/roue.svg 200 1439
+/api/prestations 200 373
+/api/creneaux?date=2027-01-05 200 317
+//app.js 200 11002
+/app.js?x=../../serveur.py 200 11002
+HEAD / 200 0
+--- fichiers refuses
+'/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/index.html' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%2e%2e/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/..%2fserveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%252e%252e%252fserveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/public/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/app.js/../serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/..\\serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%c0%ae%c0%ae/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/app.js%00' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/%61pp.js' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'////etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'file:///etc/passwd' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'http://127.0.0.1:41333/serveur.py' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/../base/essai.sqlite3' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/.fondateur/00-cadrage.md' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/API/prestations' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/api/reservations/' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'/api/reservations/1' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+'*' (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}')
+--- methodes
+GET /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+DELETE /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+PUT /api/reservations (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') POST
+POST /api/creneaux (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') GET, HEAD
+TRACE / (405, '{"erreur": {"code": "methode_refusee", "message": "Action non autorisée.", "champs": {}}}') None
+CONNECT /x (404, '{"erreur": {"code": "introuvable", "message": "Page introuvable.", "champs": {}}}') None
+--- Host
+127.0.0.1:41333 200
+localhost:41333 200
+LOCALHOST:41333 200
+evil.example 400
+evil.example:41333 400
+127.0.0.1.evil.example:41333 400
+127.0.0.1 400
+127.0.0.1:1 400
+localhost.:41333 400
+[::1]:41333 400
+sans Host b'HTTP/1.0 400 Bad Request'
+deux Host b'HTTP/1.0 400 Bad Request'
+POST Host evil (400, '{"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}')
+--- origine croisee
+preflight 405 []
+text/plain (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+application/x-www-form-urlencoded (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+multipart/form-data; boundary=a (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+None (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+text/plain; application/json (415, '{"erreur": {"code": "format_refuse", "message": "Format non accepté.", "champs": {}}}')
+json permis (201, '{"reference": "RT-N8MRMW", "prestation": "crevaison", "date": "2027-01-06", "heure": "10:30"}')
+json + Origin etranger (hors navigateur) 201 []
+--- entetes
+200 / 200 {'Server': 'atelier', 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'", 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Resource-Policy': 'same-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'Cache-Control': 'no-store'}
+404 404 CSP nosniff no-store atelier
+405 405 CSP nosniff no-store atelier
+400 host 400 CSP nosniff no-store atelier
+414 400 CSP nosniff no-store atelier
+431 400 CSP nosniff no-store atelier
+501 405 CSP nosniff no-store atelier
+b'GARBAGE\r\n\r\n' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+b'GET /\r\n\r\n' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+b'GET / HTTP/9.9\r\n\r\n' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+b'GET / HTTP/1.1\r\na: b\r\na: ' b'HTTP/1.0 400 Bad Request\r\nServer: atelier\r\nDate: Thu, 31 Dec' True False
+--- e2
+4096 (422, '{"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 6')
+4097 (413, '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+3 Mo (413, '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}') 0.01
+sans CL (b'HTTP/1.0 411 Length Required', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+CL -1 (b'HTTP/1.0 411 Length Required', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+CL abc (b'HTTP/1.0 411 Length Required', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+CL enorme (b'HTTP/1.0 413 Content Too Large', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+CL 5000 chiffres (b'HTTP/1.0 413 Content Too Large', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+chunked (b'HTTP/1.0 411 Length Required', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+deux CL (b'HTTP/1.0 411 Length Required', '{"erreur": {"code": "taille_invalide", "message": "La demande est trop volumineuse ou incomplète.", "champs": {}}}')
+casse 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+liste 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+nul 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+profond 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+chiffres 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation.", "date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours.", "heure"
+latin1 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+vide 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+BOM 400 {"erreur": {"code": "requete_invalide", "message": "La demande est illisible.", "champs": {}}}
+NaN 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation.", "date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours.", "heure"
+substitut 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+ctrl 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+bidi 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+nom 61 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères)."}}}
+types 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"prestation": "Choisissez une prestation.", "date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours.", "heure"
+champ interdit 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {}}}
+passe 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+fermé 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+J+31 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"date": "Choisissez une date d'ouverture, du mardi au samedi, dans les 30 jours."}}}
+secret echo 422 {"erreur": {"code": "saisie_invalide", "message": "Vérifiez les champs signalés.", "champs": {"nom": "Indiquez votre nom (2 à 60 caractères).", "telephone": "Indiquez un numéro français, par exemple 06 39 98 00 00."}}}
+ 422 False False
+?date= 422 False False
+?date=a&date=b 422 False False
+?date=9999-12-31 422 False False
+?date=0001-01-01 422 False False
+?date=2027-02-30 422 False False
+?date=2027-01-05'%20OR%201=1-- 422 False False
+?date=<script>alert(1)</script> 422 False False
+?date=%00 422 False False
+?date=2027-01-05&a=1&a=1&a=1&a=1&a=1&a=1 200 False False
+--- lent
+corps jamais envoye (10.0, b'')
+corps goutte a goutte (20.0, b'')
+entetes goutte a goutte (20.0, b'')
+65e avec 64 inactives: 
+apres 11 s: 200
+--- erreurs internes au journal
+0
