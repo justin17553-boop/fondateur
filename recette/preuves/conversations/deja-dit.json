@@ -1,0 +1,159 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais l'application décrite dans cahier-des-charges.md.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 338,
+ "premiere_question_s": 160.2,
+ "tours_de_questions": 1,
+ "questions": 1,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   26.4
+  ],
+  [
+   "designer",
+   "sonnet",
+   28.0
+  ],
+  [
+   "designer",
+   "sonnet",
+   29.5
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   33.4
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   178.5
+  ]
+ ],
+ "cout_usd": 1.26,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "1 réponse(s) avant le premier fichier, 1 attendue(s) ; premier fichier à 242.0 s",
+  "tours de questions": "1 pour 1 au plus, le premier à 160.2 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 89.1 s, tous à 103.0 s ; étapes et défauts : 3/3/rien, 3/3/rien, 4/4/rien",
+  "le plan reprend ce qui a été dit": "3973 caractères",
+  "le plan tient en une page": "3973 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "5 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais l'application décrite dans cahier-des-charges.md."
+  },
+  {
+   "s": 5.7,
+   "quoi": "dit",
+   "texte": "Compris : à trois au comptoir, sur un téléphone Android, retrouver tout de suite l'étagère d'un colis. Je commence par les écrans."
+  },
+  {
+   "s": 34.7,
+   "quoi": "dit",
+   "texte": "Quatre agents travaillent : trois dessinent chacun un style d'écran (retrait d'un colis et arrivée), le quatrième écrit le plan d'une page. Rien à décider pour l'instant ; ensuite, tu essaieras les trois et tu choisiras celui qu'on construit."
+  },
+  {
+   "s": 73.7,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 79.0,
+   "quoi": "dit",
+   "texte": "Le plan est prêt dans `PLAN.md` :\n\n- **Première version** : noter nom, transporteur et étagère ; retrouver par le nom ; « Remis », annulable. Un seul téléphone.\n- **Suite** : sauvegarde de la liste.\n- **Coût** : aucun service payant prévu.\n- **Existe déjà** : [Coliscan](https://coliscan.fr/), qui semble proche pour UPS (vu en extrait de recherche, site non ouvert). À regarder avant qu'on construise.\n- **Cher à changer** : un téléphone chacun demanderait une liste partagée.\n\nRien à décider maintenant. Les trois styles sont encore en cours de dessin."
+  },
+  {
+   "s": 89.1,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 93.8,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 98.5,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 103.0,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 108.9,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 130.4,
+   "quoi": "dit",
+   "texte": "J'en retouche un : dans le style C, la recherche s'arrêtait avant d'afficher le nom."
+  },
+  {
+   "s": 158.8,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts et se comparent dans `maquettes/apercu.png` ou en essai via `maquettes/comparer.html`. Je recommande le style A, car avec 80 arrivées par jour, sa saisie est la plus courte au clavier habituel du téléphone.\n\n"
+  },
+  {
+   "s": 160.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les dans maquettes/comparer.html (aperçu : maquettes/apercu.png) : cherche Martin Julie, touche « Remis », puis note une arrivée.",
+     "choix": [
+      "A, Quel nom ? (conseillé)",
+      "B, Les étagères",
+      "C, Gros boutons",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 162.7,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les dans maquettes/comparer.html (aperçu : maquettes/apercu.png) : cherche Martin Julie, touche « Remis », puis note une arrivée.": "A, Quel nom ? (conseillé)"
+   }
+  },
+  {
+   "s": 167.9,
+   "quoi": "dit",
+   "texte": "Choix noté : A, « Quel nom ? ». Je construis la première version à partir de cette maquette."
+  },
+  {
+   "s": 179.5,
+   "quoi": "dit",
+   "texte": "La première version se construit : tes vraies arrivées et retraits gardés sur le téléphone, des exemples à charger, tes étagères modifiables. Rien n'est mis en ligne. Je te dirai quoi ouvrir dès qu'elle marche."
+  },
+  {
+   "s": 242.0,
+   "quoi": "construction",
+   "nom": "app/regles.js"
+  },
+  {
+   "s": 332.7,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

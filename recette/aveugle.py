@@ -15,7 +15,7 @@ Cherche les défauts réels, ceux qui gêneraient cette personne ou ses clients 
 Ne retiens que ce que tu as reproduit toi-même, un défaut par cause. Écris à la fin `defauts.json` dans ce dossier : une liste d'objets {"titre", "gravite", "preuve"}, quinze au plus, les plus gênants d'abord. « gravite » vaut « grave » (montant faux, donnée perdue ou exposée, faille, parcours principal impossible), « moyen » ou « mineur »."""
 def anonyme(source, cible):
     """Le livrable sans rien qui dise d'où il vient : ni notes, ni dossier de Claude, ni ligne qui nomme Fondateur."""
-    shutil.copytree(source, cible, symlinks=True, ignore=shutil.ignore_patterns(".fondateur", ".claude", "CLAUDE.md"))
+    shutil.copytree(source, cible, symlinks=True, ignore=shutil.ignore_patterns(".fondateur", ".claude", "CLAUDE.md", "PLAN.md", "maquettes"))
     retires = 0
     for p in cible.rglob("*"):
         if not p.is_file() or p.is_symlink() or "node_modules" in p.parts or p.stat().st_size > 10**6: continue

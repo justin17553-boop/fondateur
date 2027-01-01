@@ -1,0 +1,62 @@
+ok   semaine affichée
+ok   casier : 40 cases libres
+ok   quatre erreurs
+ok   total
+ok   serveur coupé : saisie conservée
+ok   prénom toujours là
+ok   commande confirmée
+ok   une seule ligne en base
+ok   focus sur le titre
+ok   revue après rechargement
+ok   dialogue
+ok   focus sur « Garder ma commande »
+ok   Échap ferme, focus rendu
+ok   annulée
+ok   effacée en base
+ok   retour à Commander
+ok   5 paniers
+ok   6e panier du même téléphone refusé avec la phrase du serveur
+ok   appareil en retard : bouton encore là
+ok   trop_tard du serveur
+ok   semaine du 15
+ok   semaine changée : rien envoyé
+ok   bouton de confirmation
+ok   confirmée pour le 22
+ok   presque complet
+ok   les derniers paniers
+ok   écran complet
+ok   semaine du 29 (320)
+ok   coupure (320)
+ok   D7 coupure visible à 320
+ok   semaine du 29 (390)
+ok   coupure (390)
+ok   D7 coupure visible à 390
+ok   semaine du 5 février
+ok   complet partiel
+ok   D7 reste 2 visible à 320
+ok   complet à l’envoi
+ok   D8 focus sur « Complet »
+ok   D8 pas de bandeau sur complet
+ok   semaine du 8
+ok   commande à annuler par la maraîchère
+ok   annulation par la maraîchère affichée
+ok   plus de carte ni de bouton
+ok   nouvelle commande
+ok   annulée par le client
+ok   D8 focus sur « annulée »
+ok   D9 aide et lien Mentions
+ok   D8 erreurs annoncées et liées
+ok   D8 un seul arrêt sur le lieu
+ok   320 px
+ok   Commander à 320 : rien ne dépasse en largeur
+ok   Commander à 320, texte 200 % : rien ne dépasse en largeur
+ok   Ma commande 320
+ok   Ma commande à 320 : rien ne dépasse en largeur
+console : Failed to load resource: net::ERR_CONNECTION_REFUSED
+  Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  Failed to load resource: the server responded with a status of 409 (Conflict)
+  Failed to load resource: the server responded with a status of 409 (Conflict)
+  Failed to load resource: net::ERR_CONNECTION_REFUSED
+  Failed to load resource: net::ERR_CONNECTION_REFUSED
+  Failed to load resource: the server responded with a status of 409 (Conflict)
+  Failed to load resource: the server responded with a status of 409 (Conflict)

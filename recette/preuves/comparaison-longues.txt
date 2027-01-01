@@ -1,6 +1,6 @@
 demande tenue, durée                    seul                rapide                défaut
-app-api                      2/2, 36 et 40 s     2/2, 171 et 160 s            1/1, 461 s
-outils                       2/2, 76 et 47 s       2/2, 66 et 68 s             1/1, 61 s
-compta                     2/2, 145 et 142 s     2/2, 266 et 271 s           1/1, 2079 s
-api-ouverture              2/2, 121 et 110 s     2/2, 156 et 161 s           1/1, 1237 s
-migration                    2/2, 35 et 35 s       2/2, 62 et 47 s            1/1, 177 s
+app-api                      2/2, 45 et 37 s     2/2, 152 et 130 s     2/2, 420 et 539 s
+outils                       2/2, 55 et 57 s       2/2, 71 et 62 s       2/2, 66 et 70 s
+compta                     2/2, 165 et 129 s     2/2, 211 et 250 s   2/2, 1268 et 1294 s
+api-ouverture              2/2, 142 et 137 s     2/2, 220 et 185 s    2/2, 740 et 1192 s
+migration                    2/2, 36 et 38 s       2/2, 52 et 59 s     2/2, 173 et 139 s

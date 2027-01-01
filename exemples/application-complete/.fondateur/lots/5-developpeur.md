@@ -1,51 +1,47 @@
 ---
 role: developpeur
 execution: agent
-entrees: produit.md, .fondateur/01-brief.md, design/signe.svg, docs/api.md, textes/, .fondateur/lots/1 à 4
+entrees: activite.md, .fondateur/00-cadrage.md, .fondateur/01-brief.md, site/assets/, references/web.md, modules/writing-error-messages.md, server/ (lu, non modifié)
 statut: pret
 ---
+
 ## Périmètre
-Application Expo (web, Android, iOS) dans app/, raccordée au serveur existant ; section « Application » du README, scripts du package.json racine, .gitignore. Vise C1, C3, C4, C7, C9 (part application) et C11. Laisse site/, gestion/, server/, les constructions Android et iOS et les dossiers de magasin.
+Livré dans site/ : index.html, confidentialite.html, mentions.html, assistance.html, gestion.html, style.css, commun.js, accueil.js, gestion.js (SVG inchangés). Aucune dépendance, aucun style ni script en ligne. server/ et app/ non touchés.
+Lancement, depuis la racine : `GESTION_MOT_DE_PASSE=<12 caractères au moins> npm start` puis / et /gestion. Les chemins des fichiers sont absolus (/style.css) : les pages passent par le serveur, pas par file://.
+Empreinte après les corrections : a5e3a0f4c7120b3f (application encore en cours d'écriture).
+
+Écarts au brief :
+- Accueil : ajout de « 5 au plus par téléphone et par vendredi » (règle du PDG).
+- Confidentialité : ajout de « ni compte, ni paiement en ligne, ni traceur », du code gardé sur l'appareil et de la liste réservée à la maraîchère. À valider par le juriste.
+- Gestion : « Commandes ouvertes jusqu'au mercredi {date} à 20 h » ; boutons de semaine empilés sur téléphone ; liste « Autre vendredi » (passés, ou au-delà du suivant) et bouton « Annuler » par commande.
+- En-tête : nom et bouton « Commander » sur une ligne à 390 px, sur deux à 320 et 360 px.
 
 ## Données
-Fourni : les entrées ci-dessus. Téléchargé par npm dans app/ seulement (MIT) : expo 58.1.5, react et react-dom 19.3.0, react-native 0.88.2, react-native-web 0.21.4, @expo/metro-runtime 58.0.19, expo-crypto 58.0.9, expo-file-system 58.0.18, expo-notifications 58.1.12, expo-secure-store 58.0.4, expo-splash-screen 58.0.16, expo-status-bar 58.0.6, expo-system-ui 58.0.7, react-native-safe-area-context 5.11.1, et leurs dépendances (app/package-lock.json). Ni expo-router ni reanimated. Le contrôle des versions natives (distribution.md §3) n'affiche rien. npm audit : 3 alertes modérées (minimatch, dans l'outillage d'Expo) ; la correction proposée redescendrait à Expo 52, non appliquée.
+Confidentialité : texte du juriste gardé ; une phrase ajoutée sous « Vos droits » (demande d'annulation, effacement du prénom et du téléphone), à revoir par lui.
+Gestion : jeton en sessionStorage seulement ; liste retirée de la page à la déconnexion, au 401, pendant un chargement et après un échec ; textes du serveur insérés par textContent. Essais avec des noms et numéros fictifs, base dans un dossier temporaire neuf. Aucun téléchargement, aucun service réel contacté.
 
 ## Résultats
-Livrés : app/ (App.js, app.config.js, src/logique, src/plateforme, src/ui, src/ecrans, public/, assets/, outils/rendre-icones.mjs, test/), export web dans app/dist/ (ignoré par git).
-Construire le web, depuis la racine : `npm run construire:web`. Tests : `npm test` (serveur et application).
-Android et iOS : `EXPO_PUBLIC_API_URL=https://…` (sans barre finale) à chaque construction, Gradle et Xcode compris. Contrôle des autorisations et de l'adresse dans le fichier construit à faire au lot 7.
-Identifiant provisoire : com.example.paniersdelysande (app/app.config.js). Nom « Paniers Lysande », versionCode 1, buildNumber 1.
-Android : allowBackup false ; autorisations des bibliothèques bloquées (liste dans app.config.js). Attendues dans l'APK, non lues : INTERNET, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED, et peut-être WAKE_LOCK et ACCESS_NETWORK_STATE (laissées : la bibliothèque de notifications pourrait s'en servir). USE_BIOMETRIC et USE_FINGERPRINT, ajoutées par expo-secure-store et vues dans l’APK, sont retirées (D19) ; à relire après reconstruction.
-iOS : pas de droit push (aps-environment retiré), pas de texte Face ID, connexions en clair refusées.
-Secret d'annulation : trousseau du système sur mobile (cet appareil seul), localStorage sur le web. Ni prénom ni téléphone gardés.
+- Essai du parcours (Chromium, 390 px, contre server/) : OK. Casier 5 cases prises et « 35 paniers restants sur 40 » ; gestion : mot de passe vide puis faux, liste, totaux 5 paniers / 2 petits / 3 grands / 94 €, lien tel:, autre semaine vide, réseau coupé puis Réessayer, rechargement, déconnexion (204, ancien jeton 401), session expirée ; pas de débordement à 320 px sur la liste ; 0 erreur console inattendue.
+- controle_web.mjs sur les cinq pages : 0 défaut (axe-core absent). La liste de gestion et le panneau de panne, masqués au chargement, ne sont pas couverts par ce script (seulement par l'essai et les captures).
+- Défauts trouvés sur captures et corrigés : en-tête replié à 390 px, bouton de semaine illisible au survol, en-tête de gestion décalé à 1440 px.
+- projet.py controle : non joué (server/ en cours d'écriture par un autre lot).
 
-Écarts au brief et ajouts :
-- Bouton « Commander avec obligation de paiement » ; après la limite, « Commander pour le 15 avec obligation de paiement » (textes/a-valider.md).
-- Avant le bouton : total « TTC », date, lieu, « Pas de droit de rétractation : produits frais », lien vers les conditions. Pied : un troisième lien, « Conditions de commande ».
-- Sur le web, les liens légaux ouvrent un nouvel onglet (la saisie reste).
-- Après un envoi sans réponse, le formulaire reste ouvert même si la semaine est complète, pour retrouver la commande avec la même clé.
-- Choix sans source : clé d'envoi abandonnée si elle vise un vendredi vieux de plus d'une semaine ; iPad non visé (supportsTablet false) ; orientation libre ; au premier lancement iOS, le trousseau d'une installation précédente est effacé.
-- Textes ajoutés, à relire : « La commande n’a pas été enregistrée. Rechargez l’application puis réessayez. », « La commande n’a pas pu partir. Réessayez. », « Le rappel n’a pas pu être programmé. Votre commande reste enregistrée. », « Cette version de l’application n’est reliée à aucun serveur… », boutons « Actualiser » (complet) et « Réessayer » (hors réseau).
+Non vérifiés : « 1 panier restant » sur l'accueil ; accueil sans réponse de l'API et sans JavaScript ; 429 et erreur 500 en gestion ; parcours clavier de la liste ; texte à 200 % sur la liste ; appel réel depuis un téléphone ; autres navigateurs que Chromium.
+
+À savoir : le vendredi même (01/01), la gestion ouvre sur le retrait du jour, et les nouvelles commandes sont sous « Vendredi suivant » (conforme au cadrage).
 
 ## Preuves
-- npm test : 55 joués, 55 réussis (essais de bout en bout du testeur compris). Un premier passage, pendant que server/ était modifié par son auteur, avait 1 échec non identifié. Depuis une copie sans node_modules ni dist : `npm run construire:web` puis `npm test` réussis (avant une simplification de parcours.mjs, retestée ensuite par les tests et les essais).
-- expo export --platform web : réussi. expo export --platform android : réussi (Hermes 1,8 Mo), adresse d'essai retrouvée dans le paquet. Paquet d'essai hors projet.
-- Chrome, serveur réel, base temporaire, sous la CSP de /app/ (aucune violation relevée) : erreurs de saisie et focus, plafond de 4, plaque, réponse perdue puis même clé (une seule commande), confirmation, Ma commande, hors réseau, fenêtre d'annulation (focus « La garder », Échap), échec puis réussite d'annulation, rechargement de /app/ma-commande, un seul hôte contacté. .fondateur/preuves/app-parcours.txt et captures app-390-*.
-- Horloge choisie : limite passée pendant la saisie (R3), PAS_ASSEZ, limite par numéro, complet, échec de chargement, à 320 px sans débordement. TROP_DE_TENTATIVES est simulé dans le navigateur ; TROP_DE_PANIERS est provoqué sur le serveur réel (plafond abaissé à 4, app-plafond.txt). Autres cas : .fondateur/preuves/app-limites.txt.
-- controle_web.mjs sur /app/ et /app/ma-commande (320, 390, 768, 1440, zoom 200 %) : 0 défaut ; axe-core absent. .fondateur/preuves/controle-web-*.
-- expo config --type introspect : allowBackup false, retraits d'autorisations présents, entitlements vides.
-Non vérifié : tout le code propre à Android et iOS n'a jamais été exécuté (trousseau, rappel et demande d'autorisation, clavier et marges de sécurité, bouton retour, fenêtre, lecteur d'écran) ; APK, AAB, prebuild ; lecteur d'écran sur le web ; annulation après la limite et commande annulée par la maraîchère vues seulement par les tests de logique ; clic réel sur les liens légaux ; http://adresse-IP.
+Après corrections : corrections.txt (D10, D5, D1 en gestion, serveur réel avec horloge injectée) OK ; essai.txt rejoué OK ; controle_web.mjs sur gestion et confidentialité : 0 défaut. Captures d10-*, d5-*, d1-passe-320.png.
+tests/parcours-web.test.js (non modifié) échoue tel quel : il cherche le bouton « Commander », renommé « Commander avec obligation de paiement » par D9. Sur une copie au libellé adapté : 5 sur 5 passent, dont les deux « todo » de D1 (au testeur de retirer « todo » et d'adapter le libellé).
+.fondateur/preuves/developpeur-site/ : essai.txt (node essai.mjs <URL> <mot de passe> <dossier>, base vide), entete.txt, captures accueil-390*.png et gestion-{320,390,1440}.png, un dossier controle_web par page.
 
 ## Dépendances
-Les trois pages légales du lot 6 répondent 200 sur le serveur. Attend : adresse https du serveur, identifiant définitif, numéro de la maraîchère. Attendent ce lot : testeur, auditeur-telephone, lot 7.
+- Lot 4 : /app/ doit exister (bouton principal).
+- Juriste : [à compléter : …] de confidentialité, mentions, assistance ; adresses de la ferme et du café sur l'accueil.
+- Les prix, lieux, horaires et limites sont écrits en dur dans index.html et assistance.html : à changer aussi là si server/reglages.js change.
 
 ## Corrections
-D4 (reçu de securite) : message dédié pour le refus TROP_DE_PANIERS, qui invite à appeler la maraîchère. Rejeu de securite : réussi (lecture du code et de app/dist ; tests et essai non exécutés par lui).
-
-D7 à D10 (reçus de auditeur-telephone) : annonces au lecteur d'écran en natif, fenêtre qui défile (portrait et paysage), marges latérales, focus après la date dépassée. À rejouer par lui ; la part native n'est pas essayée sur appareil.
-D14, D15 (reçus de testeur, validés par lui) : une clé qui rend une autre commande que la saisie n'affiche plus « C'est noté » ; la clé est relue à chaque envoi (deux onglets).  Texte ajouté, à relire : « Un envoi précédent avait bien été enregistré… ».
-D18 (reçu de testeur) : le message d’un envoi précédent reste visible en semaine complète, sans inviter à retoucher le bouton. À rejouer par lui.
-D20 (reçu de verificateur) : une commande annulée n’affiche plus de montant à payer. APK et AAB à reconstruire par le lot 7.
-
-## Questions
-aucune
+- D10 : corrigé, réponse enregistrée par relais.py.
+- D5, partie gestion : bouton « Annuler » avec confirmation nommant la personne, 204 / 404 / 401 / sans réponse traités (404 non provoqué).
+- D13 : accueil complet, phrase de limite remplacée par la date d'ouverture de la semaine suivante ; vérifié à 390 px, réponse enregistrée.
+- D1, partie gestion : navigation d'après `vendredis`.

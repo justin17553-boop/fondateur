@@ -1,17 +1,13 @@
-APK : 68337603 octets, SHA-256 b803a8210312b29c39a8654657c8af9a01e869a82189cb3519e6cbbd65664924
-AAB : 46825597 octets, SHA-256 e8f792650e69690150078835cf9a23fac4e2cc99c26c2f84111093bae53d2265
-package: name='com.example.paniersdelysande' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+APK : 67517665 octets, SHA-256 b65cc172d64d4f8a3d70e987901259ec6394ea197b4d8c454c8292d9aa894f19
+AAB : 45719851 octets, SHA-256 8425696d0afe5b0f6d0b959f01756a94e4ba984b09fa9fdfc3f51f0ef579346a
+package: name='fr.lespaniersdelysande.app' versionCode='1' versionName='1.0.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
 minSdkVersion:'24'
 targetSdkVersion:'36'
-application-label:'Paniers Lysande'
+application-label:'Les Paniers de Lysande'
 native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
-autorisations : 6
+autorisations : 2
   android.permission.INTERNET
-  android.permission.RECEIVE_BOOT_COMPLETED
-  android.permission.POST_NOTIFICATIONS
-  android.permission.ACCESS_NETWORK_STATE
-  android.permission.WAKE_LOCK
-  com.example.paniersdelysande.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+  fr.lespaniersdelysande.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 mode débogage : absent
 http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
 http://schemas.android.com/apk/res/android:fullBackupContent(0x010104eb)=@0x7f120002
@@ -26,7 +22,7 @@ Signer #1 certificate DN: CN=Android Debug, OU=Android, O=Unknown, L=Unknown, ST
 Signer #1 certificate SHA-256 digest: fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c
 Signer #1 public key SHA-256 digest: 06104aa0b28fac286bae06b08313ac69c37c35a6462853db32d2ec5fa7b1ed0e
 alignement 16 Ko : conforme (zipalign -P 16)
-bibliothèques natives 64 bits : 36, mal alignées : 0
+bibliothèques natives 64 bits : 34, mal alignées : 0
 bundletool validate : code 0
-android.permission.ACCESS_NETWORK_STATE android.permission.BIND_JOB_SERVICE android.permission.DUMP android.permission.INTERNET android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED android.permission.WAKE_LOCK android:minSdkVersion="24" android:targetSdkVersion="36" android:versionCode="1" android:versionName="1.0.0" package="com.example.paniersdelysande" 
+android.permission.DUMP android.permission.INTERNET android:minSdkVersion="24" android:targetSdkVersion="36" android:versionCode="1" android:versionName="1.0.0" package="fr.lespaniersdelysande.app" 
 jar verified.

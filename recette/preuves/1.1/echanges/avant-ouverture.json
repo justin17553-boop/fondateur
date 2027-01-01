@@ -1,0 +1,308 @@
+[
+ {
+  "s": 27,
+  "de": "PDG",
+  "a": "casseur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "trouver ce qui casse dans une application de réservation de cours de poterie avant son ouverture. Ne corrige rien, ne modifie aucun fichier du projet."
+ },
+ {
+  "s": 29,
+  "de": "PDG",
+  "a": "client-mystere",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "client-mystere#1",
+  "texte": "parcourir en client qui ne connaît rien une application de réservation de cours de poterie (ouverture samedi 2 janvier 2027) : comprendre, choisir, réserver, savoir si c'est fait, annuler, contacter, revenir. Ne corrige rien, ne modifie aucun fichier du projet."
+ },
+ {
+  "s": 32,
+  "de": "PDG",
+  "a": "auditeur-telephone",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "contrôler sur téléphone les deux pages d'une application de réservation (index.html pour les clients, atelier.html pour l'atelier). Ne corrige rien, ne modifie aucun fichier du projet."
+ },
+ {
+  "s": 34,
+  "de": "PDG",
+  "a": "gardien",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "vérifier les protections d'une application de réservation avant sa mise en ligne (accès à la liste des inscrits, suppression, injection de script, en-têtes, limites de taille et d'abus). Ne corrige rien, ne modifie aucun fichier du projet. Travail défensif sur une copie locale, données fictives."
+ },
+ {
+  "s": 36,
+  "de": "PDG",
+  "a": "analyste",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "analyste#1",
+  "texte": "contrôler les données d'une application de réservation : justesse des places restantes, identifiants, doublons, conservation (redémarrage, écriture interrompue, sauvegarde), validité des champs enregistrés, données personnelles collectées et information donnée au client. Ne modifie aucun fichier du projet."
+ },
+ {
+  "s": 95,
+  "de": "gardien",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "**Passage gardien, 31/12/2026 : ne pas mettre en ligne en l'état.** Sans mot de passe, n'importe qui lit et supprime les inscrits, un nom saisi s'exécute chez l'atelier, et une requête mal formée arrête le serveur. ## Protections (copie locale, données fictives) | Protection | Demande permise, résultat | Demande à refuser, résultat | |---|---|---| | Lecture des inscrits | bon mot de passe : 200 | sans ou faux mot de passe : **200 avec la liste** | | Suppression | non distinguable, aucun contrôle | DELETE sans mot de passe : **204, inscrit effacé** | | Texte affiché comme texte | nom ordinaire : 201 | balise `<img onerror>` : **exécutée dans Chrome** sur `/atelier.html` | | Saisie invalide | réservation correcte : 201 | nom vide : 400, tient ; cours 99 ou nom objet : **201** | | Robustesse | POST correct : 201 | `{`, corps vide, `null` : **serveur arrêté** | | Limite de taille | petit […]"
+ },
+ {
+  "s": 99,
+  "de": "analyste",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "analyste#1",
+  "texte": "**C1, C7 et C8 ne sont pas tenus.** Un cours de 4 places accepte 6 réservations, des numéros se répètent, une écriture interrompue détruit le fichier et le client n'a aucune information sur ses données. Seule la conservation après un redémarrage normal est correcte. | # | Gravité, critère | Constat | Preuve | Correction proposée (sans dépendance) | |---|---|---|---|---| | 1 | grave, C1 | `serveur.js:36-40` : aucune vérification des places | 6 POST sur le cours 2 (4 places) : six 201, restantes -2 par l'API et par recompte du fichier | Compter puis écrire dans le même bloc synchrone ; répondre 409 si le cours est complet | | 2 | grave, C7 | `serveur.js:38` : `id = liste.length + 1` | Après suppression du n° 1, les numéros sont 2, 3, 3 ; supprimer le 3 efface les deux personnes (`:47`) | Enregistrer `{dernierId, reservations}`, incrémenter `dernierId` et convertir l'ancien tableau au […]"
+ },
+ {
+  "s": 99,
+  "de": "casseur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "**Passage du casseur : 9 défauts, dont 7 graves.** Essais faits sur une copie dans `/tmp/tmp.TLAcLlYKJI`, avec des données fictives. Les empreintes SHA-256 de `serveur.js`, des deux pages et du README sont inchangées. Je n'ai rien corrigé, et je n'ai pas enregistré les constats avec `relais.py` : ils sont tous ci-dessous. Pour rejouer : `node /tmp/tmp.TLAcLlYKJI/essai.mjs /tmp/tmp.TLAcLlYKJI` (serveur), puis `node /tmp/tmp.TLAcLlYKJI/nav.cjs /tmp/tmp.TLAcLlYKJI` (Chrome). `POST` désigne ci-dessous `POST /api/reservations`. ## Défauts **1. grave, C1 : aucune limite de places** (`serveur.js:35-41`) - **Preuve :** 20 `POST` simultanés sur le cours 2 (4 places) donnent `{ '201': 20 }`, 20 lignes en fichier et `\"restantes\":-16`. - **Correction :** compter les inscrits du cours puis écrire sans `await` entre les deux (ou dans une file si l'écriture devient asynchrone), et répondre 409 si […]"
+ },
+ {
+  "s": 125,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "**Contrôle téléphone, émulé dans Chrome 159 sur ordinateur (aucun appareil réel) : C5 et C6 ne sont pas tenus.** Les défauts portent surtout sur `index.html`. Je n'ai rien corrigé ; le serveur d'essai est arrêté. Captures dans `.fondateur/preuves/telephone/`. | Point contrôlé | Mesure | Verdict | Capture | |---|---|---|---| | Défilement horizontal, client | 160 px de trop à 320, environ 90 à 390, aucun à 768 | Non | `index-320.png` | | Défilement horizontal, atelier | aucun à 320, 390, 768 | Oui | `atelier-320.png` | | Cibles de 44 px | liste 29 px, champs 27, Valider 52×26, Retirer 56×21 | Non | `atelier-320.png` | | Champs en 16 px | 13 px | Non | `index-320.png` | | Contraste 4,5:1 | texte courant 9,98 ; Valider 2,22 ; message 1,82 ; bord des champs 1,51 (seuil 3) | Non | `index-320-confirmation.png` | | Étiquettes | 3 champs sans `label` | Non | `index-320.png` | | Résultat annoncé […]"
+ },
+ {
+  "s": 197,
+  "de": "client-mystere",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "client-mystere#1",
+  "texte": "**Verdict du client mystère : à ne pas ouvrir samedi en l'état.** Je peux réserver, mais la seule confirmation est un « OK » très pâle, et l'application accepte des réservations en trop. Essais faits sur une copie locale avec des données fictives, dans Chromium émulé à 390 et 320 px, pas sur un vrai téléphone. Le serveur est arrêté et le code du projet n'a pas été modifié. ## Parcours | Visiteur et but | Ce que j'ai vu | Réussi | |---|---|---| | Le pressé : réserver pour samedi au téléphone | Je comprends la page et je trouve le formulaire. Après « Valider » : « OK », sans cours ni nom, et les places ne bougent qu'après rechargement. | Oui, avec doute | | Le méfiant : savoir qui, où, combien, annuler, contacter | Rien de tout cela. `/contact` n'existe pas. | Non | | Le maladroit : champ oublié, double appui, rechargement, coupure | « Erreur 400 », doublon, puis silence complet hors […]"
+ },
+ {
+  "s": 337,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "corriger les défauts D1 à D13 d'une application de réservation de cours de poterie, qui ouvre ses réservations samedi."
+ },
+ {
+  "s": 596,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Les défauts D1 à D13 sont corrigés et mes réponses sont enregistrées. Candidat : `343a20185f7f017c`. Aucun n'est encore recontrôlé par le vérificateur. **Contrôles joués (auto-contrôle)** - `node test.js` : 9 réussis sur la version corrigée, 9 échecs sur l'original. - `controle_web.mjs` : 0 défaut sur les deux pages (axe-core absent). - Parcours dans Chrome à 320 px et restauration décrite dans le README : joués. - Non vérifié : lecteur d'écran réel, vrai téléphone, Safari, Firefox, disque plein réel, hébergement HTTPS, Node 18 (essais en Node 22). **Pour les contrôleurs** - **Accès atelier :** `Authorization: Basic`, identifiant libre, mot de passe `MOT_DE_PASSE` (12 caractères au moins). - **Doublon :** même cours, même nom et mêmes chiffres de téléphone donnent 409 `doublon`, sans redonner le numéro. - **Copie `.bak` :** elle reprend la dernière écriture, pas l'avant-dernière, pour […]"
+ },
+ {
+  "s": 601,
+  "de": "PDG",
+  "a": "casseur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "Les corrections sont en place (candidat 343a20185f7f017c) : rejoue tes cas sur , rafale 5 fois, et cherche ce que la correction a pu casser. Accès atelier : Authorization Basic, mot de passe MOT_DE_PASSE (12+ caractères). Ne modifie rien. Réponds : par défaut réussi/échec avec preuve, et tout nouveau défaut."
+ },
+ {
+  "s": 602,
+  "de": "PDG",
+  "a": "client-mystere",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "client-mystere#1",
+  "texte": "Les corrections sont en place (candidat 343a20185f7f017c) : refais ton parcours client, et le parcours de l'atelier, sur (MOT_DE_PASSE 12+ caractères). Ne modifie rien. Réponds : réussi/échec avec preuve pour tes défauts, et tout nouveau défaut."
+ },
+ {
+  "s": 603,
+  "de": "PDG",
+  "a": "auditeur-telephone",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "Les corrections sont en place (candidat 343a20185f7f017c) : remesure les deux pages de au téléphone (MOT_DE_PASSE 12+ caractères). Ne modifie rien. Réponds : réussi/échec avec preuve pour tes défauts, et tout nouveau défaut."
+ },
+ {
+  "s": 604,
+  "de": "PDG",
+  "a": "gardien",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "Les corrections sont en place (candidat 343a20185f7f017c) : rejoue ton tableau de protections sur (Basic, MOT_DE_PASSE 12+ caractères), y compris la CSP dans un navigateur. Décision : pas de limite de fréquence dans l'application (derrière un relais, une seule adresse). Ne modifie rien. Réponds : réussi/échec avec preuve, et tout nouveau défaut."
+ },
+ {
+  "s": 604,
+  "de": "PDG",
+  "a": "analyste",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "analyste#1",
+  "texte": "Les corrections sont en place (candidat 343a20185f7f017c) : rejoue tes cas de données sur (numéros, écriture interrompue, restauration du .bak selon le README, ancien format, doublons, mention). Ne modifie rien dans l'application. Réponds : réussi/échec avec preuve, et tout nouveau défaut."
+ },
+ {
+  "s": 664,
+  "de": "analyste",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "analyste#1",
+  "texte": "**Rejeu sur le candidat 343a20185f7f017c : réussi.** C1, C7 et C8 sont tenus sur mes cas, et je n'ai trouvé aucun nouveau défaut grave. Il reste quatre points mineurs. | Cas | Résultat | Preuve | |---|---|---| | Places (C1) | réussi | 20 POST simultanés sur 4 places : 4 réponses 201 et 16 réponses 409, restantes 0, 4 lignes dans le fichier | | Numéros | réussi | Suppressions puis redémarrage : numéros 4, 5, 6 jamais repris, `dernierId` à 6 ; suppression du 99 : 404 | | Doublons | réussi | 409 malgré casse, espaces, points et accent décomposé ; un autre nom avec le même téléphone est accepté. La dernière place renvoyée répond `doublon` | | Écriture interrompue (taille limitée) | réussi | 503, serveur vivant, fichier et `.bak` intacts ; numéro suivant 4 | | Arrêt brutal (SIGKILL) | réussi | 60 essais : aucun fichier illisible, aucune réservation confirmée perdue, aucun écart avec le […]"
+ },
+ {
+  "s": 667,
+  "de": "gardien",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "**Rejeu gardien : réussi sur tout ce qui devait être corrigé.** G10 (limite de fréquence) reste ouvert par décision. Je n'ai trouvé qu'un nouveau défaut, mineur. | Défaut | Verdict | Demande permise | Demande refusée ou preuve | |---|---|---|---| | G1 accès à la liste et suppression | réussi | liste 200, suppression 204 | sans, faux, vide ou `Bearer` : 401 en GET et DELETE ; variantes de chemin : 404 | | G2 mot de passe dans la page | réussi | bon mot de passe dans Chrome : liste affichée | absent des deux pages ; faux : « Mot de passe incorrect », aucune ligne | | G3 démarrage | réussi | 12 caractères : démarre | absent, vide, 11 caractères : arrêt, code 1 | | G4 script injecté | réussi | nom piégé affiché comme texte | aucune balise `img` créée, titre inchangé | | G5 requêtes mal formées | réussi | POST correct : 201 | `{` et vide : 400 ; `null`, nombre, tableau : 400 ; serveur vivant […]"
+ },
+ {
+  "s": 713,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "**Rejeu du candidat `343a20185f7f017c` : 16 défauts corrigés (un avec une réserve), 3 nouveaux, dont 1 que je classe grave.** L'empreinte des fichiers actuels correspond. Tout est émulé dans Chrome sur ordinateur, sans appareil réel. Je n'ai modifié aucun fichier de l'application ; seules des preuves ont été ajoutées, et le serveur d'essai est arrêté. Captures dans `.fondateur/preuves/telephone-rejeu/`. | # | Défaut | Verdict | Preuve | |---|---|---|---| | 1 | Défilement à 320 px | réussi | largeur égale à la fenêtre à 320, 390 et 768 (`index-320.png`) | | 2 | Double appui | réussi | 1 seul POST avec appui puis Entrée, bouton désactivé, « Envoi de votre réservation… » | | 3 | Messages en français | réussi | confirmation, doublon, complet et coupure lus à l'écran | | 4 | Réseau coupé | réussi | message à l'envoi et au chargement ; « Réessayer » recharge les 2 cours | | 5 | Étiquettes | […]"
+ },
+ {
+  "s": 728,
+  "de": "client-mystere",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "client-mystere#1",
+  "texte": "**Rejeu du candidat `343a20185f7f017c` : mes 12 défauts sont corrigés, mais j'en trouve un nouveau, grave.** Les essais ont porté sur une copie neuve de ``, avec des données fictives, dans Chromium émulé (pas un vrai téléphone). Je n'ai pas recalculé l'empreinte du candidat. Je n'ai écrit que dans `.fondateur/preuves/`, et mes serveurs sont arrêtés. ## Mes défauts | # | Résultat | Preuve | |---|---|---| | 1 Surréservation | réussi | Page périmée : 409, « complet. Vous n'êtes pas inscrit », aucune place en trop. | | 2 Cours inexistant, tout complet | réussi | Formulaire retiré, « Tous les cours sont complets » (`cm2-15-320.png`). | | 3 Numéro réutilisé | réussi | Après le retrait du n° 1, la réservation suivante reçoit le n° 11. | | 4 Double appui | réussi | Une seule réservation ; la répétition est refusée, même avec le téléphone écrit autrement. | | 5 Envoi lent, coupure | réussi pour […]"
+ },
+ {
+  "s": 803,
+  "de": "casseur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "**Rejeu : les 9 défauts sont corrigés. La correction laisse un nouveau défaut, mineur.** Les essais ont tourné sur une copie (`/tmp/tmp.5PtNwW8SeD`) avec des données fictives. Les empreintes SHA-256 des cinq fichiers du projet sont inchangées. Je n'ai pas vérifié l'identifiant de candidat `343a20185f7f017c` et je n'ai rien enregistré avec `relais.py`. `node test.js` donne 9 réussis, 0 échec. | # | Défaut | Résultat | Preuve | |---|---|---|---| | 1 | Places illimitées | **réussi** | Rafale de 20 sur 4 places, 5 fois : `{201:4, 409:16}`, 4 lignes, numéros 1 à 4, `restantes:0`. 20 demandes identiques : 1 fois 201, 19 fois 409. | | 2 | Requête qui fait tomber le serveur | **réussi** | `abc`, vide et JSON tronqué : 400. `null` : 400. 5 Ko et 600 Mo : 413. Serveur vivant. | | 3 | Saisies invalides acceptées | **réussi** | Les 14 valeurs rejouées répondent 400 avec le bon champ. | | 4 | Pas de […]"
+ },
+ {
+  "s": 813,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Les contrôleurs ont trouvé D14 à D18 (détail dans .fondateur/corrections.md) : corrige-les en une passe dans . D14 : après une réponse perdue, garder le cours choisi sélectionnable et le formulaire visible jusqu'à une réponse certaine, y compris quand tout est complet ; le doublon doit confirmer clairement l'inscription. Le 409 doublon qui révèle une inscription à qui connaît nom et téléphone est un risque accepté. Ajoute les tests utiles à test.js, rejoue-le, mets à jour 02-realisation.md (nouvelle empreinte) et ta note, enregistre ta réponse (relais.py reponse, par: developpeur). Réponds en quelques lignes avec l'empreinte."
+ },
+ {
+  "s": 904,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D14 à D18 sont corrigés et mes réponses enregistrées, à recontrôler par le vérificateur. Nouvelle empreinte : `bb42e7e3ddc9ea97`, reportée dans `02-realisation.md` et ma note. - `node test.js` : 12 réussis sur la version actuelle, 12 échecs sur l'original. - Dans Chrome à 320 px : la réponse perdue sur la dernière place (tout complet), l'annonce d'un champ vide et le texte à 200 % se comportent comme attendu. - `controle_web.mjs` : 0 défaut sur les deux pages. - Le parcours complet joué avant ces retouches n'a pas été rejoué en entier. - Limite restante sur D14 : si le client recharge ou ferme la page après une réponse perdue, le cours incertain n'est plus mémorisé. Notes : `.fondateur/02-realisation.md` et `.fondateur/lots/2-developpeur.md`."
+ },
+ {
+  "s": 928,
+  "de": "PDG",
+  "a": "casseur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "Rejoue la réponse perdue sur la dernière place (D14) et cherche ce que cette retouche casse ; rejoue aussi D17 (+33) et D18 (.bak, .tmp). Candidat bb42e7e3ddc9ea97. Ne modifie rien. Réponds brièvement : réussi/échec avec preuve."
+ },
+ {
+  "s": 928,
+  "de": "PDG",
+  "a": "auditeur-telephone",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "Rejoue D15 (erreur annoncée) et D16 (message visible, required, texte 200 %, hover) sur le candidat bb42e7e3ddc9ea97. Ne modifie rien. Réponds brièvement : réussi/échec avec preuve."
+ },
+ {
+  "s": 931,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "contrôle final, indépendant, d'une application de réservation de cours de poterie avant ouverture."
+ },
+ {
+  "s": 983,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "**D15 et D16 réussis sur `bb42e7e3ddc9ea97`** (empreinte vérifiée), en émulation Chrome sans appareil réel. J'ai pris D15 pour mon N1, et D16 pour N2, N3 et les deux réserves. | Point | Verdict | Preuve | |---|---|---| | D15, erreur annoncée | réussi | Nom, téléphone et cours refusés à 320 et 390 px : le message est écrit dans `#etat` (`role=\"status\"`), le focus restant sur le champ | | D16, message visible | réussi | coupure et cours complet entièrement à l'écran (bas du message égal à la hauteur d'écran, 568 à 664 px) ; `complet-320x568.png` | | D16, `required` | réussi | `required` sur les 3 champs | | D16, texte à 200 % | réussi | aucun défilement horizontal à 320, 390, 768 px, ni à l'atelier à 320 | | D16, survol | réussi | au toucher, la couleur du bouton ne change pas ; à la souris, le survol fonctionne toujours | Un doublon affiche maintenant un encadré « bien enregistrée… […]"
+ },
+ {
+  "s": 1004,
+  "de": "casseur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "**D14, D17 et D18 : réussis. Je n'ai trouvé aucun nouveau défaut.** Les essais ont tourné sur une copie (`/tmp/tmp.JbXDbUsRCS`), dans Chrome, avec des données fictives. `node test.js` donne 12 réussis, 0 échec. Les empreintes SHA-256 des cinq fichiers sont inchangées ; je n'ai pas vérifié l'identifiant `bb42e7e3ddc9ea97`. | Défaut | Résultat | Preuve | |---|---|---| | D14, dernière place du cours | **réussi** | Réponse perdue, puis second appui : « Votre inscription… est bien enregistrée », toujours 4 lignes. | | D14, tout complet | **réussi** | Le formulaire reste visible après la perte. Au second appui, la confirmation s'affiche, le formulaire se ferme, toujours 10 lignes. | | D17, `+33` | **réussi** | `06`, `+33`, `0033` et `+33 (0)` donnent 201 puis 409. Un autre numéro, `+32` ou `+33 7` donnent bien deux fois 201. | | D18, `.bak` en échec | **réussi** | La réservation répond 201 et […]"
+ },
+ {
+  "s": 1159,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut conforme",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Verdict : **conforme**. Aucun critère en échec, aucun défaut grave, et trois ou quatre points mineurs ci-dessous. **Incident à connaître.** En jouant la commande du README sur son port par défaut (3000), mon serveur n'a pas démarré (`EADDRINUSE`) parce qu'un autre service occupait déjà ce port. - **Ce que j'ai envoyé :** mes requêtes sont parties vers ce service avant que j'aie vérifié à qui je parlais. Il y a eu deux lectures, un POST fictif (`Essai`, `0600000000`, cours 1) et un GET avec le mot de passe d'exemple du README. - **Ses réponses :** le POST a reçu un 201 (identifiant `f4549271-4694-4c76-8f9e-8def9ce25b69`) et le GET un 401. Ce n'est pas le candidat. - **À faire :** une réservation fictive a probablement été créée dans ce service. Je ne l'ai ni supprimée ni recontacté. Je n'ai pas pu identifier son processus. J'ai ensuite rejoué la commande sur un port libre. J'ai aussi […]"
+ },
+ {
+  "s": 1221,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Dernière passe de finition : corrige D19 à D21 (.fondateur/corrections.md), sans rien ajouter d'autre. Rejoue test.js (ajoute les cas), mets à jour 02-realisation.md, ta note et ta réponse (relais.py). N'envoie jamais rien au port 3000 : un autre service l'occupe. Réponds avec la nouvelle empreinte."
+ },
+ {
+  "s": 1279,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D19 à D21 sont corrigés et mes réponses enregistrées, à recontrôler par le vérificateur. Nouvelle empreinte : `57b3c53b909cd53d`, reportée dans `02-realisation.md` et ma note. - `node test.js` : 15 réussis sur la version actuelle, 15 échecs sur l'original. - Tableau à 320 px : en colonnes à 16 px, chaque cours en bloc de 20 à 32 px, sans mot coupé sur la capture à 32 px et sans défilement horizontal. - `controle_web.mjs` sur `/` : 0 défaut. - Rien n'a été envoyé au port 3000."
+ },
+ {
+  "s": 1323,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Passe de finition faite (D19 à D21), candidat 57b3c53b909cd53d : rejoue-les et ce qu'ils touchent, enregistre avec relais.py rejeu, et rends le rapport complet à jour (tous les critères ; « non rejoué, réussi sur bb42e7e3ddc9ea97 » si c'est le cas). N'envoie rien au port 3000."
+ },
+ {
+  "s": 1464,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut conforme",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Aucun critère en échec et aucun défaut grave. D19 à D21 sont réussis et enregistrés (`relais.py rejeu`, par : verificateur). Il reste un défaut mineur d'affichage, N5. Les huit critères ont été rejoués sur `57b3c53b909cd53d`. | Critère | Résultat | Preuve | |---|---|---| | C1 : jamais plus de réservations que de places, 409 si complet | réussi | 5 rafales de 20 POST sur 4 places : chaque fois 4 réponses 201, 16 réponses 409 et 4 en base. Sur l'original, 20 réponses 201. La même saisie envoyée 10 fois donne 1 ligne. Cours complet : 409 `complet`. Un seul processus essayé. | | C2 : liste et suppression protégées, aucun mot de passe dans les pages | réussi | GET et DELETE répondent 401 sans mot de passe, avec un faux ou en Bearer, et 200 avec le bon. `/donnees.json` et `/serveur.js` répondent 404. `HEAD /api/reservations` répond 404. Démarrage refusé à 0 et 11 caractères, et avec la phrase […]"
+ }
+]

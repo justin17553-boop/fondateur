@@ -116,6 +116,17 @@ Un mois à remettre au propre : `comptable`, puis `verificateur`. Un système av
 
 `comptable` relève, écrit et rapproche → `developpeur` construit le tableau de bord et la commande qui refait tout → `casseur` attaque l'import (doublon, montant à point, date absente, fichier vide) → `verificateur` rouvre les pièces, refait les totaux et contrôle la page. Le comptable donne au développeur le nom des colonnes, le signe des avoirs et les totaux attendus : c'est là que naissent les erreurs.
 
+**Un système se juge au mois suivant.** Sur une copie, `casseur` écrit un relevé et quelques pièces inventés pour le mois d'après, relance la commande et compare à ce qu'il a calculé à la main :
+
+- le même prélèvement revient, avec le même libellé ;
+- une facture du mois passé est payée maintenant, une autre en deux fois ;
+- un client paie sans citer de numéro, au nom et au montant exacts ;
+- une vente est réglée en espèces ;
+- un crédit de TVA est reporté ;
+- une pièce déjà comptée est complétée (Siren, échéance).
+
+Chaque cas est bien compté, ou dit « à vérifier ». Jamais une facture soldée à tort, relancée alors qu'elle est payée, ou oubliée sans un mot. Un cas que l'outil ne sait pas traiter est écrit dans `a-valider.md`, avec le geste à faire à la main.
+
 ## 8. Livrer
 
 Dossier `comptabilite/` : `pieces.csv`, `journal.csv`, `rapprochement.csv`, `comptes.csv` (`compte;libelle`, pour l'export), tableau de bord, export, et la liste `a-valider.md`.
@@ -144,7 +155,7 @@ La réponse commence par le résultat, puis donne :
 | Facture électronique | recevoir : toutes les entreprises assujetties depuis le 01/09/2026, **franchise comprise**, par une plateforme agréée par l'État (liste sur `impots.gouv.fr`) ; émettre : petites entreprises au 01/09/2027. Un PDF envoyé par courriel n'en est pas une *. Sans plateforme trois mois après une mise en demeure : 500 €, puis 1 000 € tous les trois mois | F39785, F23208 |
 | Conservation | pièces et livres comptables 10 ans ; documents fiscaux 6 ans, et 10 ans pour tous ceux dont les 6 ans courent encore au 01/01/2027 * ; relevés et contrats 5 ans. Conseil simple : tout garder 10 ans. Une facture électronique se garde dans son format d'origine, pas en PDF * ; un papier se garde, sauf copie numérique protégée * | F10029 |
 | Comptes disparus | 671, 675, 771, 775, 777 et 79 pour un exercice ouvert depuis 2025 * ; matériel vendu : 657 et 757 *. Exercice ouvert à partir du 01/01/2027 : nouvelles règles sur les ventes (règlement 2026-03) * | plan de l'ANC, `anc.gouv.fr` |
-| Loi de finances 2027 | votée le 18/12/2026, publication non trouvée le 30/12/2026 : taux, seuils et dates de ce tableau sont à relire après sa parution | `assemblee-nationale.fr` |
+| Loi de finances 2027 | loi n° 2026-1330 du 30/12/2026, Journal officiel du 31/12/2026 *. Les lignes de ce tableau ont été relevées avant : rouvre la fiche avant de donner un taux, un seuil ou une date | `legifrance.gouv.fr` |
 
 ## Contrôle
 

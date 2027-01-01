@@ -1,7 +1,7 @@
 # apprendre : garder la leçon d'une erreur vérifiée
 
 **Ouvre ce module quand** une erreur a coûté du temps et pourrait revenir, quand une croyance s'est révélée fausse, ou quand on dit « note-le pour la prochaine fois », « ne refais plus ça ».
-**Entrées** : le problème **résolu et vérifié**, sa cause, sa preuve. **Livrable** : la leçon rangée sous la forme la moins chère qui empêche le retour ; à défaut, une fiche dans `.fondateur/CARNET.md`.
+**Entrées** : le problème **résolu et vérifié**, sa cause, sa preuve. **Livrable** : la leçon rangée sous la forme la moins chère qui empêche le retour ; à défaut, une fiche dans le `CARNET.md` du projet s'il existe, sinon dans `.fondateur/CARNET.md`.
 **Équipe** : le PDG décide et écrit, `developpeur` pose le garde-fou s'il y en a un, `verificateur` confirme qu'il se déclenche.
 
 ## 1. Mérite-t-elle d'être gardée ?
@@ -46,6 +46,14 @@ Une fiche par leçon. Avant d'écrire, cherche une fiche proche : **corrige-la**
 Au début d'une reprise ou d'un travail voisin, lis le carnet et cite dans le cadrage les fiches qui s'appliquent. Une fiche contredite par les fichiers actuels est corrigée ou supprimée tout de suite : une règle périmée trompe plus qu'une absence.
 
 Si la leçon concerne la façon de travailler de Fondateur, elle reste dans le projet. Ne modifie ni ce skill, ni les réglages, ni les consignes générales de l'utilisateur sans son accord.
+
+## 5. Répondre
+
+La fiche écrite, il ne reste qu'un message, et il dit tout : la règle notée et son fichier, le garde-fou, ce qui reste à faire.
+
+> C'est noté dans `.fondateur/CARNET.md` : les dates du relevé se lisent jour puis mois. Un test échoue si l'ordre s'inverse : `python3 -m unittest`. Il reste une chose : l'export de mars date d'avant la correction, relance-le.
+
+N'annonce pas ce que tu vas signaler : signale-le.
 
 ## Contrôle
 

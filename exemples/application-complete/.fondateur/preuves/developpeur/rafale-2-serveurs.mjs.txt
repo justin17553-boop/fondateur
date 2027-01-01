@@ -1,0 +1,11 @@
+// node - <url1> <url2> : 10 places restantes au plus, 60 demandes réparties sur deux serveurs.
+import { randomUUID } from 'node:crypto';
+const urls = process.argv.slice(2);
+const { vendredi } = await (await fetch(urls[0] + '/api/semaine')).json();
+let n = 0;
+const envoi = (url, petits = 1) => fetch(url + '/api/commandes', { method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ prenom: 'Temoin', telephone: '06' + String(10000000 + ++n), petits, grands: 0, lieu: 'zinc', vendredi, cle: randomUUID() }) }).then((r) => r.status);
+for (let i = 0; i < 6; i++) await envoi(urls[0], 5);
+const bilan = {};
+for (const s of await Promise.all(Array.from({ length: 40 }, (_, i) => envoi(urls[i % 2])))) bilan[s] = (bilan[s] ?? 0) + 1;
+console.log(bilan, (await (await fetch(urls[1] + '/api/semaine')).json()).restants);

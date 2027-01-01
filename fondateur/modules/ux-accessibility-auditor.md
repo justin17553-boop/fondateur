@@ -8,7 +8,7 @@ Vise WCAG 2.2, niveau AA. Un outil automatique ne voit qu'une partie des défaut
 
 ## 1. L'outil d'abord
 
-`scripts/controle_web.mjs` (structure, noms, contrastes, focus, zoom), avec axe-core s'il est présent. Garde la sortie. Tout ce qu'il dit « non contrôlé » se fait à la main.
+`node <dossier Fondateur>/scripts/controle_web.mjs <page ou URL locale> --sortie <dossier de preuves>` (structure, noms, contrastes, focus, zoom), avec axe-core s'il est présent. Garde la sortie. Tout ce qu'il dit « non contrôlé » se fait à la main.
 
 ## 2. Au clavier, sans souris
 
@@ -42,7 +42,7 @@ Préfère l'élément natif (`button`, `a`, `dialog`, `label`) à un `div` déco
 
 ## 5. Formulaires
 
-Étiquette visible (un texte grisé dans le champ n'en est pas une) et cliquable (`label`), champ obligatoire signalé en mots, erreur en texte reliée au champ (`aria-describedby`). Un choix oublié (boutons radio, date, quantité) est une erreur comme une autre : annoncée, reliée au groupe (`fieldset` et `legend`), et le focus va au premier élément à corriger. Ensuite : saisie conservée, remplissage automatique permis, délai prolongeable. Se connecter ne demande ni mémoire ni énigme : le collage d'un mot de passe marche (3.3.8).
+Étiquette visible (un texte grisé dans le champ n'en est pas une) et cliquable (`label`), champ obligatoire signalé en mots, erreur en texte reliée au champ (`aria-describedby`), et dite même si le focus y est déjà (`role="alert"` sur une zone présente dès le chargement). Un choix oublié (boutons radio, date, quantité) est une erreur comme une autre : annoncée, reliée au groupe (`fieldset` et `legend`), et le focus va au premier élément à corriger. Ensuite : saisie conservée, remplissage automatique permis, délai prolongeable. Se connecter ne demande ni mémoire ni énigme : le collage d'un mot de passe marche (3.3.8).
 
 ## 6. « RGAA » ou service public
 

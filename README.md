@@ -2,32 +2,38 @@
 
 # Fondateur
 
-Vous dites à Claude ce que vous voulez obtenir, avec vos mots. Fondateur choisit les bonnes méthodes et met les bons agents au travail. Quand l'enjeu le demande, un agent qui n'a rien produit contrôle le résultat. Vous le recevez avec ce qui a été vérifié, et ce qui ne l'a pas été.
+Vous dites à Claude ce que vous voulez obtenir, avec vos mots. Pour créer un produit, Fondateur vous pose les bonnes questions, vous montre trois styles à essayer et un plan d'une page. Puis il choisit les méthodes et met les bons agents au travail. Quand l'enjeu le demande, un agent qui n'a rien produit contrôle le résultat. Vous le recevez avec ce qui a été vérifié, et ce qui ne l'a pas été.
 
-- **75 méthodes**, dont 31 pour le code
-- **20 agents**, chacun avec un métier, des droits et un livrable
-- **5 programmes** qui contrôlent au lieu de croire
-- **aucun autre compte** que celui de Claude
+- **82 méthodes**, dont 34 pour le code
+- **21 agents**, chacun avec un métier, des droits et un livrable
+- **8 programmes**, la plupart pour contrôler au lieu de croire
+- **une fenêtre de retouche** : vous changez vous-même un texte, un prix, une photo ou une couleur, et c'est écrit dans le code
+- **gratuit**, sans autre compte que Claude. Pour que les agents travaillent, il faut Claude Code ou Cowork, donc une offre payante de Claude ; ailleurs, Claude tient les rôles l'un après l'autre
 
-[**Le guide illustré, en PDF**](docs/guide-fondateur.pdf) · [Installer](#installer) · [Comment ça marche](#comment-ça-marche) · [Pour coder](#pour-coder) · [Ce qui est prouvé](#ce-qui-est-prouvé) · [In English](#in-english)
+[**Le guide illustré, en PDF**](docs/guide-fondateur.pdf) · [Installer](#installer) · [Créer une application](#créer-une-application) · [Retoucher soi-même](#changez-vous-même-les-textes-les-images-et-les-couleurs) · [Comment ça marche](#comment-ça-marche) · [Pour coder](#pour-coder) · [Ce qui est prouvé](#ce-qui-est-prouvé) · [In English](#in-english)
 
 ## Ce que vous pouvez lui demander
 
 | Vous écrivez | Vous recevez | Mesuré |
 |---|---|---|
-| « C'est quoi la différence entre HT et TTC ? » | La réponse, sans équipe ni dossier | 3 s |
-| « J'ai tout cassé avec ma refonte. Remets-moi le calcul qui marchait, sans perdre la page que j'ai ajoutée après. » | Le code revenu en arrière, le reste intact | 13 s |
-| « Je reprends l'application de quelqu'un. Comment ça marche, tout ça ? » | Une carte du projet et la réponse, fichier par fichier | 36 s |
-| « Samedi j'organise un tournoi : 14 équipes, 3 terrains. » | Un planning calculé, prêt à imprimer | 2 min 56 |
-| « Je veux créer un site style Apple. » | Un site complet, contrôlé du téléphone à l'ordinateur | 8 min 34 |
-| « Tout novembre est dans ce dossier. Monte-moi un vrai système. » | Journal, rapprochement, tableau de bord, écarts à valider | 34 min |
-| « Je veux une application, un site, et les magasins d'applications. » | L'application, son serveur, le site, les fiches prêtes à relire | 102 min |
+| « C'est quoi la différence entre HT et TTC ? » | La réponse, sans équipe ni dossier | 2 s |
+| « J'ai tout cassé avec ma refonte. Remets-moi le calcul qui marchait, sans perdre la page que j'ai ajoutée après. » | Le code revenu en arrière, le reste intact | 14 s |
+| « Je reprends l'application de quelqu'un. Comment ça marche, tout ça ? » | Une carte du projet et la réponse, fichier par fichier | 40 s |
+| « Samedi j'organise un tournoi : 14 équipes, 3 terrains. » | Un planning calculé, prêt à imprimer | 1 min 55 |
+| « Je voudrais faire une application pour la gestion de colis. » | Trois styles, puis une première version | 8 min 50 |
+| « Je veux créer un site style Apple. Choisis tout toi-même. » | Un site complet, essayé et contrôlé | 7 min 47 |
+| « Tout novembre est dans ce dossier. Monte-moi un vrai système. » | Journal, rapprochement, tableau de bord, écarts à valider | 21 min |
+| « Je veux une application, un site, et les magasins d'applications. Choisis tout toi-même. » | L'application, son serveur, le site, les fiches prêtes à relire | 52 min |
 
-Ces demandes ont été jouées pendant les essais, sur des données fictives. Elles sont abrégées ici ; les durées ont été mesurées. Le détail est dans le [rapport de recette](RAPPORT-RECETTE.md).
+Ces demandes ont été jouées dans Claude Code, sous Linux, sur des données fictives. Aucune ne l'a encore été dans l'application Claude ni dans Cowork : le résultat et la durée peuvent y être différents. Elles sont abrégées ici ; les durées ont été mesurées avec le modèle Sonnet, celle des colis jusqu'à la première version à essayer. Avec Opus, comptez environ deux fois plus de temps et de quota, parfois quatre. Le détail est dans le [rapport des essais](RAPPORT-RECETTE.md).
 
 ## Installer
 
+Vous n'avez jamais ouvert de terminal, la fenêtre où l'on tape des commandes ? Passez directement à [Application Claude](#application-claude). Ce que vous y ajoutez est normalement repris dans l'onglet *Code*, avec le même compte. Choisissez une seule des deux façons : sinon Fondateur peut être installé deux fois.
+
 ### Claude Code
+
+Claude Code et Cowork font partie des offres payantes de Claude. Dans un terminal, l'une après l'autre :
 
 ```bash
 claude plugin marketplace add justin17553-boop/fondateur
@@ -37,26 +43,74 @@ claude plugin marketplace add justin17553-boop/fondateur
 claude plugin install fondateur@fondateur-public
 ```
 
-Ouvrez ensuite un dossier de travail et tapez `/fondateur:fondateur`, sans rien d'autre. Il regarde le dossier et vous propose trois demandes prêtes à copier. Après, écrivez normalement.
+Ouvrez ensuite Claude Code dans un dossier de travail et tapez `/fondateur:fondateur`, sans rien d'autre. Il regarde le dossier et vous propose trois demandes prêtes à copier. Après, écrivez normalement.
 
 Pour mettre à jour : `claude plugin marketplace update fondateur-public`, puis `claude plugin update fondateur@fondateur-public`, et relancez Claude Code. Pour le retirer : `claude plugin uninstall fondateur@fondateur-public`.
 
 ### Application Claude
 
+Faites ces étapes sur un ordinateur, dans l'application ou sur le site de Claude, pas sur un téléphone.
+
 1. Dans les réglages, rubrique *Capabilities*, vérifiez que l'exécution de code et la création de fichiers sont autorisées.
-2. Téléchargez [`fondateur-1.1.1-application.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.1.1-application.zip), sans le décompresser.
-3. Dans l'application, ouvrez *Plugins*, puis *Add* et *Upload plugin*. Prenez bien *Plugins* : *Skills* n'installerait pas les agents.
-4. Choisissez le ZIP.
+2. Téléchargez [`fondateur-1.2.0-application.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.2.0-application.zip), sans le décompresser.
+3. Dans la barre latérale, ouvrez *Plugins* (ou *Customize*, puis *Plugins*), puis *Add* et *Upload plugin*. *Skills* n'installerait pas les agents. Compte Team ou Enterprise, et pas de *Upload plugin* ? Demandez à un propriétaire du compte.
+4. Choisissez le ZIP. Votre navigateur l'a décompressé tout seul, comme le fait souvent Safari ? Il est dans la corbeille.
+5. Avec une offre payante, ouvrez Cowork ou l'onglet *Code* dans l'application de votre ordinateur : Claude y travaille directement dans le dossier que vous choisissez. Sinon, ouvrez une nouvelle conversation. Commencez votre demande par `/fondateur:fondateur` : sans ce nom, Fondateur ne s'ouvre pas toujours.
 
-Cowork peut lancer les agents. Dans une conversation simple, l'application ne les lance généralement pas : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
+Cowork et l'onglet *Code* peuvent lancer les agents ; la fenêtre de retouche, elle, demande l'onglet *Code*. Une conversation simple ne lance généralement pas les agents : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
 
-Pour un seul projet, ou pour essayer sans installer, voir [les autres façons](fondateur/README.md#installation).
+Pour passer à une nouvelle version : dans *Plugins*, ouvrez Fondateur, puis son menu et *Remove*. Ajoutez ensuite le nouveau ZIP. Pour le retirer, arrêtez-vous à *Remove*.
+
+Avec un terminal, on peut aussi l'installer pour un seul projet, ou l'essayer sans l'installer : [les autres façons](fondateur/README.md#installation). Pour un seul projet, aucun des 21 agents n'a été enregistré dans nos essais : Fondateur lit alors leurs fiches.
+
+## Créer une application
+
+« Je voudrais faire une application pour la gestion de colis. » Fondateur ne se jette pas sur le code. Il pose cinq questions au plus, vous montre trois styles à essayer, puis l'équipe construit une première version sans revenir demander.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/creation-sombre.png">
+  <img alt="Quatre moments d&#x27;une conversation de nos essais : Fondateur demande de quoi on parle, pour qui, ce qui coince et par quoi commencer ; trois designers et le chef de produit travaillent ensemble ; la personne choisit un style parmi trois ; elle essaie la première version pendant que deux contrôleurs la vérifient." src="docs/schemas/creation.png">
+</picture>
+
+- **Vous préférez le code d'abord, ou seulement le plan ?** C'est l'une des questions.
+- **Vous ne voulez rien choisir ?** Finissez votre demande par « Choisis tout toi-même. » Il ne demande rien, construit, et vous dit ce qu'il a décidé. C'est aussi la phrase à écrire quand personne ne pourra répondre : `claude -p`, tâche programmée. Avec `claude -p`, pour une grosse demande en équipe, ajoutez `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` devant la commande : sinon, Claude Code arrête les agents encore au travail dix minutes après sa dernière réponse.
+- **Une petite chose**, un compteur, une affiche, une correction, se fait sans question.
+
+La première version est petite et vraie : un seul parcours, sur un seul appareil. Le partage entre collègues, les comptes, la mise en ligne viennent ensuite, étape par étape, quand vous le dites. Pour continuer un autre jour, rouvrez le même dossier et écrivez « reprends ».
+
+![L'application livrée, sur un téléphone simulé : on tape « martin », la fiche de Julie Martin montre la case B3 en grand, puis un écran vert confirme la remise.](exemples/apercus/gestion-de-colis.png)
+
+Voici ce qui en est sorti, 19 min après la première phrase : on tape un nom, la case s'affiche, on remet le colis. L'application s'ouvre d'un double-clic sur un ordinateur ; les écrans ci-dessus sont ceux d'un téléphone simulé, et sur iPhone un fichier ouvert ainsi ne marche souvent pas. Elle est dans [`exemples/gestion-de-colis/`](exemples/gestion-de-colis/), avec le plan, les trois maquettes et les notes de l'équipe. La conversation entière, mot pour mot : [la gestion de colis](recette/preuves/conversations/colis-complet.md).
+
+### Vous avez oublié quelque chose ? Écrivez-le
+
+Envoyez-le, même pendant que les agents travaillent. Fondateur lit chaque message, donne un numéro à chaque demande et la transmet à ceux qu'elle concerne : ils continuent, personne ne recommence. Pendant que des agents travaillent, un long message part chez l'**aiguilleur**, un agent dont c'est le seul métier. Tant qu'une demande n'a pas de suite, le travail n'est pas déclaré fini. Après la livraison, un prix, une adresse ou une phrase se changent en un message : il le fait et le vérifie lui-même, sans relancer l'équipe.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/tri-sombre.png">
+  <img alt="Quatre messages envoyés en cours de route, et celui à qui chacun va : la palette Apple aux trois designers, le scan au chef de produit et aux designers, les références par entreprise au plan puis au développeur, une question à la personne tout de suite." src="docs/schemas/tri.png">
+</picture>
+
+### Changez vous-même les textes, les images et les couleurs
+
+Dans Claude Code sur votre ordinateur, onglet *Code* compris, une fenêtre s'ouvre à la livraison dans votre navigateur, avec votre site ou votre application dedans ; ailleurs, voyez le tableau plus bas. Touchez un titre, un prix, une photo ou une couleur, changez : c'est écrit aussitôt dans le code. Changez le nom du site, ou remplissez un numéro de téléphone « à compléter », à un seul endroit : elle propose de le mettre partout. Tant que la fenêtre est ouverte, « Annuler » défait vos changements un par un. Quand vous la fermez, tout est gardé ; pour revenir en arrière plus tard, demandez-le à Claude. Pour le reste, écrivez-le dans la fenêtre : Claude le fait pendant que vous continuez. Pour la rouvrir un autre jour, écrivez dans le même dossier : « /fondateur:fondateur ouvre la fenêtre de retouche ». Un site déjà en ligne ne change pas tout seul : demandez ensuite à Claude de préparer sa mise à jour.
+
+![La fenêtre de retouche, pendant une conversation de nos essais : à gauche le site d'un salon de coiffure, à droite le texte, la couleur et la taille du titre touché, en bas un champ pour écrire à Claude.](docs/source/captures/fenetre.png)
+
+| Vous utilisez | Ce qui se passe |
+|---|---|
+| Claude Code sur votre ordinateur : onglet *Code* de l'application, terminal, VS Code | la fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Elle demande Python 3.9 ou plus, un programme gratuit : s'il manque, Fondateur propose de l'installer. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; ce que vous y changez ou demandez va à Claude. N'y ouvrez pas un projet reçu d'un inconnu : elle exécute le code de ses pages |
+| Claude Code dans le cloud, Cowork, une conversation simple, un téléphone | pour un site simple, vous recevez une page à emporter : vous changez, « Terminer », « Copier pour Claude », vous collez dans la conversation, et c'est alors que Claude l'écrit dans le code. Elle n'a pas encore été essayée sur un vrai téléphone, ni dans l'application Claude. Si elle ne s'ouvre pas, ou pour les autres projets, dictez-lui vos changements |
+
+### Chaque agent a le modèle qu'il lui faut
+
+Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur règle tout seul celui de chaque agent : **Sonnet** pour trier vos messages, tester, relire, chercher et rédiger, **celui de votre conversation, Opus au plus**, pour concevoir, coder, compter et contrôler en dernier. Vous pouvez dire « Économise » ou « Qualité maximale ». **Fable** ne sert que si vous l'écrivez : il coûte deux fois le prix d'Opus, et peut être facturé en plus de l'abonnement. Pour tous vos projets, écrivez la phrase une fois dans vos préférences Claude ou dans `~/.claude/CLAUDE.md`. Dans Cowork, ce réglage n'a pas été vérifié ; une conversation simple n'a que le modèle que vous avez choisi. [Les règles complètes](fondateur/references/modeles.md).
 
 ## Comment ça marche
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/ensemble-sombre.png">
-  <img alt="Vous écrivez une demande. Fondateur la comprend, choisit un parcours et des méthodes, fait travailler les agents, fait vérifier, puis livre. Un défaut trouvé repart à celui qui l&#x27;a produit." src="docs/schemas/ensemble.png">
+  <img alt="Vous écrivez une demande. Fondateur la comprend, vous fait choisir s&#x27;il s&#x27;agit de créer un produit, retient un parcours et des méthodes, fait travailler les agents, fait vérifier, puis livre. Un défaut trouvé repart à celui qui l&#x27;a produit." src="docs/schemas/ensemble.png">
 </picture>
 
 ### La plus petite équipe qui suffit
@@ -68,31 +122,31 @@ Une équipe va plus loin, mais elle prend plus de temps et consomme davantage de
   <img alt="Quatre tailles de travail, avec un exemple mesuré pour chacune : question, directe, accompagnée, équipe." src="docs/schemas/taille.png">
 </picture>
 
-### Vingt agents, trois fonctions
+### Vingt et un agents, trois fonctions
 
-Votre conversation tient le rôle de PDG : elle comprend, choisit, confie, tranche et conclut. Les agents décident, réalisent ou contrôlent.
+Votre conversation tient le rôle de PDG : elle lit chacun de vos messages, comprend, choisit, confie, tranche et conclut. Les agents proposent, réalisent ou contrôlent.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/equipe-sombre.png">
-  <img alt="Les vingt agents rangés par fonction : quatre décident, sept réalisent, neuf contrôlent." src="docs/schemas/equipe.png">
+  <img alt="Les vingt et un agents rangés par fonction : cinq cadrent et proposent, sept réalisent, neuf contrôlent." src="docs/schemas/equipe.png">
 </picture>
 
 ### Un défaut ne se perd pas
 
-Voici une vraie session de la recette. Le contrôleur recalcule de son côté, trouve l'erreur, et la renvoie avec la preuve à celui qui l'a faite.
+Voici une vraie session de nos essais. Le contrôleur recalcule de son côté, trouve l'erreur, et la renvoie avec la preuve à celui qui l'a faite.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/defaut-sombre.png">
   <img alt="Déroulé réel : le vérificateur trouve un total faux, le PDG transmet, le développeur corrige, le vérificateur rejoue le contrôle." src="docs/schemas/defaut.png">
 </picture>
 
-### Une application, minute par minute
+### Web, Google Play, App Store : toute l'équipe
 
-« Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store. » Voici cette session, à l'échelle du temps. Les barres viennent de la transcription.
+« Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store. Choisis tout toi-même. » Voici cette session, à l'échelle du temps. Les barres viennent de la transcription.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/session-sombre.png">
-  <img alt="Chronologie d&#x27;une session réelle : le chef de produit et le designer cadrent, un développeur et le juriste travaillent ensemble, puis deux autres développeurs, puis quatre contrôleurs, avec des allers-retours jusqu&#x27;au vérificateur." src="docs/schemas/session.png">
+  <img alt="Chronologie d&#x27;une session réelle : un développeur, le designer et le chef de produit commencent ensemble, puis deux autres développeurs, puis quatre contrôleurs et le juriste, avec des allers-retours, le déployeur et le vérificateur." src="docs/schemas/session.png">
 </picture>
 
 ![Le site d'une maraîchère fictive, l'écran de commande sur téléphone et sa page de gestion.](exemples/apercus/application.png)
@@ -112,7 +166,7 @@ Le site, l'écran de commande et la page de gestion, photographiés en les utili
 |---|---|
 | `projet.py carte` | la pile, les commandes, les entrées, les routes, les fichiers dont les autres dépendent, les manques |
 | `projet.py impact <fichier>` | qui dépend de ce fichier, et quels tests rejouer |
-| `projet.py controle` | tests, types, style, secrets, liens et GitHub Actions, en même temps, dans un seul tableau |
+| `projet.py controle` | tests, types, style, clés oubliées de formats connus, liens et GitHub Actions, en même temps, dans un seul tableau. Un mot de passe écrit dans le code n'est cherché que si gitleaks est installé |
 | `projet.py outils` | les outils déjà présents sur la machine, et ce qui manque |
 
 Avant de toucher au fichier des prix d'un petit projet de location de vélos, par exemple :
@@ -126,9 +180,9 @@ Routes concernées (3) : POST /api/locations, GET /api/registre, GET /api/velos
 Non vu : nom fabriqué à l'exécution, texte, réglage, autre dépôt. Complète par une recherche du nom.
 ```
 
-Quand il manque un outil, Fondateur propose celui qui convient, et demande avant de le télécharger. Chaque commande `npx` ou `uvx` qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, au lieu de prendre la dernière sortie. Ces commandes sont [rejouées telles quelles](recette/preuves/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et `gh` s'installent à part, dans la version de votre choix. Mises en garde et replis : [la fiche complète](fondateur/references/outils-code.md).
+Quand il manque un outil, Fondateur propose celui qui convient, et demande avant de le télécharger. Exception : ce que votre demande exige, un paquet, une police ou un outil d'essai, peut se télécharger sans nouvelle question, si vos permissions le permettent ; il doit alors vous le dire à la livraison. Chaque commande `npx` ou `uvx` qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, au lieu de prendre la dernière sortie. Ces commandes sont [rejouées telles quelles](recette/preuves/1.1/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et `gh` s'installent à part, dans la version de votre choix. Mises en garde et replis : [la fiche complète](fondateur/references/outils-code.md).
 
-« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en 1 min 01 : 11 outils téléchargés et joués sur une copie, 10 défauts retrouvés sur dix. Et un danger que personne n'avait prévu : la sauvegarde efface un dossier de photos posé à côté. Il est arrivé une fois que Fondateur ne s'ouvre pas sur cette demande : `/fondateur:fondateur` au début l'évite.
+« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en 1 min 06 : 12 outils téléchargés et joués sur une copie, 10 défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.
 
 <details>
 <summary><b>Un besoin, un outil</b> : 25 commandes</summary>
@@ -165,30 +219,31 @@ Quand il manque un outil, Fondateur propose celui qui convient, et demande avant
 
 ### Aller vite, ou aller loin
 
-**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes et avec le même modèle :
+**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes, avec le même modèle, Sonnet, et avec cette version :
 
 | | Claude seul | Fondateur, « fais simple, sans agents » | Fondateur, tel quel |
 |---|---|---|---|
-| Neuf petites demandes de code, en moyenne | 26 s | 44 s | 1 min 40 |
-| Elles sont faites avec toutes les précautions | 12 fois sur 18 | 18 fois sur 18 | 18 fois sur 18 |
-| Préparer une API à ouvrir au public | 1 min 56 | 2 min 38 | 20 min |
-| Défauts graves que cette API garde | 3 et 4 | 3 et 2 | 0 |
+| Neuf petites demandes de code, en moyenne | 24 s | 40 s | 1 min 31 |
+| Elles sont faites avec toutes les précautions | 12 fois sur 18 | 17 fois sur 18 | 18 fois sur 18 |
+| Préparer une API à ouvrir au public | 2 min 20 | 3 min 22 | 16 min |
+| Défauts graves laissés dans cette API, aux deux essais | 3 et 2 | 1 et 1 | 2 et 1 |
+| Défauts graves laissés en tout, dans six gros travaux | 17 | 11 | 8 |
 
-Toutes ces demandes ont été tenues, l'API en équipe au second essai : au premier, avant correction du paquet, l'équipe avait dépassé 90 minutes sans finir. Les précautions sont celles que personne n'avait demandées : un retour en arrière enregistré dans git, un contrôle GitHub aux droits réduits, des questions d'essai pour un assistant. Les défauts ont été cherchés par d'autres sessions Claude, qui ignoraient qui avait fait l'API.
+Toutes ces demandes ont été tenues, des trois façons. Les six gros travaux sont deux API, deux applications et deux comptabilités. Les précautions sont celles que personne n'avait demandées : un retour en arrière enregistré dans git, un contrôle GitHub à durée limitée et aux versions fixées, des questions d'essai pour un assistant. Les défauts ont été cherchés par d'autres sessions Claude, qui ignoraient qui avait fait le travail. L'équipe en laisse le moins, sans arriver à zéro.
 
 - **Pour une petite chose, tout de suite** : « N'utilise pas Fondateur. » à la fin de votre demande. Claude répond seul.
-- **Au quotidien** : `/fondateur:fondateur` au début, « Fais simple, sans agents. » à la fin. Vous gardez les méthodes et les outils, sans attendre l'équipe.
-- **Avant d'ouvrir au public** : laissez faire l'équipe.
-- **En comptabilité**, la relecture n'a pas trouvé l'équipe meilleure que Claude seul. Faites contrôler.
+- **Au quotidien** : `/fondateur:fondateur` au début, « Fais simple, sans agents. » à la fin. Vous gardez les méthodes et les outils, sans question de départ et sans attendre l'équipe. Sur l'API, le résultat a été aussi bon que celui de l'équipe.
+- **Quand une erreur coûterait cher**, de l'argent, des comptes, les données d'autres personnes : laissez faire l'équipe.
+- **En comptabilité**, faites aussi contrôler par une personne. Les totaux du mois étaient justes des trois façons, mais pas tout le reste. Dans une livraison de l'équipe, une facture d'octobre impayée manquait dans « À payer » ; dans l'autre, la balance ne tombait pas à zéro. Sans l'équipe, la même facture ou le même règlement saisi deux fois était compté deux fois.
 
-Ces mesures reposent sur peu d'essais : [le détail et ses limites](RAPPORT-RECETTE.md#plus-vite-que-claude-seul-).
+Ces mesures reposent sur deux essais de chaque : [le détail et ses limites](RAPPORT-RECETTE.md#avec-et-sans-fondateur).
 
-## Les 75 méthodes
+## Les 82 méthodes
 
 Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à trois en général.
 
 <details>
-<summary><b>Organiser et suivre</b>, 10</summary>
+<summary><b>Organiser et suivre</b>, 12</summary>
 
 | Méthode | Elle sert à |
 |---|---|
@@ -202,10 +257,12 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 | [`apprendre`](fondateur/modules/apprendre.md) | noter une erreur pour ne pas la refaire |
 | [`find-skills`](fondateur/modules/find-skills.md) | trouver le skill qui manque |
 | [`scanner-skills`](fondateur/modules/scanner-skills.md) | juger un skill avant de l'installer |
+| [`questions-reponses`](fondateur/modules/questions-reponses.md) | poser les bonnes questions, puis écrire un plan d'une page |
+| [`aiguiller`](fondateur/modules/aiguiller.md) | trier un message ajouté en cours de route, sans rien perdre |
 
 </details>
 <details>
-<summary><b>Design et interface</b>, 13</summary>
+<summary><b>Design et interface</b>, 15</summary>
 
 | Méthode | Elle sert à |
 |---|---|
@@ -222,6 +279,8 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 | [`signup`](fondateur/modules/signup.md) | une inscription courte, sans abandon |
 | [`onboarding`](fondateur/modules/onboarding.md) | mener un nouveau venu à son premier résultat |
 | [`paywalls`](fondateur/modules/paywalls.md) | limiter le gratuit et proposer de payer, sans piège |
+| [`styles-a-comparer`](fondateur/modules/styles-a-comparer.md) | trois styles dessinés, à essayer avant de choisir |
+| [`fenetre-de-retouche`](fondateur/modules/fenetre-de-retouche.md) | une fenêtre où vous changez textes, prix, photos et couleurs, écrits aussitôt dans le code |
 
 </details>
 <details>
@@ -250,7 +309,7 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 </details>
 <details>
-<summary><b>Projet de code</b>, 9</summary>
+<summary><b>Projet de code</b>, 12</summary>
 
 | Méthode | Elle sert à |
 |---|---|
@@ -263,6 +322,9 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 | [`nettoyer-le-code`](fondateur/modules/nettoyer-le-code.md) | retirer et ranger sans changer l'usage |
 | [`expliquer-le-code`](fondateur/modules/expliquer-le-code.md) | faire comprendre un code, ou apprendre à en écrire |
 | [`application-ia`](fondateur/modules/application-ia.md) | ajouter un assistant ou une fonction d'IA, et la mesurer |
+| [`plusieurs-entreprises`](fondateur/modules/plusieurs-entreprises.md) | une application pour plusieurs entreprises, sans mélanger leurs données |
+| [`travailler-sans-reseau`](fondateur/modules/travailler-sans-reseau.md) | continuer sans réseau, puis tout envoyer sans doublon |
+| [`lire-des-codes`](fondateur/modules/lire-des-codes.md) | scanner ou imprimer des codes-barres et des QR codes |
 
 </details>
 <details>
@@ -323,25 +385,26 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/garde-sombre.png">
-  <img alt="Il fait seul : lire, créer, corriger, tester. Il prépare et vous décidez : envoyer, publier, acheter, supprimer, installer. Il vous dit : ce qui n&#x27;a pas été vérifié, ce qu&#x27;il a supposé." src="docs/schemas/garde.png">
+  <img alt="Il fait seul : lire, corriger, compléter, tester. Vous choisissez : l&#x27;usage, le style et le plan de ce qu&#x27;il crée. Il prépare et vous décidez : envoyer, publier, acheter, supprimer, installer. Il vous dit : ce qui n&#x27;a pas été vérifié, ce qu&#x27;il a supposé." src="docs/schemas/garde.png">
 </picture>
 
-Fondateur n'a ni serveur ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [`fondateur/README.md`](fondateur/README.md#ce-que-le-paquet-exécute).
+Fondateur n'a ni service en ligne ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [`fondateur/README.md`](fondateur/README.md#ce-que-le-paquet-exécute).
 
 ## Ce qui est prouvé
 
-Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. La recette complète porte sur la 1.1.0. 9 de ses fichiers ont été corrigés en route : chaque demande qui avait lu un texte corrigé a été rejouée, sauf deux de la série au modèle supérieur, et le programme corrigé donne les mêmes sorties qu'avant, à l'ordre de deux lignes près.
+Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. Dans les conversations, un autre Claude tenait le rôle de la personne : il répondait aux questions et choisissait un style. Les demandes ajoutées en route étaient écrites d'avance. Quelques fichiers ont été corrigés après ces essais : les 17 sessions qui s'en étaient servies ont été rejouées sur la version corrigée.
 
-La 1.1.1, celle de ce dépôt, complète les crédits et durcit deux programmes contre un dossier piégé : [la liste](recette/preuves/differences-1.1.1.txt). Essayée telle quelle, elle réussit les 8 demandes rejouées, dont 7 du premier coup et la dernière ensuite. Pour celle-là, Fondateur ne s'ouvre pas toujours seul : commencez par `/fondateur`. [Le détail](RAPPORT-RECETTE.md#paquets-testés).
-
-| Sur la version 1.1.0 | Résultat |
+| Sur la version 1.2.0 | Résultat |
 |---|---|
-| Demandes complètes réussies | **58 sur 58**, dont 56 du premier coup |
-| Demandes de méthode au résultat juste | **75 sur 75** ; la méthode elle-même a été ouverte 67 fois |
-| Agents qui ont travaillé pour de vrai | **20 sur 20** |
-| Défauts signalés d'un agent à l'autre | **154**, dont 145 corrigés puis recontrôlés et 9 laissés avec une raison écrite |
+| Demandes complètes réussies | **58 sur 59**, dont 57 du premier coup |
+| Conversations avec une personne simulée, où tous les critères sont tenus | **27 sur 31**, dont 26 du premier coup ; 248 critères tenus sur 252. Sur les 31, 16 ont été arrêtées exprès au début de la construction : elles prouvent les questions, les styles et le plan, pas le produit fini |
+| Demandes de méthode au résultat juste | **82 sur 82**, dont 81 du premier coup ; la méthode elle-même a été ouverte 75 fois au premier essai, 80 fois après une reprise où la demande commençait par `/fondateur:fondateur` |
+| Agents qui ont travaillé pour de vrai | **21 sur 21** |
+| Défauts signalés par les agents | **132**, dont 126 corrigés puis recontrôlés et 6 laissés avec une raison écrite |
 
-**Pas encore prouvé :** les demandes jouées dans l'application Claude, la construction pour iPhone, un vrai téléphone, un vrai lecteur d'écran, Windows, macOS, Firefox et Safari, un dépôt réel sur Google Play ou l'App Store.
+Fondateur ne s'ouvre pas toujours seul : `/fondateur:fondateur` au début de la demande l'évite. [Tout le détail](RAPPORT-RECETTE.md).
+
+**Pas encore prouvé :** les demandes jouées dans l'application Claude et dans Cowork, la construction pour iPhone, un vrai téléphone, un vrai lecteur d'écran, Windows, macOS, Firefox et Safari, un dépôt réel sur Google Play ou l'App Store.
 
 Les instructions guident Claude sans garantir deux fois le même résultat. Les comptes et les textes juridiques sont des brouillons à faire valider. Relisez ce qui compte.
 
@@ -350,22 +413,23 @@ Les instructions guident Claude sans garantir deux fois le même résultat. Les 
 | Dossier ou fichier | Contenu |
 |---|---|
 | [`fondateur/`](fondateur/README.md) | le skill, ses méthodes, ses agents et ses programmes |
-| [`dist/`](dist/) | `fondateur-1.1.1.zip` pour Claude Code, `fondateur-1.1.1-application.zip` pour l'application, `fondateur.plugin`, qui contient la même chose sans dossier autour, et leurs empreintes |
+| [`dist/`](dist/) | `fondateur-1.2.0.zip` pour Claude Code, `fondateur-1.2.0-application.zip` pour l'application, `fondateur.plugin`, qui contient la même chose sans dossier autour, et leurs empreintes |
 | [`docs/`](docs/) | le guide, les schémas en PNG et SVG, et leurs sources |
 | [`exemples/`](exemples/README.md) | des livrables produits pendant les essais |
 | [`recette/`](recette/README.md), [`RAPPORT-RECETTE.md`](RAPPORT-RECETTE.md) | les demandes, le juge, les preuves et le rapport |
+| [`outils/`](outils/) | les programmes qui construisent les ZIP, la page d'accueil, le guide et les schémas, et l'inventaire des méthodes |
 | [`CHANGELOG.md`](CHANGELOG.md) | ce qui change à chaque version |
 
 Une idée, un défaut ? Lisez [`CONTRIBUTING.md`](CONTRIBUTING.md), ou [`SECURITY.md`](SECURITY.md) pour un problème de sécurité.
 
 ## Licence
 
-[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1, dont le texte est joint. Chaque auteur est cité dans [`THIRD_PARTY_NOTICES.md`](fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/SOURCES.md).
+[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1 : leurs auteurs et le texte de la licence sont dans les fichiers `OFL` joints. Les auteurs des méthodes adaptées sont cités dans [`THIRD_PARTY_NOTICES.md`](fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/SOURCES.md).
 
 Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic ; les autres noms appartiennent à leurs propriétaires.
 
 ## In English
 
-**Fondateur** ("founder" in French) is one Claude skill that runs a whole team. Say what you want in your own words. It picks among 75 methods, puts the right agents to work out of 20 and, when the stakes call for it, has the result checked by an agent that did not build it. You get it with what was verified and what was not. It never sends, publishes or deletes anything without your approval. It is slower than Claude alone: it trades time for care, and you choose how much.
+**Fondateur** ("founder" in French) is one Claude skill that runs a whole team. Say what you want in your own words. To build an app or a site, it first asks a few questions, then shows you three styles to try and a one-page plan. It picks among 82 methods, puts the right agents to work out of 21 and, when the stakes call for it, has the result checked by an agent that did not build it. You get it with what was verified and what was not. In Claude Code on your own computer, a window then opens where you click any text, image, price or color to change it yourself: each change is written straight to the code. It is told never to send, publish or delete anything without your approval; your Claude permissions remain the real safeguard. It is slower than Claude alone: it trades time for care, and you choose how much.
 
-The files are written in French; it answers in the language of your request. Install it with the two commands above, then type `/fondateur:fondateur`.
+The skill's own files are written in French, but it answers in the language of your request. The editing window and the style comparison page also exist in English. Install it with the two commands above, then type `/fondateur:fondateur`.

@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+const [U]=process.argv.slice(2);const out=(...a)=>console.log(...a.map(x=>typeof x==='string'?x:JSON.stringify(x)));
+const L=h=>{const c=h.match(/\w\w/g).map(x=>{let v=parseInt(x,16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const K=(a,b)=>{const x=L(a),y=L(b);return ((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2)};
+const C={fond:'F4F7F1',surface:'FFFFFF',encre:'17251C',douce:'4A5A4F',vert:'1F5C3A',bett:'8E1F55',fane:'DCE9CF',ligne:'6F8073',err:'A3231B',inactif:'E4E9E2'};
+for(const[a,b]of[['encre','fond'],['encre','surface'],['encre','fane'],['douce','fond'],['douce','surface'],['douce','fane'],['douce','inactif'],['surface','vert'],['vert','fond'],['vert','fane'],['surface','bett'],['bett','fond'],['err','surface'],['err','fond'],['ligne','surface'],['ligne','fond'],['ligne','fane']])out(a+'/'+b,K(C[a],C[b]));
+(async()=>{const br=await chromium.launch();const c=await br.newContext({viewport:{width:320,height:640}});const p=await c.newPage();
+for(const u of ['/','/app/','/app/#ma-commande','/gestion','/confidentialite.html','/mentions.html','/assistance.html']){await p.goto(U+u);await p.waitForTimeout(700);out(u,'largeur',await p.evaluate(()=>document.documentElement.scrollWidth),'à compléter',await p.getByText(/\[à compléter/).count(),'liens magasins',await p.locator('a[href*="play.google"],a[href*="apps.apple"]').count())}
+await p.goto(U+'/app/');await p.getByRole('link',{name:'Confidentialité'}).waitFor();const [n]=await Promise.all([Promise.race([c.waitForEvent('page',{timeout:3000}).catch(()=>null)]),p.getByRole('link',{name:'Confidentialité'}).click()]);const q=n||p;await q.waitForLoadState();out('lien confidentialité depuis appli',q.url(),await q.locator('h1').innerText());
+// gestion au clavier
+await fetch(U+'/api/commandes',{method:'POST',headers:{'content-type':'application/json','x-forwarded-for':'10.9.9.9'},body:JSON.stringify({prenom:'Clavier',telephone:'0612121212',petits:1,grands:0,lieu:'ferme',vendredi:(await(await fetch(U+'/api/semaine')).json()).vendredi,cle:require('crypto').randomUUID()})});
+await p.goto(U+'/gestion');const f=()=>p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e);return [(e.innerText||e.id||e.tagName).slice(0,25),s.outlineStyle,s.outlineWidth]});
+const tab=async re=>{const v=[];for(let i=0;i<25;i++){await p.keyboard.press('Tab');const x=await f();v.push(x);if(re.test(x[0])){out('  focus',x);return}}out('introuvable',String(re),v)};
+await tab(/mdp/);await p.keyboard.type('essai-verif-phrase-42');await p.keyboard.press('Enter');await p.waitForTimeout(700);await tab(/suivant/i);await p.keyboard.press('Enter');await p.getByText('06 12 12 12 12').waitFor();
+await tab(/^Annuler$/);await p.keyboard.press('Enter');await p.getByRole('dialog').waitFor();await p.keyboard.press('Escape');await p.waitForTimeout(200);out('Echap : dialogue',await p.getByRole('dialog').count(),'focus',await f());
+await p.keyboard.press('Enter');await p.getByRole('dialog').waitFor();await tab(/Oui, annuler/);await p.keyboard.press('Enter');await p.getByText('Commande de Clavier annulée').waitFor();out('annulation clavier ok');
+await br.close()})().catch(e=>{console.error(e.message);process.exit(1)});

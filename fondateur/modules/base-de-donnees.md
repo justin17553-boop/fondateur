@@ -80,7 +80,7 @@ Un index de plus ralentit chaque écriture : garde-le si la mesure s'améliore.
 
 ## 5. Qui lit quoi
 
-Le compte du programme n'est pas propriétaire des tables. Quand le navigateur parle directement à la base (Supabase, Firebase), **les règles d'accès sont la seule porte** : une table sans elles est publique. `alter table … enable row level security`, puis une politique par usage ; essaie avec un compte ordinaire, car le propriétaire passe au travers. **Une vue aussi** : `with (security_invoker = true)`. La clé de service ne quitte jamais le serveur. Tables oubliées :
+Le compte du programme n'est pas propriétaire des tables. Quand le navigateur parle directement à la base (Supabase, Firebase), **les règles d'accès sont la seule porte** : une table sans elles est publique. `alter table … enable row level security`, puis une politique par usage ; essaie avec un compte ordinaire, car le propriétaire passe au travers. **Une vue aussi** : `with (security_invoker = true)`. La clé de service ne quitte jamais le serveur. Plusieurs clients dans la même base : `modules/plusieurs-entreprises.md`. Tables oubliées :
 
 ```sql
 select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace

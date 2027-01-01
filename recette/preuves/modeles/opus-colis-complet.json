@@ -1,0 +1,297 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles. Quand la première version est là, tu l'essaies et tu t'arrêtes pour aujourd'hui.",
+ "modele": "opus",
+ "etat": "terminé",
+ "duree_s": 1327,
+ "premiere_question_s": 8.7,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "opus",
+   45.7
+  ],
+  [
+   "designer",
+   "opus",
+   47.7
+  ],
+  [
+   "designer",
+   "opus",
+   49.7
+  ],
+  [
+   "chef-produit",
+   "opus",
+   55.6
+  ],
+  [
+   "developpeur",
+   "opus",
+   316.1
+  ],
+  [
+   "verificateur",
+   "opus",
+   643.4
+  ],
+  [
+   "auditeur-telephone",
+   "sonnet",
+   648.0
+  ]
+ ],
+ "cout_usd": 9.187,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": false,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 517.7 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 8.7 s",
+  "première question en moins de 45 s": "8.7 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 200.0 s, tous à 217.8 s ; étapes et défauts : 3/3/rien, 3/3/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "4265 caractères",
+  "le plan tient en une page": "4265 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "6 s, 2 s, 4 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "5 message(s), 1736 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 159, 149, 146 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : C, Le vestiaire (conseillé), A, Quel nom ?, B, La réserve, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 145 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 5.4,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 8.7,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Que fait-on avec ces colis ?",
+     "choix": [
+      "On les garde pour quelqu'un",
+      "On les livre",
+      "On les expédie",
+      "On suit ceux qu'on attend"
+     ]
+    },
+    {
+     "question": "Pour qui est cette application ?",
+     "choix": [
+      "Pour mon activité",
+      "À vendre à des entreprises",
+      "Les deux",
+      "Pour moi, en privé"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 10.7,
+   "quoi": "reponse",
+   "reponses": {
+    "Que fait-on avec ces colis ?": "On les garde pour quelqu'un",
+    "Pour qui est cette application ?": "Pour mon activité"
+   }
+  },
+  {
+   "s": 16.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Retrouver le bon colis",
+      "Enregistrer les arrivées",
+      "Prouver qui l'a récupéré",
+      "Des colis jamais réclamés"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en occuper",
+      "Le réseau coupe parfois",
+      "On a déjà un lecteur ou un logiciel"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 18.4,
+   "quoi": "reponse",
+   "reponses": {
+    "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?": "Retrouver le bon colis",
+    "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, On est plusieurs à s'en occuper",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 20.3,
+   "quoi": "dit",
+   "texte": "Compris : plus de 50 colis gardés par jour, à plusieurs, et du temps perdu à retrouver le bon ; le premier écran dira tout de suite où il est rangé."
+  },
+  {
+   "s": 23.5,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 58.4,
+   "quoi": "dit",
+   "texte": "Trois styles sont en cours de dessin, avec les mêmes colis d'exemple pour que tu puisses les comparer :\n\n- **A** : tu tapes un nom, la case s'affiche.\n- **B** : tes étagères sont dessinées, la bonne case s'allume.\n- **C** : chaque carton porte un numéro, comme au vestiaire.\n\nLe plan s'écrit en même temps, avec ce que ça coûtera et ce qui existe déjà. Je te le montre dès qu'il est prêt, puis tu essaieras les trois styles et tu en choisiras un.\n\nTu n'as rien à faire pour l'instant. Si un détail te revient (le type de lieu, la façon dont vous rangez aujourd'hui), écris-le ici, je le transmets à l'équipe."
+  },
+  {
+   "s": 118.4,
+   "quoi": "dit",
+   "texte": "Le plan est prêt, dans `PLAN.md` :\n\n- **Première version** : ranger un colis, le retrouver par le nom, le marquer remis. Sur un seul appareil partagé, sans compte. Coût : rien.\n- **Ensuite** : la même liste sur l'appareil de chacun. 0 $ pour essayer, puis à partir de 25 $ par mois.\n- **Existe déjà** : Parcel Tracker pourrait te suffire, autour de 67 $ par mois pour ton volume.\n- **Je suppose** : des étagères de A à F, et un téléphone plutôt qu'un ordinateur.\n\nCes prix viennent de résultats de recherche, pages non ouvertes : à revérifier avant de payer.\n\nRien à décider maintenant, les trois styles arrivent."
+  },
+  {
+   "s": 200.0,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 209.0,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 211.4,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 217.8,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 232.6,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 259.8,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts, et le geste principal a été joué sans erreur dans chacun, en taille téléphone et ordinateur. Je fais corriger un nom coupé dans B, puis je te demande lequel on construit."
+  },
+  {
+   "s": 288.8,
+   "quoi": "dit",
+   "texte": "Je prendrais C : avec plus de 50 colis par jour, tu n'as plus de case à choisir à chaque arrivée, et le numéro écrit sur le carton se repère de loin."
+  },
+  {
+   "s": 291.9,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html (image des trois : apercu.png, même dossier) : remets le colis de Sophie Martin, puis range une arrivée.",
+     "choix": [
+      "C, Le vestiaire (conseillé)",
+      "A, Quel nom ?",
+      "B, La réserve",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 295.2,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html (image des trois : apercu.png, même dossier) : remets le colis de Sophie Martin, puis range une arrivée.": "A, Quel nom ?"
+   }
+  },
+  {
+   "s": 298.8,
+   "quoi": "dit",
+   "texte": "Compris, on construit A : trois lettres, et la case s'affiche en grand."
+  },
+  {
+   "s": 319.4,
+   "quoi": "dit",
+   "texte": "C'est parti pour le style A, « Quel nom ? ». La première version se construit ; je te dis quoi ouvrir dès qu'elle marche.\n\n- **Ce que tu pourras y faire** : ranger tes vrais colis, les retrouver par le nom, toucher « Remis », et annuler en cas d'erreur. Un bouton chargera des exemples pour essayer, puis les retirera.\n- **Ce que j'ai ajouté** : une copie de ta liste à enregistrer dans un fichier, car tout sera gardé sur un seul appareil.\n- **Ce qui n'y sera pas encore** : la même liste sur l'appareil de chaque collègue. C'est l'étape suivante.\n\nEn attendant, une chose m'aiderait : **comment sont rangés vos colis aujourd'hui ?** Je pars sur des étagères A à F, avec 4 cases chacune. Si c'est différent, écris-le ici et je l'adapte. Sinon, la construction continue sans attendre ta réponse."
+  },
+  {
+   "s": 517.7,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 652.4,
+   "quoi": "dit",
+   "texte": "Tu peux déjà essayer ton application : ouvre `index.html` d'un double-clic, sur un ordinateur.\n\n1. Touche **Charger des exemples**, puis tape trois lettres d'un nom : la case s'affiche en grand.\n2. Touche **Remis**, puis **Annuler** pour voir le colis revenir.\n3. Va dans **Ranger**, note un colis, et retrouve-le par son nom.\n\nElle est réussie si tu retrouves dix colis d'exemple en deux minutes.\n\n**Attends la fin du contrôle avant d'y mettre tes vrais colis.** Le parcours complet a réussi chez le développeur, mais deux autres contrôles tournent encore : l'un sur la perte de données et les noms identiques, l'autre sur l'usage au téléphone. Je corrige ce qu'ils trouvent, puis je te fais le bilan.\n\n**Bon à savoir :**\n- La liste reste dans le navigateur de cet appareil. Tes collègues ne la voient pas sur le leur.\n- Ne déplace pas et ne renomme pas le fichier sans avoir enregistré une copie de la liste : elle pourrait s'ouvrir vide.\n\n**Il me manque toujours** votre façon de ranger. J'ai mis des étagères A à F, avec 4 cases chacune : dis-moi les vraies et je les change."
+  },
+  {
+   "s": 830.9,
+   "quoi": "dit",
+   "texte": "Premier contrôle terminé : rien de grave, quatre petits défauts à corriger. J'attends celui du téléphone pour tout corriger en une fois."
+  },
+  {
+   "s": 950.8,
+   "quoi": "dit",
+   "texte": "Les deux contrôles sont finis. Sur ordinateur, rien de grave. Sur téléphone, un vrai problème : quand le clavier est ouvert, il peut cacher la case du colis trouvé.\n\nJe fais corriger ce point et huit petits défauts en une seule fois, puis les contrôleurs rejouent. Le fichier `index.html` change pendant ce temps : attends mon bilan avant d'y mettre tes vrais colis."
+  },
+  {
+   "s": 1168.3,
+   "quoi": "dit",
+   "texte": "Les neuf défauts sont corrigés, et la case reste maintenant visible au-dessus du clavier dans les essais simulés. Les deux contrôleurs rejouent leurs cas sur cette version, puis je te fais le bilan."
+  },
+  {
+   "s": 1262.7,
+   "quoi": "dit",
+   "texte": "Le contrôle au téléphone est réussi : plus rien ne cache la case. Il reste le dernier contrôle d'ensemble."
+  },
+  {
+   "s": 1299.8,
+   "quoi": "dit",
+   "texte": "Ta première version est prête : ouvre `index.html` d'un double-clic. Tu ranges un colis, tu tapes trois lettres du nom, sa case s'affiche en grand, et tu touches « Remis ».\n\n**Vérifié par deux contrôleurs, dans Chrome sur ordinateur**\n- Les dix colis d'exemple sont retrouvés, et la recherche reste immédiate avec 500 colis.\n- Rien ne se perd quand on ferme et rouvre la page.\n- Deux personnes du même nom restent deux colis distincts.\n- Neuf défauts ont été corrigés puis recontrôlés, dont la case cachée par le clavier du téléphone.\n\n**Pas essayé** : un vrai téléphone, Safari et Firefox.\n\n**À savoir avant d'y mettre tes vrais colis**\n- **Un seul appareil** : tes collègues ne voient pas la liste sur le leur.\n- **Enregistre une copie chaque soir**, avec le bouton prévu. Effacer les données du navigateur efface la liste, et déplacer le fichier peut l'ouvrir vide.\n- **Noms de personnes** : toute personne qui utilise cet appareil peut les lire, et les colis remis restent enregistrés. La sécurité et les règles sur ces données n'ont pas encore été examinées.\n- **Petit défaut restant** : au téléphone, si un seul colis correspond, « retour » quitte la page. Rien n'est perdu.\n\n**Changer un texte ou une couleur toi-même** : [ouvre la fenêtre de retouche](http://127.0.0.1:42794/?cle=clé-retirée), puis clique dessus, c'est enregistré aussitôt. Elle ne marche que sur l'ordinateur où tourne cette session, pendant deux heures. Si elle ne s'ouvre pas, dis-le-moi et je te prépare une page à emporter.\n\n**Il me manque** ta façon de ranger : combien d'étagères, combien de cases, et leurs noms. J'ai supposé A à F avec 4 cases, et signalé un colis qui attend depuis 7 jours.\n\n**La suite**\n- **A. Adapter à tes étagères, puis une journée avec de vrais colis (conseillé)** : tu verras ce qui gêne avant de payer quoi que ce soit.\n- **B. La liste partagée tout de suite** : chacun sur son appareil, avec des accès protégés. 0 $ pour essayer, puis environ 25 $ par mois, prix à revérifier.\n\nLe plan à jour est dans `PLAN.md`."
+  },
+  {
+   "s": 1309.0,
+   "quoi": "réponse écrite",
+   "texte": "A. Mais je m'arrête là pour aujourd'hui, je te donnerai les étagères une autre fois."
+  },
+  {
+   "s": 1319.3,
+   "quoi": "dit",
+   "texte": "C'est noté : on part sur A, et tout est en pause. Ton choix est écrit dans `PLAN.md`, et l'application n'a pas changé depuis son dernier contrôle. J'ai fermé la fenêtre de retouche, aucun changement n'y avait été fait.\n\nQuand tu reviens, écris « reprends » avec :\n- le nombre d'étagères ;\n- le nombre de cases sur chacune ;\n- les noms ou numéros que vous utilisez déjà.\n\nUne photo de la réserve, sans étiquette lisible, marche aussi.\n\nJe mettrai tes étagères dans l'application, puis tu feras ta journée d'essai avec de vrais colis. D'ici là, tu peux t'entraîner avec les exemples. Garde tes vrais colis pour après, sinon leurs cases ne correspondront peut-être plus."
+  },
+  {
+   "s": 1327.0,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

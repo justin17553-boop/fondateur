@@ -1,97 +1,80 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les Paniers de Lysande : légumes de saison à Saint-Aubry-les-Prés</title>
-  <meta name="description" content="Paniers de légumes de saison à Saint-Aubry-les-Prés, à retirer le vendredi. Petit panier 14 €, grand panier 22 €. Paiement sur place.">
-  <meta name="theme-color" content="#F5F7EF">
-  <link rel="icon" href="/signe.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/site.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F7F1">
+<meta name="description" content="Paniers de légumes de saison à Saint-Aubry-les-Prés. Commande en ligne, retrait le vendredi, paiement sur place.">
+<title>Les Paniers de Lysande&nbsp;: paniers de légumes à Saint-Aubry-les-Prés</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/commun.js" defer></script>
+<script src="/accueil.js" defer></script>
 </head>
 <body>
-  <a class="evitement" href="#contenu">Aller au contenu</a>
-  <header class="zone entete">
-    <a class="marque" href="/"><img src="/signe.svg" alt="" width="32" height="32"><span translate="no">Les Paniers de Lysande</span></a>
-    <a class="lien-entete" href="/app/">Commander</a>
-  </header>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete large"><a class="marque" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40"><span translate="no">Les Paniers de Lysande</span></a><a class="bouton compact" href="/app/">Commander</a></header>
+<main id="contenu" class="large" tabindex="-1">
+<div class="accueil">
+<div>
+<h1>Les légumes de saison, le vendredi, à Saint-Aubry-les-Prés</h1>
+<p>Je suis maraîchère et je vous prépare des paniers de légumes de saison. Vous commandez en ligne, vous retirez le vendredi, vous payez sur place.</p>
+<p><a class="bouton" href="/app/">Commander un panier</a></p>
+<p class="aide">Sans compte&nbsp;: un prénom et un téléphone suffisent.</p>
+</div>
+<figure>
+<img src="/assets/visuel.svg" width="640" height="480" alt="Dessin d’une cagette de légumes : poireaux, carottes, betteraves, chou et salade">
+<figcaption class="aide">Dessin d’illustration&nbsp;: la composition change avec la saison.</figcaption>
+</figure>
+</div>
 
-  <main id="contenu" tabindex="-1">
-    <div class="zone vedette">
-      <div class="vedette-texte">
-        <h1>Des lé&shy;gumes de saison, à&nbsp;retirer le ven&shy;dredi.</h1>
-        <p class="chapeau" id="semaine">Je suis maraîchère à Saint-Aubry-les-Prés. Commandez avant le mercredi 20&nbsp;h pour le vendredi. Paiement sur place.</p>
-        <a class="bouton principal" href="/app/">Commander un panier</a>
-        <p class="petit">Sans compte&nbsp;: un prénom et un téléphone suffisent.</p>
-      </div>
-      <figure class="plaque">
-        <div class="cases" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <figcaption>
-          <p id="compte">40 paniers par semaine au plus.</p>
-          <ul class="legende" id="legende" hidden><li class="reserves">Réservés</li><li>Libres</li></ul>
-        </figcaption>
-      </figure>
-    </div>
+<section id="semaine" class="semaine" aria-labelledby="titre-semaine" hidden>
+<h2 id="titre-semaine">Cette semaine</h2>
+<p class="grand" id="retrait"></p>
+<div id="casier" class="casier" aria-hidden="true"></div>
+<p class="restants" id="restants"></p>
+<p id="limite"></p>
+</section>
 
-    <section class="bande section" aria-labelledby="titre-paniers">
-      <div class="zone">
-        <div class="colonne">
-          <h2 id="titre-paniers">Deux paniers</h2>
-          <ul class="paniers">
-            <li><span>Petit panier</span> <strong>14&nbsp;€</strong></li>
-            <li><span>Grand panier</span> <strong>22&nbsp;€</strong></li>
-          </ul>
-          <p>40&nbsp;paniers par semaine au plus, petits et grands confondus. 4&nbsp;au plus par numéro de téléphone et par vendredi.</p>
-        </div>
-      </div>
-    </section>
+<section aria-labelledby="titre-paniers">
+<h2 id="titre-paniers">Deux paniers</h2>
+<div class="deux">
+<div class="carte"><h3>Petit panier</h3><p class="prix">14&nbsp;€</p></div>
+<div class="carte"><h3>Grand panier</h3><p class="prix">22&nbsp;€</p></div>
+</div>
+<p>Légumes de saison. Paiement au retrait.</p>
+</section>
 
-    <section class="zone section" aria-labelledby="titre-retrait">
-      <h2 id="titre-retrait">Le vendredi, deux lieux de retrait</h2>
-      <div class="lieux">
-        <div class="carte">
-          <h3>À la ferme</h3>
-          <p>de <span class="heure">16&nbsp;h</span> à <span class="heure">19&nbsp;h</span></p>
-        </div>
-        <div class="carte">
-          <h3>Au café Le Zinc Vert</h3>
-          <p>de <span class="heure">17&nbsp;h</span> à <span class="heure">20&nbsp;h</span></p>
-        </div>
-      </div>
-      <p>Adresses&nbsp;: <span class="manque">[à compléter&nbsp;: adresses de la ferme et du café]</span></p>
-    </section>
+<section aria-labelledby="titre-marche">
+<h2 id="titre-marche">Comment ça marche</h2>
+<ol class="etapes">
+<li>Commandez avant le mercredi à 20&nbsp;h. Après, votre commande vaut pour le vendredi suivant.</li>
+<li>Choisissez votre lieu de retrait.</li>
+<li>Venez le vendredi et payez sur place.</li>
+</ol>
+<p>Un empêchement&nbsp;? Vous pouvez annuler jusqu’au mercredi 20&nbsp;h.</p>
+<p>Il y a 40 paniers par semaine au plus, et 5 au plus par téléphone et par vendredi.</p>
+</section>
 
-    <section class="zone section" aria-labelledby="titre-etapes">
-      <div class="colonne">
-        <h2 id="titre-etapes">Comment ça se passe</h2>
-        <ol class="etapes">
-          <li>Vous commandez avant le mercredi 20&nbsp;h. Après, c’est pour le vendredi de la semaine suivante.</li>
-          <li>Vous pouvez annuler jusqu’à la même heure, depuis l’appareil qui a commandé.</li>
-          <li>Vous retirez votre panier le vendredi et payez sur place.</li>
-        </ol>
-        <p class="petit">La commande se fait dans votre navigateur. Applications Android et iPhone&nbsp;: bientôt.</p>
-      </div>
-    </section>
-  </main>
+<section aria-labelledby="titre-lieux">
+<h2 id="titre-lieux">Où retirer votre panier</h2>
+<div class="deux">
+<div class="carte"><h3>À la ferme</h3><p>Le vendredi de 16&nbsp;h à 19&nbsp;h</p><p class="aide">[à compléter&nbsp;: adresse de la ferme]</p></div>
+<div class="carte"><h3>Au café Le Zinc Vert</h3><p>Le vendredi de 17&nbsp;h à 20&nbsp;h</p><p class="aide">[à compléter&nbsp;: adresse du café]</p></div>
+</div>
+</section>
 
-  <footer class="pied">
-    <div class="zone">
-      <p><span translate="no">Les Paniers de Lysande</span>, Saint-Aubry-les-Prés</p>
-      <ul>
-        <li><a href="/app/">Commander</a></li>
-        <li><a href="/confidentialite.html">Confidentialité</a></li>
-        <li><a href="/mentions.html">Mentions légales</a></li>
-        <li><a href="/conditions.html">Conditions de commande</a></li>
-        <li><a href="/aide.html">Aide et effacement</a></li>
-      </ul>
-    </div>
-  </footer>
+<section aria-labelledby="titre-appli">
+<h2 id="titre-appli">L’application</h2>
+<p>Commandez depuis votre navigateur, sans rien installer.</p>
+<p><a class="bouton secondaire" href="/app/">Ouvrir l’application</a></p>
+<p class="aide">Google Play et App Store&nbsp;: pas encore disponible.</p>
+</section>
+</main>
+<footer class="pied large"><nav aria-label="Informations"><ul>
+<li><a href="/confidentialite.html">Confidentialité</a></li>
+<li><a href="/mentions.html">Mentions légales</a></li>
+<li><a href="/assistance.html">Assistance</a></li>
+</ul></nav></footer>
 </body>
 </html>

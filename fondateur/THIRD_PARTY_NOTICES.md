@@ -1,11 +1,11 @@
 # Notices tierces
 
-Fondateur contient des passages **adaptés** des sources ci-dessous : traduits, condensés, reformulés, souvent complétés. Aucun fichier tiers n'est copié tel quel, hormis le texte des licences. Le détail par compétence est dans `modules/INDEX.md`, les sources seulement lues sont dans `SOURCES.md`.
+Fondateur contient des passages **adaptés** des sources ci-dessous : traduits, condensés, reformulés, souvent complétés. Aucun fichier tiers n'est copié tel quel, hormis le texte des licences. La source de chaque méthode est nommée en bas de son module, les sources seulement lues sont dans `SOURCES.md`.
 
 | Licence | Ce qu'elle couvre ici |
 |---|---|
 | MIT | l'essentiel : Fondateur lui-même (`LICENSE`) et les sources de la partie 1 |
-| Apache 2.0 | passages venus de neuf sources, partie 2 ; texte dans `licences/Apache-2.0.txt` |
+| Apache 2.0 | passages venus de douze sources, partie 2 ; texte dans `licences/Apache-2.0.txt` |
 | CC BY 4.0 | quelques repères d'un module, partie 4 ; texte dans `licences/CC-BY-4.0.txt` |
 | **CC BY-SA 4.0** | quatre fichiers de `modules/`, partie 3 ; ils restent sous cette licence, texte dans `licences/CC-BY-SA-4.0.txt` |
 
@@ -15,7 +15,7 @@ Fondateur contient des passages **adaptés** des sources ci-dessous : traduits, 
 
 - Origine : https://github.com/obra/superpowers, commit `522986dabe61efd8bee711a6ffe30df679cf6195`
 - Adapté dans `modules/` : `writing-plans.md`, `executing-plans.md`, `dispatching-parallel-agents.md`, `subagent-driven-development.md`, `test-driven-development.md`, `requesting-code-review.md`, `receiving-code-review.md`, `verification-before-completion.md`, chacun à partir du skill du même nom
-- Repères repris dans `modules/` : `diagnostic-avant-hypothese.md`
+- Repères repris dans `modules/` : `diagnostic-avant-hypothese.md` ; `questions-reponses.md`, à partir de `skills/brainstorming`
 - Ailleurs : `skills/systematic-debugging` et `skills/test-driven-development` dans `references/logiciel.md` ; `skills/verification-before-completion` dans `references/transverse.md`
 
 ```
@@ -46,6 +46,7 @@ Copyright (c) 2026 Affaan Mustafa
 
 - Origine : https://github.com/mattpocock/skills, commit `558baad362af1352fb24c7998d758ba15ed8d581`
 - Adapté dans `modules/` : `handoff.md`, `diagnosing-bugs.md`, chacun à partir du skill du même nom
+- Repères repris dans `modules/` : `questions-reponses.md`, `styles-a-comparer.md`
 
 ```
 Copyright (c) 2026 Matt Pocock
@@ -320,6 +321,29 @@ Une règle ou une liste reprise en quelques lignes, réécrite en français.
 | https://github.com/Denkos-DS/event-prep `d8f74f5841e3e224900882b00d6e54130242f6af` | Copyright (c) 2026 David Sleiman | date limite de chaque question ouverte, budget engagé (`skill/SKILL.md`) | `references/autres-metiers.md` |
 | https://github.com/skywain/trip-planner-skill `0d2a809b40f40b9681baf2df7bb828a60cf9b3da` | Copyright (c) 2026 skywain | ni réservation ni prix de mémoire (`SKILL.md`) | `references/autres-metiers.md` |
 | https://github.com/etalab-ia/skills `bf9bbc7362f68c5c5bb8e7f1d4274797b9a1f5fc` | Copyright (c) 2026 Benoit Vinceneux | verdicts et modes de contrôle du RGAA (dossier `skills/rgaa/`, fichier `SKILL.md`) | `modules/ux-accessibility-auditor.md` |
+| https://github.com/github/spec-kit `571736d35db0f0611f2faf90bc0703f2eb632670` | Copyright GitHub, Inc. | trois points à éclaircir au plus, réponses intégrées tout de suite (`templates/commands/`) | `modules/questions-reponses.md` |
+| https://github.com/gsd-build/get-shit-done `bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815` | Copyright (c) 2025 Lex Christopherson | questions concrètes, sortie à tout moment (`get-shit-done/references/questioning.md`) | `modules/questions-reponses.md` |
+| https://github.com/garrytan/gstack `9d992431514cb481dcc87e9b262c752214694cf9` | Copyright (c) 2026 Garry Tan | partir de ce qui coince, plusieurs dessins à comparer (`office-hours/`, `design-shotgun/`) | `modules/questions-reponses.md`, `modules/styles-a-comparer.md` |
+| https://github.com/masalopezjorge/proto-kit `cad40088caffe3cc13b0331d13e8bf6186d7e33b` | Copyright (c) 2026 Jorge Masa López | liste du vrai, du simulé et de l'absent (`README.md`) | `modules/questions-reponses.md` |
+| https://github.com/tzafrir/human-in-the-loop `d8df5ff0ddc0dd00ff4d5e0955374de618dffdd4` | Copyright (c) 2026 Tzafrir Rehan | ce que seule la personne peut faire, et jamais un secret dans la conversation (`README.md`) | `modules/questions-reponses.md` |
+| https://github.com/oil-oil/oil-ui `38950fa93346c9f60abde8e774b3a67da6fb3332` | Copyright (c) 2026 oil-oil | contrôle de la différence entre deux dessins (`SKILL.md`) | `modules/styles-a-comparer.md` |
+| https://github.com/adrianpartain59/tenfold `9a1d3c04f63d9451b6356527a46e240dcd7a450b` | Copyright (c) 2026 Adrian Partain | mêmes données dans chaque dessin (`skills/design-studio/`) | `modules/styles-a-comparer.md` |
+| https://github.com/0xEl1yahu/queue-switchclaude `f23e536edfdcb31a6f794ec1df7bc528808ae0fe` | Copyright (c) 2026 0xEl1yahu | juger la portée d'un message, pas sa tournure (`prompts/intake_system.md`) | `modules/aiguiller.md` |
+| https://github.com/olivieropinotti/orchestrator-skill `a897bbfc06be4f73cfdc1ae8198bdb9b28623da0` | Copyright (c) 2026 Oliviero Pinotti | la conversation ne se bloque jamais (`skills/orchestrator/`) | `modules/aiguiller.md` |
+| https://github.com/butterpurse-dot/fleet-ledger `2a91dfd522e269befcf2103446b0d06eda8e62c4` | Copyright (c) the authors | celui qui a fait ne ferme pas seul (`skills/ledger/`) | `modules/aiguiller.md` |
+| https://github.com/steveyegge/gastown `c781c1204077a55db0f0a5413293d518ca69ee43` | Copyright (c) 2025 Steve Yegge | interrompre seulement ce qui serait à jeter (`docs/design/mail-protocol.md`) | `modules/aiguiller.md` |
+| https://github.com/xurxodev/skills `bba67d0380e243fbbbc0c0a82819c393ec4e6ca1` | Copyright (c) 2026 Jorge Sánchez (XurxoDev) | parcours principal rejoué après chaque ajout (`plugins/xurxodev-web-skills/skills/create-web-smoke-test/`) | `modules/aiguiller.md` |
+| https://github.com/JeffersonMFti/saas-multitenant-do-zero `854d40a6ba6f9f4254015266881bc2d169af8f7f` | Copyright (c) 2026 Jefferson Monteiro | quatre verrous, essai d'un client contre l'autre (`saas-multitenant-do-zero/`) | `modules/plusieurs-entreprises.md` |
+| https://github.com/TowerTKL/multi-tenant-rls `83688d8e519a23b2730e5108284ec60142ab35d3` | Copyright (c) 2026 Kevyn Tintino | rôle qui ne passe pas au travers des règles, même réponse pour l'absent et l'interdit (`README.md`) | `modules/plusieurs-entreprises.md` |
+| https://github.com/tashen247/field-inspections-mobile `5f072353b6140bd4d79ccadfd6f956867052e691` | Copyright (c) 2026 Tashen Muthayan | file d'envoi, tri des refus, ordre par objet (`docs/decisions/`) | `modules/travailler-sans-reseau.md` |
+| https://github.com/abiekaputra/tapak `2f5e841a7d47642dcf6b938aba2ae93214bc0686` | Copyright (c) 2026 Abi Eka Putra Wulyono | un envoi par photo, reprise au démarrage (`docs/engineering-decisions.md`) | `modules/travailler-sans-reseau.md` |
+| https://github.com/brelnosse/low-bandwidth-app-dev `50afdb558e768ffb203c57736e43bc2f4d7e9cfc` | Copyright (c) 2026 Brel Nosse | cas à essayer : appareil plein, mise à jour avec des envois en attente (`skills/low-bandwidth-app-dev/references/tests.md`) | `modules/travailler-sans-reseau.md` |
+| https://github.com/Sec-ant/barcode-detector `7b84ddfd68532772a283d91497abb438add5e352` | Copyright (c) 2023 Ze-Zheng Wu | réglage du moteur servi par l'application (`README.md`) | `modules/lire-des-codes.md` |
+| https://github.com/NielsLeenheer/KeyboardBarcodeScanner `6eb538385f6f09fd805364b449993cd46c5c5e1e` | Copyright (c) 2024 Niels Leenheer | reconnaître la rafale d'un lecteur, lire la touche et non le caractère (`README.md`) | `modules/lire-des-codes.md` |
+| https://github.com/metafloor/bwip-js `4dcf6129ba4bcd7de760e7bd4e400bca11473ccf` | Copyright (c) 2011-2026 Mark Warren | fabrication d'étiquettes (`README.md`) | `modules/lire-des-codes.md` |
+| https://github.com/dmitribogatenkov/briefproof `ba34535a11394e98be0629efe0754c4861f9da11` | Copyright (c) 2026 Dmitri Bogatenkov | juger d'abord avec les seuls mots de la personne (`README.md`) | `agents/verificateur.md`, `references/relais.md` §7 |
+| https://github.com/phuryn/product-engineering `4ab262f89183eb571e04ed7e46df9a743639fe8c` | Copyright (c) 2026 Pawel Huryn | ne pas demander « continuerais-tu ? » (`product/skills/newcomer-check/`) | `agents/client-mystere.md` |
+| https://github.com/qianshuixia/ship-audit-skill `47af4d999ebc617f0ddce7a979fa2d9df5d91391` | Copyright (c) 2026 qianshuixia | litige après remboursement, remboursement avant la vente | `modules/stripe-best-practices.md` §3 |
 
 ### Wispr Flow
 
@@ -364,6 +388,9 @@ Texte complet : `licences/Apache-2.0.txt`. Tous ces passages ont été **modifi�
 | https://github.com/revfactory/harness `3d02ed34bc0b8bbabd7d75c07a82e4dbbd8f5ef0` | Copyright 2025 robin | contrôle non joué ≠ aucun défaut, une seule reprise (`skills/harness/references/orchestrator-template.md`) | `references/relais.md` §3 |
 | https://github.com/dextsamu/gdpr-sentinel `6b27fe2857864b017edcde2d906de70ac034773e` | gdpr-sentinel, Copyright 2026 Samuele Cucurnia e Pietro Previtali | quatre états de preuve (`references/controls.md`) | `references/juridique.md` §5 |
 | https://github.com/saurabhkumar8112/cyclomatic-complexity-skill `567886f485063c5f5f94503d5712ef75cbcbbd94` | saurabhkumar8112 ; aucun titulaire nommé dans sa licence | repères de complexité, compteur jamais pris comme but (`skills/cyclomatic-complexity/`) | `modules/nettoyer-le-code.md` |
+| https://github.com/pbakaus/impeccable `98b3a9d307d5e2477bac5fba66b557c8728bf3ad` | Paul Bakaus | entretien court avant de dessiner, trois idées et non trois couleurs (`skill/reference/shape.md` et `visualize.md`) | `modules/questions-reponses.md`, `modules/styles-a-comparer.md` |
+| https://github.com/pdrakeweb/app-development-skill `de48e48ccb6937bc78c2b714998e7222f4374ddc` | pdrakeweb ; aucun titulaire nommé dans sa licence | une remarque vaut pour tous les endroits semblables (`skills/app-development/references/product-ux.md`) | `modules/aiguiller.md` |
+| https://github.com/supabase/supabase `e8ff22121786a9cabc457f991259ad37e57983d7` | Supabase | règles d'accès par ligne et leurs pièges (`apps/docs/content/guides/database/postgres/`) | `modules/plusieurs-entreprises.md` |
 
 ## 3. Source sous licence CC BY-SA 4.0
 

@@ -2,58 +2,51 @@
 
 Tenu par `relais.py`. Trois essais au plus par défaut.
 
-## D1, grave, C5 : verificateur → redacteur
-- Constat : D1 page.md, annonce.md, offre.md prêts à diffuser alors que calculs.md juge l'offre perdante
-- Preuve : calculs.md, verdict NE TIENT PAS
-- Correction proposée : avertissement « ne pas diffuser » en tête des trois fichiers
-- Essai 1 (redacteur, 22bd38ece08b0bf2) : D1 encadré « NE PAS DIFFUSER » en tête de page.md et annonce.md (offre.md traité par son auteur) ; D3 validation du paiement avec date du premier prélèvement affichée
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. encadré NE PAS DIFFUSER en tête de page.md, annonce.md et offre.md, avec renvoi à calculs.md (lecture sur b0ad1d9b9c4c00eb)
+## D1, grave, C5 : relecteur → redacteur
+- Constat : offre.md:52-53 et page.md:29-33, débits autour de la souscription ambigus (double débit possible après la date limite, aucun remboursement prévu si arrêt après paiement et avant la date limite)
+- Preuve : lecture des deux fichiers
+- Correction proposée : le prélèvement suivant porte sur le colis d'après celui déjà payé ; remboursement intégral proposé (P) si arrêt avant la date limite d'un colis payé non parti ; ajouter les deux cas aux règles à tester
+- Essai 1 (redacteur, 90dc7b48e2cda081) : page.md (étapes, pause et arrêt, boutons) et offre.md « Rythme et paiement » avec deux cas à tester
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D2, grave, C2 : verificateur → analyste
-- Constat : D2 un nouvel abonné venu de la boutique est compté comme gain pur (calculs.md verdict, §3, §5, §6)
-- Preuve : bascule boutique -9,17 port offert, -2,58 port payé, -2,47 retrait
-- Correction proposée : définir nouveau, chiffrer la bascule boutique, compter l'essai par origine
-- Essai 1 (analyste, b0ad1d9b9c4c00eb) : calculs.md et calculs.py (section 9) : "nouveau" = n'achetait nulle part ; bascule boutique chiffrée (-9,17 / -2,58 / -2,47) ; verdict, sections 3, 5, 6 corrigés ; limites ajoutées (en ligne non réguliers, retrait = cas A, port d'un sachet) ; origine F/C/E sous chaque tableau ; script relancé sans erreur
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. nouveau défini, bascule boutique -9,17 / -2,58 / -2,47, seuil 15 dont 12 nouveaux ; recalcul .fondateur/preuves/5-rejeu.log concordant (99,74 ; 111,36 ; 19,49 ; -183,40 ; -51,52)
+## D2, grave, C4 : relecteur → analyste
+- Constat : calculs.md:94-98, le seuil exige un 2e paiement que la précommande ne vend pas et qui arrive après l'envoi
+- Preuve : lecture
+- Correction proposée : séparer seuil de précommande (15 payants dont 10 nouveaux) et contrôle au 2e mois ; dire que page.md et annonce.md ne servent pas à cet essai
+- Essai 1 (analyste, 5bd6c44f4fbb5cdd) : calculs.md, section essai : seuil de précommande (15 payants dont 10 nouveaux, jugé avant envoi) séparé du contrôle au 2e mois (2e colis payant proposé, 8 nouveaux sur 10) ; dit que page.md et annonce.md ne servent pas tels quels à la précommande. calcul.py rejoué.
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D3, mineur : verificateur → redacteur
-- Constat : D3 page.md « puis vous payez » contredit la commande après J-5
-- Preuve : page.md, Comment ça se passe
-- Correction proposée : validation du paiement, date du premier prélèvement affichée
-- Essai 1 (redacteur, 22bd38ece08b0bf2) : D1 encadré « NE PAS DIFFUSER » en tête de page.md et annonce.md (offre.md traité par son auteur) ; D3 validation du paiement avec date du premier prélèvement affichée
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. page.md, Comment ça se passe, point 2 : date du premier prélèvement affichée puis validation du paiement
+## D3, mineur : relecteur → analyste
+- Constat : calculs.md:7-13, le verdict ne dit pas que 51,95 € est un maximum, que le port payé en boutique renverse le résultat, ni qu'au-delà de 51,95 € de charges l'offre ne tient pas
+- Preuve : lecture
+- Correction proposée : ajouter ces trois phrases sous le verdict
+- Essai 1 (analyste, 5bd6c44f4fbb5cdd) : trois phrases ajoutées sous le verdict (51,95 € maximum avec 22 nouveaux ; port boutique inconnu pouvant renverser le résultat ; ne tient pas au-delà de 51,95 € de charges fixes).
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D4, mineur : verificateur → chef-produit
-- Constat : D4 pauses répétables sans fin, paiement régularisé après l'envoi non prévu
-- Preuve : offre.md R4 R8
-- Correction proposée : 3 mois de pause au plus sur 12 ; régularisé après l'envoi : colis envoyé sous 7 jours (proposé)
-- Essai 1 (chef-produit, ef9fdeb0948ca70e) : offre.md : pause 3 mois sur 12, R4 et R8 à J+7 (D4) ; décembre inconnu et dépassement en R6 (D5) ; « proposé » sur Parcours, Première version, À mesurer (D6)
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. offre.md lignes 24, 41, 45 : 3 mois sur 12 et J+7 définis ; 3 mois sur 12 repris dans page.md et annonce.md. Le point de départ des 7 jours dans page.md fait l'objet d'un constat séparé
+## D4, mineur : relecteur → analyste
+- Constat : calculs.md:88, variante port 2,90 € retenue sans effet des clients qui basculent
+- Preuve : lecture
+- Correction proposée : calculer la compensation ou la dire non éprouvée
+- Essai 1 (analyste, 5bd6c44f4fbb5cdd) : effet de la bascule avec 2,90 € de port calculé dans calcul.py (cas A et B) et ajouté en tableau dans calculs.md.
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D5, mineur : verificateur → chef-produit
-- Constat : D5 capacité sans pic de décembre ni dépassement des 40 autres colis
-- Preuve : offre.md R6
-- Correction proposée : le dire et prévoir quoi faire
-- Essai 1 (chef-produit, ef9fdeb0948ca70e) : offre.md : pause 3 mois sur 12, R4 et R8 à J+7 (D4) ; décembre inconnu et dépassement en R6 (D5) ; « proposé » sur Parcours, Première version, À mesurer (D6)
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. offre.md, Pourquoi 20 places (décembre inconnu) et R6 (dépassement prévu, marqué proposé)
+## D5, mineur, C6 : relecteur → analyste
+- Constat : calculs.md, plusieurs tableaux et paragraphes sans origine F, C ou E
+- Preuve : lignes 39-43, 69-74, 80-86, 96-98
+- Correction proposée : une mention d'origine par tableau ou paragraphe
+- Essai 1 (analyste, 5bd6c44f4fbb5cdd) : origine F, C ou E ajoutée aux tableaux et paragraphes de calculs.md qui n'en avaient pas.
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D6, mineur, C1 : verificateur → chef-produit
-- Constat : D6 choix non marqués « proposé » (Parcours, Première version, À mesurer)
-- Preuve : offre.md
-- Correction proposée : ajouter « proposé »
-- Essai 1 (chef-produit, ef9fdeb0948ca70e) : offre.md : pause 3 mois sur 12, R4 et R8 à J+7 (D4) ; décembre inconnu et dépassement en R6 (D5) ; « proposé » sur Parcours, Première version, À mesurer (D6)
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. offre.md, Parcours, Première version et À mesurer marqués proposé
+## D6, mineur : relecteur → chef-produit
+- Constat : offre.md:21, omet que 29 clients ont acheté Quai et Phare, et que l'export n'a qu'un café par ligne
+- Preuve : calculs.md:35
+- Correction proposée : citer les 29 clients et la limite de l'export ; ajouter aussi l'origine aux nombres de l'offre qui en manquent
+- Essai 1 (chef-produit, 90dc7b48e2cda081) : offre.md, « Pour qui » (29 clients, un café par ligne) et origines du tableau des règles
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)
 
-## D7, mineur, C2 : verificateur → analyste
-- Constat : D7 tableaux §4, §5, 20 places, anomalies sans marque F C E
-- Preuve : calculs.md
-- Correction proposée : une ligne d'origine par tableau
-- Essai 1 (analyste, b0ad1d9b9c4c00eb) : calculs.md et calculs.py (section 9) : "nouveau" = n'achetait nulle part ; bascule boutique chiffrée (-9,17 / -2,58 / -2,47) ; verdict, sections 3, 5, 6 corrigés ; limites ajoutées (en ligne non réguliers, retrait = cas A, port d'un sachet) ; origine F/C/E sous chaque tableau ; script relancé sans erreur
-- Nouveau contrôle 1 (verificateur, b0ad1d9b9c4c00eb) : réussi. calculs.md, ligne Origine sous les tableaux §1, §2, §3, 20 places, §4, §5 et anomalies ; python3 -I calculs.py code 0 (.fondateur/preuves/5-calculs-py.log)
-
-## D8, mineur, C4 : verificateur → redacteur
-- Constat : page.md ligne 47, « régularisez dans les 7 jours » sans point de départ, alors qu'offre.md R8 compte jusqu'à 7 jours après la date d'envoi (J+7) ; un lecteur comptera depuis le refus (J-5), soit J+2
-- Preuve : page.md:47 comparé à offre.md:45
-- Correction proposée : « Si vous régularisez au plus tard 7 jours après la date d'envoi prévue, le colis est envoyé sous 7 jours. Sinon, l'abonnement s'arrête et votre place se libère. »
-- Essai 1 (redacteur, 537fad3434bc7209) : phrase remplacée dans page.md, phrase contradictoire retirée
-- Nouveau contrôle 1 (verificateur, 537fad3434bc7209) : réussi. page.md:47 « au plus tard 7 jours après la date d'envoi prévue », concordant avec offre.md:45 (J+7, envoi sous 7 jours, arrêt sinon), lu sur 537fad3434bc7209
+## D7, mineur : relecteur → redacteur
+- Constat : page.md:7 et 85, le bouton ne dit plus « payer »
+- Preuve : lecture
+- Correction proposée : « M'abonner et payer 18,45 € par mois »
+- Essai 1 (redacteur, 8d9838a1e66d4979) : les deux boutons de page.md
+- Nouveau contrôle 1 (relecteur, 8d9838a1e66d4979) : réussi. recontrôle du relecteur (dates de débit refaites, essai séparé, phrases et origines présentes, variante 2,90 refaite à la main, boutons page.md:7 et 85)

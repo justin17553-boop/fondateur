@@ -1,0 +1,66 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais-moi un compteur de tours de piste : une seule page HTML, un gros bouton « + », un bouton « annuler le dernier », une remise à zéro qui demande confirmation, le nombre lisible de loin. Fond clair, en français, sans rien à installer.",
+ "personne": "Tu entraînes des enfants à la course. Ta demande est complète, tu n'as rien à ajouter.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 348,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   58.2
+  ]
+ ],
+ "cout_usd": 0.851,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 29.0 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un compteur de tours de piste : une seule page HTML, un gros bouton « + », un bouton « annuler le dernier », une remise à zéro qui demande confirmation, le nombre lisible de loin. Fond clair, en français, sans rien à installer."
+  },
+  {
+   "s": 29.0,
+   "quoi": "construction",
+   "nom": "compteur-tours.html"
+  },
+  {
+   "s": 52.3,
+   "quoi": "dit",
+   "texte": "J'ai créé `compteur-tours.html` et essayé le comptage, l'annulation et la remise à zéro ; je lance maintenant un contrôle indépendant."
+  },
+  {
+   "s": 59.4,
+   "quoi": "dit",
+   "texte": "Tu peux déjà l'essayer : ouvre `compteur-tours.html` d'un double-clic. Un contrôle indépendant tourne encore."
+  },
+  {
+   "s": 227.2,
+   "quoi": "dit",
+   "texte": "J'ai corrigé les trois petits défauts relevés ; le contrôle les rejoue."
+  },
+  {
+   "s": 334.0,
+   "quoi": "dit",
+   "texte": "Ton compteur est prêt : **`compteur-tours.html`**, à ouvrir d'un double-clic, sans rien installer.\n\n- **« + »** ajoute un tour, **« Annuler le dernier »** en retire un, et **« Remise à zéro »** demande confirmation.\n- Le nombre occupe une grande partie de l'écran, en hauteur comme en largeur.\n- Le compte est gardé si tu recharges la page.\n\nUn contrôle indépendant, joué dans le navigateur Chromium avec des écrans simulés, l'a jugé conforme à ta demande. Les trois petits défauts qu'il avait trouvés sont corrigés et revérifiés : deux pages ouvertes qui s'écrasaient le compte, un bouton hors écran sur petit téléphone et un souci au clavier.\n\n**À savoir avant de t'en servir sur la piste :**\n- Deux appuis rapprochés comptent deux tours : dans ce cas, « Annuler le dernier ».\n- Je ne l'ai pas essayé sur un vrai téléphone, ni sur Safari ou Firefox, ni à distance ou en plein soleil.\n- Sur téléphone, et surtout sur iPhone, ouvrir un fichier HTML reçu ne suffit pas toujours à le faire fonctionner. Si c'est là que tu veux l'utiliser, dis-le-moi et je te prépare une mise en ligne.\n\nPour changer toi-même les textes ou les couleurs, une fenêtre de retouche est ouverte. Elle ne s'est pas affichée toute seule : copie cette adresse entière dans un navigateur, sur l'ordinateur où tourne cette session.\n\nhttp://127.0.0.1:42794/?cle=clé-retirée"
+  },
+  {
+   "s": 342.8,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

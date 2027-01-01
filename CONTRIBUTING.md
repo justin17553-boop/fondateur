@@ -17,7 +17,7 @@ Les remarques les plus utiles viennent d'une vraie demande. Ouvrez un ticket ave
 
 ## Avant de proposer un changement
 
-Il faut Python 3.10 ou plus. Node et Playwright ne servent que pour les contrôles de pages. Lancez ces deux commandes :
+Il faut Python 3.10 ou plus, et Node. Les tests `Web` et `outils/documents.py` demandent aussi Playwright et Chromium : sans eux, ils échouent. Pour les schémas, `outils/documents.py` demande en plus `pdftocairo`, fourni par Poppler. Lancez ces deux commandes :
 
 ```bash
 python3 outils/construire.py --valider
@@ -27,7 +27,7 @@ python3 outils/construire.py --valider
 python3 recette/test_scripts.py
 ```
 
-La première vérifie les liens, les droits des agents, les attributions et l'absence de secrets. La seconde joue chaque script sur des défauts plantés. Pour rejouer une demande complète dans une session neuve, voir [`recette/README.md`](recette/README.md) : à faire sur une machine jetable, car la session exécute des commandes sans demander. Cela consomme votre forfait Claude.
+La première vérifie les liens, les droits des agents, les attributions et l'absence de secrets. La seconde joue chaque script sur des défauts plantés ; sans Playwright, donnez-lui les noms des autres groupes, comme le fait `.github/workflows/controle.yml`. Pour rejouer une demande complète dans une session neuve, voir [`recette/README.md`](recette/README.md) : à faire sur une machine jetable, car la session exécute des commandes sans demander. Cela consomme votre forfait Claude.
 
 ## Ajouter une méthode
 

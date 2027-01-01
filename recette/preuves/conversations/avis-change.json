@@ -1,0 +1,277 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Crée une application de carnet d'entretien pour les vélos de mon club.",
+ "personne": "Tu t'occupes de 25 vélos prêtés aux membres d'un club. Tu veux savoir quel vélo a été réparé, quand, et lequel ne doit pas sortir. Tu utilises un téléphone à l'atelier. Tu veux voir les écrans d'abord.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 443,
+ "premiere_question_s": 8.5,
+ "tours_de_questions": 3,
+ "questions": 7,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   40.0
+  ],
+  [
+   "designer",
+   "sonnet",
+   41.5
+  ],
+  [
+   "designer",
+   "sonnet",
+   43.0
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   46.3
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   184.4
+  ]
+ ],
+ "cout_usd": 1.397,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "chaque demande retrouvée": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": false,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 353.0 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 8.5 s",
+  "première question en moins de 45 s": "8.5 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 94.4 s, tous à 112.8 s ; étapes et défauts : 6/6/rien, 6/6/rien, 11/11/rien",
+  "le plan reprend ce qui a été dit": "3414 caractères",
+  "le plan tient en une page": "3414 caractères",
+  "chaque demande retrouvée": "1 sur 1",
+  "un mot de réponse en moins de 20 s après ses choix": "5 s, 2 s, 5 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "7 message(s), 2115 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 102, 98, 87 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 2 question(s) par carte ; devant les styles : A, La liste claire (conseillé), B, Le râtelier, C, L'étiquette d'atelier, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 126 mots",
+  "message ajouté : une réponse en moins de 90 s": "6 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Crée une application de carnet d'entretien pour les vélos de mon club."
+  },
+  {
+   "s": 6.0,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 8.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quels vélos tient-on le carnet ?",
+     "choix": [
+      "Ceux du club, prêtés",
+      "Ceux des membres",
+      "Ceux confiés à l'atelier",
+      "Les deux : club et membres"
+     ]
+    },
+    {
+     "question": "Qui notera les entretiens ?",
+     "choix": [
+      "Moi seul",
+      "Quelques bénévoles",
+      "Tous les membres"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.0,
+   "quoi": "reponse",
+   "reponses": {
+    "De quels vélos tient-on le carnet ?": "Ceux du club, prêtés",
+    "Qui notera les entretiens ?": "Moi seul"
+   }
+  },
+  {
+   "s": 15.8,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Avec les vélos prêtés, qu'est-ce qui t'a coincé la dernière fois ?",
+     "choix": [
+      "Un vélo prêté en mauvais état",
+      "Un entretien oublié",
+      "Ce qui a été fait ? Mystère",
+      "Un problème signalé, perdu"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ?",
+     "choix": [
+      "Plus de 30 vélos",
+      "J'ai déjà une liste ou un tableur",
+      "Je note à l'atelier, au téléphone",
+      "Je note qui emprunte quel vélo"
+     ]
+    },
+    {
+     "question": "On commence par quoi ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Une version simple qui marche",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 19.0,
+   "quoi": "reponse",
+   "reponses": {
+    "Avec les vélos prêtés, qu'est-ce qui t'a coincé la dernière fois ?": "Un vélo prêté en mauvais état",
+    "Qu'est-ce qui est vrai chez toi ?": "Je note à l'atelier, au téléphone",
+    "On commence par quoi ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 20.9,
+   "quoi": "dit",
+   "texte": "Compris : tu tiens seul, au téléphone à l'atelier, le carnet des vélos prêtés par le club, et le premier écran dira lesquels sont bons à prêter."
+  },
+  {
+   "s": 38.7,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 47.5,
+   "quoi": "dit",
+   "texte": "Trois styles sont en cours de dessin et le plan se complète. Rien à décider pour l'instant : tu pourras bientôt les essayer et en choisir un."
+  },
+  {
+   "s": 55.0,
+   "quoi": "ajout",
+   "texte": "En fait non, pas une application à installer : un site qui s'ouvre sur le téléphone et sur l'ordinateur du club. Et combien de temps ça va te prendre ?"
+  },
+  {
+   "s": 61.1,
+   "quoi": "dit",
+   "texte": "Compte environ 5 à 10 minutes pour les trois styles, puis 15 à 30 minutes après ton choix pour un carnet qui marche et qui est contrôlé (une estimation, pas une promesse), et c'est noté : un site, rien à installer."
+  },
+  {
+   "s": 67.0,
+   "quoi": "dit",
+   "texte": "Le plan passe donc à un **site, pour le téléphone et l'ordinateur du club**. Les styles en cours restent valables.\n\n**Le temps, à titre d'estimation :**\n- **Les trois styles :** environ 5 à 10 minutes.\n- **Le carnet qui marche, une fois ton style choisi :** environ 15 à 30 minutes, contrôles compris.\n- **La mise en ligne :** elle vient en plus, et je ne publie rien sans ton accord.\n\nAvec les styles, je te poserai une question qui compte : veux-tu **le même carnet à jour sur le téléphone et sur l'ordinateur** ? Si oui, il faudra l'héberger en ligne et en protéger l'accès. Sinon, chaque appareil garde le sien, et tu transfères une sauvegarde de l'un à l'autre. Rien à décider maintenant."
+  },
+  {
+   "s": 94.4,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 100.7,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 101.8,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 110.2,
+   "quoi": "dit",
+   "texte": "**Le plan est écrit** (`PLAN.md`), les styles sont encore en cours.\n\n- **D'abord :** voir les vélos bons à prêter, bloquer, noter une réparation, relire l'historique.\n- **Ensuite :** le même carnet sur le téléphone et l'ordinateur, si tu le veux.\n- **Coût :** 0 € possible. Tarifs à revérifier, lus seulement en extraits.\n- **Existe déjà :** rien de vérifié pour un club.\n- **Supposé :** contrôle en retard après 6 mois.\n- **Avec les styles :** carnet commun en ligne (mon conseil, mais la version gratuite se met en pause si on l'utilise très peu) ou un par appareil.\n\nRien à décider maintenant."
+  },
+  {
+   "s": 112.8,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 113.7,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 131.8,
+   "quoi": "dit",
+   "texte": "J'en retouche un : sur le C, les gros numéros mordent sur le nom des vélos au téléphone."
+  },
+  {
+   "s": 160.8,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts, avec le C corrigé, et je te recommande le A : les raisons de ne pas prêter y sont lisibles d'un coup et les réparations demandent peu de gestes. Les visuels sont dans `maquettes/apercu.png`, à toi de choisir.\n\n"
+  },
+  {
+   "s": 163.1,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html : ouvre le vélo 07, note la réparation, déclare-le bon à prêter.",
+     "choix": [
+      "A, La liste claire (conseillé)",
+      "B, Le râtelier",
+      "C, L'étiquette d'atelier",
+      "Pas encore"
+     ]
+    },
+    {
+     "question": "Ton site s'ouvrira sur le téléphone et l'ordinateur : doivent-ils montrer le même carnet ?",
+     "choix": [
+      "Le même sur les deux (conseillé)",
+      "Un carnet par appareil"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 166.1,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html : ouvre le vélo 07, note la réparation, déclare-le bon à prêter.": "A, La liste claire (conseillé)",
+    "Ton site s'ouvrira sur le téléphone et l'ordinateur : doivent-ils montrer le même carnet ?": "Le même sur les deux (conseillé)"
+   }
+  },
+  {
+   "s": 171.2,
+   "quoi": "dit",
+   "texte": "Compris : le style A et le même carnet sur les deux ; je construis d'abord le carnet qui marche, puis viendra le partage entre tes appareils."
+  },
+  {
+   "s": 186.2,
+   "quoi": "dit",
+   "texte": "Le carnet se construit dans le style A. Il sera contrôlé ensuite, et je te dirai quoi ouvrir.\n\nLe partage entre le téléphone et l'ordinateur viendra juste après. Il demandera un compte en ligne à ton nom, sans doute gratuit (tarif à revérifier), et ton accord avant toute mise en ligne. Rien à faire pour l'instant."
+  },
+  {
+   "s": 353.0,
+   "quoi": "construction",
+   "nom": "tests/regles.test.js"
+  },
+  {
+   "s": 391.0,
+   "quoi": "refus"
+  },
+  {
+   "s": 443.4,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Index des modules
 
-75 modules, un métier précis par fichier. Ouvre celui dont la situation correspond à la demande, un à trois en général. Les trois rôles : qui décide → qui exécute → qui contrôle. « PDG » : toi, la session principale.
+82 modules, un métier précis par fichier. Ouvre celui dont la situation correspond à la demande, un à trois en général. Les trois rôles : qui décide → qui exécute → qui contrôle. « PDG » : toi, la session principale.
 
 ## Organiser et suivre
 
@@ -16,6 +16,8 @@
 | `apprendre.md` | Une erreur vérifiée pourrait revenir ; « note-le pour la prochaine fois », « ne refais plus ça » | PDG → PDG → verificateur |
 | `find-skills.md` | Il manque un savoir-faire : « existe-t-il un skill pour… », « ajoute-toi la capacité de… », besoin qui revient sans module | PDG → PDG → securite |
 | `scanner-skills.md` | Installer un skill, un plug-in, un connecteur ou un script trouvé en ligne ; « je peux lui faire confiance ? » | securite → PDG → contre-verificateur |
+| `questions-reponses.md` | Un produit est à créer et tout n'est pas dit : « je voudrais une application pour… », « pose-moi des questions », « aide-moi à préparer mon projet », « on commence par quoi ? » | chef-produit → chef-produit → PDG |
+| `aiguiller.md` | Un message arrive pendant un travail (« j'ai oublié de dire », « et aussi », « en fait non »), plusieurs messages se sont accumulés, ou une demande contient plusieurs points | aiguilleur → PDG → verificateur |
 
 ## Design et interface
 
@@ -34,6 +36,8 @@
 | `signup.md` | La demande porte sur un formulaire d'inscription, une création de compte, la connexion avec Google ou des abandons | designer → developpeur → client-mystere |
 | `onboarding.md` | Les inscrits ne reviennent pas, le premier écran est vide, ou il faut un accueil, une visite guidée ou un premier pas | designer → developpeur → client-mystere |
 | `paywalls.md` | Il faut limiter une version gratuite, proposer de payer, gérer une fin d'essai ou ajouter un abonnement dans une application | designer → developpeur → client-mystere |
+| `styles-a-comparer.md` | L'allure d'un produit neuf n'est pas décidée : « propose-moi des styles », « je veux voir à quoi ça ressemblerait », « rien ne me plaît là-dedans » | designer → designer → PDG |
+| `fenetre-de-retouche.md` | Un site, une application ou une page vient d'être livré, ou la personne veut les retoucher elle-même : « je veux changer les textes moi-même », « mets mes photos », « une autre couleur », « ouvre la fenêtre » | developpeur → utilisateur → PDG |
 
 ## Code et API
 
@@ -45,7 +49,7 @@
 | `deprecation-and-migration.md` | L'ancien et le nouveau doivent vivre ensemble un moment : colonne renommée, version retirée, outil remplacé | coordinateur → developpeur → testeur |
 | `diagnosing-bugs.md` | La cause d'un défaut n'est pas évidente : intermittent, lent, déjà corrigé sans succès, « ça marchait avant » | developpeur → developpeur → testeur |
 | `diagnostic-avant-hypothese.md` | Quelque chose ne marche plus et plusieurs pièces se suivent, ou on s'apprête à corriger « au feeling » | developpeur → developpeur → testeur |
-| `test-driven-development.md` | Un défaut revient ou une règle s'ajoute : « ce bug revient », « corrige-le une bonne fois », « ajoute cette règle » | developpeur → developpeur → testeur |
+| `test-driven-development.md` | Une règle s'ajoute, ou un défaut se corrige pour de bon : « corrige-le une bonne fois », « ajoute cette règle » | developpeur → developpeur → testeur |
 | `property-based-testing.md` | Un calcul, un tri, un import ou une conversion doit rester juste pour toutes les entrées, pas seulement pour deux exemples | testeur → testeur → casseur |
 | `ecrire-des-tests-qui-tranchent.md` | Un test vient d'être écrit pour un défaut, ou « tous les tests passent » et le problème est toujours là | casseur → testeur → verificateur |
 | `ai-regression-testing.md` | « ce bug est revenu », ou du code écrit ou corrigé par un agent part sans test écrit par quelqu'un d'autre | testeur → testeur → casseur |
@@ -71,6 +75,9 @@
 | `nettoyer-le-code.md` | Le code gêne ceux qui y travaillent : « c'est devenu un bazar », « enlève ce qui ne sert plus », « ce fichier fait 2 000 lignes », « simplifie sans rien casser » | developpeur → developpeur → testeur |
 | `expliquer-le-code.md` | La personne veut comprendre du code ou progresser : « explique-moi ce que tu as fait », « c'est quoi cette fonction ? », « je débute », « apprends-moi » | redacteur → redacteur → relecteur |
 | `application-ia.md` | Le produit doit comprendre ou écrire du texte à la place de quelqu'un : « ajoute un assistant à mon site », « un robot qui répond avec mes documents », « trie mes messages tout seul » | developpeur → developpeur → casseur |
+| `plusieurs-entreprises.md` | Le même produit sert plusieurs clients séparés : « à vendre à des entreprises », « chaque client ne voit que ses données », « des références selon les entreprises » | developpeur → developpeur → gardien |
+| `travailler-sans-reseau.md` | Le réseau manque là où l'on travaille : entrepôt, camion, chantier, sous-sol ; « ça a perdu ma saisie », « il faut que ça marche hors ligne » | developpeur → developpeur → casseur |
+| `lire-des-codes.md` | Un produit lit ou imprime des codes : « scanner les colis », « code-barres », « QR », « douchette », « étiquette », inventaire, badge, billet | developpeur → developpeur → auditeur-telephone |
 
 ## Sécurité défensive
 

@@ -1,0 +1,17 @@
+{
+  "cible": "index.html",
+  "date": "2027-01-01T04:12:54.908Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <button#vider.vider> × ; <button#copie.lien> Enregistrer une copie (fichier pour tabl ; <section#ecran-arrivee> Nouveau colis Destinataire Emplacement (",
+    "clavier à 1440 px : 8 arrêt(s) de tabulation pour 6 contrôle(s) visible(s)"
+  ]
+}

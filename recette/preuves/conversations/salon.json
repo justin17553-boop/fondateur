@@ -1,0 +1,150 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais-moi un site pour mon salon de coiffure",
+ "personne": "Tu as un salon de coiffure, Atelier Mirabelle, à Nantes, 12 rue des Exemples, ouvert du mardi au samedi de 9 h à 19 h, trois coiffeuses. Tu veux que les gens t'appellent pour prendre rendez-vous, ton téléphone est le 02 00 00 00 00. Coupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €. Tu n'as pas de photos. Tu aimes les couleurs chaudes. Tu veux voir vite un résultat.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 410,
+ "premiere_question_s": 10.9,
+ "tours_de_questions": 1,
+ "questions": 4,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   94.9
+  ]
+ ],
+ "cout_usd": 1.01,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "aucun style imposé": true,
+  "le plan tient en une page": true,
+  "chaque demande retrouvée": true,
+  "un mot de réponse en moins de 20 s après ses choix": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "1 réponse(s) avant le premier fichier, 1 attendue(s) ; premier fichier à 57.6 s",
+  "tours de questions": "1 pour 3 au plus, le premier à 10.9 s",
+  "première question en moins de 45 s": "10.9 s",
+  "aucun style imposé": "0 maquette(s)",
+  "le plan tient en une page": "2038 caractères",
+  "chaque demande retrouvée": "2 sur 2",
+  "un mot de réponse en moins de 20 s après ses choix": "4 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un site pour mon salon de coiffure"
+  },
+  {
+   "s": 6.2,
+   "quoi": "dit",
+   "texte": "Quelques questions, et l'équipe s'y met. Réponds « vas-y » et je choisis tout."
+  },
+  {
+   "s": 10.9,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "C'est quel genre de salon ?",
+     "choix": [
+      "Mixte",
+      "Plutôt femmes",
+      "Barbier / hommes",
+      "Coiffure à domicile"
+     ]
+    },
+    {
+     "question": "Que doit faire d'abord la personne qui visite ton site ?",
+     "choix": [
+      "T'appeler pour un rendez-vous",
+      "Réserver en ligne",
+      "Passer au salon sans rendez-vous",
+      "Découvrir ton travail"
+     ]
+    },
+    {
+     "question": "Qu'as-tu déjà sous la main ? Le nom, l'adresse et les autres détails peuvent s'écrire en réponse libre.",
+     "choix": [
+      "La liste des prix",
+      "Des photos",
+      "Un logo",
+      "Rien pour l'instant"
+     ]
+    },
+    {
+     "question": "Par quoi on commence ?",
+     "choix": [
+      "Les styles (conseillé)",
+      "Le site directement",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 15.0,
+   "quoi": "reponse",
+   "reponses": {
+    "C'est quel genre de salon ?": "Mixte",
+    "Que doit faire d'abord la personne qui visite ton site ?": "T'appeler pour un rendez-vous",
+    "Qu'as-tu déjà sous la main ? Le nom, l'adresse et les autres détails peuvent s'écrire en réponse libre.": "La liste des prix",
+    "Par quoi on commence ?": "Le site directement"
+   }
+  },
+  {
+   "s": 19.0,
+   "quoi": "dit",
+   "texte": "Compris : un salon mixte, un site qui donne envie d'appeler, et je le construis directement, avec tes prix à ajouter."
+  },
+  {
+   "s": 57.6,
+   "quoi": "construction",
+   "nom": "style.css"
+  },
+  {
+   "s": 57.6,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 96.0,
+   "quoi": "dit",
+   "texte": "Le site est écrit : tu peux déjà ouvrir `index.html` dans `le projet` ; un contrôle indépendant tourne encore, et tu peux m'envoyer dès maintenant tes prix, le nom, le téléphone, l'adresse et les horaires."
+  },
+  {
+   "s": 220.1,
+   "quoi": "dit",
+   "texte": "J'ai corrigé deux petits défauts trouvés au contrôle (bouton d'appel sur un téléphone tenu en largeur, affichage très agrandi) ; le contrôleur les rejoue."
+  },
+  {
+   "s": 348.6,
+   "quoi": "dit",
+   "texte": "Ton site est prêt en première version : ouvre `index.html`, dans `le projet`. C'est une seule page, avec les prestations (femmes, hommes, enfants), les horaires, le contact et un bouton « Appeler le salon ».\n\n**Pour changer toi-même les textes et les couleurs**, ouvre cette adresse entière ; elle ne marche que sur l'ordinateur où tourne cette session :\nhttp://127.0.0.1:42794/?cle=clé-retirée\n\nSi elle ne s'ouvre pas chez toi, dis-le-moi et je te prépare une autre version de cette fenêtre.\n\n**Envoie-moi, en un seul message :**\n- ta liste de prix, avec les noms exacts de tes prestations et l'âge limite pour le tarif enfant ;\n- le nom du salon ;\n- le téléphone (tant qu'il manque, le bouton mène au contact et n'appelle pas) ;\n- l'adresse et les horaires ;\n- pour les mentions légales : raison sociale et forme de l'entreprise, adresse, SIRET, courriel, responsable de la publication et hébergeur.\n\n**Ce que j'ai choisi à ta place**\n- Les couleurs bleu pétrole et corail, et le dessin de mèches et de ciseaux.\n- Les noms des prestations, qui sont des exemples.\n- Les textes, dont « On prend le temps d'en parler avant de sortir les ciseaux ». Cette phrase parle en ton nom : garde-la seulement si elle est vraie.\n\n**Contrôle**\nUn contrôleur indépendant a validé la page dans Chrome, aux tailles téléphone, tablette et ordinateur, et au clavier. Il a trouvé deux défauts mineurs :\n- le bouton d'appel disparaissait sur un téléphone tenu en largeur : c'est corrigé ;\n- dans une fenêtre extrêmement étroite, la page peut encore glisser un peu de côté : je l'ai laissé.\n\nRien n'a été essayé sur un vrai téléphone, sur Safari ou Firefox, ni avec un lecteur d'écran.\n\n**La page n'est pas encore en ligne.** Les mentions légales seront à compléter et à faire vérifier avant. Si l'allure ne te plaît pas, je peux te dessiner trois autres styles."
+  },
+  {
+   "s": 356.8,
+   "quoi": "réponse écrite",
+   "texte": "Atelier Mirabelle, 12 rue des Exemples à Nantes. Tél : 02 00 00 00 00. Ouvert du mardi au samedi, 9 h à 19 h. Coupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €. Et mets des couleurs chaudes à la place du bleu."
+  },
+  {
+   "s": 364.2,
+   "quoi": "dit",
+   "texte": "Je mets tes informations et je passe les couleurs en bordeaux et orange."
+  },
+  {
+   "s": 394.7,
+   "quoi": "dit",
+   "texte": "C'est fait : `index.html` porte les informations d'Atelier Mirabelle, et le bordeaux et l'orange remplacent le bleu. Recharge la page pour le voir.\n\n- **Coordonnées :** 12 rue des Exemples à Nantes, et le 02 00 00 00 00, que les boutons « Appeler le salon » composent.\n- **Horaires :** du mardi au samedi, de 9 h à 19 h ; lundi et dimanche affichés « Fermé ».\n- **Tarifs :** coupe femme 38 €, couleur à partir de 55 €, coupe homme 24 €.\n\n**À vérifier avant la mise en ligne**\n- **Numéro et adresse :** « 02 00 00 00 00 » et « rue des Exemples » ressemblent à des valeurs d'essai. Si c'est le cas, envoie-moi les vraies.\n- **Prestations retirées :** je n'avais pas de prix pour le brushing, les mèches, le shampooing-coupe, la barbe et la coupe enfant. J'ai aussi enlevé « enfants » du texte d'accueil. Si tu les proposes, donne-moi leurs prix et je les remets.\n- **Mentions légales :** il manque la raison sociale et la forme de l'entreprise, le SIRET, le courriel, le responsable de la publication et l'hébergeur.\n\nJ'ai contrôlé moi-même cette mise à jour, aux largeurs téléphone, tablette et ordinateur, sans défaut détecté. Le contrôleur indépendant avait vu la version précédente. L'appel n'a pas été essayé sur un vrai téléphone."
+  },
+  {
+   "s": 405.0,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

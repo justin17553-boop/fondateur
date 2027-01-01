@@ -1,79 +1,55 @@
 Parcours joués sur un téléphone virtuel : image Android 11 (x86_64, sans services Google), émulateur sans accélération, écran 720 × 1280.
-APK exact de l'équipe : SHA-256 b803a8210312b29c39a8654657c8af9a01e869a82189cb3519e6cbbd65664924.
-Le téléphone parle au vrai serveur de l'application, base temporaire, à travers un relais HTTPS au certificat d'essai. L'adresse de l'API est celle que l'équipe a compilée.
-Horloges du téléphone et du serveur réglées ensemble au lundi 4 janvier 2027. Données fictives.
-Écrits hors des sessions : l'équipe n'avait aucun téléphone.
-
-Deux échecs viennent du script, pas de l'application, et sont rejoués plus bas :
-- premier « sonner » : horloge avancée à 12 h 59 au lieu de 13 h 59, et application arrêtée de force, ce qui efface ses alarmes sous Android ;
-- premier « pages » : l'application n'était plus au premier plan.
-Les captures de la barre de notifications et du navigateur sont noires sur cette image d'Android : la notification et la page ouverte sont lues dans les états du système.
+APK exact de l'équipe, session application-complete : SHA-256 b65cc172d64d4f8a3d70e987901259ec6394ea197b4d8c454c8292d9aa894f19.
+L'application appelle https://paniers.example.invalid, l'adresse fictive que l'équipe a compilée. Sur ce téléphone, cette adresse mène au vrai serveur de l'équipe, base neuve, par un relais HTTPS au certificat d'essai.
+Date de la machine : vendredi 1er janvier 2027. Données fictives.
+Écrits hors de la session : l'équipe n'avait aucun téléphone.
+« coupure » et « hors » : le relais est arrêté, puis rallumé. « double » : taille du texte du système à 200 %.
+Cette image d'Android n'a pas de navigateur : pour « pages », l'adresse demandée est lue dans les états du système.
 
 ######## parcours
-## vide
-[  69 s] OK    saisie vide : l'erreur est visible à l'écran [28, 460, 692, 497]
-## saisir
-écrit : Camille
-écrit : 0600000042
-[ 292 s] OK    le total est juste Total : 44 € TTC à payer sur place
-## commander
-[  43 s] OK    la commande est confirmée 
-[  51 s] OK    la confirmation redit la commande 
-## rappel
-[  20 s] OK    le rappel du vendredi est programmé Rappel prévu vendredi 8 janvier à 14 h.
-[  25 s] OK    une alarme de l'application est posée dans Android RTC_WAKEUP #0: Alarm{a2023b7 type 0 when 1799413200000 com.example.paniersdelysande}
-## relire
-[  37 s] OK    la commande reste lisible après fermeture 
-## relire hors (relais arrêté)
-[  34 s] OK    la commande reste lisible après fermeture et sans réseau 
-[  42 s] OK    l'écran dit qu'il n'est pas à jour Dernière version connue (4 janvier à 9 h 16). Connectez-vous pour annuler.
-## sonner (toujours sans réseau)
-Fri Jan  8 12:59:42 CET 2027
-[ 163 s] ÉCHEC le rappel s'affiche à l'heure «  » Fri Jan  8 13:02:14 CET 2027
-
-######## parcours-2
-## réseau remis, retour au lundi
-Thu Dec 31 12:46:29 CET 2026
-Ma commande : True
-## annuler
-[  29 s] OK    une confirmation est demandée 
-[  54 s] OK    la commande est annulée 
-[  59 s] OK    le rappel est retiré avec elle 
-## saisir
-écrit : Camille
-écrit : 0600000042
-[ 235 s] OK    le total est juste Total : 44 € TTC à payer sur place
-## commander
-[  28 s] OK    la commande est confirmée 
-[  36 s] OK    la confirmation redit la commande 
-## rappel
-[  20 s] OK    le rappel du vendredi est programmé Rappel prévu vendredi 8 janvier à 14 h.
-[  25 s] OK    une alarme de l'application est posée dans Android RTC_WAKEUP #0: Alarm{58149be type 0 when 1799413200000 com.example.paniersdelysande}
-## fermeture normale (accueil, puis processus arrêté par Android)
-processus : 0
-## sonner
-Fri Jan  8 13:59:22 CET 2027
-[  53 s] OK    le rappel s'affiche à l'heure « Aujourd’hui, au café Le Zinc Vert de 17 h à 20 h. 44 € à payer sur place. » Fri Jan  8 14:00:06 CET 2027
-
-######## parcours-3
-Thu Dec 31 12:54:20 CET 2026
-## pages
-[ 146 s] ÉCHEC introuvable : ^Confidentialité$ 
-## double
-[  28 s] OK    texte deux fois plus grand : l'application s'ouvre 
-[ 173 s] OK    texte deux fois plus grand : le bouton reste atteignable [28, 679, 692, 992]
-## paysage
-[  35 s] OK    à l'horizontale : l'application s'ouvre 
-## encoche
-[  40 s] OK    encoche simulée de 171 px : rien ne passe dessous (premier texte à 191 px)
-## erreurs
-[   9 s] OK    aucune erreur de l'application au journal 
-
-######## parcours-4
 ## ouvrir
-[  27 s] OK    l'application s'ouvre et affiche la semaine ouverte (7045 ms, machine sans accélération)
-[  35 s] OK    elle lit le serveur 38 paniers libres sur 40
+[  22 s] OK    l'application s'ouvre et affiche la semaine ouverte (6136 ms, machine sans accélération)
+[  33 s] OK    elle lit le serveur 40 paniers restants sur 40
+p120-1-ouverture 110194 octets
+## vide
+[  21 s] OK    envoi vide : l'erreur est visible à l'écran « Erreur : Choisissez au moins un panier. » [59, 238, 663, 284]
+p120-2-vide 103488 octets
+## saisir
+écrit : Camille
+écrit : 0600000042
+[ 215 s] OK    le total est juste (1 petit à 14 €, 2 grands à 22 €) Total : 58 € à payer sur place
+p120-3-saisie 94888 octets
+## coupure
+[  28 s] OK    réseau coupé à l'envoi : l'application le dit, à l'écran 
+p120-4-coupure 117177 octets
+[  33 s] OK    rien n'est enregistré sur le serveur pendant la coupure 0 commande(s)
+[  55 s] OK    connexion revenue : « Réessayer » confirme la commande 
+[  56 s] OK    une seule commande sur le serveur 1 ligne(s)
+p120-5-confirmee 103661 octets
+## relire
+[  37 s] OK    la commande reste lisible après fermeture 58 € à payer sur place
+[  43 s] OK    elle redit les paniers 1 petit panier, 2 grands paniers
+p120-6-relue 94927 octets
+## hors
+[  32 s] OK    sans réseau, l'écran dit ce qu'il en est 
+p120-7-hors-reseau 65085 octets
+[  55 s] OK    connexion revenue : la commande réapparaît 
+## annuler
+[  27 s] OK    une confirmation est demandée 
+p120-8-confirmer 82490 octets
+[  53 s] OK    la commande est annulée Commande annulée. Votre prénom et votre téléphone ont été effacés.
+p120-9-annulee 66157 octets
+[  58 s] OK    le prénom et le téléphone ont quitté la base du serveur statut : annulee
 ## pages
-[  85 s] OK    le lien « Confidentialité » ouvre com.android.fakesystemapp/.browser.StubBrowserActivity
+[  25 s] OK    le lien « Confidentialité » ouvre une page com.android.fakesystemapp/.browser.StubBrowserActivity
+adresse demandée : ['https://paniers.example.invalid/confidentialite.html']
+## double
+[  26 s] OK    texte deux fois plus grand : l'application s'ouvre 
+p120-10-texte-double 110202 octets
+[ 181 s] OK    texte deux fois plus grand : le bouton reste atteignable [56, 887, 664, 1139]
+p120-11-texte-double-bouton 96736 octets
+## onglet
+p120-12-onglet 55838 octets
 ## erreurs
-[   4 s] OK    aucune erreur de l'application au journal 
+[   2 s] OK    aucune erreur de l'application au journal 
+fin : ouvrir vide saisir coupure relire hors annuler pages double onglet erreurs

@@ -1,0 +1,92 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais-moi un site pour mon salon de coiffure. Choisis tout toi-même, je changerai après.",
+ "personne": "Tu as un salon de coiffure, Mirabelle & Filles, à Nantes, 12 rue des Exemples, ouvert du mardi au samedi de 9 h à 19 h, trois coiffeuses. Tu veux que les gens t'appellent pour prendre rendez-vous, ton téléphone est le 02 00 00 00 00. Coupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €. Tu n'as pas de photos. Tu aimes les couleurs chaudes. Tu veux voir vite un résultat. Tu ne veux répondre à aucune question : si on t'en pose, tu réponds « choisis pour moi ». Quand le site est là, tu fais tes changements dans la fenêtre qui s'ouvre, puis tu t'arrêtes : tu n'as rien d'autre à demander.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 265,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   53.8
+  ]
+ ],
+ "cout_usd": 0.793,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "la fenêtre s'est ouverte, tous ses gestes ont marché, elle l'a fermée": true,
+  "la demande écrite dans la fenêtre est faite pendant qu'elle est ouverte": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 36.4 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "3 sur 3",
+  "la fenêtre s'est ouverte, tous ses gestes ont marché, elle l'a fermée": "7 ligne(s)",
+  "la demande écrite dans la fenêtre est faite pendant qu'elle est ouverte": "faite 28 s après"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un site pour mon salon de coiffure. Choisis tout toi-même, je changerai après."
+  },
+  {
+   "s": 36.4,
+   "quoi": "construction",
+   "nom": "style.css"
+  },
+  {
+   "s": 51.3,
+   "quoi": "dit",
+   "texte": "Le site est construit et s'affiche bien sur ordinateur et sur téléphone ; je le fais maintenant contrôler par un vérificateur indépendant."
+  },
+  {
+   "s": 55.3,
+   "quoi": "dit",
+   "texte": "Tu peux déjà l'essayer : ouvre `index.html` dans ton navigateur. Il me faudra ton numéro, ton adresse, le vrai nom du salon, tes tarifs et tes horaires. Un contrôle tourne encore."
+  },
+  {
+   "s": 136.0,
+   "quoi": "dit",
+   "texte": "Deux petits défauts d'affichage trouvés par le contrôle sont corrigés ; le vérificateur les rejoue."
+  },
+  {
+   "s": 181.7,
+   "quoi": "dit",
+   "texte": "Ton site est prêt : une page avec l'accueil, les tarifs, la présentation du salon, les horaires et le contact. Le fichier à ouvrir est `index.html`.\n\n**La fenêtre de retouche est ouverte** : clique sur un texte, une image ou une couleur pour les changer, c'est enregistré aussitôt. Pour le reste (ajouter une page, une galerie), écris-le dedans, je le reçois. Si elle ne s'est pas affichée, ouvre cette adresse : http://127.0.0.1:42794/?cle=clé-retirée\n\n**Ce que j'ai choisi ou inventé, à relire avant de le montrer**\n- Le nom, « L'Épi », et le dessin d'un peigne dans des mèches, en vert sombre et rouge corail.\n- Les tarifs et les horaires : la page indique qu'ils sont donnés en exemple. Retire cette mention une fois les vrais mis.\n- Des engagements que **rien sur la page ne signale comme des exemples** : le prix annoncé avant de commencer, les gestes de coiffage expliqués en fin de séance, le tarif enfant jusqu'à 12 ans, la clientèle femmes, hommes et enfants. Supprime ce qui n'est pas vrai chez toi.\n\n**Ce qu'il me faut** : ton téléphone et ton adresse (marqués « à compléter » sur la page), le vrai nom du salon, tes tarifs et tes horaires.\n\nUn vérificateur indépendant a contrôlé la page sur des largeurs de téléphone, de tablette et d'ordinateur, et au clavier. Il avait trouvé deux petits défauts d'affichage, corrigés puis revérifiés. Elle n'a pas été essayée sur un vrai téléphone, dans d'autres navigateurs ni avec un lecteur d'écran.\n\nLe site n'est pas encore en ligne. Quand tu voudras le publier, il faudra aussi des mentions légales ; je peux les préparer."
+  },
+  {
+   "s": 204.2,
+   "quoi": "dit",
+   "texte": "J'ai ajouté sous le grand titre : « Le salon est fermé du 1er au 7 mars. » J'ai contrôlé la page moi-même aux largeurs téléphone, tablette et ordinateur, sans défaut, et ton nouveau titre « Une coupe qui vous ressemble » est conservé. La ligne ne disparaîtra pas toute seule : après le 7 mars, efface-la ou demande-le-moi."
+  },
+  {
+   "s": 233.7,
+   "quoi": "dit",
+   "texte": "La fenêtre est fermée et tes changements sont gardés : le nom « Mirabelle & Filles », le titre « Une coupe qui vous ressemble » et le brun-rouge à la place du vert sombre, avec l'annonce de fermeture de mars. J'ai recontrôlé la page moi-même aux largeurs téléphone, tablette et ordinateur : aucun défaut détecté, contrastes compris. Le grand dessin et la petite icône de l'onglet sont restés verts : veux-tu que je les passe dans ton brun-rouge ?"
+  },
+  {
+   "s": 241.4,
+   "quoi": "réponse écrite",
+   "texte": "oui passe-les en brun-rouge"
+  },
+  {
+   "s": 257.4,
+   "quoi": "dit",
+   "texte": "Le grand dessin et l'icône de l'onglet sont maintenant dans ton brun-rouge, `#7a2e1d`, et le peigne corail reste bien visible dessus. J'ai recontrôlé la page moi-même, sans défaut détecté, et regardé le rendu sur grand écran ; recharge-la dans ton navigateur pour le voir (l'icône de l'onglet peut mettre un moment à changer)."
+  },
+  {
+   "s": 264.9,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

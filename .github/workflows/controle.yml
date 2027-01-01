@@ -23,6 +23,6 @@ jobs:
       - name: Liens, droits des agents, attributions, secrets
         run: python3 outils/construire.py --valider
       - name: Scripts du paquet, sans navigateur
-        run: python3 recette/test_scripts.py Tableau Compta Relais Suivi Projet
+        run: python3 recette/test_scripts.py Tableau Compta Relais Demandes Suivi Comparer Retouche Projet
       - name: Le contrôle de Fondateur, sur ses propres fichiers
         run: python3 fondateur/scripts/projet.py controle fondateur --seulement integre

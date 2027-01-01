@@ -1,0 +1,88 @@
+== 1 accès, jetons, sessions
+commandes A,B 201 201
+liste sans jeton 401 refuse | jeton client 401 refuse | jeton forgé 401 refuse | mdp en porteur 401 refuse
+A lit la sienne 200 Alphonsine | B présent dans la réponse false | tel rendu false | id/param B 404 | sans jeton 404 | jeton altéré 404
+session 201 | liste 200 témoin présent true no-store | jeton gestion sur ma-commande 404
+vendredi injecté 422 invalide
+déconnexion sans jeton 401 | déconnexion 204 | liste ensuite 401
+== 2 autre site, champs interdits, taille
+préflight 405 acao absent
+formulaire text/plain 415 illisible | urlencoded 415 illisible
+champs interdits ignorés 201 14 confirmee
+  prénom balise 422 invalide prenom
+  négatif 422 invalide petits
+  6 paniers 422 invalide petits
+  chaîne 422 invalide petits
+  lieu 422 invalide lieu
+  tél 422 invalide telephone
+5 Ko 413 trop_gros | 2 Mo 413 trop_gros | JSON cassé {"erreur":"illisible","message":"La demande est illisible."}
+== 3 fichiers, en-têtes
+ permis / 200
+ permis /gestion 200
+ permis /app/ 200
+ permis /style.css 200
+ refus /../CANARI.txt 404 
+ refus /%2e%2e/CANARI.txt 404 
+ refus /..%2fCANARI.txt 404 
+ refus /%2e%2e%2fCANARI.txt 404 
+ refus /%252e%252e/CANARI.txt 404 
+ refus /app/../../CANARI.txt 404 
+ refus /app/%2e%2e/%2e%2e/CANARI.txt 404 
+ refus /app/..%5c..%5cCANARI.txt 404 
+ refus /%2fetc%2fpasswd 404 
+ refus //etc/passwd 404 
+ refus /.secret 404 
+ refus /%2esecret 404 
+ refus /lien.txt 404 
+ refus /style.css%00.html 404 
+ refus /%ff 404 
+ refus /server/app.js 404 
+ refus /package.json 404 
+ refus /.env 404 
+ refus /app/.env 404 
+ refus /donnees/paniers.sqlite 404 
+ entêtes / 200 complets | no-cache | script-src 'self' 
+ entêtes /gestion 200 complets | no-store | script-src 'self' 
+ entêtes /gestion.html 200 complets | no-store | script-src 'self' 
+ entêtes /app/ 200 complets | no-cache | script-src 'self' 
+ entêtes /api/semaine 200 complets | no-store | script-src 'self' 
+ entêtes /absent 404 complets | undefined | script-src 'self' 
+méthode 405 methode 405 methode 404 introuvable 404 introuvable
+== 4 rafales
+restants avant 5
+20 sur 5 places {"201":5,"409":15} base 40 paniers, 12 lignes
+20 même téléphone (5 écritures) {"201":5,"422":15} 5 paniers, 5 lignes
+8 fois la même clé {"200":7,"201":1} 6 paniers, 6 lignes jetons distincts 1
+après 28 envois, 4 de plus avec X-Forwarded-For varié 201,201,429,429 retry-after 600 | lecture toujours ouverte 200
+== 5 mots de passe
+12 faux simultanés {"401":8,"429":4} | bon mdp ensuite 429
+journal: mdp false faux false trace 429 true
+== 6 effacement, erreur interne, journaux
+avant annulation, fichiers true true droits paniers.sqlite 600, paniers.sqlite-shm 600, paniers.sqlite-wal 600
+annulation 200 annulee "" | trace prénom [] tel [] | répétée 200
+base verrouillée 500 {"erreur":"interne","message":"Un problème est survenu. Réessayez dans un instant."}
+journal: aucune donnée
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:38675
+2027-01-01T04:09:06.061Z GET /api/semaine 200 2ms
+2027-01-01T04:09:06.066Z POST /api/commandes 201 4ms
+2027-01-01T04:09:06.069Z DELETE /api/ma-commande 200 2ms
+2027-01-01T04:09:06.071Z DELETE /api/ma-commande 200 0ms
+2027-01-01T04:09:06.074Z POST /api/commandes 201 3ms
+erreur interne /api/commandes ERR_SQLITE_ERROR
+    at transaction (file://<dossier temporaire>:69:6)
+    at Object.commander [as POST] (file://<dossier temporaire>:89:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Server.traiter (file://<dossier temporaire>:218:17)
+au redémarrage: vieux présent [] [] | récent conservé true
+== 7 défauts de démarrage
+sans mdp refusé: GESTION_MOT_DE_PASSE est obligatoire (12 caractères au moins).
+mdp 11 refusé: GESTION_MOT_DE_PASSE est obligatoire (12 caractères au moins).
+== 8 horloge injectée
+session 7h59 200
+session 8h01 401
+annulation à 20h00 pile 409 trop_tard
+effacement J+29 0 J+30 1 ""

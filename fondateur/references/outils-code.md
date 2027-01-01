@@ -19,7 +19,7 @@ But : ne pas refaire à la main ce qu'un outil fait en une seconde, et ne pas cr
 
 - `controle` joue ce que le projet possède déjà, plus un contrôle intégré : fichier illisible, marqueur de fusion oublié, import vers un fichier absent ou à la mauvaise majuscule, clé en clair, lien mort. « NON JOUÉ » et « VIDE » (zéro test) ne sont pas des réussites.
 - Tests longs : `--seulement integre,types,style` pendant le travail, le tout à la fin. Chaque contrôle a 100 secondes (`--delai`) : au-delà de deux minutes en tout, lance en arrière-plan.
-- **Dossier reçu ou téléchargé : `python3 -I <dossier Fondateur>/scripts/projet.py … --inconnu`.** Sans `--inconnu`, `controle` lance les commandes du projet, donc le code de son auteur ; `-I` empêche Python de prendre un module dans le dossier courant. `controle_web.mjs` a la même option : sans elle, il lance le Playwright du dossier courant.
+- **Dossier reçu ou téléchargé : `python3 -I <dossier Fondateur>/scripts/projet.py … --inconnu`.** Sans `--inconnu`, `controle` lance les commandes du projet, donc le code de son auteur ; `-I` empêche Python de prendre un module dans le dossier courant. `controle_web.mjs` et `comparer.py --essayer` ont la même option : sans elle, ils lancent le Playwright du dossier courant.
 - `--reseau` cherche aussi les failles connues : la liste des paquets part au registre.
 
 ## 2. Un besoin, un outil

@@ -1,0 +1,17 @@
+{
+  "cible": "c.html",
+  "date": "2027-01-01T03:59:10.832Z",
+  "largeurs": [
+    390,
+    1280
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "390 px : 1 texte(s) de moins de 12 px, lisibilité à juger : <small> Exemples",
+    "390, 1280 px : 3 texte(s) sur image, dégradé ou transparence : contraste à juger sur capture",
+    "contenu fermé ou masqué à 390, 1280 px, non contrôlé, à ouvrir et à juger : <section#e-arrivee> Un colis arrive Écrivez au feutrepuis po",
+    "clavier à 1280 px : 124 arrêt(s) de tabulation pour 124 contrôle(s) visible(s)"
+  ]
+}

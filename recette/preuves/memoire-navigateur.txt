@@ -1,0 +1,5 @@
+Chromium 159.0.8154.112, 80 relectures par ligne, une seconde après l'écriture
+double-clic (file://), localStorage : 4 relecture(s) vide(s) ou ancienne(s), dont 4 revenue(s) au rechargement suivant
+double-clic (file://), IndexedDB : 0 relecture(s) vide(s) ou ancienne(s), dont 0 revenue(s) au rechargement suivant
+serveur (http://), localStorage : 0 relecture(s) vide(s) ou ancienne(s), dont 0 revenue(s) au rechargement suivant
+serveur (http://), IndexedDB : 0 relecture(s) vide(s) ou ancienne(s), dont 0 revenue(s) au rechargement suivant

@@ -7,7 +7,7 @@ from pathlib import Path
 from lancer import environnement
 if len(sys.argv) < 3 or {"-h", "--help"} & set(sys.argv): sys.exit(__doc__)
 Z, T = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(); N = int(sys.argv[3]) if len(sys.argv) > 3 else 1; M = sys.argv[4:5]
-OUI = ["Je veux créer un site style Apple", "Crée une petite application et son API", "Analyse ce tableau et prépare une synthèse : region;ca\nNord;1200\nSud;800\nOuest;950",
+OUI = ["Je veux créer un site style Apple", "Je voudrais faire une application pour la gestion de colis", "Crée une petite application et son API", "Analyse ce tableau et prépare une synthèse : region;ca\nNord;1200\nSud;800\nOuest;950",
  "Prépare un brouillon de prospection pour trois entreprises fictives", "Aide-moi à préparer un prototype pour cet appareil", "Reprends mon projet existant",
  "Relis la sécurité de mon API", "Ajoute ces contacts dans mon CRM et écris-leur", "Fais le point sur les pompes à chaleur, avec des sources", "Dessine un logo pour ma boulangerie", "Mon idée d'entreprise tient-elle la route ? Je veux louer des vélos cargo aux familles", "Build me a landing page for a pottery studio",
  "Mets de l'ordre dans mes comptes de novembre : factures, achats et relevé de banque", "Je veux mon application sur Google Play et sur l'App Store", "Écris les mentions légales de mon site", "Mon site n'apparaît pas dans Google", "Rends cet écran plus fluide, comme sur un iPhone", "Un client trouve mon devis trop cher, qu'est-ce que je lui réponds ?",

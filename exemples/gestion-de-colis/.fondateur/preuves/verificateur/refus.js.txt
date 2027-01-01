@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();
+for(const mode of ['quota','refus']){const p=await b.newPage({viewport:{width:390,height:844}});
+ await p.addInitScript(m=>{if(m==='quota')IDBObjectStore.prototype.add=function(){throw new DOMException('x','QuotaExceededError')};else indexedDB.open=()=>{throw new DOMException('non','SecurityError')}},mode);
+ await p.goto('file://app/index.html');await p.waitForTimeout(500);
+ await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire','Test Refus');await p.click('[data-place=A1]');await p.click('#enregistrer');await p.waitForTimeout(500);
+ console.log(mode,'|',(await p.locator('#etat').innerText()),'|',await p.locator('#message').innerText(),'| champ',await p.inputValue('#destinataire'));
+ await p.screenshot({path:'.fondateur/preuves/verificateur/'+mode+'-390.png'});await p.close();}
+await b.close()})();

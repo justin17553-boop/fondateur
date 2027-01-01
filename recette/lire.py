@@ -51,7 +51,9 @@ for f in sorted(T.glob("*.jsonl")):
                 if b["name"] in ("Agent", "Task"): retours[b["id"]] = len(r["agents"]); r["agents"].append([i.get("subagent_type"), "lancé"]); roles[b["id"]] = (i.get("subagent_type") or "agent généraliste").split(":")[-1]
         if d.get("type") == "system" and d.get("subtype") == "task_notification" and d.get("tool_use_id") in retours: r["agents"][retours[d["tool_use_id"]]][1] = d.get("status")
         if d.get("type") == "result":
-            r["texte"] = d.get("result", ""); r["annonce"] = annonce(r["texte"]); r["refus"] = [x["tool_name"] for x in d.get("permission_denials", [])]; r["fin"] = d["subtype"]; r["duree_s"] = d["duration_ms"] // 1000; r["agents_stats"] = d.get("subagent_stats", {}).get("by_type"); r["modeles"] = list(d.get("modelUsage", {}))
+            r["texte"] = d.get("result", ""); r["annonce"] = annonce(r["texte"]); r["refus"] = [x["tool_name"] for x in d.get("permission_denials", [])]; r["fin"] = d["subtype"]; r["duree_s"] = d["duration_ms"] // 1000; r["agents_stats"] = d.get("subagent_stats", {}).get("by_type"); r["modeles"] = list(d.get("modelUsage", {})); r["cout_usd"] = round(d.get("total_cost_usd") or 0, 3)
+            r["couts"] = {}  # par niveau de modèle, au prix affiché : le dernier relevé cumule les tours
+            for m, u in d.get("modelUsage", {}).items(): a = next((x for x in ("haiku", "sonnet", "opus", "fable") if x in m), m); r["couts"][a] = round(r["couts"].get(a, 0) + u.get("costUSD", 0), 4)
     r["scripts"] = {x: r["scripts"].count(x) for x in set(r["scripts"])}; r["outils"] = outils; tout[f.stem] = r
 if "--json" in sys.argv: print(json.dumps(tout, ensure_ascii=False, indent=1))
 else:

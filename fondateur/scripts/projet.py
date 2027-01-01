@@ -378,6 +378,10 @@ class Projet:
                 if n := next((n for n in noms if n in cibles), None): c.append((role, ".", f"{k} {n}", f, ""))
         for f in self.fichiers:
             if f.count("/") == 0 and re.fullmatch(r"(?:docker-)?compose(?:\.\w+)?\.ya?ml", f): c.append(("lancer", ".", "docker compose up", f, "")); break
+        if not self.paquets_node():  # Node sans package.json : le fichier qui écoute, et les essais écrits avec node:test
+            js = [f for f in self.fichiers if ext_de(f) in (".js", ".mjs", ".cjs") and est_actif(f)]
+            if s := next((f for f in js if f.count("/") < 2 and not est_test(f) and re.search(r"\bcreateServer\b[\s\S]*\.listen\(", self.texte(f))), None): c.append(("lancer", ".", f"node {s}", s, ""))
+            if n := sum(bool(re.search(r"\bnode:test\b", self.texte(f))) for f in js if est_test(f)): c.append(("tests", ".", "node --test", f"{n} fichier(s) de test", ""))
         if not any(r == "lancer" for r, *_ in c) and "index.html" in self.ensemble: c.append(("lancer", ".", "python3 -m http.server --bind 127.0.0.1 0", "index.html, site sans construction", ""))
         return c
 
@@ -595,11 +599,11 @@ def carte(p):
 
     liens, perdus = p.liens()
     recus = Counter(y for x, ys in liens.items() if not est_test(x) for y in ys)
-    if haut := [(x, f"importé par {n}") for x, n in recus.most_common(8) if n > 2]: s += ["", "## Fichiers dont les autres dépendent, à lire d'abord"] + colonnes(haut, 70)
+    if haut := [(x, f"importé par {n}") for x, n in sorted(recus.items(), key=lambda c: (-c[1], c[0]))[:8] if n > 2]: s += ["", "## Fichiers dont les autres dépendent, à lire d'abord"] + colonnes(haut, 70)
     if longs := [(x, f"{n} lignes") for x, n in sorted(lignes.items(), key=lambda x: -x[1])[:4] if n > 500 and est_actif(x) and not re.search(r"\.(?:gen|generated|d)\.|\.pnp\.", x)]: s += ["", "## Fichiers très longs"] + colonnes(longs, 70)
     if p.suivi:
         chauds = Counter(l for l in (p.git("log", "-n", "300", "--no-show-signature", "--no-renames", "--name-only", "--pretty=format:", "--", ".") or "").splitlines() if l in p.ensemble and PurePosixPath(l).suffix in LANGAGES)
-        if haut := [f"{x} ({n})" for x, n in chauds.most_common(6) if n > 3]: s += ["", "## Le plus souvent modifiés, sur 300 enregistrements", ", ".join(haut)]
+        if haut := [f"{x} ({n})" for x, n in sorted(chauds.items(), key=lambda c: (-c[1], c[0]))[:6] if n > 3]: s += ["", "## Le plus souvent modifiés, sur 300 enregistrements", ", ".join(haut)]
     if r := p.routes(): s += ["", f"## Routes ({len(r)})"] + colonnes([(m, k, f"{x}:{l}") for m, k, x, l in r[:30]]) + (["…"] if len(r) > 30 else [])
     v, doc = p.variables()
     if v:
@@ -771,6 +775,9 @@ def plan(p, construire, reseau):
     if ateliers and a("actionlint"): c.append(("github", ".", [a("actionlint")], None))
     if ateliers and a("zizmor"): c.append(("github (droits)", ".", [a("zizmor"), "--offline", "--no-progress", "-q", ".github/workflows"], None))
     if a("gitleaks"): c.append(("secrets", ".", [a("gitleaks"), "git" if p.suivi else "dir", "--redact", "--no-banner", "--verbose", "."], None))
+    if not any(x[0].startswith(("tests", "bout en bout")) for x in c) and any(ext_de(f) in LANGAGES and ext_de(f) not in (".html", ".css") for f in p.fichiers):
+        t = [f for f in p.fichiers if est_test(f) and est_actif(f)]
+        c.append(("tests", ".", [], f"{len(t)} fichier(s) de test, commande inconnue, à lancer à part : {t[0]}" if t else "aucune commande de test trouvée"))
     if reseau and (g := next((g for v, g in VERROUS.items() if v in p.ensemble), None)): c.append(("dependances", ".", [g, "audit"] + (["--audit-level=high"] if g == "npm" else []), None))
     if reseau and any(f.endswith(".py") for f in p.fichiers) and a("pip-audit"): c.append(("dependances (Python)", ".", [a("pip-audit")] + (["-r", "requirements.txt"] if present("requirements.txt") else ["."]), None))
     return c
@@ -826,7 +833,7 @@ def controle(p, o):
     if garde("integre"):
         t = time.time(); d, r = integre(p); joues += 1; echecs += bool(d)
         lus = sum(ext_de(f) in LANGAGES or f.endswith((".json", ".md", ".yml", ".yaml")) for f in p.fichiers)
-        ligne("ÉCHEC" if d else "OK", "integre", time.time() - t, f"{len(d)} défaut(s), {len(r)} point(s) à regarder, {lus} fichiers lus", [x[:200] for x in d[:12]] + ([f"… {len(d) - 12} de plus"] if len(d) > 12 else []) + ["à regarder : " + x[:190] for x in r[:6]] + ([f"… {len(r) - 6} de plus"] if len(r) > 6 else []))
+        ligne("ÉCHEC" if d else "OK", "integre", time.time() - t, f"{len(d)} défaut(s), {len(r)} point(s) à regarder, {lus} fichiers lus" + ("" if p.binaire("gitleaks") else " ; un mot de passe écrit dans le code ne se cherche pas ici"), [x[:200] for x in d[:12]] + ([f"… {len(d) - 12} de plus"] if len(d) > 12 else []) + ["à regarder : " + x[:190] for x in r[:6]] + ([f"… {len(r) - 6} de plus"] if len(r) > 6 else []))
     if p.inconnu: print("NON JOUÉ  le reste                  dossier inconnu : ses tests, ses outils et git ne sont pas lancés")
     for vague in ([x for x in liste if not x[0].startswith("construction")], [x for x in liste if x[0].startswith("construction")]):
         a_jouer = [x for x in vague if not x[3]]

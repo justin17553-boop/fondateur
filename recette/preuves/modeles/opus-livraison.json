@@ -1,0 +1,265 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je veux faire une application pour la gestion de livraison.",
+ "personne": "Tu veux créer une application de gestion de livraison et la vendre à des petites entreprises qui livrent elles-mêmes. Chaque entreprise aura ses chauffeurs et son bureau. Les chauffeurs sont sur téléphone, le bureau sur ordinateur. Le plus important est de savoir où en est chaque livraison. Tu veux commencer par voir les écrans. Tu n'as pas de nom pour l'application.",
+ "modele": "opus",
+ "etat": "terminé",
+ "duree_s": 626,
+ "premiere_question_s": 9.0,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "opus",
+   61.8
+  ],
+  [
+   "designer",
+   "opus",
+   64.5
+  ],
+  [
+   "designer",
+   "opus",
+   67.3
+  ],
+  [
+   "chef-produit",
+   "opus",
+   74.9
+  ],
+  [
+   "developpeur",
+   "opus",
+   326.3
+  ]
+ ],
+ "cout_usd": 4.045,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "chaque demande retrouvée": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 530.5 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 9.0 s",
+  "première question en moins de 45 s": "9.0 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 205.0 s, tous à 220.0 s ; étapes et défauts : 6/5/rien, 6/6/rien, 5/5/rien",
+  "le plan reprend ce qui a été dit": "4284 caractères",
+  "le plan tient en une page": "4284 caractères",
+  "chaque demande retrouvée": "2 sur 2",
+  "un mot de réponse en moins de 20 s après ses choix": "2 s, 2 s, 6 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "5 message(s), 2791 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 173, 141, 184 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : A, La journée (conseillé), B, Qui appelle ?, C, Les tournées, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 173 mots",
+  "message ajouté : une réponse en moins de 90 s": "2 s, 2 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je veux faire une application pour la gestion de livraison."
+  },
+  {
+   "s": 5.5,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 9.0,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quel genre de livraison parle-t-on ?",
+     "choix": [
+      "Des colis, en tournée",
+      "Des repas ou des courses",
+      "Nos propres produits",
+      "Du gros ou des marchandises"
+     ]
+    },
+    {
+     "question": "Pour qui est cette application ?",
+     "choix": [
+      "Mon entreprise",
+      "À vendre à des entreprises",
+      "Les deux"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.4,
+   "quoi": "reponse",
+   "reponses": {
+    "De quel genre de livraison parle-t-on ?": "Nos propres produits",
+    "Pour qui est cette application ?": "À vendre à des entreprises"
+   }
+  },
+  {
+   "s": 11.4,
+   "quoi": "ajout",
+   "texte": "J'ai oublié de dire : je voudrais une palette de couleurs style Apple, avec un design style Apple."
+  },
+  {
+   "s": 13.6,
+   "quoi": "dit",
+   "texte": "C'est noté : couleurs et design style Apple, les trois maquettes partiront toutes de là. Voici la deuxième et dernière série de questions."
+  },
+  {
+   "s": 19.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Chez un commerce qui livre ses propres produits, qu'est-ce qui fait perdre le plus de temps aujourd'hui ?",
+     "choix": [
+      "Savoir où en est une livraison",
+      "Organiser la journée",
+      "Client absent, mauvaise adresse",
+      "Prouver que c'est livré"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est déjà vrai pour toi ou pour ces entreprises ?",
+     "choix": [
+      "Une entreprise est prête à essayer",
+      "Plusieurs livreurs par entreprise",
+      "Le réseau coupe en route",
+      "Commandes déjà dans un logiciel"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 21.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Chez un commerce qui livre ses propres produits, qu'est-ce qui fait perdre le plus de temps aujourd'hui ?": "Savoir où en est une livraison",
+    "Qu'est-ce qui est déjà vrai pour toi ou pour ces entreprises ?": "Plusieurs livreurs par entreprise",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 23.7,
+   "quoi": "dit",
+   "texte": "Compris : des commerces qui livrent leurs produits avec plusieurs livreurs, et personne ne sait où en est une livraison. Le premier écran le dira d'un coup d'œil, dans un style Apple."
+  },
+  {
+   "s": 44.1,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 76.8,
+   "quoi": "ajout",
+   "texte": "Et oui, je voudrais aussi un système de scan pour tout type de colis, avec des références qu'on ajoutera dans l'application selon les entreprises."
+  },
+  {
+   "s": 78.3,
+   "quoi": "dit",
+   "texte": "L'équipe dessine trois maquettes, toutes dans un style Apple. Elles répondent chacune à leur façon au client qui appelle :\n\n- **A, La journée** : claire, la liste du jour, avec ce qui presse en premier.\n- **B, Qui appelle ?** : indigo, un seul champ. On tape un nom et la réponse s'affiche en grand, prête à lire au client.\n- **C, Les tournées** : sombre, une ligne par livreur avec ses arrêts dans l'ordre des heures.\n\nDans chacune, tu pourras aussi essayer l'écran du livreur, avec « Livré » et « Client absent ».\n\nLe plan d'une page s'écrit en même temps, je te le montre dès qu'il est prêt. Tu n'as rien à décider pour l'instant. Si une idée te vient, écris-la ici, même pendant qu'ils travaillent."
+  },
+  {
+   "s": 80.7,
+   "quoi": "dit",
+   "texte": "Oui, c'est ajouté : le scan de tout type de colis, et des références propres à chaque entreprise. Je regarde ce que ça change, puis je le transmets à l'équipe sans l'arrêter."
+  },
+  {
+   "s": 111.8,
+   "quoi": "dit",
+   "texte": "C'est noté, et l'équipe a reçu l'ajout :\n\n- **Le scan** entre dans la première version. Le livreur scanne le colis avec l'appareil photo et la bonne livraison s'ouvre. Si l'étiquette est abîmée, il tape le code à la main. Les trois maquettes auront un bouton « Scanner » à essayer, avec une lecture simulée pour l'instant.\n- **Les références par entreprise** : chaque entreprise ajoutera les siennes dans un écran « Références ». La première version fonctionne pour une seule entreprise. La séparation, pour qu'aucune ne voie les références d'une autre, viendra avec les comptes, à l'étape suivante.\n\n« Tout type de colis » suppose que le colis porte un code-barres ou un QR code. Pour ceux qui n'en ont pas, il faudra imprimer une étiquette : je le mets dans la suite du plan.\n\nSi tu en as une sous la main, envoie-moi **une photo d'une vraie étiquette de colis**, nom et adresse cachés. Elle me dira quels codes lire. Rien n'attend cette photo : on avance avec des étiquettes d'exemple."
+  },
+  {
+   "s": 156.7,
+   "quoi": "dit",
+   "texte": "**Le plan est prêt** (`PLAN.md`), rien à décider maintenant.\n\n- **Première version** : tu saisis tes livraisons et tes références, tu retrouves un client et l'état de sa livraison, tu scannes un colis, tu joues le livreur. Tout est sur un seul appareil.\n- **Ensuite** : relier magasin et livreurs, séparer les entreprises, essayer dans un vrai commerce, puis vendre.\n- **Coût** : rien au début, puis dès 25 $ par mois, plus environ 7 € par an pour l'adresse (prix à revérifier).\n- **Existe déjà** : Shipday et Track-POD. Pour un seul commerce, essaie d'abord Shipday. Pour vendre, le pari est de faire plus simple.\n- **Cher à changer** : pas de position GPS, c'est le livreur qui indique où il en est.\n\nLes trois maquettes sont encore en cours."
+  },
+  {
+   "s": 205.0,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 213.2,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 220.0,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 255.4,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 268.0,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 294.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Je prendrais A : c'est le plus proche du style Apple, et un retard s'y voit avant même que le client appelle. Pour les essayer, ouvre maquettes/comparer.html (image des trois : maquettes/apercu.png) : trouve Claire Martin, passe sur « Livreur », touche « Scanner » puis « Livré », et reviens au magasin. Ton choix lance la première version décrite dans PLAN.md.",
+     "choix": [
+      "A, La journée (conseillé)",
+      "B, Qui appelle ?",
+      "C, Les tournées",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 298.4,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Je prendrais A : c'est le plus proche du style Apple, et un retard s'y voit avant même que le client appelle. Pour les essayer, ouvre maquettes/comparer.html (image des trois : maquettes/apercu.png) : trouve Claire Martin, passe sur « Livreur », touche « Scanner » puis « Livré », et reviens au magasin. Ton choix lance la première version décrite dans PLAN.md.": "A, La journée (conseillé)"
+   }
+  },
+  {
+   "s": 304.6,
+   "quoi": "dit",
+   "texte": "C'est A, « La journée ». Je lance la construction de la première version à partir de cette maquette."
+  },
+  {
+   "s": 329.7,
+   "quoi": "dit",
+   "texte": "La première version est en construction, à partir de la maquette A.\n\nTu pourras l'ouvrir d'un double-clic, sans compte ni connexion internet, et y faire tout ceci :\n\n- saisir tes vraies livraisons, tes livreurs et tes références ;\n- retrouver un client et lire où en est sa livraison ;\n- scanner un colis avec la caméra, ou taper son code ;\n- toucher « Livré » ou « Client absent », et voir l'état changer au magasin.\n\nUn bouton chargera des exemples pour essayer tout de suite, puis les retirera sans toucher à tes saisies.\n\n**J'ai fait un choix à ta place :** si deux livraisons du jour ont la même référence, le scan te demandera laquelle ouvrir, pour éviter de valider la mauvaise.\n\nJe te dis quoi ouvrir dès que ça marche, puis deux contrôles suivront, dont un sur petit écran. Tu peux continuer à m'écrire pendant ce temps."
+  },
+  {
+   "s": 530.5,
+   "quoi": "construction",
+   "nom": "application/package-lock.json"
+  },
+  {
+   "s": 621.0,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

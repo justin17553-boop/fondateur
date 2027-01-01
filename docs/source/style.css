@@ -1,4 +1,4 @@
-/* L'arche de l'icône : vingt pierres, une par agent, tenues par leur clef, le PDG. Chaque fonction a une couleur et une forme : bleu et rond pour décider, brique et carré pour réaliser, vert et losange pour contrôler. */
+/* L'arche de l'icône : vingt pierres, une par agent, tenues par leur clef : le PDG, et l'aiguilleur qui trie pour lui. Chaque fonction a une couleur et une forme : bleu et rond pour décider, brique et carré pour réaliser, vert et losange pour contrôler. */
 @font-face { font-family: Bricolage; src: url(polices/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212 }
 @font-face { font-family: Bricolage; src: url(polices/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 200 800; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0 }
 @font-face { font-family: Atkinson; src: url(polices/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212 }
@@ -21,6 +21,7 @@ h1, h2, h3, .titre { font-family: Bricolage, sans-serif; font-weight: 700; line-
 .f.d { background: var(--decide); border-radius: 50% }
 .f.r { background: var(--realise); border-radius: .1em }
 .f.c { background: var(--controle); transform: rotate(45deg) scale(.86); border-radius: .06em }
+.f.v { border: .17em solid var(--encre); border-radius: 50% }
 .f.p { width: .98em; height: .94em; background: var(--bord); clip-path: polygon(0 5%, 50% 0, 100% 5%, 76% 100%, 24% 100%); position: relative }
 .f.p::before { content: ""; position: absolute; inset: .07em .09em; background: var(--clef); clip-path: polygon(0 5%, 50% 0, 100% 5%, 76% 100%, 24% 100%) }
 
@@ -54,7 +55,7 @@ h1, h2, h3, .titre { font-family: Bricolage, sans-serif; font-weight: 700; line-
 .taille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: end }
 .taille .marche { background: var(--carte); border: 2px solid var(--trait); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column }
 .taille .marche h3 { font-size: 27px }
-.taille .marche .qui { font-size: 34px; display: flex; flex-wrap: wrap; gap: 8px; min-height: 42px; margin-bottom: 14px; align-items: center }
+.taille .marche .qui { font-size: 34px; display: flex; flex-wrap: wrap; gap: 4px; min-height: 42px; margin-bottom: 14px; align-items: center }
 .taille .marche .quand { margin: 8px 0 12px; font-size: 18px }
 .taille .marche .ex { font-size: 17px; border-top: 2px solid var(--trait); padding-top: 10px; margin-top: auto }
 .taille .marche .ex b { display: block; font: 700 22px/1.2 Bricolage; margin-top: 4px }
@@ -85,8 +86,9 @@ h1, h2, h3, .titre { font-family: Bricolage, sans-serif; font-weight: 700; line-
 .exemple .ligne:first-child { border-top: 0 }
 .exemple .ligne p { line-height: 1.16 } .exemple .ligne b { display: block; font-size: 18px } .exemple .ligne small { display: block; font-size: 16px }
 .exemple .piste { position: relative; height: 47px }
+.exemple.serre .ligne, .exemple.serre .piste { height: 44px } .exemple.serre .barre { top: 11px }
 .exemple .barre { position: absolute; top: 13px; height: 21px; border-radius: 5px }
-.exemple .barre.d { background: var(--decide) } .exemple .barre.r { background: var(--realise) } .exemple .barre.c { background: var(--controle) } .exemple .barre.p { background: var(--clef) }
+.exemple .barre.d { background: var(--decide) } .exemple .barre.r { background: var(--realise) } .exemple .barre.c { background: var(--controle) } .exemple .barre.p { background: var(--clef) } .exemple .barre.v { background: var(--encre) } .exemple .barre.v.essai { background: none; border: 2.5px solid var(--encre) }
 .exemple .axe { position: relative; margin-left: 326px; height: 30px; font-size: 16px; color: var(--gris); border-top: 2.5px solid var(--encre) }
 .exemple .axe span { position: absolute; top: 5px; transform: translateX(-50%); white-space: nowrap } .exemple .axe span:first-child { transform: none }
 
@@ -97,14 +99,31 @@ h1, h2, h3, .titre { font-family: Bricolage, sans-serif; font-weight: 700; line-
 .code h3 { font-size: 24px; margin-bottom: 8px }
 .code ul { list-style: none; font-size: 17.5px; line-height: 1.3 } .code li { padding: 4px 0 4px 20px; position: relative }
 .code li::before { content: ""; position: absolute; left: 0; top: .72em; width: 9px; height: 3px; background: var(--encre) }
-.code li.neuf::before { width: 9px; height: 9px; top: .5em; background: var(--realise); border-radius: 1px }
 .code .outils { margin-top: auto; padding-top: 12px; font-size: 16px; color: var(--gris); line-height: 1.32 } .code .outils code { color: var(--encre) }
-.code .legende { grid-column: 1 / -1; font-size: 17px; color: var(--gris); display: flex; gap: 10px; align-items: center } .code .legende i { width: 11px; height: 11px; background: var(--realise); border-radius: 1px; display: inline-block }
 
 /* 7. Ce qu'il fait seul, ce qu'il demande */
 .garde { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px }
 .garde div { background: var(--carte); border: 2px solid var(--trait); border-radius: 12px; padding: 18px 20px }
 .garde h3 { font-size: 24px; margin-bottom: 10px } .garde ul { list-style: none; font-size: 18px } .garde li { padding: 8px 0; border-top: 1.5px solid var(--trait) }
+
+/* 8. Préparer un produit : la conversation, à l'échelle de ce que la personne fait */
+.creation { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px } .creation .fil { display: contents; list-style: none } .creation .fil > li:nth-child(4) { grid-column: 3; grid-row: 2 }
+.creation .fil > li { border-top: 5px solid var(--encre); padding-top: 14px; position: relative } .creation .fil > li.toi { border-top-color: var(--clef) }
+.creation .fil h3 { font-size: 25px; margin-bottom: 6px } .creation .fil time { display: block; font-size: 17px; color: var(--gris); margin-bottom: 4px } .creation .fil p { font-size: 18px }
+.creation .carte { background: var(--carte); border: 2px solid var(--trait); border-radius: 12px; padding: 14px 16px; margin-top: 12px; font-size: 17px; line-height: 1.28 }
+.creation .carte b { display: block; font: 650 18px/1.22 Bricolage; margin-bottom: 9px }
+.creation .choix { display: flex; flex-wrap: wrap; gap: 7px; list-style: none } .creation .choix li { border: 2px solid var(--trait); border-radius: 8px; padding: 4px 10px; font-size: 16.5px } .creation .choix li.pris { border-color: var(--bord); background: var(--clef); color: #1d2b3a; font-weight: 650 }
+.creation .carte + .carte { margin-top: 8px } .creation .carte.reste { font-size: 16.5px; color: var(--gris) }
+.creation .qui { display: grid; gap: 9px; list-style: none; margin-top: 12px } .creation .qui li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: center; background: var(--carte); border: 2px solid var(--trait); border-radius: 12px; padding: 9px 14px; font-size: 17px; line-height: 1.25 } .creation .qui .f { font-size: 24px } .creation .qui b { display: block; font: 650 18px/1.2 Bricolage }
+.creation figure { grid-column: 1 / 3; grid-row: 2 } .creation figure img { display: block; width: 100%; border: 2px solid var(--trait); border-radius: 12px } .creation figcaption { font-size: 17px; color: var(--gris); margin-top: 8px }
+.creation .fin { grid-column: 1 / -1; background: var(--decide-pale); border-radius: 10px; padding: 14px 18px; font-size: 18.5px }
+
+/* 9. Les messages ajoutés : chacun va à celui qu'il concerne */
+.tri .lignes { display: grid; grid-template-columns: 1fr 74px 1fr; row-gap: 14px; align-items: center }
+.tri .msg { background: var(--carte); border: 2px solid var(--trait); border-radius: 14px 14px 14px 3px; padding: 14px 18px; font: 600 20px/1.26 Bricolage; text-wrap: balance } .tri .msg small { display: block; font: 400 16.5px/1.3 Atkinson; margin-bottom: 3px }
+.tri .va { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; font-size: 18px; line-height: 1.28 } .tri .va .f { font-size: 32px } .tri .va b { font: 700 20px/1.2 Bricolage; display: block }
+.tri .tete { display: grid; grid-template-columns: 1fr 74px 1fr; margin-bottom: 14px } .tri .tete h3 { font-size: 24px } .tri .tete h3:last-child { grid-column: 3 }
+.tri .regle { margin-top: 24px; background: var(--controle-pale); border-radius: 10px; padding: 14px 18px; font-size: 18.5px }
 
 /* Bandeau */
 .bandeau { --pierre: #ede6d6; width: 1280px; height: 470px; background: #1d2b3a; color: #fff; padding: 0 72px; display: grid; grid-template-columns: 1fr 440px; gap: 72px; align-items: end }

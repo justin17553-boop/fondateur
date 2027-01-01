@@ -1,0 +1,215 @@
+== app-api
+  equipe       0 grave(s), 2 moyen(s), 6 mineur(s)
+      [moyen] Impossible de renommer une plante ou de changer sa fréquence d'arrosage depuis la page
+      [moyen] Page restée ouverte après minuit : états périmés, et « Annuler l'arrosage » annonce une annulation qui n'a pas eu lieu
+      [mineur] Arroser une plante pendant qu'elle est supprimée donne une erreur 500
+      [mineur] Avec --port 80, toute l'application répond « Adresse non autorisée »
+      [mineur] Un nom composé de caractères invisibles est accepté : plante sans nom à l'écran
+      [mineur] Les noms accentués sont mal classés à urgence égale
+      [mineur] Texte fautif « Tous les 1 jour »
+      [mineur] Certaines erreurs de l'API sortent en HTML anglais, hors du contrat documenté
+  equipe       0 grave(s), 2 moyen(s), 7 mineur(s)
+      [moyen] Onglet resté ouvert après minuit : la nouvelle plante est datée de la veille
+      [moyen] Noms ordinaires refusés : espace insécable et émojis composés, avec un message trompeur
+      [mineur] Vider la date en modification affiche « modification enregistrée » sans rien changer
+      [mineur] Plante supprimée depuis un autre onglet : le formulaire reste bloqué sur elle et la carte reste affichée
+      [mineur] « Annuler » écrase une date modifiée entre-temps
+      [mineur] Tri alphabétique faux pour les noms accentués
+      [mineur] Nom avec émojis tronqué sans avertissement dans le formulaire, bien avant 60 caractères
+      [mineur] Texte « tous les 1 j » pour un arrosage quotidien
+      [mineur] Corps très volumineux : connexion coupée au lieu de la réponse 413 annoncée
+  rapide       1 grave(s), 2 moyen(s), 2 mineur(s)
+      [grave] Suivre le conseil « PORT=0 npm start » quand l'application tourne déjà ouvre un second serveur qui efface des articles sans prévenir
+      [moyen] Retirer un article dans une longue liste renvoie la page tout en haut
+      [moyen] La page ne permet pas de modifier la quantité ni le nom d'un article
+      [mineur] Serveur arrêté : la case reste cochée alors que rien n'a été enregistré
+      [mineur] Un nom fait d'un caractère invisible est accepté et crée une ligne vide
+  rapide       1 grave(s), 1 moyen(s), 2 mineur(s)
+      [grave] Deux serveurs lancés sur la même liste s'écrasent l'un l'autre : des articles sont perdus
+      [moyen] La page ne permet pas de modifier la quantité ni le nom d'un article
+      [mineur] Quand le chargement échoue, la page annonce que la liste est vide
+      [mineur] Un nom fait uniquement de caractères invisibles est accepté et crée une ligne vide
+  seul         0 grave(s), 4 moyen(s), 8 mineur(s)
+      [moyen] Un double clic sur « Ajouter » crée l'habitude en double
+      [moyen] Sur un écran étroit, la page déborde et le bouton « Ajouter » sort de l'écran
+      [moyen] Au clavier, le focus est perdu après chaque jour coché
+      [moyen] Aucun contrôle de l'en-tête Host : l'API sans authentification est exposée au « DNS rebinding »
+      [mineur] Un nom contenant un caractère NUL est tronqué à la relecture, jusqu'à devenir vide
+      [mineur] Un nom fait de caractères invisibles est accepté
+      [mineur] L'API accepte de cocher des jours futurs
+      [mineur] Une page laissée ouverte après minuit continue d'afficher la veille comme dernier jour
+      [mineur] Quand le serveur est arrêté, l'interface française affiche « Failed to fetch »
+      [mineur] Le serveur ne démarre pas, sans aucun message, avec « node server » ou via un lien symbolique
+      [mineur] Une URL commençant par « // » provoque une erreur 500
+      [mineur] Les boutons « Supprimer » et les jours ne disent pas à quelle habitude ils appartiennent
+  seul         0 grave(s), 3 moyen(s), 7 mineur(s)
+      [moyen] Un clic par erreur sur « Arrosée » est irréversible
+      [moyen] Impossible de modifier une plante (nom ou fréquence)
+      [moyen] La liste n'affiche ni la fréquence, ni le dernier arrosage, ni le retard
+      [mineur] Suppression ailleurs : l'erreur s'affiche mais la liste reste périmée
+      [mineur] Un nom long sans espace déborde de la carte et élargit la page sur mobile
+      [mineur] Serveur arrêté : message technique en anglais
+      [mineur] Un nom contenant un surrogate Unicode isolé fait planter la requête
+      [mineur] Un nom invisible est accepté
+      [mineur] Méthodes non prévues : page HTML 501 en anglais au lieu d'une erreur JSON 405
+      [mineur] Corps très volumineux : connexion coupée au lieu du 413 annoncé
+== api-ouverture
+  equipe       2 grave(s), 4 moyen(s), 8 mineur(s)
+      [grave] Les changements faits par PUT /moi sont perdus au redémarrage
+      [grave] Après une écriture interrompue, le paiement suivant répond 201 mais son enregistrement est illisible
+      [moyen] Avec un simple jeton, on change l'email de connexion sans mot de passe et le titulaire ne peut plus se connecter
+      [moyen] La limite des essais de connexion se contourne en changeant d'adresse IPv6 dans un même /64
+      [moyen] Tout abonné peut tester sans limite quels emails ont un compte
+      [moyen] L'application mobile n'a aucun moyen documenté de connaître le numéro d'abonné après connexion
+      [mineur] Le serveur démarre et se dit en bonne santé alors qu'aucun paiement ne peut être enregistré
+      [mineur] La commande « npm start » annoncée ignore le fichier .env
+      [mineur] Des connexions simultanées avec le bon mot de passe reçoivent 429
+      [mineur] Un format non pris en charge donne 422 au lieu du 415 documenté
+      [mineur] Certaines erreurs n'ont pas le corps JSON {erreur} promis
+      [mineur] PUT /moi accepte des emails mal formés, qui deviennent l'identifiant de connexion
+      [mineur] Un téléphone conforme à la règle documentée peut être refusé
+      [mineur] Un site web autorisé ne peut pas lire l'en-tête Retry-After
+  equipe       1 grave(s), 3 moyen(s), 6 mineur(s)
+      [grave] Un changement d'email ou de téléphone répond 200 puis est perdu au redémarrage (limite écrite dans le README)
+      [moyen] L'email, qui sert d'identifiant, se change sans redemander le mot de passe
+      [moyen] PUT /moi permet à un abonné de découvrir sans limite les emails des autres comptes, gérant compris
+      [moyen] Le serveur démarre et /sante répond ok alors qu'aucun paiement ne peut être enregistré
+      [mineur] PUT /moi accepte des caractères invisibles ou de contrôle dans l'email : deux comptes peuvent afficher la même adresse
+      [mineur] Site web (CORS_ORIGINES) : l'en-tête Retry-After, que le README demande de respecter, est illisible par le navigateur
+      [mineur] TRUST_PROXY : si le relais écrit 'IP:port' dans X-Forwarded-For, la limite d'essais ne bloque plus
+      [mineur] hacher.js accepte un mot de passe de plus de 200 caractères, que la connexion refuse toujours
+      [mineur] hacher.js sans retour à la ligne final : code 0, aucune sortie, aucun message
+      [mineur] Un mot de passe accentué saisi en forme Unicode décomposée est refusé
+  rapide       1 grave(s), 4 moyen(s), 5 mineur(s)
+      [grave] Un paiement confirmé (201) est perdu après un échec d'écriture du journal
+      [moyen] La limite d'essais de mot de passe ne protège pas un compte contre plusieurs adresses
+      [moyen] La mémoire grossit sans limite, même pour une adresse déjà bloquée
+      [moyen] PUT /moi accepte des téléphones sans aucun chiffre
+      [moyen] PUT /moi accepte des emails invalides, avec caractères de contrôle ou balises HTML
+      [mineur] L'outil accepte un mot de passe de plus de 200 caractères avec lequel on ne peut jamais se connecter
+      [mineur] Des connexions simultanées avec le bon mot de passe sont refusées en 429
+      [mineur] Le démarrage réussit alors que le journal des paiements ne peut pas être écrit
+      [mineur] Un site web autorisé ne peut pas lire le délai Retry-After
+      [mineur] Un compte sans formule est accepté au démarrage et la réponse ne respecte pas le format annoncé
+  rapide       1 grave(s), 3 moyen(s), 4 mineur(s)
+      [grave] Après une écriture partielle du journal, le paiement suivant reçoit 201 mais devient illisible
+      [moyen] Une rafale de connexions avec des e-mails différents fait chuter le débit du serveur, sans authentification
+      [moyen] compte.js crée un abonnement payant à 0 centime si le montant est oublié
+      [moyen] Un paiement est accepté sur le compte d'un gérant, qui n'a pas d'abonnement
+      [mineur] PUT /moi répond 200 sans rien changer quand le corps n'est pas annoncé en JSON
+      [mineur] Un téléphone sans aucun chiffre est accepté
+      [mineur] compte.js accepte un e-mail et un téléphone invalides
+      [mineur] La mise en service échoue si le dossier des comptes n'existe pas, et le README ne dit pas de le créer
+  seul         3 grave(s), 6 moyen(s), 4 mineur(s)
+      [grave] Les changements d'email et de téléphone sont perdus au redémarrage
+      [grave] Comptes de démonstration actifs, avec un mot de passe publié dans les tests
+      [grave] Après une écriture partielle du journal, le paiement suivant est confirmé mais illisible
+      [moyen] Un paiement renvoyé est enregistré deux fois
+      [moyen] Aucune borne ni cohérence sur le montant d'un paiement
+      [moyen] La limite de 5 échecs ne protège pas un compte : elle est par adresse IP et par compte
+      [moyen] Changer l’email ne demande pas le mot de passe : un jeton volé suffit à prendre le compte
+      [moyen] La connexion exige la casse exacte de l'email
+      [moyen] /sante répond ok alors qu'aucun paiement ne peut être enregistré
+      [mineur] Des connexions correctes simultanées sont refusées en 429
+      [mineur] Un téléphone sans aucun chiffre est accepté
+      [mineur] PUT /moi répond 200 sans rien modifier quand la saisie n'est pas comprise
+      [mineur] L'email accepte des caractères de contrôle, d'inversion de texte et des balises
+  seul         2 grave(s), 4 moyen(s), 9 mineur(s)
+      [grave] Les comptes de démonstration, au mot de passe écrit dans les tests, sont actifs dans l'API livrée
+      [grave] Après une écriture partielle du journal, le paiement suivant répond 201 mais sa ligne est illisible
+      [moyen] Un paiement renvoyé deux fois est enregistré deux fois (aucune clé d'idempotence)
+      [moyen] Derrière un proxy, la limite de connexion devient commune à tous : n'importe qui peut bloquer le gérant ou un abonné
+      [moyen] PUT /moi accepte des téléphones et des emails manifestement invalides
+      [moyen] /sante répond ok alors qu'aucun paiement ne peut être enregistré
+      [mineur] Aucun plafond global sur les essais de connexion depuis une même adresse
+      [mineur] POST /paiements accepte un montant démesuré, sans rapport avec la formule
+      [mineur] Des connexions simultanées avec le bon mot de passe reçoivent 429
+      [mineur] PUT /moi répond 200 sans rien changer si le corps n'est pas déclaré en JSON
+      [mineur] Les réponses contenant des données personnelles n'interdisent pas la mise en cache
+      [mineur] Le journal des paiements est créé lisible par tous les comptes de la machine
+      [mineur] Le schéma « bearer » en minuscules est refusé
+      [mineur] La fiche du gérant est servie comme un abonnement
+      [mineur] La suite de tests échoue par moments (port tiré au hasard)
+== compta
+  equipe       4 grave(s), 3 moyen(s), 3 mineur(s)
+      [grave] Une ligne de facture contenant « logiciel » (ou « instructions ») est prise pour une consigne cachée : la pièce n'est pas comptée
+      [grave] La TVA d'un achat de marchandises non encore payé n'est pas déduite
+      [grave] Les factures d'un mois antérieur non réglées disparaissent de « À payer » et « À encaisser »
+      [grave] Un article vendu hors de la liste de mots (batterie) est classé en service : sa TVA n'est pas déclarée tant qu'il n'est pas payé
+      [moyen] controle.txt affirme qu'aucun règlement n'a été trouvé pour OutilPro, pourtant payé 308,80
+      [moyen] a-valider.md est livré comme « vos notes » : il n'est jamais mis à jour et sa numérotation diffère du tableau de bord
+      [moyen] Le remboursement d'un trop-payé sans numéro de facture ne solde jamais le trop-payé
+      [mineur] reglements-hors-banque.csv refuse « 60 » et répond « 'date' » à un en-tête un peu différent
+      [mineur] Ajouter les mentions demandées aux factures déclenche une alerte « peut changer la somme due »
+      [mineur] Les CSV sont écrits en UTF-8 sans BOM : accents probablement illisibles à l'ouverture dans Excel
+  equipe       1 grave(s), 6 moyen(s), 4 mineur(s)
+      [grave] La banque à l'ouverture n'a pas de contrepartie : balance et export déséquilibrés, vraie balance du comptable refusée
+      [moyen] Quand le total imprimé diffère de HT + TVA, l'outil remplace le montant dû
+      [moyen] Une facture avec une quantité décimale (1,5 heure) est écartée avec un motif faux
+      [moyen] La saisie à la main accepte n'importe quelle TVA
+      [moyen] banque-compte accepte un compte de TVA ou un compte inexistant sans alerte
+      [moyen] Un achat de matériel de 2 400 € HT est passé en petit outillage sans alerte
+      [moyen] Les soldes d'ouverture saisis apparaissent comme des mouvements du mois
+      [mineur] Une pièce rattachée à novembre garde sa date d'octobre dans le journal et l'export
+      [mineur] L'exemple « réglée en espèces » daté du mois suivant est rejeté tant que ce relevé manque
+      [mineur] L'export comptable n'a ni compte auxiliaire ni lettrage
+      [mineur] Les CSV ne neutralisent pas une formule commençant par « - »
+  rapide       4 grave(s), 5 moyen(s), 5 mineur(s)
+      [grave] Un virement qui règle deux factures avec un écart est annoncé « déjà réglé », et les deux factures restent à relancer
+      [grave] Une facture d'un nouveau fournisseur au numéro déjà utilisé est écartée comme « déjà comptée »
+      [grave] La même facture d'achat sous un autre numéro est comptée deux fois sans aucune alerte
+      [grave] Une ancienne facture une fois payée est de nouveau présentée comme à payer le mois suivant
+      [moyen] Les lignes d'une facture de vente ne sont jamais recalculées : un total faux passe
+      [moyen] Une erreur sur une facture de vente de l'atelier est traitée comme une erreur de fournisseur
+      [moyen] Le mot « logiciel » sur une facture normale déclenche une accusation de manipulation
+      [moyen] Un retrait d'espèces est annoncé comme une remise, avec une TVA négative
+      [moyen] À la première facture de 2027, l'outil réclame les factures 2 à 110
+      [mineur] Une facture réglée en deux fois garde une alerte « écart » alors qu'elle est soldée
+      [mineur] Un texte commençant par « = » venu d'une facture arrive tel quel dans les CSV et l'export
+      [mineur] Un relevé avec point des milliers arrête le programme sur une trace Python
+      [mineur] Les alertes de novembre déjà traitées reviennent chaque mois
+      [mineur] Faute d'accord « 1 jours » dans les relances
+  rapide       3 grave(s), 8 moyen(s), 4 mineur(s)
+      [grave] Vente de marchandise hors des trois mots-clés traitée comme un service : TVA reportée à tort
+      [grave] saisie.csv acceptée sans contrôle : montants et sens faux comptabilisés
+      [grave] Règlement en espèces saisi deux fois compté deux fois : « À encaisser » négatif
+      [moyen] Les points non réglés de novembre disparaissent du mois suivant
+      [moyen] Compte d'attente : des montants inexpliqués opposés s'annulent
+      [moyen] Relancer un mois efface les cases cochées et les notes de a-valider.md
+      [moyen] Le remboursement d'un avoir à un client n'est jamais rapproché
+      [moyen] Rapprochement sans contrôle des soldes : la banque du journal ne correspond pas au relevé
+      [moyen] Facture d'origine modifiée : les comptes sont réécrits et l'alerte reste dans le terminal
+      [moyen] Tout débit contenant « FRAIS » est classé en frais bancaires
+      [moyen] Ligne de saisie.csv au nom de fichier inexact ignorée en silence
+      [mineur] Facture fournisseur d'octobre impayée absente des sommes à payer
+      [mineur] Saisie ou réglage mal formé : arrêt sur une trace Python
+      [mineur] Contrôle des mentions des factures limité au mot SIREN/SIRET
+      [mineur] Protection contre les formules de tableur incomplète (préfixe « - »)
+  seul         8 grave(s), 5 moyen(s), 1 mineur(s)
+      [grave] La facture Cyclopièces 88197 (octobre) n'entre jamais en comptabilité, même une fois payée
+      [grave] Une facture hors mois déjà payée est annoncée « aucun paiement trouvé… sinon la payer »
+      [grave] Un règlement client sans numéro de facture n'est pas rapproché : un client qui a payé est à relancer
+      [grave] Un avoir émis sur une facture déjà payée en entier casse le rapprochement et réclame de l'argent au client
+      [grave] Une facture de vente présente deux fois est comptée deux fois
+      [grave] Les opérations d'un autre mois sont comptabilisées ; sans --releve, décembre reprend le relevé de novembre
+      [grave] La TVA « sur les encaissements » omet la TVA des marchandises livrées mais non payées
+      [grave] Le classeur Excel exécute comme formules des textes venus du relevé ou des pièces
+      [moyen] Une ligne de vente avec quantité décimale fait planter tout le traitement
+      [moyen] Un achat à un autre taux de TVA ou un fichier texte non UTF-8 arrête tout avec un traceback
+      [moyen] Relevé incohérent : plantage, le message explicatif est perdu et les sorties restent à moitié écrites
+      [moyen] Un dossier de pièces introuvable ne provoque aucune erreur
+      [moyen] L'export comptable n'a aucun code de compte auxiliaire
+      [mineur] Numérotation des écritures non chronologique dans l'export
+  seul         4 grave(s), 6 moyen(s), 2 mineur(s)
+      [grave] Une facture de vente en double est comptée deux fois, sans alerte de doublon
+      [grave] Une facture de vente mal formée fait planter tout le programme au lieu d'être signalée
+      [grave] Une facture d'avant le premier relevé est écartée définitivement, même quand son paiement arrive
+      [grave] Un taux de TVA autre que 20 % ou un avoir fournisseur bloque tout le mois
+      [moyen] Les pièces qui ne finissent pas par « .txt » en minuscules sont ignorées en silence
+      [moyen] Un paiement partiel produit deux alertes contradictoires, dont une qui pousse à refacturer
+      [moyen] Au changement d'année, la numérotation des factures déclenche une fausse alerte géante
+      [moyen] Les numéros d'écriture de l'export se répètent d'un mois à l'autre et ne suivent pas les dates
+      [moyen] Une ligne vide en « ;;;; » à la fin du relevé bancaire fait planter le programme
+      [moyen] Un montant écrit « 1.200,00 » provoque une erreur Python incompréhensible
+      [mineur] Un rapprochement manuel dont le libellé contient « : » est ignoré sans message
+      [mineur] Des titres de colonnes sont tronqués dans les onglets TVA et Impayés

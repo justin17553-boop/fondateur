@@ -2,13 +2,10 @@
   "name": "paniers-de-lysande",
   "version": "1.0.0",
   "private": true,
-  "description": "Commande des paniers de Lysande : API, site, application web et gestion",
-  "engines": {
-    "node": ">=22.13"
-  },
+  "type": "module",
+  "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
-    "test": "node --disable-warning=ExperimentalWarning --test \"server/test/*.test.mjs\" \"app/test/*.test.mjs\"",
-    "construire:web": "npm ci --prefix app --no-audit --no-fund && npm run build:web --prefix app"
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"server/tests/*.test.js\""
   }
 }

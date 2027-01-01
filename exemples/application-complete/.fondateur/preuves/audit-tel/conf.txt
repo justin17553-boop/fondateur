@@ -1,6 +1,0 @@
-Page : http://127.0.0.1:38025/confidentialite.html
-Largeurs contrôlées : 320, 390, 768, 1440 px, puis zoom à 200 %
-axe-core : version 4.14.1, 13 règle(s) réussie(s), 0 en défaut, 0 à juger
-info   clavier à 1440 px : 9 arrêt(s) de tabulation pour 9 contrôle(s) visible(s)
-0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/conf
-Ce contrôle est partiel : regarder les captures et jouer le parcours principal.

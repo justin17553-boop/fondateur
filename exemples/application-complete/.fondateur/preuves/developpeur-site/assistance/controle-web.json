@@ -1,0 +1,16 @@
+{
+  "cible": "http://localhost:33147/assistance.html",
+  "date": "2027-01-01T04:05:47.083Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "clavier à 1440 px : 7 arrêt(s) de tabulation pour 7 contrôle(s) visible(s)"
+  ]
+}

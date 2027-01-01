@@ -1,0 +1,101 @@
+// node essai.mjs <base> <motDePasse> <dossier captures>
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [base, mdp, out] = process.argv.slice(2);
+const api = async (c, o) => { const r = await fetch(base + c, o); return [r.status, r.status === 204 ? null : await r.json()]; };
+const nav = await chromium.launch();
+const page = await nav.newPage({ viewport: { width: 390, height: 844 } });
+const erreurs = [];
+page.on('console', (m) => m.type() === 'error' && erreurs.push(m.text()));
+page.on('pageerror', (e) => erreurs.push(String(e)));
+
+// commandes témoins (données fictives)
+const [, sem] = await api('/api/semaine');
+const commander = (prenom, telephone, petits, grands, lieu) => api('/api/commandes', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ prenom, telephone, petits, grands, lieu, vendredi: sem.vendredi, cle: randomUUID() }) });
+for (const c of [['Témoin', '06 00 00 00 01', 2, 1, 'ferme'], ['Camille', '06 00 00 00 02', 0, 2, 'ferme']]) assert.equal((await commander(...c))[0], 201);
+
+await page.goto(base + '/');
+await page.locator('#semaine').waitFor();
+await page.screenshot({ path: out + '/accueil-390-premier-ecran.png' });
+await page.screenshot({ path: out + '/accueil-390.png', fullPage: true });
+assert.equal(await page.locator('#casier span').count(), 40);
+assert.equal(await page.locator('#casier span.prise').count(), 5);
+const semaine = (await page.locator('#semaine').innerText()).replace(/\u00a0/g, ' ');
+assert.match(semaine, /35 paniers restants sur 40/);
+const visuel = await page.locator('figure img').boundingBox();
+const bouton = await page.getByRole('link', { name: 'Commander un panier' }).boundingBox();
+console.log('accueil :', semaine.replace(/\n+/g, ' | '), '| haut du visuel', Math.round(visuel.y), '/ bas du bouton', Math.round(bouton.y + bouton.height));
+assert.equal(await page.getByRole('link', { name: 'Commander un panier' }).getAttribute('href'), '/app/');
+
+await page.goto(base + '/gestion');
+await page.getByRole('button', { name: 'Ouvrir la liste' }).click();
+assert.match(await page.locator('#mdp-erreur').innerText(), /Saisissez le mot de passe/);
+await page.getByLabel('Mot de passe').fill('mauvais-mot-de-passe');
+await page.keyboard.press('Enter');
+await page.getByText('Mot de passe refusé.').waitFor();
+await page.getByLabel('Mot de passe').fill(mdp);
+await page.keyboard.press('Enter');
+await page.locator('.resume').waitFor();
+// les commandes témoins visent le vendredi affiché par l'API ; le vendredi, c'est « suivant » en gestion
+const [, cours] = await api('/api/gestion/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ motDePasse: mdp }) })
+  .then(([, s]) => api('/api/gestion/commandes', { headers: { Authorization: 'Bearer ' + s.jeton } }));
+const vue = cours.vendredi === sem.vendredi ? 'Ce vendredi' : 'Vendredi suivant';
+const autre = vue === 'Ce vendredi' ? 'Vendredi suivant' : 'Ce vendredi';
+console.log('vendredi en cours', cours.vendredi, '| commandes sur', sem.vendredi, '| bouton', vue);
+await page.getByRole('button', { name: vue }).click();
+await page.locator('a.tel').first().waitFor();
+const liste = (await page.locator('#liste').innerText()).replace(/\s+/g, ' ');
+console.log('gestion :', liste.replace(/\n+/g, ' | '));
+assert.match(liste, /5 paniers sur 40/); assert.match(liste, /2 petits/); assert.match(liste, /3 grands/); assert.match(liste, /94 €/);
+assert.match(liste, /Témoin/); assert.match(liste, /Aucun retrait ici/);
+assert.equal(await page.locator('a.tel').first().getAttribute('href'), 'tel:0600000002');
+assert.ok((await page.locator('a.tel').first().boundingBox()).height >= 44);
+assert.equal(await page.evaluate(() => localStorage.length), 0);
+const debord = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+assert.equal(await debord(), 0);
+await page.screenshot({ path: out + '/gestion-390.png', fullPage: true });
+await page.setViewportSize({ width: 320, height: 700 });
+assert.equal(await debord(), 0);
+await page.screenshot({ path: out + '/gestion-320.png', fullPage: true });
+await page.setViewportSize({ width: 1440, height: 900 });
+await page.screenshot({ path: out + '/gestion-1440.png', fullPage: true });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.getByRole('button', { name: autre }).click();
+await page.getByText('Aucune commande pour ce vendredi.').waitFor();
+console.log('autre semaine :', await page.locator('#titre-liste').innerText());
+await page.getByRole('button', { name: vue }).click();
+await page.locator('a.tel').first().waitFor();
+
+// réseau coupé : pas de liste périmée
+await page.route('**/api/gestion/commandes*', (r) => r.abort());
+await page.getByRole('button', { name: 'Actualiser' }).click();
+await page.getByText('Impossible de joindre le serveur.').waitFor();
+assert.equal(await page.locator('a.tel').count(), 0);
+await page.unroute('**/api/gestion/commandes*');
+await page.getByRole('button', { name: 'Réessayer' }).click();
+await page.locator('a.tel').first().waitFor();
+await page.reload(); await page.locator('.resume').waitFor();
+await page.getByRole('button', { name: vue }).click(); await page.locator('a.tel').first().waitFor();
+
+// déconnexion : écran vidé, jeton refusé ensuite
+const jeton = await page.evaluate(() => sessionStorage.getItem('gestion'));
+const fin = page.waitForResponse((r) => r.request().method() === 'DELETE');
+await page.getByRole('button', { name: 'Se déconnecter' }).click();
+assert.equal((await fin).status(), 204);
+assert.equal(await page.locator('a.tel').count(), 0);
+assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+assert.equal((await api('/api/gestion/commandes', { headers: { Authorization: 'Bearer ' + jeton } }))[0], 401);
+// 401 : retour à la connexion
+await page.evaluate(() => sessionStorage.setItem('gestion', 'x'.repeat(43)));
+await page.reload();
+await page.getByText('Votre session a expiré.').waitFor();
+assert.equal(await page.locator('a.tel').count(), 0);
+
+for (const p of ['confidentialite', 'mentions', 'assistance']) assert.equal((await page.goto(`${base}/${p}.html`)).status(), 200);
+const inattendues = erreurs.filter((e) => !/401|ERR_FAILED/.test(e));
+assert.deepEqual(inattendues, [], 'console');
+console.log('OK : parcours site et gestion ; erreurs console inattendues : 0');
+await nav.close();

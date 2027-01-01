@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quel nom ?</title>
+<meta name="description" content="On tape trois lettres d'un nom et la case du colis s'affiche, comme dans les applis du téléphone. On ne voit pas les étagères d'un coup d'œil, et il faut choisir une case à chaque arrivée.">
+<style>
+:root{
+  --fond:#f3f5f8; --surface:#ffffff; --texte:#12161c; --doux:#525c6b; --trait:#dde2ea; --bord:#7b8597;
+  --bleu:#0a5fd6; --bleu-fonce:#084aa8; --bleu-pale:#e8f1fd;
+  --retard:#9c3a00; --retard-pale:#fff0e4; --ok:#146c37; --ok-pale:#e5f5eb;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+  --rayon:14px; --rayon-grand:22px;
+  --t-petit:14px; --t-base:17px; --t-nom:19px; --t-titre:32px; --t-champ:24px; --t-place:112px;
+  --police:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:var(--t-base)/1.4 var(--police);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+h1{font-size:var(--t-titre);line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:var(--t-petit);font-weight:600;color:var(--doux);margin:var(--e5) var(--e1) var(--e2)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);padding:var(--e3) var(--e4) 0;max-width:1180px;margin:0 auto}
+.exemples{font-size:var(--t-petit);color:var(--doux);margin:0;margin-left:auto}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--e2);padding:var(--e2) var(--e3) calc(var(--e2) + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--trait)}
+nav button{min-height:52px;border-radius:var(--rayon);font-weight:600;color:var(--doux)}
+nav button[aria-current="page"]{background:var(--bleu-pale);color:var(--bleu-fonce)}
+main{max-width:1180px;margin:0 auto;padding:var(--e3) var(--e4) 100px}
+
+.champ{position:relative}
+.champ input{width:100%;min-height:64px;padding:0 56px 0 var(--e4);font-size:var(--t-champ);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon);appearance:none;-webkit-appearance:none}
+.champ input::placeholder{color:var(--doux);opacity:1}
+.champ input:focus{border-color:var(--bleu)}
+input::-webkit-search-cancel-button{display:none}
+.vider{position:absolute;right:8px;top:10px;width:44px;height:44px;border-radius:50%;font-size:26px;color:var(--doux)}
+.titre-champ{display:block;margin:var(--e2) 0 var(--e3)}
+
+.liste{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--rayon-grand);overflow:hidden}
+.liste li+li{border-top:1px solid var(--trait)}
+.ligne{display:flex;align-items:center;gap:var(--e3);width:100%;min-height:76px;padding:var(--e3) var(--e4);text-align:left}
+.ligne:hover{background:var(--bleu-pale)}
+.ligne:focus-visible{outline-offset:-4px}
+.ligne[aria-pressed="true"]{background:var(--bleu-pale);box-shadow:inset 4px 0 var(--bleu)}
+.qui{flex:1;min-width:0}
+.nom{display:block;font-size:var(--t-nom);font-weight:600;overflow-wrap:anywhere}
+.nom mark{background:none;color:var(--bleu-fonce);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.infos{display:block;font-size:var(--t-petit);color:var(--doux)}
+.retard{display:inline-block;background:var(--retard-pale);color:var(--retard);font-weight:700;border-radius:6px;padding:0 6px}
+.case{flex:none;min-width:58px;padding:var(--e2);border-radius:12px;background:var(--bleu);color:#fff;font-size:24px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.note{color:var(--doux);margin:var(--e3) var(--e1)}
+
+.vide{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5)}
+.vide p{margin:0 0 var(--e4);overflow-wrap:anywhere}
+.principal{display:block;width:100%;min-height:60px;border-radius:var(--rayon);background:var(--bleu);color:#fff;font-size:20px;font-weight:700;padding:var(--e3) var(--e4);overflow-wrap:anywhere}
+.principal:hover{background:var(--bleu-fonce)}
+.principal:active{transform:scale(.98)}
+.lien{min-height:44px;padding:0 var(--e3);color:var(--bleu);font-weight:600;border-radius:10px}
+
+.fiche{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5);text-align:center}
+.fiche .nom{font-size:26px;line-height:1.2}
+.ou{margin:var(--e4) 0 0;color:var(--doux)}
+.geant{display:block;font-size:var(--t-place);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--bleu)}
+.geant+p{margin:0;font-weight:600}
+.etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:280px;margin:var(--e3) auto var(--e4);padding-bottom:6px;border-bottom:5px solid var(--bord)}
+.etagere span{padding:var(--e2) 0;border-radius:6px;border:1px solid var(--trait);font-size:var(--t-petit);color:var(--doux)}
+.etagere span.ici{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:700}
+.fiche .infos{font-size:var(--t-base);margin-bottom:var(--e4)}
+.retour{margin:0 0 var(--e2) calc(-1 * var(--e2))}
+.succes{background:var(--ok-pale);border-radius:var(--rayon-grand);padding:var(--e6) var(--e5);text-align:center;animation:entre .2s ease-out}
+.succes svg{width:72px;height:72px}
+.succes strong{display:block;font-size:26px;line-height:1.2;color:var(--ok);margin:var(--e3) 0;overflow-wrap:anywhere}
+.succes p{margin:0 0 var(--e5)}
+.attente{display:none}
+@keyframes entre{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transform:none!important}}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.etiquette{display:block;font-weight:700;margin:var(--e4) 0 var(--e2);padding:0}
+legend span,.etiquette span{font-weight:400;color:var(--doux)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.puce{min-height:44px;padding:var(--e2) var(--e4);border-radius:22px;background:var(--surface);border:1px solid var(--bord);text-align:left;overflow-wrap:anywhere;max-width:100%}
+.puce[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:600}
+#suggestions{margin-top:var(--e2)}
+.rangee{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.emplacement{min-height:52px;border-radius:10px;background:var(--surface);border:1px solid var(--bord);font-size:19px;font-weight:700;line-height:1.15}
+.emplacement small{display:block;font-size:12px;font-weight:400;color:var(--doux)}
+.emplacement[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.emplacement[aria-pressed="true"] small{color:#fff}
+#message{margin:var(--e3) 0 0}
+.bandeau{display:flex;align-items:center;gap:var(--e3);padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:var(--rayon);background:var(--ok-pale);color:var(--ok);font-weight:600;animation:entre .2s ease-out}
+.bandeau span{flex:1;min-width:0;overflow-wrap:anywhere}
+.erreur{color:var(--retard);background:var(--retard-pale);padding:var(--e3) var(--e4);border-radius:var(--rayon);font-weight:600;margin:0}
+.barre{position:sticky;bottom:calc(69px + env(safe-area-inset-bottom));padding:var(--e3) 0;margin-top:var(--e3);background:var(--fond)}
+
+@media (max-width:899px){
+  body.ouvert #zone-recherche,body.ouvert #resultats{display:none}
+}
+@media (min-width:900px){
+  header{padding:var(--e4) var(--e6) 0;justify-content:flex-start}
+  nav{position:static;display:flex;background:none;border:0;padding:0}
+  nav button{padding:0 var(--e5);min-height:48px}
+  main{padding:var(--e5) var(--e6) var(--e6)}
+  .colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--e6);align-items:start}
+  #detail{position:sticky;top:var(--e5)}
+  .retour{display:none}
+  .attente{display:block;border:2px dashed var(--bord);border-radius:var(--rayon-grand);padding:var(--e6);text-align:center;color:var(--doux)}
+  #formulaire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:auto auto 1fr;grid-template-areas:"nom place" "transport place" "barre place";column-gap:var(--e6);align-items:start}
+  .z-nom{grid-area:nom}.z-place{grid-area:place}.z-transport{grid-area:transport}
+  .barre{grid-area:barre;position:static}
+  #ecran-arrivee h1{margin-bottom:var(--e3)}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Écrans">
+    <button type="button" data-ecran="retrouver">Retrouver</button>
+    <button type="button" data-ecran="arrivee">Noter une arrivée</button>
+  </nav>
+  <p class="exemples">Exemples</p>
+</header>
+
+<main>
+  <section id="ecran-retrouver" class="colonnes">
+    <div>
+      <div id="zone-recherche">
+        <h1><label class="titre-champ" for="q">Quel nom ?</label></h1>
+        <div class="champ">
+          <input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Trois lettres suffisent" data-geste="1" data-saisie="Martin">
+          <button type="button" class="vider" id="vider" aria-label="Effacer le nom">×</button>
+        </div>
+      </div>
+      <div id="resultats" aria-live="polite"></div>
+    </div>
+    <div id="detail" aria-live="polite"></div>
+  </section>
+
+  <section id="ecran-arrivee" hidden>
+    <h1>Nouveau colis</h1>
+    <form id="formulaire" novalidate>
+      <div class="z-nom">
+        <div id="message" aria-live="polite"></div>
+        <label class="etiquette" for="destinataire">Destinataire</label>
+        <div class="champ">
+          <input id="destinataire" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Prénom et nom" enterkeyhint="next">
+        </div>
+        <div id="suggestions" class="puces"></div>
+      </div>
+      <fieldset class="z-place">
+        <legend>Emplacement <span>(étagère et case)</span></legend>
+        <div id="emplacements"></div>
+      </fieldset>
+      <fieldset class="z-transport">
+        <legend>Transporteur <span>(facultatif)</span></legend>
+        <div id="transporteurs" class="puces"></div>
+      </fieldset>
+      <div class="barre"><button class="principal" type="submit" id="enregistrer">Enregistrer</button></div>
+    </form>
+  </section>
+</main>
+
+<script>
+/* Données d'exemple */
+const colis = [
+ {nom:"Julie Martin", place:"B3", transporteur:"Colissimo", jours:2, suivi:"4821"},
+ {nom:"Paul Martin", place:"D1", transporteur:"Chronopost", jours:0, suivi:"0937"},
+ {nom:"Marie-Charlotte de La Rochefoucauld-Delaunay", place:"A2", transporteur:"UPS", jours:1, suivi:"7714"},
+ {nom:"Karim Benali", place:"C4", transporteur:"DHL", jours:23, suivi:"1150"},
+ {nom:"Sophie Nguyen", place:"A1", transporteur:"Colissimo", jours:0, suivi:"6602"},
+ {nom:"Lucas Bernard", place:"E2", transporteur:"Mondial Relay", jours:4, suivi:"3389"},
+ {nom:"Fatou Diallo", place:"B1", transporteur:"Amazon", jours:0, suivi:"5246"},
+ {nom:"Émile Roux", place:"C2", transporteur:"GLS", jours:16, suivi:"9013"}
+];
+const P=["Alice","Hugo","Nora","Théo","Inès","Marc","Léa","Yanis"],N=["Petit","Moreau","Garcia","Leroy","Faure","Mercier","Blanc","Girard","Chevalier","Robin","Morel","Fontaine","Henry","Perrin"];
+for(let i=0;i<112;i++) colis.push({nom:P[i%8]+" "+N[i%14], place:"ABCDE"[i%5]+(1+i%4), transporteur:["Colissimo","Chronopost","UPS","DHL","Amazon"][i%5], jours:i%7, suivi:String(1000+(i*73)%9000)});
+
+const TRANSPORTEURS=["Colissimo","Chronopost","UPS","DHL","Amazon","GLS","Mondial Relay"];
+const etat={ecran:"retrouver", q:"", choisi:null, remis:null, place:"", transporteur:"", note:null, erreur:""};
+
+const $=s=>document.querySelector(s);
+const ordi=matchMedia("(min-width:900px)");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const simple=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const enStock=()=>colis.filter(c=>!c.remis);
+
+/* Chaque mot tapé doit commencer un mot du nom */
+function correspond(nom,q){
+  const mots=simple(nom).split(/[\s-]+/);
+  return simple(q).split(/[\s-]+/).every(m=>mots.some(x=>x.startsWith(m)));
+}
+function surligne(nom){
+  const debuts=simple(etat.q).split(/[\s-]+/).filter(Boolean);
+  return nom.split(/([\s-]+)/).map(mot=>{
+    const d=debuts.find(x=>simple(mot).startsWith(x));
+    return d ? "<mark>"+esc(mot.slice(0,d.length))+"</mark>"+esc(mot.slice(d.length)) : esc(mot);
+  }).join("");
+}
+const depuis=j=>j===0?"arrivé aujourd'hui":j===1?"arrivé hier":"arrivé il y a "+j+" jours";
+const infos=c=>(c.jours>14?'<span class="retard">En retard : '+c.jours+' jours</span>':depuis(c.jours))
+  +(c.transporteur?" · "+esc(c.transporteur):"")+(c.suivi?" · n° …"+c.suivi:"");
+
+function ligne(c){
+  const i=colis.indexOf(c);
+  return '<li><button type="button" class="ligne" data-colis="'+i+'" aria-pressed="'+(etat.choisi===i)+'"'+(i===0?' data-geste="2"':'')+'>'
+    +'<span class="qui"><span class="nom">'+surligne(c.nom)+'</span><span class="infos">'+infos(c)+'</span></span>'
+    +'<span class="case">'+c.place+'</span></button></li>';
+}
+
+function afficherResultats(){
+  const stock=enStock(), q=etat.q.trim();
+  let h;
+  if(!q){
+    const tard=stock.filter(c=>c.jours>14).sort((a,b)=>b.jours-a.jours);
+    h='<p class="note">'+stock.length+' colis en attente</p>'
+      +(tard.length?'<h2>En retard, plus de 14 jours</h2><ul class="liste">'+tard.map(ligne).join("")+'</ul>':'');
+  }else{
+    const r=stock.filter(c=>correspond(c.nom,q)).sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
+    if(!r.length){
+      h='<h2>Aucun colis</h2><div class="vide"><p>Rien en attente au nom de « '+esc(q)+' ».</p>'
+        +'<button type="button" class="principal" id="noter">Noter une arrivée pour '+esc(q)+'</button></div>';
+    }else{
+      h='<h2>'+r.length+' colis pour « '+esc(q)+' »</h2><ul class="liste">'+r.slice(0,30).map(ligne).join("")+'</ul>'
+        +(r.length>30?'<p class="note">Encore '+(r.length-30)+'. Tapez une lettre de plus.</p>':'');
+    }
+  }
+  $("#resultats").innerHTML=h;
+}
+
+function afficherDetail(){
+  let h='<p class="attente">Touchez un nom pour voir où est le colis et le remettre.</p>';
+  if(etat.remis!==null){
+    const c=colis[etat.remis];
+    h='<div class="succes" data-geste="fin" role="status">'
+      +'<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#146c37"/><path d="M21 37l10 10 21-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      +'<strong>Remis à '+esc(c.nom)+'</strong><p>La case '+c.place+' a un colis de moins. Il reste '+enStock().length+' colis en attente.</p>'
+      +'<button type="button" class="principal" id="suivant">Chercher un autre nom</button>'
+      +'<button type="button" class="lien" id="annuler-remise">Annuler la remise</button></div>';
+  }else if(etat.choisi!==null){
+    const c=colis[etat.choisi], lettre=c.place[0];
+    h='<button type="button" class="lien retour" id="retour">‹ Retour aux noms</button>'
+      +'<div class="fiche"><span class="nom">'+esc(c.nom)+'</span>'
+      +'<p class="ou">Le colis est en</p><span class="geant">'+c.place+'</span>'
+      +'<p>Étagère '+lettre+', case '+c.place.slice(1)+'</p>'
+      +'<div class="etagere" aria-hidden="true">'+[1,2,3,4].map(n=>'<span class="'+(c.place===lettre+n?"ici":"")+'">'+lettre+n+'</span>').join("")+'</div>'
+      +'<p class="infos">'+infos(c)+'</p>'
+      +'<button type="button" class="principal" id="remettre"'+(etat.choisi===0?' data-geste="3"':'')+'>Remis</button></div>';
+  }
+  $("#detail").innerHTML=h;
+  document.body.classList.toggle("ouvert",etat.ecran==="retrouver"&&(etat.choisi!==null||etat.remis!==null));
+}
+
+function afficherSuggestions(){
+  const v=$("#destinataire").value.trim();
+  let noms=[];
+  if(v.length>1) noms=[...new Set(colis.map(c=>c.nom))].filter(n=>correspond(n,v)&&simple(n)!==simple(v)).slice(0,4);
+  $("#suggestions").innerHTML=noms.map(n=>'<button type="button" class="puce" data-nom="'+esc(n)+'">'+esc(n)+'</button>').join("");
+}
+
+function afficherArrivee(){
+  const stock=enStock();
+  $("#transporteurs").innerHTML=TRANSPORTEURS.map(t=>'<button type="button" class="puce" data-transporteur="'+t+'" aria-pressed="'+(etat.transporteur===t)+'">'+t+'</button>').join("");
+  $("#emplacements").innerHTML=[..."ABCDE"].map(l=>'<div class="rangee">'+[1,2,3,4].map(n=>{
+    const p=l+n, nb=stock.filter(c=>c.place===p).length;
+    return '<button type="button" class="emplacement" data-place="'+p+'" aria-pressed="'+(etat.place===p)+'">'+p+'<small>'+nb+' colis</small></button>';
+  }).join("")+'</div>').join("");
+  $("#enregistrer").textContent=etat.place?"Enregistrer en "+etat.place:"Enregistrer";
+  let m="";
+  if(etat.erreur) m='<p class="erreur">'+etat.erreur+'</p>';
+  else if(etat.note!==null){
+    const c=colis[etat.note];
+    m='<div class="bandeau"><span>Noté : '+esc(c.nom)+', en '+c.place+'. Au suivant.</span><button type="button" class="lien" id="annuler-note">Annuler</button></div>';
+  }
+  $("#message").innerHTML=m;
+  afficherSuggestions();
+}
+
+function afficher(){
+  $("#ecran-retrouver").hidden=etat.ecran!=="retrouver";
+  $("#ecran-arrivee").hidden=etat.ecran!=="arrivee";
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.ecran===etat.ecran?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  $("#vider").hidden=!etat.q;
+  afficherResultats();
+  afficherDetail();
+  afficherArrivee();
+}
+
+function nouvelleRecherche(){
+  etat.q="";etat.choisi=null;etat.remis=null;$("#q").value="";
+  afficher();$("#q").focus();
+}
+
+$("#q").addEventListener("input",e=>{
+  etat.q=e.target.value;etat.choisi=null;etat.remis=null;
+  $("#vider").hidden=!etat.q;
+  afficherResultats();afficherDetail();
+});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("#destinataire").addEventListener("input",()=>{
+  if(etat.erreur||etat.note!==null){etat.erreur="";etat.note=null;$("#message").innerHTML=""}
+  afficherSuggestions();
+});
+$("#destinataire").addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;
+  e.preventDefault();
+  if(etat.place) $("#formulaire").requestSubmit(); else $("[data-place]").focus();
+});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  const d=b.dataset;
+  if(d.ecran){etat.ecran=d.ecran;etat.note=null;etat.erreur="";afficher();scrollTo(0,0)}
+  else if(d.colis){etat.choisi=+d.colis;etat.remis=null;$("#q").blur();afficherResultats();afficherDetail();if(!ordi.matches)scrollTo(0,0)}
+  else if(b.id==="vider"||b.id==="suivant") nouvelleRecherche();
+  else if(b.id==="retour"){etat.choisi=null;afficher()}
+  else if(b.id==="remettre"){colis[etat.choisi].remis=true;etat.remis=etat.choisi;etat.choisi=null;afficher()}
+  else if(b.id==="annuler-remise"){colis[etat.remis].remis=false;etat.choisi=etat.remis;etat.remis=null;afficher()}
+  else if(b.id==="noter"){
+    etat.ecran="arrivee";etat.note=null;etat.erreur="";$("#destinataire").value=etat.q.trim();afficher();scrollTo(0,0);
+  }
+  else if(d.nom){$("#destinataire").value=d.nom;$("#destinataire").blur();afficherSuggestions()}
+  else if(d.transporteur){
+    etat.transporteur=etat.transporteur===d.transporteur?"":d.transporteur;afficherArrivee();
+    $('[data-transporteur="'+d.transporteur+'"]').focus();
+  }
+  else if(d.place){etat.place=d.place;etat.erreur="";afficherArrivee();$('[data-place="'+d.place+'"]').focus()}
+  else if(b.id==="annuler-note"){
+    const c=colis.splice(etat.note,1)[0];
+    etat.note=null;etat.choisi=null;etat.remis=null;
+    $("#destinataire").value=c.nom;etat.place=c.place;etat.transporteur=c.transporteur;afficher();
+  }
+});
+
+$("#formulaire").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nom=$("#destinataire").value.trim().replace(/\s+/g," ");
+  etat.note=null;
+  etat.erreur=!nom?"Écrivez le nom du destinataire.":!etat.place?"Touchez la case où vous posez le colis.":"";
+  if(!etat.erreur){
+    colis.push({nom, place:etat.place, transporteur:etat.transporteur, jours:0, suivi:""});
+    etat.note=colis.length-1;etat.place="";etat.transporteur="";$("#destinataire").value="";
+  }
+  afficherArrivee();
+  scrollTo(0,0);
+  if(!nom||!etat.erreur) $("#destinataire").focus({preventScroll:true});
+});
+
+afficher();
+if(ordi.matches) $("#q").focus();
+</script>
+</body>
+</html>

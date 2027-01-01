@@ -1,0 +1,156 @@
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98
+Le même petit site écrit avec React, Vue, Svelte, Astro et Next, chacun lancé par son propre serveur, puis relu sans la fenêtre : recette/fenetre/projets.mjs
+
+— react
+juste | le serveur du projet répond
+juste | le site s’affiche dans la fenêtre
+juste | elle propose le nom du site
+juste | le nom change partout, titre de l’onglet compris
+juste | l’écran suit
+juste | titre : le clic le choisit
+juste | titre : écrit dans src/App.jsx
+juste | titre : l’écran le montre
+juste | phrase : le clic le choisit
+juste | phrase : écrit dans src/App.jsx
+juste | phrase : l’écran le montre
+juste | bouton : le clic le choisit
+juste | bouton : écrit dans src/Pots.jsx
+juste | bouton : l’écran le montre
+juste | produit d’une liste : le clic le choisit
+juste | produit d’une liste : écrit dans src/App.jsx
+juste | produit d’une liste : l’écran le montre
+juste | couleur du titre, par sa variable : proposée
+juste | couleur du titre, par sa variable : écrite dans src/style.css
+juste | couleur de la phrase, propre au composant : proposée
+juste | couleur de la phrase, propre au composant : écrite dans src/App.module.css
+juste | photo : le clic la choisit
+juste | photo : rangée dans le projet, et citée dans src/App.jsx
+juste | le site relu sans la fenêtre montre tout
+juste | et il marche encore
+juste | aucune erreur dans le site
+juste | « Annuler » remet chaque fichier comme avant, à l’octet près
+juste | et l’écran aussi
+juste | aucune erreur dans la fenêtre
+— vue
+juste | le serveur du projet répond
+juste | le site s’affiche dans la fenêtre
+juste | elle propose le nom du site
+juste | le nom change partout, titre de l’onglet compris
+juste | l’écran suit
+juste | titre : le clic le choisit
+juste | titre : écrit dans src/App.vue
+juste | titre : l’écran le montre
+juste | phrase : le clic le choisit
+juste | phrase : écrit dans src/App.vue
+juste | phrase : l’écran le montre
+juste | bouton : le clic le choisit
+juste | bouton : écrit dans src/App.vue
+juste | bouton : l’écran le montre
+juste | produit d’une liste : le clic le choisit
+juste | produit d’une liste : écrit dans src/App.vue
+juste | produit d’une liste : l’écran le montre
+juste | couleur du titre, par sa variable : proposée
+juste | couleur du titre, par sa variable : écrite dans src/style.css
+juste | couleur de la phrase, propre au composant : proposée
+juste | couleur de la phrase, propre au composant : écrite dans src/App.vue
+juste | photo : le clic la choisit
+juste | photo : rangée dans le projet, et citée dans src/App.vue
+juste | le site relu sans la fenêtre montre tout
+juste | et il marche encore
+juste | aucune erreur dans le site
+juste | « Annuler » remet chaque fichier comme avant, à l’octet près
+juste | et l’écran aussi
+juste | aucune erreur dans la fenêtre
+— svelte
+juste | le serveur du projet répond
+juste | le site s’affiche dans la fenêtre
+juste | elle propose le nom du site
+juste | le nom change partout, titre de l’onglet compris
+juste | l’écran suit
+juste | titre : le clic le choisit
+juste | titre : écrit dans src/App.svelte
+juste | titre : l’écran le montre
+juste | phrase : le clic le choisit
+juste | phrase : écrit dans src/App.svelte
+juste | phrase : l’écran le montre
+juste | bouton : le clic le choisit
+juste | bouton : écrit dans src/App.svelte
+juste | bouton : l’écran le montre
+juste | produit d’une liste : le clic le choisit
+juste | produit d’une liste : écrit dans src/App.svelte
+juste | produit d’une liste : l’écran le montre
+juste | couleur du titre, par sa variable : proposée
+juste | couleur du titre, par sa variable : écrite dans src/style.css
+juste | couleur de la phrase, propre au composant : proposée
+juste | couleur de la phrase, propre au composant : écrite dans src/App.svelte
+juste | photo : le clic la choisit
+juste | photo : rangée dans le projet, et citée dans src/App.svelte
+juste | le site relu sans la fenêtre montre tout
+juste | et il marche encore
+juste | aucune erreur dans le site
+juste | « Annuler » remet chaque fichier comme avant, à l’octet près
+juste | et l’écran aussi
+juste | aucune erreur dans la fenêtre
+— astro
+juste | le serveur du projet répond
+juste | le site s’affiche dans la fenêtre
+juste | elle propose le nom du site
+juste | le nom change partout, titre de l’onglet compris
+juste | l’écran suit
+juste | titre : le clic le choisit
+juste | titre : écrit dans src/pages/index.astro
+juste | titre : l’écran le montre
+juste | phrase : le clic le choisit
+juste | phrase : écrit dans src/pages/index.astro
+juste | phrase : l’écran le montre
+juste | bouton : le clic le choisit
+juste | bouton : écrit dans src/pages/index.astro
+juste | bouton : l’écran le montre
+juste | produit d’une liste : le clic le choisit
+juste | produit d’une liste : écrit dans src/pages/index.astro
+juste | produit d’une liste : l’écran le montre
+juste | couleur du titre, par sa variable : proposée
+juste | couleur du titre, par sa variable : écrite dans src/styles/global.css
+juste | couleur de la phrase, propre au composant : proposée
+juste | couleur de la phrase, propre au composant : écrite dans src/pages/index.astro
+juste | photo : le clic la choisit
+juste | photo : rangée dans le projet, et citée dans src/pages/index.astro
+juste | le site relu sans la fenêtre montre tout
+juste | aucune erreur dans le site
+juste | « Annuler » remet chaque fichier comme avant, à l’octet près
+juste | et l’écran aussi
+juste | aucune erreur dans la fenêtre
+— next
+juste | le serveur du projet répond
+juste | le site s’affiche dans la fenêtre
+juste | elle propose le nom du site
+juste | le nom change partout, titre de l’onglet compris
+juste | l’écran suit
+juste | titre : le clic le choisit
+juste | titre : écrit dans app/page.jsx
+juste | titre : l’écran le montre
+juste | phrase : le clic le choisit
+juste | phrase : écrit dans app/page.jsx
+juste | phrase : l’écran le montre
+juste | bouton : le clic le choisit
+juste | bouton : écrit dans app/Pots.jsx
+juste | bouton : l’écran le montre
+juste | produit d’une liste : le clic le choisit
+juste | produit d’une liste : écrit dans app/page.jsx
+juste | produit d’une liste : l’écran le montre
+juste | couleur du titre, par sa variable : proposée
+juste | couleur du titre, par sa variable : écrite dans app/globals.css
+juste | couleur de la phrase, propre au composant : proposée
+juste | couleur de la phrase, propre au composant : écrite dans app/page.module.css
+juste | photo : le clic la choisit
+juste | photo : rangée dans le projet, et citée dans app/page.jsx
+juste | le site relu sans la fenêtre montre tout
+juste | et il marche encore
+juste | aucune erreur dans le site
+juste | « Annuler » remet chaque fichier comme avant, à l’octet près
+juste | et l’écran aussi
+juste | aucune erreur dans la fenêtre
+
+Versions : react : react 19.3.1, react-dom 19.3.1, vite 7.3.8, @vitejs/plugin-react 5.2.0 ; vue : vue 3.5.48, vite 6.4.6, @vitejs/plugin-vue 5.2.4 ; svelte : svelte 5.64.0, vite 6.4.6, @sveltejs/vite-plugin-svelte 5.1.1 ; astro : astro 5.18.2 ; next : next 15.5.31, react 19.3.1, react-dom 19.3.1.
+TOUT EST JUSTE
+144 relevés justes, 0 faux

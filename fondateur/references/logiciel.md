@@ -3,9 +3,9 @@
 ## Démarrer
 
 - **Projet existant** : `python3 <dossier Fondateur>/scripts/projet.py carte <projet>` donne en quelques secondes la pile, les commandes, les fichiers dont les autres dépendent et les manques. Lis ses consignes, puis lance `projet.py controle <projet>` avant de modifier : tu sauras ce qui était déjà rouge. Suis ses conventions. Dossier reçu ou téléchargé : ajoute `--inconnu`, rien de ce qu'il contient n'est alors lancé.
-- **Nouveau projet** : choisis la pile la plus simple qui répond au besoin et que l'utilisateur pourra faire tourner. Pas de framework pour une page, pas de base de données pour dix lignes. Créateurs officiels sans question bloquante, versions, premier test : `modules/demarrer-un-projet.md`.
+- **Nouveau projet** : un produit à créer passe d'abord par `modules/questions-reponses.md` ; la technologie, elle, ne se demande pas. Choisis la pile la plus simple qui répond au besoin et que l'utilisateur pourra faire tourner. Pas de framework pour une page, pas de base de données pour dix lignes. Créateurs officiels sans question bloquante, versions, premier test : `modules/demarrer-un-projet.md`.
 - Relis la liste des skills de la session. Si l'un concerne la pile du projet, même sous un préfixe (React, Expo, Flutter, Swift, Android…), charge-le avec l'outil Skill avant de coder. `extensions.md` donne les noms.
-- Définis le parcours principal de l'utilisateur. Construis-le de bout en bout avant d'enrichir.
+- Prends le parcours principal dans `PLAN.md` ; sans plan, définis-le. Construis-le de bout en bout avant d'enrichir.
 - **Aller vite** : `outils-code.md` donne un outil par besoin, sa commande essayée, l'ordre qui fait gagner du temps et les outils qui disent « tout va bien » à tort.
 
 ## Construire avec des tests
@@ -65,6 +65,9 @@ Ouvre ceux dont le cas correspond à la demande, un à trois en général. En é
 | `deprecation-and-migration.md` | remplacer ou retirer une ancienne version, changer de base |
 | `base-de-donnees.md` | créer des tables, ajouter un champ, requête lente |
 | `ecritures-simultanees.md` | stock, places, paiement : deux personnes en même temps, action en double |
+| `plusieurs-entreprises.md` | à vendre à des entreprises : chacune ses données et ses références |
+| `travailler-sans-reseau.md` | entrepôt, camion, chantier : saisir sans réseau, envoyer plus tard |
+| `lire-des-codes.md` | lire ou imprimer codes-barres, QR, étiquettes |
 | `code-review-and-quality.md` | relire du code avant de l'accepter |
 | `requesting-code-review.md` | demander une relecture utile |
 | `receiving-code-review.md` | traiter des remarques de relecture |
@@ -79,6 +82,7 @@ Ouvre ceux dont le cas correspond à la demande, un à trois en général. En é
 | `writing-error-messages.md` | messages d'erreur utiles |
 | `nettoyer-le-code.md` | code inutile, copié, trop long, à simplifier sans rien changer |
 | `expliquer-le-code.md` | la personne veut comprendre ou apprendre |
+| `fenetre-de-retouche.md` | un écran est livré : la personne change elle-même textes, images, couleurs |
 | `git-et-github.md` | enregistrer, annuler, conflit, demande de fusion, nouvelle version |
 | `integration-continue.md` | contrôles joués seuls à chaque envoi |
 | `application-ia.md` | assistant, tri ou résumé par un modèle d'IA dans un produit |

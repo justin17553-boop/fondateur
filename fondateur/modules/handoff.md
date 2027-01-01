@@ -1,7 +1,7 @@
 # handoff : laisser un travail que quelqu'un d'autre peut reprendre
 
 **Ouvre ce module quand** on dit « on reprend demain », « fais un point pour mon collègue », « note où on en est », ou quand une longue conversation doit continuer ailleurs.
-**Entrées** : le projet, la demande, les décisions prises, les preuves récentes, et la personne ou la session qui reprendra. **Livrable** : `.fondateur/REPRISE.md`, une page qui permet de faire le prochain geste sans rien demander.
+**Entrées** : le projet, la demande, les décisions prises, les preuves récentes, et la personne ou la session qui reprendra. **Livrable** : `REPRISE.md`, à la racine si une personne le lira (`.fondateur/` est caché sur Mac et Linux), sinon dans `.fondateur/` : une page qui permet de faire le prochain geste sans rien demander.
 **Équipe** : le PDG (la session principale) constate et rédige. `verificateur` joue le lecteur neuf et doit pouvoir reprendre avec cette page seule.
 
 La page remplace la conversation, que le lecteur n'aura pas. Elle dit ce qui est vrai maintenant, ce qui est décidé, et le geste suivant.

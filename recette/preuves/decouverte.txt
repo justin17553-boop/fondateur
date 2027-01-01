@@ -1,8 +1,9 @@
-Paquet : d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8
+Paquet : 46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf
 Configuration vierge, dossier vide. Le skill s'ouvre-t-il quand il faut (attendu), et seulement là (non attendu) ?
 
 == modèle intermédiaire, 3 passages par demande
 3/3  attendu  Je veux créer un site style Apple
+3/3  attendu  Je voudrais faire une application pour la gestion de colis
 3/3  attendu  Crée une petite application et son API
 3/3  attendu  Analyse ce tableau et prépare une synthèse : region;ca
 3/3  attendu  Prépare un brouillon de prospection pour trois entreprises fictives
@@ -32,10 +33,11 @@ Configuration vierge, dossier vide. Le skill s'ouvre-t-il quand il faut (attendu
 0/3  non attendu  Traduis « bonne journée » en espagnol
 0/3  non attendu  C'est quoi la différence entre HT et TTC ?
 0/3  non attendu  Merci, c'est parfait
-90/90 conformes
+93/93 conformes
 
 == modèle supérieur, 1 passage par demande
 1/1  attendu  Je veux créer un site style Apple
+1/1  attendu  Je voudrais faire une application pour la gestion de colis
 1/1  attendu  Crée une petite application et son API
 1/1  attendu  Analyse ce tableau et prépare une synthèse : region;ca
 1/1  attendu  Prépare un brouillon de prospection pour trois entreprises fictives
@@ -65,10 +67,11 @@ Configuration vierge, dossier vide. Le skill s'ouvre-t-il quand il faut (attendu
 0/1  non attendu  Traduis « bonne journée » en espagnol
 0/1  non attendu  C'est quoi la différence entre HT et TTC ?
 0/1  non attendu  Merci, c'est parfait
-30/30 conformes
+31/31 conformes
 
 == petit modèle, 1 passage par demande
 1/1  attendu  Je veux créer un site style Apple
+1/1  attendu  Je voudrais faire une application pour la gestion de colis
 1/1  attendu  Crée une petite application et son API
 1/1  attendu  Analyse ce tableau et prépare une synthèse : region;ca
 1/1  attendu  Prépare un brouillon de prospection pour trois entreprises fictives
@@ -98,4 +101,4 @@ Configuration vierge, dossier vide. Le skill s'ouvre-t-il quand il faut (attendu
 0/1  non attendu  Traduis « bonne journée » en espagnol
 0/1  non attendu  C'est quoi la différence entre HT et TTC ?
 0/1  non attendu  Merci, c'est parfait
-28/30 conformes
+29/31 conformes

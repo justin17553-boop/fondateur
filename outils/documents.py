@@ -17,7 +17,7 @@ P = Path(sys.argv[sys.argv.index("--preuves") + 1]) if "--preuves" in sys.argv e
 SEUL = sys.argv[sys.argv.index("--seulement") + 1:] if "--seulement" in sys.argv else []
 lire = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
 INV = lire(A / "outils/inventaire.json"); LIBELLES = lire(SRC / "methodes.json")
-FONCTIONS = {"d": ["coordinateur", "chef-produit", "designer", "juriste"], "r": ["developpeur", "redacteur", "analyste", "comptable", "prospecteur", "materiel", "deployeur"],
+FONCTIONS = {"d": ["coordinateur", "chef-produit", "designer", "juriste", "aiguilleur"], "r": ["developpeur", "redacteur", "analyste", "comptable", "prospecteur", "materiel", "deployeur"],
              "c": ["verificateur", "testeur", "casseur", "client-mystere", "auditeur-telephone", "relecteur", "gardien", "securite", "contre-verificateur"]}
 AGENTS = sorted(p.stem for p in (F / "agents").glob("*.md")); MODULES = sorted(p.stem for p in (F / "modules").glob("*.md") if p.stem != "INDEX"); SCRIPTS = [p for p in (F / "scripts").iterdir() if p.suffix in (".py", ".mjs")]
 NOMS = {"chef-produit": "Chef de produit", "developpeur": "Développeur", "redacteur": "Rédacteur", "verificateur": "Vérificateur", "client-mystere": "Client mystère", "auditeur-telephone": "Auditeur téléphone", "securite": "Sécurité", "contre-verificateur": "Contre-vérificateur", "materiel": "Matériel", "deployeur": "Déployeur"}
@@ -28,8 +28,11 @@ assert sorted(sum(FONCTIONS.values(), [])) == AGENTS, "les fonctions ne couvrent
 assert sorted(LIBELLES) == MODULES == sorted(c["nom"] for c in INV["competences"]), "docs/source/methodes.json ne couvre pas exactement les modules"
 
 sys.path.insert(0, str(A / "recette")); import rapport  # lit les mêmes preuves, avec la même option
-R = {**rapport.MOD, **rapport.D}  # une session par demande, la première réussie : méthodes, puis demandes complètes
-def duree(s): s = round(s); return f"{s} s" if s < 60 else f"{s // 60} min" + (f" {s % 60:02d}" if s < 600 and s % 60 else "")
+R = {**rapport.MOD, **rapport.D, **{"1.1/" + n: x for d in (rapport.ANCIEN[7], rapport.ANCIEN[6]) for n, x in d.items()}}  # une session par demande, la première réussie : méthodes, puis demandes complètes ; « 1.1/… » pour celles de la version précédente
+def piece(n, dossier, suffixe):
+    """Le fichier de preuves d'une session, de cette version ou de la précédente."""
+    a, n = ("1.1/", n[4:]) if n.startswith("1.1/") else ("", n); return P / f"{a}{dossier}/{n}{suffixe}"
+def duree(s): s = round(s); return f"{s} s" if s < 60 else f"{s // 60} min {s % 60:02d}" if s < 600 and s % 60 else f"{round(s / 60)} min"
 def tableau(entetes, lignes, classe=""): return f'<table class="{classe}"><thead><tr>' + "".join(f"<th>{e}</th>" for e in entetes) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in l) + "</tr>" for l in lignes) + "</tbody></table>"
 def md(t):
     """Le peu de Markdown des fiches : code, gras, liens réduits à leur texte."""
@@ -56,6 +59,9 @@ def sommaire():
         if pied and int(pied[1]) != i: sys.exit(f"documents.py : la page {i} du guide porte le numéro {pied[1]}")
         l += [f'<li><a href="#{a}"><span>{re.sub(r"{{nombre ([a-z]+)}}", lambda m: nombre(m[1]), titre)}</span><b>{i}</b></a></li>' for a, titre in re.findall(r'<h1 id="([a-z]+)">(.*?)</h1>', s)]
     return f'<ol class="sommaire">{"".join(l)}</ol>'
+def renvoi(ancre):
+    """Le numéro de la page du guide qui porte ce repère : un renvoi ne se recopie pas à la main."""
+    return str(next(i for i, x in enumerate(re.findall(r'<section class="page.*?</section>', (SRC / "guide.html").read_text(encoding="utf-8"), re.S), 1) if f'id="{ancre}"' in x))
 DEMO = {}
 def sortie(quoi):
     """Sortie réelle de projet.py sur le projet de démonstration, dans une copie enregistrée par git. Une coupe se voit : « […] »."""
@@ -89,8 +95,9 @@ def image(nom, *texte):
     if not (SRC / f"schemas/{nom}.html").is_file(): sys.exit(f"documents.py : schéma inconnu {nom}")
     if nom in UNE_VERSION: return f'<img alt="{html.escape(" ".join(texte))}" src="docs/schemas/{nom}.png">'
     return f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/{nom}-sombre.png">\n  <img alt="{html.escape(" ".join(texte))}" src="docs/schemas/{nom}.png">\n</picture>'
-def demandes(): return "<table><thead><tr><th>Vous écrivez</th><th>Vous recevez</th><th>Mesuré</th></tr></thead><tbody>" + "".join(f'<tr><td>« {q} »</td><td>{r}</td><td class="n">{duree(R[n]["duree_s"])}</td></tr>' for q, r, n in lire(SRC / "demandes.json")) + "</tbody></table>"
-def demandes_md(): return "| Vous écrivez | Vous recevez | Mesuré |\n|---|---|---|\n" + "\n".join(f"| « {q} » | {r} | {duree(R[n]['duree_s'])} |" for q, r, n in lire(SRC / "demandes.json"))
+def mesuree(n): return instant(n.split()[1], "essai") if n.startswith("conversation ") else duree(R[n]["duree_s"])
+def demandes(): return "<table><thead><tr><th>Vous écrivez</th><th>Vous recevez</th><th>Mesuré</th></tr></thead><tbody>" + "".join(f'<tr><td>« {q} »</td><td>{r}</td><td class="n">{mesuree(n)}</td></tr>' for q, r, n in lire(SRC / "demandes.json")) + "</tbody></table>"
+def demandes_md(): return "| Vous écrivez | Vous recevez | Mesuré |\n|---|---|---|\n" + "\n".join(f"| « {q} » | {r} | {mesuree(n)} |" for q, r, n in lire(SRC / "demandes.json"))
 def replier(titre, corps): return f"<details>\n<summary>{titre}</summary>\n\n{corps}\n\n</details>"
 def liste_methodes():
     s = []
@@ -106,9 +113,10 @@ def liste_outils():
 def outils():
     """Le tableau « Un besoin, un outil » de la fiche, sans ses mises en garde."""
     return tableau(["Besoin", "Commande"], [[md(x[0]), md(x[1])] for x in lignes_outils()], "outils")
+def longueur(n): return (R.get(n) or rapport.CONV[n])["duree_s"]
 def evenements(n):
-    e = lire(P / f"echanges/{n}.json")
-    if R[n]["duree_s"] < e[-1]["s"]: sys.exit(f"documents.py : {n} durerait {R[n]['duree_s']} s, mais ses échanges vont jusqu'à {e[-1]['s']} s")
+    e = lire(piece(n, "echanges", ".json"))
+    if longueur(n) < e[-1]["s"]: sys.exit(f"documents.py : {n} durerait {longueur(n)} s, mais ses échanges vont jusqu'à {e[-1]['s']} s")
     return e
 def passages(n):
     """(rôle, début, fin, rang, agent) de chaque passage d'un agent, lus dans les échanges. « agent » distingue deux agents du même rôle : developpeur#1, developpeur#2."""
@@ -122,21 +130,24 @@ def passages(n):
     return sortie
 def chronologie(n, *mots):
     """Une ligne par agent, une barre par passage, à l'échelle du temps réel. Les mots disent ce que chacun rend : « developpeur#1 = le serveur / developpeur#2 = le site »."""
-    b = sorted(passages(n), key=lambda x: x[1]); fin = R[n]["duree_s"]; rend = dict(x.split(" = ", 1) for x in " ".join(mots).split(" / ") if " = " in x); qui = list(dict.fromkeys(x[4] for x in b))
+    b = sorted(passages(n), key=lambda x: x[1]); fin = longueur(n); rend = dict(x.split(" = ", 1) for x in " ".join(mots).split(" / ") if " = " in x); qui = list(dict.fromkeys(x[4] for x in b))
     if set(qui) != set(rend): sys.exit(f"documents.py : {n}, agents sans texte {[a for a in qui if a not in rend]}, textes sans agent {[a for a in rend if a not in qui]} ; dans l'ordre : {', '.join(qui)}")
     ligne = lambda f, nom, texte, barres: f'<div class="ligne"><i class="f {f}"></i><p><b>{nom}</b><small>{texte}</small></p><div class="piste">{barres}</div></div>'
     s = ligne("p", "PDG", "cadre, transmet, conclut", '<div class="barre p" style="left:0;width:100%"></div>')
+    if n not in R:  # une conversation : la personne y est aussi, avec ses réponses, puis le moment où elle a de quoi essayer
+        m, essai = entretien(n), instant(n, "essai", False); gestes = [x["s"] for x in m if x["quoi"] in ("demande", "reponse", "ajout") and x["s"] < essai]
+        s = ligne("v", "Vous", "vos réponses, votre choix, puis l'essai", "".join(f'<div class="barre v" style="left:{t / fin * 100:.2f}%;width:.9%"></div>' for t in gestes) + f'<div class="barre v essai" style="left:{essai / fin * 100:.2f}%;width:{(1 - essai / fin) * 100:.2f}%"></div>') + s
     for a in qui:
         f = fonction(a.split("#")[0]); s += ligne(f, nom_agent(a.split("#")[0]), rend[a], "".join(f'<div class="barre {f}" style="left:{x[1] / fin * 100:.2f}%;width:{max((x[2] - x[1]) / fin * 100, .5):.2f}%"></div>' for x in b if x[4] == a))
     pas = next(p for p in (30, 60, 120, 300, 600, 900, 1200, 1800) if fin / p <= 8)
-    return s + '<div class="axe">' + "".join(f'<span style="left:{t / fin * 100:.2f}%">{duree(t) if t else "0"}</span>' for t in range(0, int(fin) + 1, pas)) + "</div>"
+    return s + '<div class="axe">' + "".join(f'<span style="left:min({t / fin * 100:.2f}%, calc(100% - 28px))">{duree(t) if t else "0"}</span>' for t in range(0, int(fin) + 1, pas)) + "</div>"
 def fichier(chemin): return (SRC / chemin).read_text(encoding="utf-8")
 def agents_de(n):
     """Agents différents d'une session, dans l'ordre où ils sont entrés, sans le préfixe du plug-in."""
     return list(dict.fromkeys((a[0] if isinstance(a, list) else a).split(":")[-1] for a in R[n]["agents"]))
 def troupe(n): return "".join(f'<i class="f {f}"></i>' for f in ["p"] + sorted((fonction(a) for a in agents_de(n)), key="drcp".index))
 def arche(largeur, piles, cote, quoi="", hauteur=0):
-    """L'arche de l'icône, dessinée : « piles » pierres droites et « cote » pierres courbes de chaque côté, la clef au milieu. « agents » : une pierre par agent, marquée de sa fonction."""
+    """L'arche de l'icône, dessinée : « piles » pierres droites et « cote » pierres courbes de chaque côté, la clef au milieu. « agents » : une pierre par agent, marquée de sa fonction ; l'aiguilleur, qui trie pour le PDG, est sur la clef avec lui."""
     piles, cote = int(piles), int(cote); R1, r1, g = 366, 214 if cote < 5 else 252, 9 if cote < 5 else 7
     clef = 180 / (2 * cote + 1) if cote < 5 else 17; pas = (180 - clef) / (2 * cote); xy = lambda ray, a: (ray * math.cos(math.radians(a)), -ray * math.sin(math.radians(a)))
     def secteur(a1, a2, R, r):
@@ -151,13 +162,13 @@ def arche(largeur, piles, cote, quoi="", hauteur=0):
     bas = piles * (h + g) - g / 2; saillie = 58 if cote < 5 else 40; H = R1 + saillie + bas; s = f'<svg viewBox="{-R1} {-R1 - saillie} {2 * R1} {H:.0f}" width="{largeur}" height="{int(largeur) * H / (2 * R1):.0f}" aria-hidden="true">'
     s += f'<path fill="var(--pierre)" stroke="var(--contour,none)" stroke-width="5" d="{"".join(pierres)}"/><path fill="var(--clef)" stroke="var(--contour,none)" stroke-width="5" d="{secteur(90 + clef / 2, 90 - clef / 2, R1 + saillie, r1)}"/>'
     if quoi:
-        ordre = [f for f in "drc" for _ in FONCTIONS[f]]
+        ordre = [f for f in "drc" for a in FONCTIONS[f] if a != "aiguilleur"]; ordre.append("d"); centres.append((0, -(R1 + saillie + r1) / 2))
         if len(ordre) != len(centres): sys.exit(f"documents.py : {len(centres)} pierres pour {len(ordre)} agents")
         for f, (x, y) in zip(ordre, centres):
             c = {"d": "#2a55a3", "r": "#a33f27", "c": "#1a6a4b"}[f]; s += {"d": f'<circle cx="{x:.1f}" cy="{y:.1f}" r="19" fill="{c}"/>', "r": f'<rect x="{x - 17:.1f}" y="{y - 17:.1f}" width="34" height="34" rx="3" fill="{c}"/>', "c": f'<rect x="{x - 16:.1f}" y="{y - 16:.1f}" width="32" height="32" rx="2" fill="{c}" transform="rotate(45 {x:.1f} {y:.1f})"/>'}[f]
     return s + "</svg>"
 def recueil(n):
-    registre = P / f"registres/{n}.md"  # la liste des défauts tenue par l'équipe, copiée de .fondateur/corrections.md
+    registre = piece(n, "registres", ".md")  # la liste des défauts tenue par l'équipe, copiée de .fondateur/corrections.md
     return (registre.read_text(encoding="utf-8") if registre.is_file() else "") + "\n".join([e["texte"] for e in evenements(n)] + [json.dumps(R[n]["defauts"], ensure_ascii=False), R[n].get("reponse", "")])
 def cite(n, *mots):
     """La phrase, seulement si elle se trouve telle quelle dans les preuves de la session."""
@@ -166,20 +177,33 @@ def cite(n, *mots):
     return p
 def moment(n, a, rang):
     x = [p for p in passages(n) if p[0] == a and p[3] == int(rang)][0]; return f"de {duree(x[1])} à {duree(x[2])}"
+def entretien(n): return lire(P / "conversations" / f"{n}.json")["moments"]
+def instant(n, quoi, lisible=True):
+    """Quand cela arrive dans une conversation jouée : la première question, le choix du style, le moment où la première version s'essaie, celui où elle est livrée."""
+    m = entretien(n); q = [x["s"] for x in m if x["quoi"] == "question"]; debut = next((x["s"] for x in m if x["quoi"] == "construction"), None)
+    s = {"question": lambda: q[0], "styles": lambda: q[-1], "essai": lambda: next(x["s"] for x in m if debut and x["quoi"] == "dit" and x["s"] > debut and re.search(r"index\.html|double-clic|ouvre", x["texte"], re.I)),
+         "livraison": lambda: [x["s"] for x in m if x["quoi"] == "dit" and x["s"] < next(y["s"] for y in m if debut and y["s"] > debut and y["quoi"] in ("réponse écrite", "fini"))][-1]}[quoi]()
+    return duree(s) if lisible else s
+def carte(n, rang, numero):
+    """Une question posée dans une conversation jouée, avec la réponse choisie."""
+    m = entretien(n); cartes = [x for x in m if x["quoi"] == "question"]; x = cartes[-1 if rang == "derniere" else int(rang) - 1]; q = x["questions"][int(numero) - 1]
+    pris = next(y["reponses"] for y in m if y["quoi"] == "reponse" and y["s"] >= x["s"])[q["question"]]; net = lambda t: re.sub(r"\s*\(.*?\)", "", t)
+    return f'<div class="carte"><b>{html.escape(re.sub(r"[?].*", "?", net(q["question"])))}</b><ul class="choix">' + "".join(f'<li{" class=pris" if net(c) in net(str(pris)) else ""}>{html.escape(net(c))}</li>' for c in q["choix"]) + "</ul></div>"
 def defauts(n): return str(len(R[n]["defauts"]))
 def lignes_vitesse():
-    """Les mêmes demandes sans Fondateur, avec lui sans agents, et avec lui tel quel. rapport.py a déjà vérifié qu'elles sont toutes tenues."""
-    c, l, a = lire(P / "comparaison.json")["TOTAL"], lire(P / "comparaison-longues.json")["api-ouverture"], lire(P / "aveugle.json")["api-ouverture"]; rapport.comparaison()
-    g = ("seul", "rapide", "défaut"); moyenne = lambda s: duree(sum(s) / len(s)); court = lambda s: f"{s} s" if s < 90 else duree(s)
+    """Les mêmes demandes sans Fondateur, avec lui sans agents, et avec lui tel quel : voir « Avec et sans Fondateur » dans le rapport."""
+    c, l, a = lire(P / "comparaison.json")["TOTAL"], lire(P / "comparaison-longues.json")["api-ouverture"], lire(P / "aveugle.json")
+    g, q = ("seul", "rapide", "défaut"), ("seul", "rapide", "equipe"); moyenne = lambda s: duree(sum(s) / len(s)); court = lambda s: f"{s} s" if s < 90 else duree(s)
     return [["Neuf petites demandes de code, en moyenne"] + [court(c[x]["duree_moyenne_s"]) for x in g], ["Elles sont faites avec toutes les précautions"] + [f"{c[x]['justes']} fois sur {c[x]['sessions']}" for x in g],
-            ["Préparer une API à ouvrir au public"] + [moyenne(l[x]["durees_s"]) for x in g], ["Défauts graves que cette API garde"] + [" et ".join(str(x["grave"]) for x in a[y]) for y in ("seul", "rapide", "equipe")]]
+            ["Préparer une API à ouvrir au public"] + [moyenne(l[x]["durees_s"]) for x in g], ["Défauts graves laissés dans cette API, aux deux essais"] + [" et ".join(str(x["grave"]) for x in a["api-ouverture"][y]) for y in q], ["Défauts graves laissés en tout, dans six gros travaux"] + [str(sum(x["grave"] for d in a.values() for x in d[y])) for y in q]]
 def vitesse(): return tableau(["", "Claude seul", "Fondateur, « fais simple, sans agents »", "Fondateur, tel quel"], [[f"<b>{x[0]}</b>", *x[1:]] for x in lignes_vitesse()], "vitesse")
 def vitesse_md(): return "| | Claude seul | Fondateur, « fais simple, sans agents » | Fondateur, tel quel |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(x) + " |" for x in lignes_vitesse())
-VALEURS = {"total": total, "parcours": parcours, "programme": programme, "sommaire": sommaire, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
-           "methodes": methodes, "outils": outils, "chronologie": chronologie, "schema": lambda n: remplir(fichier(f"schemas/{n}.html")), "mesure": lambda *c: mesure(*c)}
+VALEURS = {"total": total, "parcours": parcours, "programme": programme, "sommaire": sommaire, "renvoi": renvoi, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
+           "instant": instant, "carte": carte, "methodes": methodes, "outils": outils, "chronologie": chronologie, "schema": lambda n: remplir(fichier(f"schemas/{n}.html")), "mesure": lambda *c: mesure(*c)}
 def mesure(cle):
     m = lire(P / "mesures.json"); return str(m[cle])
 def remplir(t):
+    if (m := re.search(r"\[À ÉCRIRE[^\]]*\]", t)): sys.exit(f"documents.py : passage encore à écrire, {m[0]}")
     def un(m):
         mots = m[1].split()
         if mots[0] not in VALEURS: sys.exit(f"documents.py : valeur inconnue « {m[1]} »")

@@ -1,0 +1,95 @@
+const {chromium}=require('playwright');
+const url='file://app/index.html';
+const preuves='.fondateur/preuves/developpeur';
+const profil=process.argv[2];
+let ko=0;const v=(n,c,d='')=>{console.log((c?'ok  ':'KO  ')+n+(d!==''?' ['+d+']':''));if(!c)ko++};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ const ouvrir=()=>chromium.launchPersistentContext(profil,{executablePath:'/usr/bin/google-chrome',viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true});
+ let ctx=await ouvrir();let p=ctx.pages()[0];const err=[];const surveiller=p=>{p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()==='error'&&err.push(m.text()));p.on('dialog',d=>d.accept())};surveiller(p);
+ const txt=s=>p.locator(s).innerText();
+ const noter=async(nom,place)=>{await p.fill('#destinataire',nom);if(place)await p.click(`[data-place="${place}"]`);await p.click('#enregistrer');await pause(200)};
+ const chercher=async q=>{await p.click('nav [data-ecran="retrouver"]').catch(()=>{});await p.fill('#q',q);await pause(50)};
+ await p.goto(url);await p.waitForSelector('.vide-accueil');
+ v('premier lancement vide',(await txt('#resultats')).includes('Aucun colis en attente'));
+ await p.screenshot({path:preuves+'/vide-390.png'});
+ await p.click('nav [data-ecran="arrivee"]');
+ await noter('Julie Martin');v('C1 sans emplacement refusé',(await txt('#erreur-place')).includes('case'));
+ await noter('','B3');v('C1 sans nom refusé',(await txt('#message')).includes('nom'));
+ await noter('Julie Martin','B3');v('C1 sans transporteur accepté',(await txt('#message')).includes('Noté : Julie Martin, en B3'));
+ await pause(900);await noter('Paul Martin','D1');await noter('Émile Roux','C2');
+ v('C1 enchaînement',await p.isVisible('#ecran-arrivee')&&(await p.inputValue('#destinataire'))==='');
+ // C2, C7
+ await chercher('emile');v('C2 emile',(await txt('#resultats')).includes('Émile Roux'));
+ await chercher('MARTIN');v('C2 martin = 2',await p.locator('.ligne').count()===2);
+ await chercher('artin');v('C2 milieu du nom',await p.locator('.ligne').count()===2);
+ await chercher('Zoé');v('C7 rien',(await txt('#resultats')).includes('Rien en attente'));
+ await p.click('#noter');v('C7 nom repris',(await p.inputValue('#destinataire'))==='Zoé');await p.fill('#destinataire','');
+ // C6
+ await ctx.close();ctx=await ouvrir();p=ctx.pages()[0];surveiller(p);await p.goto(url);await p.waitForSelector('text=3 colis en attente');
+ v('C6 fermeture puis réouverture : 3',true);
+ // C5 : exemples chargés sur liste vide, puis saisie réelle, puis retrait
+ v('D14 pas de « Charger » en usage réel',!(await p.isVisible('#bouton-exemples')));
+ await p.evaluate(async()=>{await modifier(s=>s.clear());await rafraichir()});await pause(500);
+ await p.click('#bouton-exemples');await p.waitForSelector('text=120 colis en attente');await p.click('nav [data-ecran="arrivee"]');
+ for(const [n,e] of [['Julie Martin','B3'],['Paul Martin','D1'],['Émile Roux','C2']]){await pause(900);await noter(n,e)}
+ await p.click('nav [data-ecran="retrouver"]');await p.waitForSelector('text=123 colis en attente');v('C5 120 exemples + 3',true);
+ await p.screenshot({path:preuves+'/exemples-390.png'});
+ await pause(500);await p.click('#bouton-exemples');await p.waitForSelector('text=3 colis en attente');await pause(100);
+ v('C5 retrait : 3 restent',(await txt('#resultats')).startsWith('3 colis en attente'));
+ // C4
+ await p.evaluate(async()=>{for(const [n,j] of [['Quatorze Jours',14],['Quinze Jours',15]]){const d=new Date();d.setDate(d.getDate()-j);await modifier(s=>s.add({id:cle(),nom:n,place:'A1',transporteur:'',arrive:d.getTime(),remis:null}))}await rafraichir()});
+ const t=await txt('#resultats');v('C4 15 signalé, 14 non',t.includes('Quinze Jours')&&!t.includes('Quatorze'));
+ // C3 avec 120 exemples seuls
+ await p.evaluate(async()=>{await modifier(s=>s.clear());await rafraichir()});await pause(400);
+ await p.click('#bouton-exemples');await p.waitForSelector('text=120 colis en attente');
+ await chercher('julie martin');await p.click('.ligne');await p.dblclick('#remettre',{delay:20}).catch(()=>{});
+ v('double toucher immédiat sur la fiche ignoré',await p.isVisible('#remettre')||await p.isVisible('.succes'));
+ await pause(450);if(await p.isVisible('#remettre'))await p.click('#remettre');
+ await p.waitForSelector('.succes');v('C3 120 puis 119',(await txt('.succes')).includes('reste 119'));
+ await p.screenshot({path:preuves+'/remis-390.png'});
+ await pause(450);await p.click('.succes [data-annuler-remise]');await p.waitForSelector('#remettre');
+ v('C3 annulation',await p.evaluate(()=>enStock().length)===120);
+ await pause(450);await p.click('#remettre');await p.waitForSelector('.succes');await p.goBack();await pause(200);
+ v('retour du navigateur ferme la fiche',await p.isVisible('#q')&&p.url()===url);
+ await chercher('paul martin');v('C3 seul le colis touché sort',await p.locator('.ligne').count()===1);
+ // C9 : dix colis
+ const noms=['Karim','Sophie','Emile','Fatou','Lucas','Alice Petit','Hugo Moreau','Nora Garcia','Théo Leroy','Marc Mercier'];const d0=Date.now();
+ for(const n of noms){await chercher(n);await p.click('.ligne >> nth=0');await pause(450);await p.click('#remettre');await p.waitForSelector('.succes');await pause(450);await p.click('#suivant')}
+ v('C9 dix remises jouées (machine)',await p.evaluate(()=>enStock().length)===109,((Date.now()-d0)/1000)+' s');
+ // double toucher sur Enregistrer
+ await p.click('nav [data-ecran="arrivee"]');await p.fill('#destinataire','Double Toucher');await p.click('[data-place="E4"]');await p.dblclick('#enregistrer');await pause(300);
+ v('double toucher : un seul colis',await p.evaluate(()=>colis.filter(c=>c.nom==='Double Toucher').length)===1&&(await txt('#message')).includes('Noté'));
+ // Deux onglets
+ const p2=await ctx.newPage();surveiller(p2);await p2.goto(url);await p2.waitForSelector('text=colis en attente');
+ await p2.fill('#q','Double');await p2.click('.ligne');await pause(450);
+ await p.bringToFront();await chercher('Double');await p.click('.ligne');await pause(450);await p.click('#remettre');await p.waitForSelector('.succes');await pause(300);
+ v('deux onglets : l’autre fiche le dit',(await p2.locator('#detail').innerText()).includes('plus en attente'));
+ await p.click('nav [data-ecran="arrivee"]');await noter('Vu Ailleurs','A3');await p2.click('#retour');await p2.fill('#q','Ailleurs');
+ v('deux onglets : arrivée visible',await p2.locator('.ligne').count()===1);await p2.close();
+ // Refus d’écriture
+ await p.evaluate(()=>{window._add=IDBObjectStore.prototype.add;IDBObjectStore.prototype.add=function(){throw new DOMException('plein','QuotaExceededError')}});
+ await noter('Plein Disque','A4');v('stockage plein : dit, saisie gardée',(await txt('#message')).includes('PAS enregistré')&&(await p.inputValue('#destinataire'))==='Plein Disque');
+ await p.evaluate(()=>{IDBObjectStore.prototype.add=window._add});await p.fill('#destinataire','');
+ // Fiche illisible
+ await p.evaluate(async()=>{await modifier(s=>s.put({id:'casse',n:42}));await rafraichir()});
+ v('illisible : signalé',(await txt('#etat')).includes('illisible'));
+ await chercher('');const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#copie')]);const csv=require('fs').readFileSync(await dl.path(),'utf8');
+ v('copie : saisies et illisible, sans exemples',csv.includes('Vu Ailleurs')&&csv.includes('casse')&&!csv.includes('Karim'),dl.suggestedFilename());
+ await pause(400);await p.click('#bouton-exemples');await pause(400);
+ v('illisible conservé après retrait',await p.evaluate(()=>illisibles.length===1&&!colis.some(c=>c.exemple)));
+ // C8
+ await pause(400);await p.evaluate(async()=>{await modifier(s=>{s.clear()});await chargerExemples();await modifier(s=>s.put({id:'casse',n:42}));await rafraichir()});await pause(300);
+ for(const w of [320,390,1280]){await p.setViewportSize({width:w,height:w===1280?800:640});
+  for(const e of ['retrouver','recherche','fiche','arrivee']){
+   if(e==='arrivee'){await p.click('nav [data-ecran="arrivee"]');await p.fill('#destinataire','Marie')}else{await p.click('nav [data-ecran="retrouver"]');await p.fill('#q',e==='retrouver'?'':'Marie-Charlotte');if(e==='fiche')await p.click('.ligne')}
+   const o=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);const vis=e==='retrouver'?await p.evaluate(()=>document.querySelector('#q').getBoundingClientRect().bottom<=innerHeight):true;
+   v(`C8 ${w} ${e}`,o<=0&&vis,o);await p.screenshot({path:`${preuves}/${e}-${w}.png`});
+   if(e==='arrivee')await p.fill('#destinataire','')}}
+ // Stockage refusé
+ const p3=await ctx.newPage();surveiller(p3);await p3.addInitScript(()=>{indexedDB.open=()=>{throw new DOMException('non','SecurityError')}});await p3.goto(url);await pause(300);
+ await p3.click('nav [data-ecran="arrivee"]').catch(()=>p3.click('header [data-ecran="arrivee"]'));await p3.fill('#destinataire','Refus');await p3.click('[data-place="A1"]');await p3.click('#enregistrer');await pause(200);
+ v('stockage refusé : dit, saisie gardée',(await p3.locator('#etat').innerText()).includes('Impossible')&&(await p3.locator('#message').innerText()).includes('PAS enregistré')&&(await p3.inputValue('#destinataire'))==='Refus');
+ v('aucune erreur console',!err.length,err.join(' | '));
+ await ctx.close();console.log(ko+' échec(s)');process.exit(ko?1:0);
+})().catch(e=>{console.error(e);process.exit(2)});

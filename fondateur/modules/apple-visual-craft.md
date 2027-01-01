@@ -10,7 +10,7 @@ L'impression « Apple » vient de la clarté et de l'exactitude, pas de cartes b
 
 Trois lignes, dans le brief :
 
-1. **Vedette** : un seul élément par page, vu en une seconde. Il occupe près de la moitié du premier écran. Son titre fait au moins 2,5 fois la taille du texte sur grand écran, 2 fois sur téléphone.
+1. **Vedette** : un seul élément par page, vu en une seconde. Il occupe près de la moitié du premier écran, et le bouton d'action s'y voit aussi, sans défiler, à 390 × 844 et 1440 × 900. Son titre fait au moins 2,5 fois la taille du texte sur grand écran, 2 fois sur téléphone.
 2. **Appuis** : deux ou trois sections, chacune nettement plus calme. Mises en page asymétriques (`1.35fr 1fr`, `4fr 7fr`), pas trois colonnes égales.
 3. **Fond** : le reste (détails, questions, caractéristiques) en listes ouvertes, séparées par des filets, sans boîte.
 

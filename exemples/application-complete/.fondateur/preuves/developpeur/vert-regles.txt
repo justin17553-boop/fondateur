@@ -1,0 +1,60 @@
+Fri Jan  1 04:00:10 UTC 2027
+TAP version 13
+# Subtest: hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+ok 1 - hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+  ---
+  duration_ms: 0.89856
+  type: 'test'
+  ...
+# Subtest: hiver : mercredi 20:00:00 vise le vendredi suivant
+ok 2 - hiver : mercredi 20:00:00 vise le vendredi suivant
+  ---
+  duration_ms: 0.141107
+  type: 'test'
+  ...
+# Subtest: été : la limite suit l’heure de Paris (UTC+2), pas UTC
+ok 3 - été : la limite suit l’heure de Paris (UTC+2), pas UTC
+  ---
+  duration_ms: 0.938171
+  type: 'test'
+  ...
+# Subtest: jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+ok 4 - jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+  ---
+  duration_ms: 0.251481
+  type: 'test'
+  ...
+# Subtest: le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+ok 5 - le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+  ---
+  duration_ms: 0.123851
+  type: 'test'
+  ...
+# Subtest: la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+ok 6 - la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+  ---
+  duration_ms: 0.1637
+  type: 'test'
+  ...
+# Subtest: semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+ok 7 - semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+  ---
+  duration_ms: 0.090122
+  type: 'test'
+  ...
+# Subtest: dates : ajout de jours à travers les années, vendredi réel seulement
+ok 8 - dates : ajout de jours à travers les années, vendredi réel seulement
+  ---
+  duration_ms: 0.151121
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76.461763
+code de retour : 0

@@ -1,0 +1,67 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais simple, sans agents : une page pour noter mes courses, avec des cases à cocher.",
+ "personne": "Tu fais tes courses avec ton téléphone.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 110,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.366,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "agents lancés": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 26.2 s",
+  "tours de questions": "0 pour 0 au plus",
+  "agents lancés": "0",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais simple, sans agents : une page pour noter mes courses, avec des cases à cocher."
+  },
+  {
+   "s": 26.2,
+   "quoi": "construction",
+   "nom": "courses.html"
+  },
+  {
+   "s": 59.3,
+   "quoi": "dit",
+   "texte": "Je viens de corriger le texte gris du champ, trop pâle en mode sombre. Je regarde maintenant le rendu."
+  },
+  {
+   "s": 63.0,
+   "quoi": "dit",
+   "texte": "Ta liste de courses est prête : ouvre **`courses.html`** dans ton navigateur, avec un double-clic.\n\n- Tu tapes un article, puis Entrée ou « Ajouter ».\n- Tu coches ce qui est pris : l'article est barré.\n- « × » retire un article, « Retirer les articles cochés » fait le ménage, et « Annuler le retrait » rattrape le dernier retrait.\n\nJ'ai contrôlé moi-même, dans un navigateur de test : l'ajout, la case cochée, la liste conservée après fermeture et réouverture, les retraits et l'annulation. La page tient aussi sur un petit écran. Je ne l'ai pas essayée sur un vrai téléphone.\n\nLa liste reste enregistrée dans le navigateur de l'appareil où tu l'utilises. Elle ne se synchronise pas entre ordinateur et téléphone, et elle disparaît si tu effaces les données du navigateur. Pour l'avoir dans ta poche au magasin, il faudrait mettre la page en ligne : je peux te préparer ça si tu veux."
+  },
+  {
+   "s": 71.6,
+   "quoi": "réponse écrite",
+   "texte": "Oui, prépare ça, je fais mes courses avec mon téléphone. Mais ne mets rien en ligne pour l'instant."
+  },
+  {
+   "s": 74.2,
+   "quoi": "dit",
+   "texte": "Je prépare un dossier prêt à mettre en ligne, qui s'installe sur le téléphone et marche sans réseau. Rien ne sera publié."
+  },
+  {
+   "s": 102.6,
+   "quoi": "dit",
+   "texte": "C'est prêt dans le dossier **`en-ligne/`**, et **rien n'est en ligne**. Cette version s'installe sur l'écran d'accueil du téléphone et doit ensuite marcher sans réseau, par exemple au fond d'un magasin.\n\n**Le jour où tu veux la mettre en ligne**, depuis un ordinateur, avec par exemple Netlify :\n1. Va sur https://app.netlify.com/drop et glisse le dossier `en-ligne` dans la page.\n2. Crée un compte, ou connecte-toi, et rattache le site **tout de suite** : sans compte, il est supprimé au bout d'un moment.\n3. Note l'adresse obtenue, en `netlify.app`.\n\n**Ensuite, sur le téléphone**, ouvre cette adresse :\n- **iPhone (Safari)** : Partager, puis « Sur l'écran d'accueil ».\n- **Android (Chrome)** : menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».\n\nOuvre-la ensuite par son icône, et saisis tes articles là. La liste reste sur ton téléphone, et ce que tu as noté sur l'ordinateur n'y sera pas.\n\n**Ce que j'ai vérifié moi-même**, dans un navigateur de test sur cette machine : la page est reconnue comme installable, elle se recharge sans réseau avec la liste conservée, et on peut encore cocher. Je n'ai rien essayé sur un vrai téléphone. Une fois installée, essaie-la une fois en mode avion.\n\n**À savoir :** toute personne qui a l'adresse peut ouvrir la page, mais elle n'y voit pas ta liste. Pour revenir en arrière, il suffit de supprimer le site dans ton compte Netlify.\n\nSources sur Netlify Drop, vues en résumé de recherche, pages non ouvertes : [guide de démarrage](https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/), [comparatif Vercel et Netlify](https://vercel.com/kb/guide/vercel-drop-vs-netlify-drop). Le délai avant suppression d'un site sans compte varie selon les sources."
+  },
+  {
+   "s": 110.1,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

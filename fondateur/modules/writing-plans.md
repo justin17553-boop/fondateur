@@ -22,7 +22,7 @@ Un lot est le plus petit morceau qui a sa propre preuve et qui mérite une relec
 | Pourrait-on accepter l'un et refuser l'autre ? | oui : deux lots ; non : un seul |
 | Est-ce une préparation (réglage, dossier, notice) ? | dans le lot qui en a besoin, pas à part |
 | Se vérifie-t-il sans attendre le suivant ? | non : coupe autrement |
-| Traverse-t-il tout le système, même très mince ? | oui : c'est le lot 1 |
+| Traverse-t-il tout le système, même très mince ? | oui : c'est le premier lot de code |
 
 Pour chaque lot, nomme ceux dont il dépend. Deux lots sans lien pourront avancer ensemble si la grille de `modules/dispatching-parallel-agents.md` le confirme.
 
@@ -91,7 +91,7 @@ Deux excès à corriger : la ligne qui ne décide rien, et le plan plus long que
 | court, ou lots très liés | `modules/executing-plans.md` : un réalisateur, un contrôle à la fin |
 | long, lots séparés, erreur coûteuse | `modules/subagent-driven-development.md` : un agent par lot, relu avant le suivant |
 
-Montre le plan et attends l'accord si l'utilisateur a demandé un plan, ou si la suite engage de l'argent, des données réelles ou un geste difficile à défaire. Sinon, avance et annonce tes hypothèses.
+`PLAN.md` est la page que la personne accepte (`modules/questions-reponses.md` §4) ; ce plan-ci est pour l'équipe : accepté là, il ne se fait pas valider une seconde fois ici. Sinon, montre-le et attends l'accord si l'utilisateur a demandé un plan, ou si la suite engage de l'argent, des données réelles ou un geste difficile à défaire. Sinon, avance et annonce tes hypothèses.
 
 ## Contrôle
 
@@ -99,7 +99,7 @@ Montre le plan et attends l'accord si l'utilisateur a demandé un plan, ou si la
 - Chaque nom écrit dans « Reçoit » figure à l'identique dans le « Produit » d'un lot précédent. `calculer_remise` d'un côté, `appliquer_remise` de l'autre : défaut.
 - Chaque vérification donne une commande ou un geste, **et** le résultat attendu.
 - La recherche `à préciser|à définir|si besoin|cas limites|etc\.` dans `.fondateur/plan.md` ne rend aucune ligne.
-- Les dépendances ne tournent pas en rond et le lot 1 traverse le système.
+- Les dépendances ne tournent pas en rond et le premier lot de code traverse le système.
 - Essai du lot isolé : `relecteur` lit une seule fiche, prise au hasard, et écrit ce qu'il produirait : noms, formes, valeurs, preuve. Chaque chose qu'il doit deviner est un trou du plan.
 
 *Adapté de `writing-plans` (Jesse Vincent, MIT), voir `THIRD_PARTY_NOTICES.md`.*

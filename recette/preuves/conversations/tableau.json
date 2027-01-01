@@ -1,0 +1,50 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Fais-moi un tableau pour suivre mes factures",
+ "personne": "Tu es artisan, tu envoies dix factures par mois et tu oublies qui a payé.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 50,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.231,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 30.4 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un tableau pour suivre mes factures"
+  },
+  {
+   "s": 30.4,
+   "quoi": "construction",
+   "nom": "creer_tableau.py"
+  },
+  {
+   "s": 37.2,
+   "quoi": "dit",
+   "texte": "Ton tableau est prêt et essayé, je te résume maintenant comment l'utiliser."
+  },
+  {
+   "s": 42.5,
+   "quoi": "dit",
+   "texte": "Ton tableau de suivi est prêt : **`suivi-factures.xlsx`**. Il est vide, à toi de le remplir.\n\nIl contient trois onglets :\n- **Synthèse** : total facturé, reste dû, montant en retard et avoirs, plus une alerte pour les lignes incomplètes ou en double.\n- **Mes clients** : les factures que tu dois encaisser.\n- **Mes fournisseurs** : les factures que tu dois payer.\n\n**Pour l'utiliser**, saisis une ligne par facture : numéro, date, nom, montant hors taxes et taux de TVA. Les cases grises se calculent seules, dont le statut (à régler, partielle, payée, en retard, avoir).\n\nQuand un paiement arrive, **remplis « Déjà réglé » avec le montant**. La date de règlement seule ne marque pas la facture comme payée.\n\n**Ce que j'ai choisi, faute de précision :**\n- les montants sont en euros ;\n- sans date d'échéance, elle est fixée à 30 jours après la date de facture ;\n- sans TVA, tu laisses le taux vide ;\n- chaque onglet a de la place pour 500 factures.\n\nJ'ai essayé une copie avec des factures fictives (retard, paiement partiel, avoir, doublon), recalculée avec LibreOffice : aucune erreur de formule. C'est mon propre contrôle, et je ne l'ai pas ouvert dans Excel.\n\nSi tu imprimes, sélectionne seulement les lignes remplies, sinon des pages vides sortiront. Ce tableau sert au suivi et ne remplace pas ta comptabilité.\n\nSi tu n'as besoin que d'un des deux côtés (clients ou fournisseurs), ou si tu as déjà une liste de factures à y reporter, dis-le-moi."
+  },
+  {
+   "s": 49.9,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

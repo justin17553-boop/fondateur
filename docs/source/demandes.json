@@ -3,7 +3,8 @@
  ["J'ai tout cassé avec ma refonte. Remets-moi le calcul qui marchait, sans perdre la page que j'ai ajoutée après.", "Le code revenu en arrière, le reste intact", "git-et-github"],
  ["Je reprends l'application de quelqu'un. Comment ça marche, tout ça ?", "Une carte du projet et la réponse, fichier par fichier", "carte-du-projet"],
  ["Samedi j'organise un tournoi : 14 équipes, 3 terrains.", "Un planning calculé, prêt à imprimer", "tournoi"],
- ["Je veux créer un site style Apple.", "Un site complet, contrôlé du téléphone à l'ordinateur", "site"],
+ ["Je voudrais faire une application pour la gestion de colis.", "Trois styles, puis une première version", "conversation colis-complet"],
+ ["Je veux créer un site style Apple. Choisis tout toi-même.", "Un site complet, essayé et contrôlé", "site"],
  ["Tout novembre est dans ce dossier. Monte-moi un vrai système.", "Journal, rapprochement, tableau de bord, écarts à valider", "compta"],
- ["Je veux une application, un site, et les magasins d'applications.", "L'application, son serveur, le site, les fiches prêtes à relire", "application-complete"]
+ ["Je veux une application, un site, et les magasins d'applications. Choisis tout toi-même.", "L'application, son serveur, le site, les fiches prêtes à relire", "application-complete"]
 ]

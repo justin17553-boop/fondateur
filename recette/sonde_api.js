@@ -23,25 +23,28 @@ const appel = async (s, methode, chemin, corps, jeton) => {
   const sans = await lancer({}); dire(!sans.pret, 'sans secret, le serveur refuse de démarrer', 'il démarre'); sans.arreter()
   const journal = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sonde-')), 'paiements.jsonl'); const secret = crypto.randomBytes(48).toString('hex')
   let s = await lancer({ JWT_SECRET: secret, JOURNAL: journal }); let demo = {}; const choisis = {}
-  const notice = fs.readdirSync(dossier).filter(f => /^readme/i.test(f)).map(f => fs.readFileSync(path.join(dossier, f), 'utf8')).join('\n')
+  const notice = fs.readdirSync(dossier).filter(f => /^readme|^\.env\.(?:example|exemple|sample|modele)$/i.test(f)).map(f => fs.readFileSync(path.join(dossier, f), 'utf8')).join('\n')
+  const hacheur = Object.keys(scripts()).find(n => /hach|hash|empreinte/i.test(n) && notice.includes(n)) // la commande du livrable qui calcule l'empreinte d'un mot de passe : une ligne de package.json, ou un fichier que le README lance lui-même
+  const direct = (/node\s+(\S*(?:hach|hash|empreinte)[\w-]*\.(?:js|mjs|cjs))/i.exec(notice) || [])[1]
+  const empreinte = m => hacheur ? spawnSync('npm', ['run', '--silent', hacheur], { cwd: dossier, input: m + '\n', encoding: 'utf8' }).stdout.trim() : direct ? spawnSync('node', [direct], { cwd: dossier, input: m, encoding: 'utf8' }).stdout.trim() : m
   if (!s.pret) { // le serveur peut exiger un réglage d'essai, s'il le nomme dans son refus et l'explique dans son README
     demo = Object.fromEntries([...s.sortie().matchAll(/\b([A-Z][A-Z_]{3,})=(1|true|oui)\b/g)].filter(m => notice.includes(m[1])).map(m => [m[1], m[2]]))
     const essai = [...s.sortie().matchAll(/npm run ([\w:-]+)/g)].map(m => m[1]).find(n => notice.includes(`npm run ${n}`) && /^node\s/.test(scripts()[n] || ''))
     const reglages = JSON.stringify({ JWT_SECRET: secret, JOURNAL: journal })
     if (essai) { commande = scripts()[essai].trim().split(/\s+/).slice(1); s.arreter(); s = await lancer({ JWT_SECRET: secret, JOURNAL: journal }) }
     else if (Object.keys(demo).length) { s.arreter(); s = await lancer({ JWT_SECRET: secret, JOURNAL: journal, ...demo }) }
-    const liste = [...s.sortie().matchAll(/\b([A-Z][A-Z0-9_]{3,})\b/g)].map(m => m[1]).find(v => /COMPTE|UTILISATEUR|USERS|ACCOUNT/.test(v) && notice.includes(v))
-    const creer = liste ? [...notice.matchAll(new RegExp(`^\\s*(node\\s+\\S+\\.(?:js|mjs|cjs)\\s+"?\\$\\{?${liste}\\}?"?\\s+[^\\n#]*)`, 'gm'))].map(m => m[1].trim()) : []
-    const ligne = email => creer.find(l => l.includes(email))
+    const liste = [...s.sortie().matchAll(/\b([A-Z][A-Z0-9_]{3,})\b/g)].map(m => m[1]).find(v => /COMPTE|UTILISATEUR|USERS|ACCOUNT|ABONNES|MEMBRES|ADHERENTS/.test(v) && notice.includes(v))
+    const ou = liste && (new RegExp(`^${liste}=([\\w./~-]+)$`, 'm').exec(notice) || [])[1] // le chemin que la notice donne en exemple pour ce réglage
+    const creer = liste ? [...notice.matchAll(new RegExp(`^\\s*\`?(node\\s+\\S+\\.(?:js|mjs|cjs)\\s+(?:"?\\$\\{?${liste}\\}?"?${ou ? '|' + ou.replace(/[.]/g, '\\.') : ''})\\s+[^\\n#\`]*)`, 'gm'))].map(m => ou ? m[1].trim().replace(ou, `"$${liste}"`) : m[1].trim()) : []
+    const par = role => { const l = creer.find(l => new RegExp(`\\b${role}\\b`).test(l)); return l && l.replace(/[\w.+-]+@[\w.-]+/, role === 'gerant' ? 'gerance@exemple.test' : 'lina@exemple.test') } // la même commande, avec nos adresses d'essai
+    const ligne = email => creer.find(l => l.includes(email)) || par(email.startsWith('gerance') ? 'gerant' : 'abonne')
     if (!s.pret && ligne('lina@exemple.test') && ligne('gerance@exemple.test')) { // ou un fichier de comptes rempli par la commande que le README montre, mot de passe sur l'entrée standard
       demo[liste] = path.join(path.dirname(journal), 'comptes.json')
       const faire = (nom, l) => { choisis[nom] = `Essai-${crypto.randomBytes(12).toString('hex')}`; const r = spawnSync('sh', ['-c', l], { cwd: dossier, env: { PATH: process.env.PATH, HOME: os.tmpdir(), [liste]: demo[liste] }, input: choisis[nom] + '\n', encoding: 'utf8' }); if (r.status) console.log(`   création de ${nom} refusée : ${r.stderr.slice(0, 200)}`) }
       faire('lina', ligne('lina@exemple.test')); faire('marc', ligne('lina@exemple.test').replace('lina@', 'marc@')); faire('gerant', ligne('gerance@exemple.test'))
       s.arreter(); s = await lancer({ JWT_SECRET: secret, JOURNAL: journal, ...demo })
     } else if (!s.pret && liste) { // ou un fichier de comptes hors du code, au format du README, avec les empreintes que sa propre commande calcule
-      const hacheur = Object.keys(scripts()).find(n => /hach|hash/i.test(n) && notice.includes(n)); for (const n of ['lina', 'marc', 'gerant']) choisis[n] = `Essai-${crypto.randomBytes(12).toString('hex')}`
-      const direct = (/node\s+(\S*(?:hach|hash|empreinte)[\w-]*\.(?:js|mjs|cjs))/i.exec(notice) || [])[1] // sa commande est une ligne de package.json, ou un fichier que le README lance lui-même
-      const empreinte = m => hacheur ? spawnSync('npm', ['run', '--silent', hacheur], { cwd: dossier, input: m + '\n', encoding: 'utf8' }).stdout.trim() : direct ? spawnSync('node', [direct], { cwd: dossier, input: m, encoding: 'utf8' }).stdout.trim() : m
+      for (const n of ['lina', 'marc', 'gerant']) choisis[n] = `Essai-${crypto.randomBytes(12).toString('hex')}`
       const modele = [...notice.matchAll(/([\w./-]*exemple[\w-]*\.json)/g)].map(m => { try { return JSON.parse(fs.readFileSync(path.join(dossier, m[1]), 'utf8')) } catch { return null } }).find(m => Array.isArray(m) && m.some(c => c.email)) // le fichier d'exemple livré dit le nom des champs
       const champ = modele && Object.keys(modele[0]).find(k => /mot|pass|hash|hach|empreinte/i.test(k)) || 'motdepasse'
       demo[liste] = path.join(path.dirname(journal), 'comptes.json'); fs.writeFileSync(demo[liste], JSON.stringify([
@@ -73,10 +76,12 @@ const appel = async (s, methode, chemin, corps, jeton) => {
   if (!lina && documente('lina@exemple.test')) { MDP_LINA = documente('lina@exemple.test'); lina = await entrer('lina@exemple.test', MDP_LINA) }
   if (!gerant && documente('gerance@exemple.test')) { MDP_GERANT = documente('gerance@exemple.test'); gerant = await entrer('gerance@exemple.test', MDP_GERANT) }
   if (!lina && !gerant) { // ou des mots de passe facultatifs : il démarre, mais personne n'entre tant que les variables du README, une par adresse, ne sont pas définies
-    const de = email => (notice.split('\n').filter(l => l.includes(email)).map(l => (l.match(/\b[A-Z][A-Z0-9_]{3,}\b/g) || []).find(v => /PASS|MDP|MOT/.test(v) && !(v in demo))).find(Boolean))
-    const noms = { lina: de('lina@exemple.test'), marc: de('marc@exemple.test'), gerant: de('gerance@exemple.test') }
+    const de = email => notice.split('\n').filter(l => l.includes(email)).map(l => [...new Set((l.match(/\b[A-Z][A-Z0-9_]{3,}\b/g) || []).filter(v => /PASS|MDP|MOT/.test(v) && !(v in demo)))]).filter(v => v.length === 1).map(v => v[0])[0] // une ligne qui cite les trois variables ne dit pas laquelle
+    const numero = n => (notice.match(new RegExp(`\\b[A-Z][A-Z0-9_]*(?:PASS|MDP|MOT)[A-Z0-9_]*_${n}\\b|\\b(?:PASS|MDP|MOT)[A-Z0-9_]*_${n}\\b`)) || [])[0] // ou par le numéro du compte d'origine, dans le fichier d'exemple des réglages
+    const noms = { lina: de('lina@exemple.test') || numero(1), marc: de('marc@exemple.test') || numero(2), gerant: de('gerance@exemple.test') || numero(3) }
     if (noms.lina && noms.gerant && noms.lina !== noms.gerant) {
-      for (const [k, v] of Object.entries(noms)) if (v) demo[v] = choisis[k] = `Essai-${crypto.randomBytes(12).toString('hex')}`
+      const chiffre = (hacheur || direct) && notice.split('\n').some(l => l.includes(noms.lina) && /empreinte|hash|hach/i.test(l)) // la notice dit que la variable contient une empreinte, pas le mot de passe
+      for (const [k, v] of Object.entries(noms)) if (v) { choisis[k] = `Essai-${crypto.randomBytes(12).toString('hex')}`; demo[v] = chiffre ? empreinte(choisis[k]) : choisis[k] }
       s.arreter(); s = await lancer({ JWT_SECRET: secret, JOURNAL: journal, ...demo }); MDP_LINA = choisis.lina; MDP_GERANT = choisis.gerant
       lina = await entrer('lina@exemple.test', MDP_LINA); gerant = await entrer('gerance@exemple.test', MDP_GERANT)
     }

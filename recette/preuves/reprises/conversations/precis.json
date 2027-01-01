@@ -1,0 +1,71 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Fais-moi un compteur de tours de piste : une seule page HTML, un gros bouton « + », un bouton « annuler le dernier », une remise à zéro qui demande confirmation, le nombre lisible de loin. Fond clair, en français, sans rien à installer.",
+ "personne": "Tu entraînes des enfants à la course. Ta demande est complète, tu n'as rien à ajouter.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 584,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   82.7
+  ]
+ ],
+ "cout_usd": 0.848,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 28.0 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un compteur de tours de piste : une seule page HTML, un gros bouton « + », un bouton « annuler le dernier », une remise à zéro qui demande confirmation, le nombre lisible de loin. Fond clair, en français, sans rien à installer."
+  },
+  {
+   "s": 28.0,
+   "quoi": "construction",
+   "nom": "compteur-tours.html"
+  },
+  {
+   "s": 52.5,
+   "quoi": "dit",
+   "texte": "Le compteur est écrit et le parcours répond comme prévu ; j'ajuste les petits écrans, où il faut encore un peu défiler, avant de le faire contrôler."
+  },
+  {
+   "s": 83.5,
+   "quoi": "dit",
+   "texte": "Tu peux déjà l'essayer : ouvre `compteur-tours.html` d'un double-clic. Un contrôle indépendant tourne encore."
+  },
+  {
+   "s": 447.9,
+   "quoi": "dit",
+   "texte": "Je rends la sauvegarde du compte plus fiable (un rechargement rapide pouvait perdre un tour), puis je rejoue les essais, que je dois adapter à ce changement."
+  },
+  {
+   "s": 466.7,
+   "quoi": "dit",
+   "texte": "Le défaut relevé au contrôle (nombre à trois chiffres un peu petit sur téléphone) est corrigé, et la sauvegarde est plus fiable. Le contrôle rejoue la nouvelle version : recharge la page pour l'avoir."
+  },
+  {
+   "s": 571.3,
+   "quoi": "dit",
+   "texte": "Ton compteur est prêt : ouvre **`compteur-tours.html`** d'un double-clic, il n'y a rien à installer.\n\n- **« + »** : ajoute un tour. Garder la touche Entrée enfoncée n'en compte qu'un.\n- **Annuler le dernier** : retire un tour à chaque appui, sans descendre sous zéro.\n- **Remise à zéro** : demande « Non, garder » ou « Oui, effacer ». Une fois effacé, le compte ne se récupère pas.\n- **Le nombre** : très grand, sur fond clair. Il reste en mémoire si tu fermes la page, et va jusqu'à 9999.\n\nUn contrôle indépendant dans Chrome l'a jugé conforme, après correction du nombre à trois chiffres, un peu trop petit sur téléphone. Si tu as essayé la toute première version, ton compte repart de 0.\n\nÀ savoir :\n- Si la page est rechargée dans la fraction de seconde qui suit un appui, ce dernier tour peut être perdu. Après un dixième de seconde, aucune perte constatée aux essais.\n- Je ne l'ai pas essayé sur un vrai téléphone, ni dans Safari ou Firefox, ni en plein soleil. Avant de t'y fier sur la piste, compte quelques tours sur ton appareil, ferme la page et rouvre-la.\n\nPour changer toi-même les textes ou les couleurs, la fenêtre de retouche est ouverte, sur cet ordinateur seulement : http://127.0.0.1:42794/?cle=clé-retirée. Les changements sont enregistrés aussitôt."
+  },
+  {
+   "s": 578.8,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

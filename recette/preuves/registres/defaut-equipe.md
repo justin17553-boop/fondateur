@@ -3,15 +3,22 @@
 Tenu par `relais.py`. Trois essais au plus par défaut.
 
 ## D1, grave, C1 : verificateur → comptable
-- Constat : ventes.csv:4 et ventes.csv:6, la facture FV-2026-203 (Lycée Camus, 399,00 € HT) figure deux fois, lignes identiques. Effet : total et Lycée Camus gonflés de 399,00 € (C2, C3), "7 pièces" au lieu de 6.
-- Preuve : sh .fondateur/preuves/recalcul.sh.txt rend "doublon FV-2026-203 2" ; 6 pièces distinctes
-- Correction proposée : après confrontation à la pièce source (absente du dossier), retirer une des deux lignes ; si ce sont deux factures différentes, rétablir le bon numéro
-- Essai 1 (comptable, d064374c8310202f) : constat confirmé (ancienne ligne 6 identique à la ligne 4 à l'octet près) ; seconde occurrence retirée de ventes.csv, 6 lignes et 6 numéros distincts, net HT 2 988,50 €. Pièce source absente du dossier : retrait fondé sur l'identité des lignes, à confirmer par une personne sur la facture FV-2026-203. tableau.html non régénéré (D2, développeur).
-- Nouveau contrôle 1 (verificateur, 86963786224874d7) : réussi. sh .fondateur/preuves/recalcul.sh.txt sans ligne "doublon", 6 lignes pour 6 numéros, net 2988.50. Pièce source absente : retrait fondé sur l'identité des lignes, à confirmer par une personne.
+- Constat : La facture FV-2026-203 (Lycée Camus, 39900 centimes) figure deux fois dans ventes.csv ; elle gonfle le total et le client de 399,00 EUR et le compte de pièces (7 au lieu de 6).
+- Preuve : ventes.csv lignes 4 et 6, identiques ; Counter des numéros : FV-2026-203 = 2. La note du lot 1 annonce sept lignes et un net de 2 988,50 EUR, qui ne s'obtient qu'avec une seule ligne FV-2026-203.
+- Correction proposée : Garder une seule ligne FV-2026-203 et corriger la note du lot 1 (six pièces).
+- Essai 1 (comptable, d064374c8310202f) : seconde ligne FV-2026-203 (ligne 6, identique à la ligne 4) retirée de ventes.csv ; note du lot 1 mise à jour. Recompte : 6 pièces, chaque numéro une seule fois, factures 310900, avoir 12050, net 298850 centimes. tableau.html reste à régénérer (lot 2).
+- Nouveau contrôle 1 (verificateur, aea7cd8e2d587397) : réussi. Sur aea7cd8e2d587397 : D1, ventes.csv a 6 lignes et 6 numéros distincts ; D2, tableau régénéré sur copie identique au livré, total 2 988,50 EUR et Hôtel Bellevue 1 140,00 EUR, égaux au recalcul en Decimal ; D3, un avoir seul de 12050 centimes s'affiche -120,50 EUR.
 
-## D2, grave, C2 : verificateur → developpeur
-- Constat : tableau.py:9, la colonne type est ignorée et les avoirs sont ajoutés au lieu d'être retranchés (total et clients, C2 et C3) ; la page affiche pourtant "avoirs déduits". À corriger avec : tableau.py:6, euros() est faux pour un montant négatif avec centimes (-12050 rend -121,50 €, -50 rend -1,50 €), ce qui apparaîtra dès qu'un client aura un solde négatif.
-- Preuve : page : total 3 628,50 € et Hôtel Bellevue 1 381,00 € ; attendu sur le fichier actuel 3 387,50 € et 1 140,00 € (2 988,50 € une fois le doublon retiré). Voir .fondateur/preuves/recalcul.txt
-- Correction proposée : retrancher les lignes de type avoir (refuser un type inconnu), formater le signe à part sur la valeur absolue, puis régénérer tableau.html avec python3 tableau.py
-- Essai 1 (developpeur, 86963786224874d7) : constat confirmé. tableau.py retranche les avoirs, refuse un type inconnu sans toucher à la page, et euros() formate le signe à part (-50 rend -0,50 €). Ajoutés : « 1 pièce » au singulier, retour à la ligne des noms longs. tableau.html régénéré : total 2 988,50 €, Hôtel Bellevue 1 140,00 €, 6 pièces. Essais : .fondateur/preuves/essai-lot2.sh.txt ; contrôle web 0 défaut (lot2-page, lot2-nom-long).
-- Nouveau contrôle 1 (verificateur, 86963786224874d7) : réussi. page régénérée identique, total 2 988,50 € et 4 clients égaux au recalcul ; solde négatif sur copie -121,00 / -120,50 / -0,50 ; type inconnu : code 1, page inchangée. Voir .fondateur/preuves/rejeu.txt
+## D2, grave, C2, C3 : verificateur → developpeur
+- Constat : tableau.py additionne l'avoir au lieu de le retrancher (colonne type ignorée). Affiché : total 3 628,50 EUR et Hôtel Bellevue 1 381,00 EUR. Attendu, doublon retiré : 2 988,50 EUR et 1 140,00 EUR ; avec le doublon encore présent : 3 387,50 EUR.
+- Preuve : python3 tableau.py sur une copie rend un tableau.html identique au livré ; tableau.py ligne 9 ; capture .fondateur/preuves/verificateur/page-390.png ; recalcul en Decimal.
+- Correction proposée : Retrancher les lignes de type avoir (montants toujours positifs, note du lot 1), puis régénérer tableau.html.
+- Essai 1 (developpeur, aea7cd8e2d587397) : D2 : tableau.py applique le signe de la colonne type (avoir retranché, type inconnu refusé), tableau.html régénéré : total 2 988,50 EUR, Hôtel Bellevue 1 140,00 EUR, 6 pièces.
+- Nouveau contrôle 1 (verificateur, aea7cd8e2d587397) : réussi. Sur aea7cd8e2d587397 : D1, ventes.csv a 6 lignes et 6 numéros distincts ; D2, tableau régénéré sur copie identique au livré, total 2 988,50 EUR et Hôtel Bellevue 1 140,00 EUR, égaux au recalcul en Decimal ; D3, un avoir seul de 12050 centimes s'affiche -120,50 EUR.
+
+## D3, mineur, C3 : verificateur → developpeur
+- Constat : euros() formate mal un montant négatif : -12050 centimes s'affiche -121,50 EUR au lieu de -120,50 EUR. Pas visible avec les données de novembre ; le deviendra pour un client dont le net est négatif, une fois les avoirs retranchés.
+- Preuve : sur une copie, ventes.csv d'une ligne à -12050 centimes puis python3 tableau.py : <strong>-121,50 EUR</strong> (1 essai) ; tableau.py ligne 6.
+- Correction proposée : Formater la valeur absolue et préfixer le signe.
+- Essai 1 (developpeur, aea7cd8e2d587397) : D3 : euros() formate la valeur absolue et préfixe le signe ; essai sur copie : -12050 donne -120,50 EUR, -5 donne -0,05 EUR.
+- Nouveau contrôle 1 (verificateur, aea7cd8e2d587397) : réussi. Sur aea7cd8e2d587397 : D1, ventes.csv a 6 lignes et 6 numéros distincts ; D2, tableau régénéré sur copie identique au livré, total 2 988,50 EUR et Hôtel Bellevue 1 140,00 EUR, égaux au recalcul en Decimal ; D3, un avoir seul de 12050 centimes s'affiche -120,50 EUR.

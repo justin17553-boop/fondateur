@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tes étagères dessinées à l'écran, et la bonne case s'allume quand tu cherches un nom. Il faudra redessiner le plan si tu changes un meuble.">
+<title>La réserve</title>
+<style>
+:root{
+  --fond:#121518; --surface:#1c2126; --case:#272e34; --trait:#3a434b; --bord:#6f7b85;
+  --texte:#f5f6f1; --doux:#b3bdc5; --jaune:#ffd100; --encre:#121518; --retard:#ff8f6b;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px;
+  --rayon:3px; --cible:44px;
+  --police:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Liberation Sans Narrow","Nimbus Sans Narrow","DejaVu Sans Condensed",sans-serif-condensed,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--fond);color-scheme:dark}
+body{font:500 17px/1.3 var(--police);font-stretch:condensed;color:var(--texte);background:var(--fond);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;font-stretch:condensed;color:inherit}
+button{cursor:pointer;background:var(--case);border:1px solid transparent;border-radius:var(--rayon);min-height:var(--cible)}
+:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
+h1,h2,.gros,.code{font-weight:800;text-transform:uppercase;line-height:1}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4);padding:var(--e3) var(--e3) 0;border-bottom:4px solid var(--jaune)}
+h1{font-size:28px}
+.meta{color:var(--doux);font-size:15px;margin-right:auto}
+#retards{background:none;border-color:var(--retard);color:var(--retard);padding:0 var(--e3);font-weight:800}
+#retards[aria-pressed=true]{background:var(--retard);color:var(--encre)}
+nav{display:flex;width:100%;gap:var(--e1)}
+nav button{flex:1;background:var(--surface);font-weight:800;font-size:18px;text-transform:uppercase;border-radius:var(--rayon) var(--rayon) 0 0}
+nav button[aria-current=page]{background:var(--jaune);color:var(--encre)}
+main{padding:var(--e3)}
+label,.titre{display:block;font-size:15px;color:var(--doux);margin-bottom:var(--e1)}
+input{width:100%;height:56px;padding:0 var(--e3);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon);font-size:26px;font-weight:700}
+input::placeholder{color:var(--doux);font-weight:500}
+input:focus{border-color:var(--jaune)}
+
+/* résultats et colis choisi */
+#zone{margin:var(--e2) 0 var(--e3)}
+.liste{display:grid;gap:var(--e1)}
+.res{display:grid;grid-template-columns:64px 1fr;gap:var(--e3);align-items:center;text-align:left;padding:var(--e1);min-height:56px;width:100%}
+.res .code{background:var(--jaune);color:var(--encre);font-size:30px;text-align:center;padding:9px 0;border-radius:var(--rayon)}
+.res b{display:block;font-size:20px;overflow-wrap:anywhere}
+.res small{font-size:15px;color:var(--doux)}
+.tard{color:var(--retard)!important;font-weight:800}
+.note{color:var(--doux);font-size:16px;padding:var(--e1) 0}
+.fiche{background:var(--jaune);color:var(--encre);border-radius:var(--rayon);padding:var(--e3);display:grid;grid-template-columns:auto 1fr;gap:var(--e2) var(--e4);align-items:center}
+.fiche .gros{font-size:92px;letter-spacing:-.02em}
+.fiche h2{font-size:28px;overflow-wrap:anywhere}
+.fiche p{font-size:16px;margin-top:var(--e1)}
+.fiche .alerte{display:inline-block;background:var(--encre);color:var(--retard);padding:2px var(--e2);font-weight:800}
+.fiche button{grid-column:1/-1;background:var(--encre);color:var(--texte);min-height:56px;font-size:26px;font-weight:800;text-transform:uppercase}
+.fiche :focus-visible{outline-color:var(--encre)}
+.retour{background:none;border-color:var(--bord);padding:0 var(--e3);margin-top:var(--e2)}
+.ok{border:3px solid var(--jaune);border-radius:var(--rayon);padding:var(--e3);display:flex;gap:var(--e3);align-items:center;justify-content:space-between;background:var(--surface)}
+.ok strong{font-size:22px;overflow-wrap:anywhere;min-width:0}
+.ok button{padding:0 var(--e3);flex:none}
+.vide{background:var(--surface);padding:var(--e3);border-radius:var(--rayon)}
+.vide h2{font-size:24px;margin-bottom:var(--e3);overflow-wrap:anywhere}
+.primaire{background:var(--jaune);color:var(--encre);font-weight:800;font-size:20px;padding:var(--e2) var(--e4);min-height:52px;overflow-wrap:anywhere}
+
+/* le plan */
+.plan{display:grid;gap:var(--e2)}
+.etagere{display:grid;grid-template-columns:26px repeat(4,minmax(0,1fr));gap:var(--e1);border-bottom:5px solid var(--bord);padding-bottom:0}
+.lettre{font-size:30px;font-weight:800;align-self:center;color:var(--doux)}
+.case{position:relative;text-align:left;padding:var(--e1) 6px;min-height:54px;border-radius:var(--rayon) var(--rayon) 0 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.case .haut{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e1)}
+.case .code{font-size:22px}
+.case .nb{font-size:17px;color:var(--doux);font-weight:700}
+.case.retard{box-shadow:inset 0 4px 0 var(--retard)}
+.case ul{display:none}
+.case.eteinte{background:transparent;border-color:var(--trait)}
+.case.eteinte *{color:var(--doux)}
+.case.allumee{background:var(--jaune);color:var(--encre);box-shadow:0 0 0 2px var(--jaune)}
+.case.allumee *{color:var(--encre)}
+.case.allumee .code{font-size:28px}
+.case.vue{border-color:var(--jaune);border-width:3px}
+.legende{font-size:14px;color:var(--doux);margin-top:var(--e2)}
+
+/* arrivée */
+#arrivee{display:grid;gap:var(--e3)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e1);margin-top:var(--e1)}
+.puces button{padding:0 var(--e3)}
+button[aria-pressed=true].choix{background:var(--jaune);color:var(--encre);font-weight:800}
+#choixPlan .etagere{border-bottom-width:3px}
+#choixPlan .case{min-height:46px;flex-direction:row;align-items:center;justify-content:space-between}
+#choixPlan .case[aria-pressed=true]{background:var(--jaune);color:var(--encre)}
+#choixPlan .case[aria-pressed=true] *{color:var(--encre)}
+#choixPlan .plan{gap:var(--e1)}
+.barre{position:sticky;bottom:0;background:var(--fond);padding:var(--e2) 0}
+.barre button{width:100%;min-height:58px;font-size:26px;text-transform:uppercase}
+.erreur{color:var(--retard);font-weight:800;margin-bottom:var(--e1)}
+
+@media (min-width:900px){
+  header{padding:var(--e4) var(--e5) 0}
+  h1{font-size:36px}
+  nav{width:auto;order:3;flex-basis:100%}
+  nav button{flex:0 0 220px}
+  main{padding:var(--e5)}
+  #retrouver{display:grid;grid-template-columns:380px minmax(0,1fr);gap:var(--e5);align-items:start}
+  .etagere{grid-template-columns:40px repeat(4,minmax(0,1fr));gap:var(--e2)}
+  .lettre{font-size:44px}
+  #plan .case{min-height:118px;justify-content:flex-start;gap:var(--e1);padding:var(--e2) var(--e3)}
+  #plan .case ul{display:block;list-style:none;font-size:15px;color:var(--doux)}
+  #plan .case li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #plan .case .code{font-size:28px}
+  #plan .case.allumee ul{color:var(--encre);font-size:17px;font-weight:700}
+  #plan .case.allumee .code{font-size:38px}
+  .fiche .gros{font-size:120px}
+  .fiche{grid-template-columns:1fr}
+  #arrivee{grid-template-columns:420px minmax(0,1fr);column-gap:var(--e5);align-items:start;grid-template-rows:auto auto auto 1fr}
+  #arrivee>*{grid-column:1}
+  #arrivee>#choixPlan{grid-column:2;grid-row:1/span 4}
+  #choixPlan .case{min-height:84px}
+  .barre{position:static}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>La réserve</h1>
+  <span class="meta"><span id="total"></span> · Exemples</span>
+  <button id="retards" aria-pressed="false"></button>
+  <nav>
+    <button id="ongletR" aria-current="page">Retrouver</button>
+    <button id="ongletA">Noter une arrivée</button>
+  </nav>
+</header>
+<main>
+  <section id="retrouver">
+    <div>
+      <label for="q">Quel colis cherchez-vous ?</label>
+      <input id="q" type="search" placeholder="Nom du destinataire" autocomplete="off" data-geste="1" data-saisie="Martin">
+      <div id="zone" aria-live="polite"></div>
+    </div>
+    <div>
+      <div id="plan" class="plan"></div>
+      <p class="legende">Le chiffre : colis dans la case. <span class="tard">Trait orange</span> : un colis attend depuis plus de 14 jours.</p>
+    </div>
+  </section>
+
+  <section id="arrivee" hidden>
+    <div id="retourArrivee" aria-live="polite"></div>
+    <div>
+      <label for="nom">Destinataire</label>
+      <input id="nom" autocomplete="off" placeholder="Prénom et nom">
+      <div id="suggestions" class="puces"></div>
+    </div>
+    <div id="choixPlan"></div>
+    <div>
+      <span class="titre">Transporteur (facultatif)</span>
+      <div id="transporteurs" class="puces"></div>
+    </div>
+    <div class="barre">
+      <p id="erreur" class="erreur" role="alert"></p>
+      <button id="enregistrer" class="primaire"></button>
+    </div>
+  </section>
+</main>
+
+<script>
+const colis=[
+ {nom:"Julie Martin", place:"B3", transporteur:"Colissimo", jours:2, suivi:"4821"},
+ {nom:"Paul Martin", place:"D1", transporteur:"Chronopost", jours:0, suivi:"0937"},
+ {nom:"Marie-Charlotte de La Rochefoucauld-Delaunay", place:"A2", transporteur:"UPS", jours:1, suivi:"7714"},
+ {nom:"Karim Benali", place:"C4", transporteur:"DHL", jours:23, suivi:"1150"},
+ {nom:"Sophie Nguyen", place:"A1", transporteur:"Colissimo", jours:0, suivi:"6602"},
+ {nom:"Lucas Bernard", place:"E2", transporteur:"Mondial Relay", jours:4, suivi:"3389"},
+ {nom:"Fatou Diallo", place:"B1", transporteur:"Amazon", jours:0, suivi:"5246"},
+ {nom:"Émile Roux", place:"C2", transporteur:"GLS", jours:16, suivi:"9013"}
+];
+const P=["Alice","Hugo","Nora","Théo","Inès","Marc","Léa","Yanis"],N=["Petit","Moreau","Garcia","Leroy","Faure","Mercier","Blanc","Girard","Chevalier","Robin","Morel","Fontaine","Henry","Perrin"];
+for(let i=0;i<112;i++) colis.push({nom:P[i%8]+" "+N[i%14], place:"ABCDE"[i%5]+(1+i%4), transporteur:["Colissimo","Chronopost","UPS","DHL","Amazon"][i%5], jours:i%7, suivi:String(1000+(i*73)%9000)});
+
+const TRANSPORTEURS=["Colissimo","Chronopost","UPS","DHL","Amazon","GLS","Mondial Relay"];
+const etat={ecran:"retrouver",q:"",choisi:null,caseVue:null,retards:false,remis:null,place:null,transporteur:"",dernier:null};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norme=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const enRetard=c=>c.jours>14;
+const attente=c=>c.jours===0?"arrivé aujourd'hui":c.jours===1?"depuis 1 jour":"depuis "+c.jours+" jours";
+const pluriel=n=>n+" colis";
+
+function trouves(){
+  if(etat.retards) return colis.filter(enRetard);
+  const q=norme(etat.q);
+  if(!q) return [];
+  return colis.filter(c=>q.split(/\s+/).every(m=>norme(c.nom).includes(m)));
+}
+function ligne(c){
+  const g=c.nom==="Julie Martin"?' data-geste="2"':"";
+  return `<button class="res" data-i="${colis.indexOf(c)}"${g}><span class="code">${c.place}</span><span><b>${esc(c.nom)}</b><small class="${enRetard(c)?"tard":""}">${enRetard(c)?"En retard, ":""}${attente(c)}${c.transporteur?" · "+c.transporteur:""}${c.suivi?" · n° "+c.suivi:""}</small></span></button>`;
+}
+function zone(){
+  const r=trouves(), c=etat.choisi;
+  if(c){
+    const g=c.nom==="Julie Martin"?' data-geste="3"':"";
+    return `<div class="fiche"><div class="gros" aria-label="Case ${c.place}">${c.place}</div><div><h2>${esc(c.nom)}</h2><p>Étagère ${c.place[0]}, case ${c.place[1]}<br>${[c.transporteur,c.suivi&&"n° "+c.suivi,attente(c)].filter(Boolean).join(" · ")}</p>${enRetard(c)?'<p class="alerte">En retard</p>':""}</div><button data-action="remis"${g}>Remis</button></div><button class="retour" data-action="retour">Ce n'est pas ce colis</button>`;
+  }
+  if(etat.retards) return `<p class="titre">En retard, plus de 14 jours</p><div class="liste">${r.map(ligne).join("")}</div>`;
+  if(etat.q.trim()){
+    if(!r.length) return `<div class="vide"><h2>Aucun colis pour « ${esc(etat.q.trim())} »</h2><button class="primaire" data-action="noter">Noter une arrivée à ce nom</button></div>`;
+    return `<p class="titre">${pluriel(r.length)}${r.length>1?", touchez le bon":""}</p><div class="liste">${r.slice(0,5).map(ligne).join("")}</div>${r.length>5?`<p class="note">Et ${r.length-5} autres : continuez à taper le nom.</p>`:""}`;
+  }
+  if(etat.remis) return `<div class="ok" data-geste="fin"><strong>Remis à ${esc(etat.remis.c.nom)}<br><small>Case ${etat.remis.c.place}</small></strong><button data-action="annuler">Annuler</button></div>`;
+  if(etat.caseVue){
+    const l=colis.filter(x=>x.place===etat.caseVue);
+    return `<p class="titre">Case ${etat.caseVue} : ${pluriel(l.length)}</p><div class="liste">${l.map(ligne).join("")||'<p class="note">Case vide.</p>'}</div><button class="retour" data-action="retour">Fermer la case</button>`;
+  }
+  return '<p class="note">Tapez un nom, ou touchez une case pour voir ce qu\'elle contient.</p>';
+}
+function plan(choix){
+  const r=trouves(), filtre=!choix&&(etat.choisi||etat.q.trim()||etat.retards);
+  return [..."ABCDE"].map(e=>`<div class="etagere"><span class="lettre" aria-hidden="true">${e}</span>${[1,2,3,4].map(n=>{
+    const p=e+n, l=colis.filter(c=>c.place===p), tard=l.filter(enRetard);
+    const ici=etat.choisi?(etat.choisi.place===p?[etat.choisi]:[]):r.filter(c=>c.place===p);
+    let cls="case"+(tard.length?" retard":"");
+    if(filtre) cls+=ici.length?" allumee":" eteinte";
+    else if(!choix&&etat.caseVue===p) cls+=" vue";
+    const ordre=[...ici,...l.filter(c=>!ici.includes(c)).sort((a,b)=>b.jours-a.jours)];
+    const noms=filtre&&ici.length?ici.slice(0,3):ordre.slice(0,3);
+    const reste=l.length-noms.length;
+    return `<button class="${cls}" data-case="${p}" aria-label="Case ${p}, ${pluriel(l.length)}${tard.length?", un en retard":""}"${choix?` aria-pressed="${etat.place===p}"`:""}><span class="haut"><span class="code">${p}</span><span class="nb">${l.length}</span></span>${choix?"":`<ul>${noms.map(c=>`<li${enRetard(c)&&!filtre?' class="tard"':""}>${esc(c.nom)}</li>`).join("")}${reste>0?`<li>+ ${reste}</li>`:""}</ul>`}</button>`;
+  }).join("")}</div>`).join("");
+}
+function suggestions(){
+  const q=norme($("nom").value);
+  if(!q) return "";
+  const noms=[...new Set(colis.map(c=>c.nom))].filter(n=>norme(n).split(/[\s-]+/).some(m=>m.startsWith(q))||norme(n).startsWith(q));
+  return noms.filter(n=>norme(n)!==q).slice(0,3).map(n=>`<button data-nom="${esc(n)}">${esc(n)}</button>`).join("");
+}
+function afficher(){
+  const arrivee=etat.ecran==="arrivee";
+  $("retrouver").hidden=arrivee; $("arrivee").hidden=!arrivee;
+  $(arrivee?"ongletA":"ongletR").setAttribute("aria-current","page");
+  $(arrivee?"ongletR":"ongletA").removeAttribute("aria-current");
+  $("total").textContent=colis.length+" colis en attente";
+  $("retards").textContent=colis.filter(enRetard).length+" en retard";
+  $("retards").setAttribute("aria-pressed",etat.retards);
+  $("zone").innerHTML=zone();
+  $("plan").innerHTML=plan(false);
+  $("choixPlan").innerHTML=`<span class="titre">Dans quelle case ? (le chiffre : colis déjà dedans)</span><div class="plan">${plan(true)}</div>`;
+  $("suggestions").innerHTML=suggestions();
+  $("transporteurs").innerHTML=TRANSPORTEURS.map(t=>`<button class="choix" data-t="${t}" aria-pressed="${etat.transporteur===t}">${t}</button>`).join("");
+  $("enregistrer").textContent=etat.place?"Enregistrer en "+etat.place:"Enregistrer";
+  $("retourArrivee").innerHTML=etat.dernier?`<div class="ok"><strong>${esc(etat.dernier.nom)} noté en ${etat.dernier.place}<br><small>Au colis suivant</small></strong><button data-action="defaire">Annuler</button></div>`:"";
+}
+function aller(ecran){
+  Object.assign(etat,{ecran,remis:null,dernier:null,retards:false});
+  $("erreur").textContent="";
+  afficher(); scrollTo(0,0);
+  if(ecran==="arrivee") $("nom").focus();
+}
+$("ongletR").onclick=()=>aller("retrouver");
+$("ongletA").onclick=()=>aller("arrivee");
+$("retards").onclick=()=>{
+  const actif=!etat.retards;
+  aller("retrouver");
+  Object.assign(etat,{retards:actif,q:"",choisi:null,caseVue:null}); $("q").value=""; afficher();
+};
+$("q").oninput=e=>{Object.assign(etat,{q:e.target.value,choisi:null,caseVue:null,retards:false,remis:null});afficher()};
+$("q").onkeydown=e=>{const r=trouves();if(e.key==="Enter"&&r.length===1){etat.choisi=r[0];e.target.blur();afficher()}};
+$("nom").oninput=()=>{etat.dernier=null;$("erreur").textContent="";$("retourArrivee").innerHTML="";$("suggestions").innerHTML=suggestions()};
+$("enregistrer").onclick=()=>{
+  const nom=$("nom").value.trim();
+  if(!nom||!etat.place){
+    $("erreur").textContent=!nom?"Écrivez le nom du destinataire.":"Touchez la case où vous posez le colis.";
+    if(!nom) $("nom").focus();
+    return;
+  }
+  const c={nom,place:etat.place,transporteur:etat.transporteur,jours:0,suivi:""};
+  colis.push(c);
+  Object.assign(etat,{dernier:c,place:null,transporteur:""});
+  $("nom").value=""; $("erreur").textContent="";
+  afficher(); scrollTo(0,0); $("nom").focus({preventScroll:true});
+};
+document.querySelector("main").onclick=e=>{
+  const b=e.target.closest("button");
+  if(!b) return;
+  const d=b.dataset;
+  if(d.i){etat.choisi=colis[d.i];etat.remis=null;$("q").blur();afficher();scrollTo(0,0)}
+  else if(d.case&&etat.ecran==="arrivee"){etat.place=d.case;$("erreur").textContent="";afficher()}
+  else if(d.case){
+    Object.assign(etat,{caseVue:d.case,choisi:null,q:"",retards:false,remis:null});$("q").value="";afficher();
+    $("zone").scrollIntoView({block:"nearest"});
+  }
+  else if(d.nom){
+    $("nom").value=d.nom;
+    const deja=colis.find(c=>c.nom===d.nom);
+    if(deja&&!etat.place) etat.place=deja.place;
+    afficher();
+  }
+  else if(d.t){etat.transporteur=etat.transporteur===d.t?"":d.t;afficher()}
+  else if(d.action==="remis"){
+    const i=colis.indexOf(etat.choisi);
+    etat.remis={c:etat.choisi,i};colis.splice(i,1);
+    Object.assign(etat,{choisi:null,q:"",caseVue:null,retards:false});$("q").value="";afficher();scrollTo(0,0);
+  }
+  else if(d.action==="annuler"){
+    colis.splice(etat.remis.i,0,etat.remis.c);etat.choisi=etat.remis.c;etat.remis=null;afficher();
+  }
+  else if(d.action==="retour"){etat.choisi=null;etat.caseVue=null;afficher()}
+  else if(d.action==="noter"){const n=etat.q.trim();aller("arrivee");$("nom").value=n;afficher()}
+  else if(d.action==="defaire"){colis.splice(colis.indexOf(etat.dernier),1);$("nom").value=etat.dernier.nom;etat.place=etat.dernier.place;etat.transporteur=etat.dernier.transporteur;etat.dernier=null;afficher()}
+};
+afficher();
+</script>
+</body>
+</html>

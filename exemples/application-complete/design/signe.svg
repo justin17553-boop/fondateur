@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Les Paniers de Lysande">
-  <!-- Radis-panier : les deux fanes font l'anse, le radis fait le panier. -->
-  <path fill="#24532F" d="M31 28C12 26 11 6 30 3C21 10 21 19 31 28Z"/>
-  <path fill="#24532F" d="M33 28C52 26 53 6 34 3C43 10 43 19 33 28Z"/>
-  <path fill="#B3204D" d="M7 34C7 29 18 26 32 26S57 29 57 34C57 47 46 55 35 57L32 63L29 57C18 55 7 47 7 34Z"/>
-  <path fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" d="M13 36Q32 43 51 36"/>
-</svg>

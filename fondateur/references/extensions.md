@@ -23,7 +23,7 @@ Les commits lus, licences et chemins exacts sont dans `SOURCES.md`. Les outils d
 | DuckDB | gros CSV, Parquet, jointures | analyste, comptable | SQL local rapide | `scripts/tableau.py`, SQLite |
 | mcp-builder (Anthropic) | serveur MCP à créer | developpeur | guide et évaluation | `api-automatisation.md` |
 | Skills Supabase, Cloudflare, AWS | projet déjà sur ce fournisseur | developpeur | bonnes pratiques du service | documentation officielle ; aucun déploiement sans accord |
-| Skills Flutter, Expo, Dimillian (Swift), awesome-android-agent-skills | pile mobile correspondante | developpeur | tests et mise en page propres à la pile | `logiciel.md` ; publication sur magasin seulement avec accord |
+| Skills Flutter, Expo, Dimillian (Swift, dont `swiftui-liquid-glass` pour le verre d'Apple), awesome-android-agent-skills | pile mobile correspondante | developpeur | tests et mise en page propres à la pile | `logiciel.md` ; publication sur magasin seulement avec accord |
 | ios-simulator-skill (conorluddy) | application iOS, sur un Mac avec Xcode | developpeur, testeur | construction et parcours dans le simulateur | tests unitaires, « non essayé sur iOS » |
 | agent-skills (Osmani) : skill api-and-interface-design, agent security-auditor | API publique, revue de sécurité | developpeur, securite | critères supplémentaires ; l'agent peut écrire et exécuter, lui demander une lecture seule | `api-automatisation.md`, `securite.md` |
 | security-audit (Cloudflare) | audit complet d'un code, demandé en toutes lettres | PDG avec accord | revue par unités, puis contrôle des constats ; beaucoup d'agents, coût à annoncer | `securite.md` et `modules/security-audit.md` |
@@ -62,6 +62,10 @@ Les commits lus, licences et chemins exacts sont dans `SOURCES.md`. Les outils d
 | floorplan (haydenschmitty) | carte d'un code à parcourir à l'écran | developpeur | page interactive des parties, fichiers et routes, écrite dans le projet | `modules/carte-du-projet.md` |
 | diagram-design (Cathryn Lavery), archify (tt-a1i) | schéma d'architecture ou de parcours très soigné | designer, developpeur | modèles de schémas, exports | `visuel.md` |
 | reforge-ai-evals (Calibre) | assistant ou fonction d'IA à évaluer sérieusement | developpeur, casseur | règles, grille d'exemples, comparaison avec des notes humaines | `modules/application-ia.md` |
+| playwright-presenter (Vitaliy Potapov) | montrer une application web à quelqu'un qui ne code pas | testeur | film d'une minute du vrai parcours, avec sous-titres ; échoue si l'application rate le geste ; demande l'accord avant d'installer | captures de `scripts/controle_web.mjs` |
+| email-best-practices (Resend) | l'application envoie des e-mails : confirmation, code, mot de passe oublié | developpeur, redacteur | contenu et durée de chaque e-mail, renvoi, double envoi, adresses à ne plus contacter | `api-automatisation.md`, boîte d'essai locale |
+| maplibre-agent-skills (MapLibre) | carte avec des points ou des tournées | developpeur | carte libre sans compte, gros fichiers, fonds de carte ; pages web seulement, pas React Native ni Expo | liste d'adresses ; les fonds d'OpenStreetMap ne se copient pas pour un usage sans réseau |
+| powersync (powersync-ja) | plusieurs personnes modifient les mêmes fiches sans réseau | developpeur | moteur de synchronisation et ses règles d'accès ; service à héberger ou payant | `modules/travailler-sans-reseau.md` |
 | cc-safety-net (kenryu42) | l'utilisateur veut un garde-fou permanent contre les commandes qui détruisent | PDG avec accord | bloque la commande avant son exécution ; s'ajoute aux réglages de l'hôte | `modules/git-et-github.md` §3 |
 
 ## 2. Programmes, s'ils sont déjà installés

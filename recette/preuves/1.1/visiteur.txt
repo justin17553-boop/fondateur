@@ -1,0 +1,10 @@
+Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc, installé depuis github.com/justin17553-boop/fondateur, configuration vierge
+OK     claude plugin marketplace
+OK     claude plugin install
+OK     claude plugin list
+OK     version 1.1.1 installée
+OK     vingt agents enregistrés
+OK     skill enregistré
+OK     trois propositions tirées du dossier
+OK     dossier intact
+0 échec(s)

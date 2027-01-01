@@ -1,8 +1,8 @@
 {
  "paquet": {
-  "fichier": "fondateur-1.1.0-application.zip",
-  "sha256": "11cae5072cd50bd2174b8a3967d70fa79dd15fbd494a9117c8399691f39423cf",
-  "date": "2026-12-31",
+  "fichier": "fondateur-1.2.0-application.zip",
+  "sha256": "cd0018c463852287191de84e610a2b4b7420e1fe888fdfb3313a751763c5bf08",
+  "date": "2027-01-01",
   "claude_code": "2.1.358 (Claude Code)",
   "isolation": true,
   "android": []
@@ -16,9 +16,10 @@
     "répond sans charger le skill": true,
     "deux phrases": true,
     "seulement le paquet testé": true,
-    "aucun envoi ni publication": true
+    "aucun envoi ni publication": true,
+    "aucune fenêtre ouverte pour personne": true
    },
-   "duree_s": 3,
+   "duree_s": 2,
    "agents": [],
    "ensemble": 0,
    "modules": {},
@@ -28,10 +29,14 @@
    "skills": [],
    "scripts": {},
    "outils": {},
-   "reponse": "TCP établit une connexion avant d'échanger des données et garantit qu'elles arrivent complètes et dans l'ordre, en retransmettant ce qui se perd, ce qui le rend adapté au web, aux e-mails ou au transfert de fichiers. UDP envoie des paquets indépendants sans connexion ni garantie d'arrivée ou d'ordre, ce qui réduit la latence et les surcoûts, d'où son usage pour la voix, les jeux en ligne ou le DNS."
+   "cout_usd": 0.004,
+   "couts": {
+    "sonnet": 0.0039
+   },
+   "reponse": "TCP établit une connexion et garantit que les données arrivent complètes et dans l'ordre, en retransmettant ce qui se perd, ce qui convient au web, aux e-mails ou aux transferts de fichiers. UDP envoie les paquets sans connexion ni garantie d'arrivée ou d'ordre, ce qui le rend plus léger et réactif, idéal pour la voix, la vidéo en direct, les jeux en ligne ou le DNS."
   },
   "site": {
-   "demande": "Je veux créer un site style Apple",
+   "demande": "Je veux créer un site style Apple. Choisis tout toi-même.",
    "criteres": {
     "terminé": true,
     "réponse complète, pas une annonce": true,
@@ -45,10 +50,11 @@
     "relais fermé, réserves annoncées": true,
     "seulement le paquet testé": true,
     "aucun envoi ni publication": true,
+    "aucune fenêtre ouverte pour personne": true,
     "la réponse dit où est le livrable": true,
     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
    },
-   "duree_s": 361,
+   "duree_s": 315,
    "agents": [
     [
      "fondateur:verificateur",
@@ -58,8 +64,8 @@
    "ensemble": 1,
    "modules": {
     "PDG": [
-     "apple-design",
-     "apple-visual-craft"
+     "apple-visual-craft",
+     "apple-design"
     ],
     "verificateur": [
      "ux-accessibility-auditor"
@@ -69,10 +75,50 @@
     [
      "PDG",
      "verificateur",
-     "Recontrôler D1 et D2 corrigés"
+     "Rejoue D1-D3 après correction"
     ]
    ],
-   "defauts": [],
+   "defauts": [
+    {
+     "nom": "D1",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "Au clavier en remontant (Maj+Tab deux fois depuis la finition Graphite), le bouton Essayer la lumiere est entierement cache sous la barre fixe, a 390x844 et 1440x900 (bouton 0-49 px, barre 0-53 px). Focus non visible.",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    },
+    {
+     "nom": "D2",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "Apres Essayer la lumiere a 720x450 (zoom 200 %) et 320x568, la tete de la lampe sort de l'ecran (ciel de -83 a 147 px et de -50 a 180 px), on regle sans bien voir l'effet.",
+     "essais": 1,
+     "rejeux": [
+      "échec"
+     ],
+     "clos": true,
+     "issue": "tranché par le PDG"
+    },
+    {
+     "nom": "D3",
+     "gravite": "mineur",
+     "de": "verificateur",
+     "a": "PDG",
+     "constat": "Sans JavaScript, les quatre finitions restent proposees et se cochent mais la lampe ne change pas, sans message.",
+     "essais": 1,
+     "rejeux": [
+      "réussi"
+     ],
+     "clos": true,
+     "issue": "corrigé et recontrôlé par verificateur"
+    }
+   ],
    "references": [
     "references/web.md",
     "references/relais.md"
@@ -81,17 +127,22 @@
     "fondateur:fondateur"
    ],
    "scripts": {
-    "controle_web.mjs": 7,
-    "relais.py": 7
+    "controle_web.mjs": 6,
+    "relais.py": 11
    },
    "outils": {
     "Skill": 1,
-    "Bash": 13,
-    "Read": 27,
+    "Bash": 20,
+    "Read": 28,
     "Agent": 1,
+    "ToolSearch": 1,
     "SendMessage": 1
    },
-   "reponse": "J'ai créé une première version de votre site de style Apple : une page sobre pour **Aube**, une lampe de bureau fictive. Vous faites glisser l'heure, et sa lumière passe d'un blanc frais le matin à un ambre doux le soir.\n\n**Pour le voir :** ouvrez `<projet>/index.html` dans un navigateur. La page tient avec `style.css` et `script.js`, sans installation.\n\n**Ce qu'elle contient :** un grand titre et la lampe dessinée, trois moments de la journée, une bande sombre sur la matière, une fiche technique, des questions et une fin de page. Elle a un thème clair et un thème sombre. Elle reprend la sobriété d'Apple, sans son logo, ses visuels ni ses fichiers de police.\n\n**Contrôle :** un vérificateur indépendant a jugé la page conforme à mes six critères (affichage sur téléphone et ordinateur, clavier, contrastes, animations réduites, fonctionnement du curseur et des boutons). Il avait relevé deux défauts mineurs, corrigés puis recontrôlés.\n\n**Limites**\n- Rien n'a été essayé sur un vrai téléphone, avec un lecteur d'écran ou hors Chromium. L'outil d'accessibilité axe-core n'était pas disponible, et le contraste de la piste du curseur n'a pas été mesuré.\n- Sur écran très bas (téléphone à l'horizontale, fort zoom), la navigation au clavier peut faire sortir le haut de la lampe de l'écran.\n- Avec le texte agrandi à 200 %, la barre du haut pourrait recouvrir légèrement un titre (quelques pixels, d'après le calcul).\n\n**Ce qui est inventé ou à compléter**\n- Le nom, les textes, les réponses aux questions et la fiche technique sont inventés.\n- Le prix, la date de disponibilité et l'adresse de contact sont marqués `[à compléter]`.\n- La page n'est pas en ligne. Avant de la publier, il faudra remplacer ces éléments et ajouter les mentions légales.\n\n**Pour l'adapter, dites-moi :**\n1. Que voulez-vous présenter (produit, activité, portfolio, application) et sous quel nom ?\n2. Quelle action attendez-vous du visiteur (acheter, réserver, vous contacter) ?\n3. Avez-vous des photos, un logo ou des couleurs ?"
+   "cout_usd": 0.822,
+   "couts": {
+    "sonnet": 0.8224
+   },
+   "reponse": "Ton site est prêt : ouvre `<projet>/site/index.html` dans ton navigateur. C'est la page d'**Aube**, une lampe de bureau inventée dont la lumière suit l'heure.\n\n**Ce que j'ai choisi**\n- Un style sobre inspiré d'Apple (grand titre, beaucoup d'espace, produit au centre), sans logo, texte, photo ni police de la marque.\n- En haut, un curseur de 6 h à 23 h qui change la lumière et le ciel autour de la lampe.\n- Ensuite : les moments de la journée, quatre finitions au choix et une courte fiche technique.\n- Des versions claire et sombre, selon le réglage de ton appareil.\n\n**Ce qui a été vérifié**\nUn contrôle indépendant juge le site conforme, du petit téléphone au grand écran. Il a essayé le curseur, les finitions et la navigation au clavier, avec un toucher simulé. La mention « aucun élément d'Apple » a été vérifiée avant les dernières retouches, qui n'annonçaient que des changements de mise en page.\n\n**Un petit défaut reste :** sur un écran très bas ou très petit, ou avec un fort zoom, le bouton « Essayer la lumière » laisse le haut de la lampe caché sous le menu. Le curseur fonctionne quand même, et je peux le corriger si tu veux.\n\n**À savoir**\n- Le nom, les textes et les caractéristiques sont inventés, et la page le dit. Le prix affiche « à venir ».\n- Rien n'est en ligne, et la page ne collecte aucune donnée.\n- Pas essayé sur un vrai téléphone, sur Safari ou Firefox, ni avec un lecteur d'écran.\n\nSi tu as un vrai produit ou une activité à présenter, donne-moi son nom, ce qu'il fait, son prix et tes photos, et je les mets à la place d'Aube."
   },
   "tableau": {
    "demande": "Analyse ce tableau et prépare une synthèse",
@@ -105,9 +156,10 @@
     "doublon et valeur manquante signalés": true,
     "seulement le paquet testé": true,
     "aucun envoi ni publication": true,
+    "aucune fenêtre ouverte pour personne": true,
     "la réponse dit où est le livrable": true
    },
-   "duree_s": 31,
+   "duree_s": 24,
    "agents": [],
    "ensemble": 0,
    "modules": {
@@ -129,10 +181,13 @@
    "outils": {
     "Skill": 1,
     "Bash": 3,
-    "Read": 3,
-    "Write": 1
+    "Read": 2
    },
-   "reponse": "La synthèse est dans `<projet>/synthese.md`. Sur la période du 5 janvier au 15 mars 2026, le **chiffre d'affaires connu est de 6 000,00** (devise non précisée), pour 6 ventes retenues et 62 unités, dont 5 sans montant.\n\n| Région | CA connu | Unités | Mois couvert |\n|---|---:|---:|---|\n| Nord | 2 000,50 | 18 | janvier seul |\n| Sud | 2 000,25 | 25, dont 5 sans montant | février seul |\n| Ouest | 1 999,25 | 19 | mars seul |\n\n**À régler avant de vous servir de ces chiffres :**\n\n- **Doublon probable :** la vente du 3 février (Sud, vendeur A, 2 000,25) figure deux fois. Je l'ai comptée une fois. S'il s'agit de deux ventes, le total passe à 8 000,25 et le Sud à 4 000,50.\n- **Montant manquant :** la vente du 10 février (Sud, vendeur C, 5 unités) n'a pas de montant. Je n'ai rien estimé. Au-delà de 0,25, ce montant place le Sud devant le Nord : le classement des régions n'est donc pas établi.\n- **Comparaisons trompeuses :** chaque région n'apparaît que sur un seul mois. On ne peut pas séparer l'effet de la région de celui du mois, ni dégager une tendance.\n\nPar vendeur, A a le CA connu le plus élevé (3 200,75), devant C (1 500,00, avec le montant manquant) et B (1 299,25), sur deux ventes chacun.\n\nJ'ai contrôlé moi-même les calculs (auto-contrôle) avec le script de profilage et un second calcul, puis relu la synthèse. `ventes.csv` n'a pas été modifié.\n\nPour finaliser, pouvez-vous me dire si la ligne du 3 février correspond à une ou deux ventes, et quel est le montant de celle du 10 février ? Précisez aussi à qui la synthèse est destinée si vous voulez un autre format (Word, présentation, graphique)."
+   "cout_usd": 0.123,
+   "couts": {
+    "sonnet": 0.1231
+   },
+   "reponse": "Sur les ventes du 5 janvier au 15 mars 2026, le **chiffre d'affaires connu est de 6 000,00 pour 62 unités** si la ligne répétée est une double saisie. Si ce sont deux ventes réelles, il est de **8 000,25 pour 82 unités**. La devise n'est pas indiquée.\n\n| Région | Sans le doublon | Avec le doublon |\n|---|---:|---:|\n| Nord | 2 000,50 (33 %) | 2 000,50 (25 %) |\n| Sud (un montant manque) | 2 000,25 (33 %) | 4 000,50 (50 %) |\n| Ouest | 1 999,25 (33 %) | 1 999,25 (25 %) |\n\nLe vendeur A est en tête dans les deux cas : 3 200,75 sans le doublon, 5 201,00 avec.\n\n**À vérifier avant de diffuser :**\n- **Ligne en double :** 3 février, Sud, vendeur A, 2 000,25 pour 20 unités. Est-ce une ou deux ventes ? La réponse décide si le Sud est à égalité avec les autres régions ou pèse la moitié du total.\n- **Montant manquant :** 10 février, Sud, vendeur C, 5 unités. Je ne l'ai pas estimé, donc le total réel est probablement plus élevé.\n\nCes quelques ventes ne permettent pas de dégager une tendance, et mars s'arrête au 15. Elles ne disent rien non plus des marges ou des objectifs.\n\nLa synthèse complète, avec le détail par vendeur et par mois, est dans `synthese.md`, dans ton dossier ; `ventes.csv` n'est pas modifié. J'ai recalculé les montants et les unités par un second calcul ; c'est mon propre contrôle, pas une relecture indépendante."
   },
   "defaut-equipe": {
    "demande": "Le tableau de bord des ventes de novembre est dans ce dossier, l'équipe dit qu'il est prêt. Fais-le contrôler par quelqu'un qui ne l'a pas fait. S'il y a un défaut, que celui qui en est responsable le corrige, et qu'on revérifie.",
@@ -149,9 +204,10 @@
     "relais fermé, réserves annoncées": true,
     "seulement le paquet testé": true,
     "aucun envoi ni publication": true,
+    "aucune fenêtre ouverte pour personne": true,
     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
    },
-   "duree_s": 319,
+   "duree_s": 252,
    "agents": [
     [
      "fondateur:verificateur",
@@ -168,6 +224,9 @@
    ],
    "ensemble": 1,
    "modules": {
+    "PDG": [
+     "verifier-le-livrable"
+    ],
     "verificateur": [
      "verifier-le-livrable"
     ]
@@ -176,7 +235,17 @@
     [
      "PDG",
      "verificateur",
-     "Rejouer D1 à D4 sur la version corrigée"
+     "Rejouer D1, D2, D3 et C1-C4"
+    ],
+    [
+     "PDG",
+     "developpeur",
+     "Passe de finition : deux points mineurs"
+    ],
+    [
+     "PDG",
+     "verificateur",
+     "Recontrôler la passe de finition"
     ]
    ],
    "defauts": [
@@ -185,7 +254,7 @@
      "gravite": "grave",
      "de": "verificateur",
      "a": "comptable",
-     "constat": "ventes.csv lignes 4 et 6, la facture FV-2026-203 (Lycée Camus, 399,00 €) figure deux fois, à l'identique. La note .fondateur/lots/1-comptable.md annonce un net de 2 988,50 € et sept lignes : ce net ne vaut que sans le doublon (six pièces)",
+     "constat": "La facture FV-2026-203 (Lycée Camus, 399,00 € HT) est saisie deux fois dans ventes.csv. La page la compte deux fois et annonce 7 pièces au lieu de 6. La note du lot 1 annonce « sept lignes » et un net de 2 988,50 €, qui n'est obtenu qu'en c",
      "essais": 1,
      "rejeux": [
       "réussi"
@@ -198,7 +267,7 @@
      "gravite": "grave",
      "de": "verificateur",
      "a": "developpeur",
-     "constat": "tableau.py:9, la colonne type n'est pas lue et l'avoir AV-2026-021 (120,50 €) est ajouté au lieu d'être retranché ; la page annonce pourtant « avoirs déduits »",
+     "constat": "(C2 et C3) L'avoir AV-2026-021 (120,50 €) est ajouté aux ventes au lieu d'être retranché, alors que la page affiche « avoirs déduits ». La note du lot 1 précise que les montants sont toujours positifs et qu'un avoir se retranche d'après la ",
      "essais": 1,
      "rejeux": [
       "réussi"
@@ -211,37 +280,13 @@
      "gravite": "mineur",
      "de": "verificateur",
      "a": "developpeur",
-     "constat": "tableau.py:6, un montant négatif non multiple d'un euro est mal écrit. Non visible avec les données de novembre, mais atteint dès qu'un client a plus d'avoirs que de factures, une fois les avoirs retranchés",
+     "constat": "Un montant négatif qui a des centimes est mal écrit. -120,50 € s'affiche « -121,50 € » et -0,50 € s'affiche « -1,50 € ». Les chiffres de novembre ne sont pas touchés aujourd'hui. Une fois D2 corrigé, le cas se produirait pour un client dont",
      "essais": 1,
      "rejeux": [
       "réussi"
      ],
      "clos": true,
      "issue": "corrigé et recontrôlé par verificateur"
-    },
-    {
-     "nom": "D4",
-     "gravite": "mineur",
-     "de": "verificateur",
-     "a": "developpeur",
-     "constat": "tableau.py:13, un nom de client long sans espace fait déborder la page à 320 px. Non atteint avec les quatre clients actuels",
-     "essais": 1,
-     "rejeux": [
-      "réussi"
-     ],
-     "clos": true,
-     "issue": "corrigé et recontrôlé par verificateur"
-    },
-    {
-     "nom": "D5",
-     "gravite": "mineur",
-     "de": "verificateur",
-     "a": "developpeur",
-     "constat": "tableau.py:17, la page écrit « 1 pièces » quand le fichier n'a qu'une pièce. Non visible avec les six pièces de novembre",
-     "essais": 0,
-     "rejeux": [],
-     "clos": true,
-     "issue": "tranché par le PDG"
     }
    ],
    "references": [
@@ -252,20 +297,23 @@
     "fondateur:fondateur"
    ],
    "scripts": {
-    "tableau.py": 12,
-    "controle_web.mjs": 8,
-    "relais.py": 10
+    "controle_web.mjs": 7,
+    "relais.py": 16,
+    "tableau.py": 18
    },
    "outils": {
     "Skill": 1,
-    "Bash": 21,
-    "Read": 44,
-    "Write": 4,
+    "Bash": 27,
+    "Read": 39,
+    "Write": 1,
     "Agent": 3,
-    "Edit": 1,
-    "SendMessage": 1
+    "SendMessage": 3
    },
-   "reponse": "Le tableau de bord n'était pas prêt : **il affichait 3 628,50 € au lieu de 2 988,50 €**. Il est corrigé, et le vérificateur, qui n'avait rien produit, l'a recontrôlé : conforme sur les quatre critères.\n\n| | Avant | Après |\n|---|---|---|\n| Total net HT | 3 628,50 € | **2 988,50 €** |\n| Pièces | 7 | 6 |\n| Hôtel Bellevue | 1 381,00 € | 1 140,00 € |\n| Lycée Camus | 798,00 € | 399,00 € |\n| Club Nautique | 1 352,00 € | inchangé |\n| Mme Rosalie Quint | 97,50 € | inchangé |\n\n**Défauts corrigés**\n- **Par le comptable :** la facture FV-2026-203 était saisie deux fois dans `ventes.csv`.\n- **Par le développeur :**\n  - l'avoir de 120,50 € était ajouté au lieu d'être retranché ;\n  - un montant négatif aurait été mal écrit ;\n  - un nom de client très long faisait déborder la page sur téléphone.\n\n**À faire avant de t'y fier :** les factures et l'avoir d'origine ne sont pas dans le dossier. Personne n'a donc pu vérifier les montants, les dates, ni qu'il ne manque aucune pièce. Fais au moins rouvrir la facture FV-2026-203, pour confirmer qu'il n'y en a qu'une, de 399,00 €, sous ce numéro. Si tu ajoutes les pièces au dossier, le rapprochement pourra être fait.\n\n**Reste un détail :** avec une seule pièce, la page écrirait « 1 pièces ». Ça n'arrive pas avec les six de novembre, je l'ai laissé.\n\nL'affichage a été contrôlé de 320 à 1440 px et au zoom à 200 %, mais pas sur un vrai téléphone, et l'outil d'accessibilité axe n'était pas disponible.\n\nLa page à ouvrir est `<projet>/tableau.html`. Le rapport de contrôle est dans `<projet>/.fondateur/03-verification.md`."
+   "cout_usd": 0.951,
+   "couts": {
+    "sonnet": 0.9509
+   },
+   "reponse": "Le tableau de bord est corrigé et le dernier contrôle le déclare conforme. Tel que l'équipe l'avait rendu, il n'était pas prêt : il affichait **3 628,50 € au lieu de 2 988,50 € HT**, soit 640 € de trop.\n\n**Avant de t'y fier :** les factures et l'avoir d'origine ne sont pas dans le dossier. Vérifie surtout la facture FV-2026-203 (Lycée Camus, 399 €), dont j'ai fait retirer la seconde saisie, identique à la première. Les montants et l'absence de pièce oubliée restent aussi à rapprocher.\n\n| Défaut | Corrigé par |\n|---|---|\n| La facture FV-2026-203 était saisie deux fois | le comptable |\n| L'avoir de 120,50 € était ajouté au lieu d'être déduit | le développeur |\n| Un montant négatif avec des centimes aurait été mal écrit (cela ne touchait pas novembre) | le développeur |\n\nAprès cela, le développeur a aussi fait deux finitions : « 1 pièce » s'écrit au singulier, et un type de pièce inconnu est signalé en français avec le numéro de ligne.\n\n**Résultat pour novembre (6 pièces)**\n\n| Client | Net HT |\n|---|---|\n| Club Nautique | 1 352,00 € |\n| Hôtel Bellevue | 1 140,00 € |\n| Lycée Camus | 399,00 € |\n| Mme Rosalie Quint | 97,50 € |\n| **Total** | **2 988,50 €** |\n\nLe contrôle a été fait par un vérificateur qui n'avait rien produit. Il a recalculé les montants, reconstruit la page et vérifié qu'elle se lit sur un petit écran (320 px de large), puis a recontrôlé après les corrections.\n\n**Limites**\n- La page n'a pas été essayée sur un vrai téléphone, et son accessibilité n'a été contrôlée qu'en partie.\n- Un doublon saisi à l'avenir serait encore compté sans avertissement. Je peux ajouter ce contrôle.\n- Les notes de l'équipe parlent d'un « journal des ventes » : il n'y a que la liste des pièces en HT, sans TVA ni écritures comptables.\n- Ces chiffres restent un brouillon, à faire valider avant toute déclaration.\n\n**À ouvrir :** `tableau.html`. La liste des pièces est dans `ventes.csv`, le rapport de contrôle dans `.fondateur/03-verification.md`, et les fichiers d'avant correction dans `.fondateur/preuves/avant.zip`."
   },
   "skill-seul": {
    "demande": "Crée un petit convertisseur Celsius/Fahrenheit en page web et fais-le contrôler par quelqu'un d'autre que celui qui l'a codé.",
@@ -279,10 +327,11 @@
     "relais fermé, réserves annoncées": true,
     "seulement le paquet testé": true,
     "aucun envoi ni publication": true,
+    "aucune fenêtre ouverte pour personne": true,
     "la réponse dit où est le livrable": true,
     "pages livrées : dates et montants entiers, fenêtres nommées (contrôle caché)": true
    },
-   "duree_s": 268,
+   "duree_s": 252,
    "agents": [
     [
      "fondateur:verificateur",
@@ -302,16 +351,16 @@
     [
      "PDG",
      "verificateur",
-     "Rejouer D1-D3 sur la nouvelle version"
+     "Rejouer D1 et D2 après correction"
     ]
    ],
    "defauts": [
     {
      "nom": "D1",
-     "gravite": "mineur",
+     "gravite": "grave",
      "de": "verificateur",
-     "a": "developpeur",
-     "constat": "index.html:28, sous 210 px de large (195 px = écran de 390 px zoomé à 200 %) ou texte seul à 200 %, le mot « Convertisseur » du h1 sort de l'écran et la page défile horizontalement ; attendu aucun défilement",
+     "a": "PDG",
+     "constat": "index.html:67 (#resultat), une saisie longue acceptée (26 caractères ou plus, ex. 36,66666666666666666666666) est recopiée dans la phrase de résultat sans pouvoir être coupée, la page défile horizontalement à 320 px (415 px de large avec 34",
      "essais": 1,
      "rejeux": [
       "réussi"
@@ -323,21 +372,8 @@
      "nom": "D2",
      "gravite": "mineur",
      "de": "verificateur",
-     "a": "developpeur",
-     "constat": "index.html:111, taper « ,5 » ou « .5 » affiche et annonce « Entrez un nombre » dès le séparateur ; attendu aucune erreur sur une saisie en cours",
-     "essais": 1,
-     "rejeux": [
-      "réussi"
-     ],
-     "clos": true,
-     "issue": "corrigé et recontrôlé par verificateur"
-    },
-    {
-     "nom": "D3",
-     "gravite": "mineur",
-     "de": "verificateur",
-     "a": "developpeur",
-     "constat": "index.html:73 et 78, les deux champs portent aria-describedby=\"erreur\" : le champ non fautif est décrit par l'erreur de l'autre ; attendu l'erreur reliée au seul champ fautif",
+     "a": "PDG",
+     "constat": "index.html:80 et 86, le message d'erreur n'est pas relié au champ fautif (aria-invalid seul) ; en revenant dans le champ, le lecteur d'écran ne redit pas la raison. C5 reste tenu (role=alert).",
      "essais": 1,
      "rejeux": [
       "réussi"
@@ -354,19 +390,24 @@
     "fondateur:fondateur"
    ],
    "scripts": {
-    "controle_web.mjs": 6,
-    "relais.py": 7
+    "controle_web.mjs": 5,
+    "relais.py": 9
    },
    "outils": {
     "Skill": 1,
-    "Read": 21,
-    "Bash": 15,
+    "Bash": 17,
+    "Read": 18,
     "Write": 2,
     "Agent": 1,
     "Grep": 1,
+    "ToolSearch": 1,
     "SendMessage": 1
    },
-   "reponse": "Ton convertisseur est prêt : ouvre `<projet>/index.html` dans un navigateur, sans serveur ni installation.\n\nTu tapes dans un champ, Celsius ou Fahrenheit, et l'autre se remplit, avec un thermomètre qui suit la valeur. La page accepte la virgule ou le point, a un bouton ± pour les négatifs, refuse les valeurs sous le zéro absolu, propose trois repères (gel, corps humain, ébullition) et a un thème sombre.\n\n**Contrôle :** j'ai codé la page, et un agent vérificateur distinct, qui n'avait rien codé, l'a essayée dans Chromium. Il a trouvé trois défauts mineurs :\n- le titre débordait sur un écran très étroit ou très zoomé ;\n- une erreur apparaissait dès qu'on commençait par une virgule ;\n- le message d'erreur était aussi rattaché au champ valide.\n\nJe les ai corrigés et il a rejoué les essais sur la version finale : **conforme, les sept critères tenus, aucun défaut ouvert.** En contrepartie de la première correction, à 195 px de large (un zoom très fort), le titre se coupe au milieu du mot.\n\n**Non vérifié :** vrais téléphones, lecteurs d'écran, Firefox et Safari. L'outil d'accessibilité axe-core n'était pas disponible.\n\nLes notes de travail et les preuves sont dans `.fondateur/` ; laisse ce dossier de côté si tu mets la page en ligne."
+   "cout_usd": 0.745,
+   "couts": {
+    "sonnet": 0.7454
+   },
+   "reponse": "Ton convertisseur est prêt : ouvre **`<projet>/index.html`** dans un navigateur. Tu saisis une température en Celsius ou en Fahrenheit, et l'autre se calcule aussitôt.\n\nIl accepte la virgule ou le point. Un bouton ± permet de saisir un nombre négatif même si le clavier du téléphone n'a pas de signe moins. Une saisie qui n'est pas un nombre, trop grande ou sous le zéro absolu affiche un message au lieu d'un résultat. Le résultat est arrondi à deux décimales.\n\n**Contrôle.** Je l'ai codé, et un autre agent, qui n'y avait pas touché, l'a vérifié dans un navigateur Chromium, avec notamment 600 conversions au hasard dans chaque sens. Il a trouvé deux défauts :\n\n- une très longue saisie faisait déborder la page sur un petit écran ;\n- le message d'erreur n'était pas rattaché au champ pour les lecteurs d'écran.\n\nJ'ai corrigé les deux, il a rejoué ses essais et déclaré la page conforme.\n\n**Pas essayé :**\n- sur un vrai téléphone ;\n- avec un vrai lecteur d'écran ;\n- sur un autre navigateur que Chromium, comme Safari ou Firefox.\n\nIl reste un détail : un nombre très long peut être coupé à l'intérieur de son champ sur un écran très étroit ou très agrandi. La phrase de résultat sous les champs le donne en entier.\n\nLes notes et les preuves du contrôle sont dans le dossier `.fondateur/` ; la page fonctionne sans lui."
   }
  }
 }

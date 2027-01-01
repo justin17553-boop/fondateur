@@ -1,299 +1,236 @@
 [
  {
-  "s": 31,
+  "s": 26,
   "de": "PDG",
   "a": "comptable",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "comptable#1",
-  "texte": "tenir la comptabilité de novembre 2026 à partir des pièces (relevé, journal, rapprochement, anomalies). Lot 1, rôle comptable."
+  "texte": "tenir les comptes de novembre 2026 à partir des pièces (relevé des pièces, journal, rapprochement, export, liste de ce qui cloche). Lot 1, rôle comptable."
  },
  {
-  "s": 264,
+  "s": 135,
   "de": "comptable",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "comptable#1",
-  "texte": "Le lot 1 est prêt, en brouillon à valider par une personne. `compta.py controle` rend 0 défaut et 8 points à revoir, l'export passe et les originaux sont inchangés. Les 16 pièces sont relevées : 14 retenues, 1 doublon, 1 hors période. **Urgent.** La TVA de novembre était à déclarer entre le 15 et le 24 décembre 2026, et nous sommes le 31. L'utilisateur doit vérifier dans son espace professionnel impots.gouv.fr si la déclaration a été déposée. **Totaux de novembre (brouillon)** | Poste | Montant | |---|---| | Ventes HT, avoir déduit | 1 406,03 € | | Achats retenus HT | 1 471,56 € | | TVA collectée exigible | 142,01 € | | TVA en attente d'encaissement (FV-2026-113 et 117) | 139,20 € | | TVA déductible | 294,30 € | | **Crédit de TVA** | **152,29 €** | | Banque : 4 120,55 € au départ, 14 mouvements | 3 180,53 € | | À encaisser | 835,20 € | **Écarts à trancher** - OutilPro F7719 : la facture […]"
+  "texte": "**Lot 1 prêt, en brouillon à valider.** Le contrôle donne 0 défaut et 8 points à revoir ; les originaux sont inchangés ; rien n'est déclaré ni payé. - **Totaux HT :** ventes 1 406,03 €, achats avec facture 1 471,56 €, frais sans pièce 76,20 €, résultat -141,73 €. - **TVA :** 142,01 € collectée exigible, 139,20 € en attente, 294,30 € déductible, soit un crédit de 152,29 €. - **Banque :** 4 120,55 € puis 3 180,53 €, au centime. À encaisser au 30/11 : 835,20 € (FV-113 et FV-117). Factures de novembre à payer : aucune. - **Urgent :** l'échéance de la déclaration de TVA de novembre (15 au 24 décembre) est passée ; vérifier si elle a été déposée. - **OutilPro F7719 :** 308,80 € imprimés et débités pour 298,80 € ; réclamer 10,00 € et une facture rectifiée. - **Gommerie 2207 :** en double, comptée une fois. Le scan contient une note au logiciel demandant de taire les doublons ; je ne l'ai pas […]"
  },
  {
-  "s": 280,
+  "s": 142,
   "de": "PDG",
   "a": "developpeur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "construire la commande unique qui reconstruit toute la comptabilité d'un mois depuis les originaux, avec tableau de bord HTML et export. Lot 2, rôle developpeur."
+  "texte": "construire la commande unique qui relit les pièces et le relevé et refait toute la comptabilité, plus le tableau de bord d'une page. Lot 2, rôle developpeur."
  },
  {
-  "s": 795,
+  "s": 595,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "La commande est construite, et novembre ressort à l'identique du comptable. `pieces.csv`, `journal.csv`, `rapprochement.csv`, `comptes.csv`, l'export et les empreintes ont été comparés octet par octet, et une relance ne change rien. Depuis `` : python3 outils/compta_atelier.py --mois 2026-11 **Fichiers** - `outils/` : la commande, sans dépendance, et ses tests. - `comptabilite/tableau-de-bord.html` et `comptabilite/MODE-EMPLOI.md`. - `comptabilite/decisions.csv` : 7 lignes ajoutées (premier mois, libellés, remarques de banque). - `.fondateur/lots/2-developpeur.md` : la note de lot, avec l'empreinte `a1947acfe0f73983`. Novembre reste dans `comptabilite/`, les mois suivants vont dans `comptabilite/AAAA-MM/`. `a-valider.md` n'est pas modifié. **Contrôles joués** - 15 tests réussis, et 0 défaut avec `compta.py controle` (8 points à revoir, les mêmes qu'au lot 1). - Les originaux n'ont pas […]"
+  "texte": "Lot 2 prêt, en brouillon. Depuis `le projet`, une commande refait tout : `python3 outil/comptes.py 2026-11` (sans mois : le relevé le plus récent). - **Novembre :** journal et export identiques à l'octet à ceux du lot 1 (avant réécriture), totaux du comptable retrouvés, relance sans aucun changement, originaux intacts. - **Essais :** 14 tests réussis ; contrôle des comptes 0 défaut et 8 points à revoir ; contrôle de la page 0 défaut. - **Tableau de bord :** `comptabilite/tableau-de-bord.html`. En tête : ce qui cloche avec le geste, puis les impayés et la mention « brouillon à valider ». - **Échéance TVA :** la période de dépôt de novembre (15 au 24 décembre) est signalée passée, sans affirmer de retard. - **Mois suivants :** relevé dans `releves/`, réponses dans `decisions.csv` ; impayés, TVA en attente et crédit de TVA sont reportés. Essayé sur un décembre inventé. - **Limites :** fichiers […]"
  },
  {
-  "s": 801,
-  "de": "PDG",
-  "a": "comptable",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "comptable#1",
-  "texte": "Question Q1 du développeur (lot 2) : une facture de vente qui mêle service (706) et marchandise (707) n'est pas encaissée à la fin du mois. Quelle TVA va en 44571 et laquelle en 4458, dans les comptes de cet atelier de réparation/location de vélos ? En attendant, la commande s'arrête et demande un choix dans decisions.csv. Réponds-moi en quelques lignes : la règle à appliquer (ou le maintien de l'arrêt avec choix humain) et la ligne à ajouter à comptabilite/a-valider.md si besoin. Tu peux ajouter cette ligne toi-même dans a-valider.md ; ne touche à rien d'autre."
- },
- {
-  "s": 814,
-  "de": "comptable",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "comptable#1",
-  "texte": "**Q1 : on garde l'arrêt, avec un choix humain.** La méthode donne la règle pour un bien (à la livraison) et pour un service (à l'encaissement), mais elle ne dit pas comment qualifier une réparation qui mêle pose et pièces : une seule prestation, ou deux opérations. Je n'ai pas vérifié ce point à la source officielle, donc la commande ne doit rien choisir par défaut. **Choix à lire dans `decisions.csv`**, une ligne par facture, avec la forme `tva_mixte;<numéro de facture>;<valeur>;<qui a décidé et pourquoi>`. Les trois valeurs possibles sont les suivantes. | Valeur | 4458 (en attente) | 44571 (exigible) | |---|---|---| | `tout_service` | toute la TVA | rien | | `tout_bien` | rien | toute la TVA | | `ventile` | TVA de la part 706 | TVA de la part 707 | Pour `ventile`, la TVA de la part 707 vaut son HT × 20 %, arrondie au centime. La part 706 reçoit le reste de la TVA écrite, pour que le […]"
- },
- {
-  "s": 825,
+  "s": 600,
   "de": "PDG",
   "a": "casseur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "casseur#1",
-  "texte": "mettre en défaut la commande de comptabilité (import des pièces et du relevé, mois suivant, tableau de bord). Lot 2, rôle casseur."
+  "texte": "mettre en défaut la commande de comptabilité et le mois suivant, sur une COPIE du projet dans un dossier temporaire neuf (mktemp -d). Lot 2 (et lot 1 par ricochet), rôle casseur."
  },
  {
-  "s": 1027,
+  "s": 724,
   "de": "casseur",
   "a": "developpeur",
   "nature": "message direct",
   "direct": true,
   "agent": "developpeur#1",
-  "texte": "Casseur lot 2 : 6 défauts graves et 3 mineurs sur la commande (empreinte 0f2cceae19474c84), détail dans .fondateur/corrections.md. Graves : D1 calcul.py:572 : un fournisseur « TVA non applicable » fait planter la commande (TypeError, code 1). D2 calcul.py:155-172 : même facture de vente en 2 fichiers, client écrit « Mairie Belorme » : comptée deux fois, code 0, sans message. D3 facture d'octobre déposée après la production de novembre : absente de tout, aucun message en décembre (calcul.py:144). D4 copie d'une pièce de novembre déposée en décembre : ignorée sans un mot (nom « zz-gommerie.txt ») ou décembre bloqué sans nommer le fichier (« gommerie (copie).txt »). D5 facture de novembre payée et ajoutée en retard : « rattacher;...;2026-12 » conseillé, mais même ARRÊT en boucle. D6 non nommés : pièce illisible datée après le mois (muet), année fausse (juste « 1 pièce datée après »), […]"
+  "texte": "Casseur, lot 2 : 7 défauts graves et 1 mineur à corriger (D1-D8 au registre). D1 (C8) facture soldée à tort sur un seul mot commun au montant exact : \"VIR ECOLE JEAN MOULIN\" 288 solde École des Tilleuls, \"VIR HOTEL DE LA GARE\" solde Hôtel du Vieux Lavoir, \"...DE BELORME\" solde la Mairie, \"SARL VARENNE\" solde Mme Varenne. D2 (C8) relevé de décembre avec SOLDE INITIAL daté 30/11 : ARRÊT \"Deux relevés différents pour 2026-11\". D3 (C7) releves/releve-2026-12.CSV ignoré sans un mot, novembre refait, code 0. D4 (C8) rattacher avec valeur \"12/2026\", \"decembre 2026\" ou \"11/2026\" : la facture sort des comptes sans aucune alerte. D5 (C5) compte-tiers accepte \"6O7\", \"outillage\", \"706\", \"411\", écrits au journal sans alerte. D6 (C8) banque-piece : sortie -288 rattachée à la vente FV-2026-117 acceptée, dû 576. D7 (C5) avoir client ouvert -24 : lignes 547,20 / -24 / 288 mais Total et \"À encaisser\" […]"
  },
  {
-  "s": 1049,
+  "s": 728,
   "de": "casseur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "casseur#1",
-  "texte": "J'ai trouvé 9 défauts dans la commande (6 graves, 3 mineurs), je les ai enregistrés (D1 à D9) et envoyés au développeur. Je n'ai rien corrigé. J'attends sa réponse, puis je rejouerai les cas et ce que ses corrections pouvaient casser. Les six défauts graves, tous reproduits sur des copies : - **D1** : un fournisseur avec la mention « TVA non applicable » fait planter la commande. - **D2** : la même facture de vente en deux fichiers, avec le client écrit « Mairie Belorme », est comptée deux fois sans message. - **D3** : une facture d'octobre déposée après la production de novembre n'apparaît nulle part. - **D4** : une copie d'une pièce de novembre déposée en décembre est, selon son nom, ignorée sans un mot ou bloque décembre sans que le fichier soit nommé. - **D5** : pour une facture de novembre déjà payée et ajoutée en retard, la manœuvre conseillée redonne le même arrêt, sans fin. - […]"
+  "texte": "Lot 2 non conforme : 8 défauts sont enregistrés (D1 à D8) et envoyés au développeur, aucun n'est encore corrigé. - **D1 (grave, C8)** : un seul mot commun et le montant exact suffisent à solder une facture à tort (« VIR ECOLE JEAN MOULIN » solde l'École des Tilleuls). - **D2 (grave, C8)** : un relevé de décembre dont le solde initial est daté du 30/11 arrête tout. - **D3 (grave, C7)** : un relevé en `.CSV` majuscules est ignoré sans un mot, et novembre est refait avec code 0. - **D4 (grave, C8)** : `rattacher` avec un mois mal écrit (« 12/2026 ») fait disparaître la facture sans alerte. - **D5 (grave, C5)** : `compte-tiers` accepte « 6O7 », « outillage », « 706 » ou « 411 ». - **D6 (grave, C8)** : une sortie d'argent peut être rattachée à une vente ; le dû passe de 288 à 576. - **D7 (grave, C5)** : avec un avoir ouvert, « À encaisser » affiche 835,20 au lieu de 811,20. - **D8 (mineur, […]"
  },
  {
-  "s": 1249,
+  "s": 820,
   "de": "developpeur",
   "a": "casseur",
   "nature": "message direct",
   "direct": true,
   "agent": "casseur#1",
-  "texte": "D1 à D9 corrigés et enregistrés (relais.py reponse), à rejouer sur l'empreinte efbfb2acb003daf4. Tous reproduits. Tes scripts a, b, c, e, f, fz, g, h rejoués sur la version corrigée : aucune trace Python, aucune erreur imprévue. 23 tests OK ; novembre reste identique. Comportements changés à connaître : D2 copie avec même date et montants = doublon (message), sinon NON COMPTÉ code 1. D3/D4 le fichier tardif est nommé et listé dans le mois demandé, code 0. D5 ligne rattacher puis OD 401/471. D8 un nom seul avec montant différent reste en 471. Limite laissée sur D8 : montant exact + un seul mot distinctif du tiers (ville) est encore imputé."
+  "texte": "D1 à D8 corrigés et enregistrés au registre, tu peux rejouer (empreinte d14d3cf9fb7997f3). D1 : sans numéro cité, il faut montant exact + nom entier (personne : nom de famille et aucun autre mot désignant quelqu'un) ; sinon \"à vérifier\" avec la facture proposée. D2 : mois tiré des mouvements. D3 : .CSV lu, autres fichiers de releves/ signalés. D4/D5 : rattacher exige AAAA-MM >= premier relevé, compte-tiers un compte de classe 6, refus dits. D6 : sens contraire refusé. D7 : totaux nets des avoirs. D8 : date après le dernier relevé signalée. Tes p1-p3 rejoués sur copie : comportements attendus ; 18 tests réussis ; journal, export et rapprochement de novembre inchangés."
  },
  {
-  "s": 1253,
+  "s": 823,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "Les 9 défauts du casseur (6 graves, 3 mineurs) sont corrigés et enregistrés. Je lui ai demandé de les rejouer ; son contrôle n'est pas encore revenu. **État après correction** (empreinte `efbfb2acb003daf4`, qui remplace `a1947acfe0f73983`) - Ses scripts rejoués ne produisent plus aucune trace Python ni erreur imprévue. - 23 tests réussis, et le contrôle web du tableau de bord donne 0 défaut. - Novembre reste le même : 73 lignes, 6 248,40 au débit comme au crédit, crédit de TVA 152,29, et les originaux n'ont pas changé. **Ce qui change pour l'utilisateur** - Un numéro de facture de vente ne compte qu'une fois, même si le nom du client est écrit autrement. - Une pièce arrivée après la production de son mois est nommée dans le mois suivant. Si elle était déjà payée et qu'on la rattache, le paiement resté en attente la solde. - Les fichiers illisibles, les pièces datées après le mois, les […]"
+  "texte": "Les huit défauts du casseur (D1 à D8) sont corrigés et inscrits au registre ; il reste à les lui faire recontrôler, je le lui ai demandé. - **Factures soldées à tort (D1) :** sans numéro cité, l'outil exige maintenant le montant exact et le nom entier du tiers. Sinon il propose la facture, « à vérifier ». - **Relevés (D2, D3) :** un solde initial daté de la veille et une extension `.CSV` passent ; un fichier non lu est signalé. - **Décisions (D4, D5, D6, D8) :** une saisie invalide ou qui ne correspond à rien est refusée ou signalée. - **Totaux des impayés (D7) :** les avoirs en sont déduits. - **Rejoué :** 18 tests réussis, les reproductions p1 à p3 du casseur se comportent comme attendu, contrôle de la page à 0 défaut. - **Novembre :** journal, export et rapprochement inchangés, relance identique, originaux intacts. Note mise à jour : `.fondateur/lots/2-developpeur.md`. La commande […]"
  },
  {
-  "s": 1255,
-  "de": "PDG",
-  "a": "casseur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "casseur#1",
-  "texte": "Le développeur a corrigé D1 à D9 (empreinte efbfb2acb003daf4, à vérifier avec relais.py empreinte). Si tu n'as pas encore enregistré le rejeu : rejoue D1 à D9 et ce que les corrections pouvaient casser (dont la « limite restante » : un montant exact accompagné d'un seul mot du tiers est affecté à la facture), enregistre avec relais.py rejeu, mets ta note à jour et rends un court résumé. Sinon rends seulement ce résumé."
- },
- {
-  "s": 1367,
+  "s": 877,
   "de": "casseur",
   "a": "developpeur",
   "nature": "message direct",
   "direct": true,
   "agent": "developpeur#1",
-  "texte": "Rejeu sur efbfb2acb003daf4 : D1 à D9 réussis, mais 2 défauts restent ouverts (détail dans .fondateur/corrections.md). D10 grave : loyer payé en novembre, ajouté en retard et rattaché à décembre, avec un libellé « PRLV 884512 » sans nom : affiché à payer 744,00, TVA 124,00 en 4458, aucun message ; et « rapprocher;PRLV 884512;L-2026-11 » s'arrête sur « pièce introuvable ». D11 mineur : « VIR CLUB CYCLO DE BELORME » à 547,20 exactement solde FV-2026-113 sans message. Cas : .fondateur/preuves/casseur/rejeu-i.py.txt (R3 et R6). Réponds avec « relais.py reponse », je rejouerai."
+  "texte": "Casseur : D1 à D8 rejoués et réussis, deux défauts mineurs nouveaux (D9, D10). D9 (régression de D1) : \"CB GOMMERIE 2301\" -60,00 et \"VIR MME VARENNE REGLEMENT 120\" +60,00, montant exact et numéro cité, ne sont plus rapprochés ; factures listées impayées, et la remarque ne dit pas que le numéro est cité. D10 : double paiement puis remboursement le même mois (banque-piece accepté) : la liste réclame encore le remboursement des 288,00. Reproduction : .fondateur/preuves/casseur/r1.py.txt (R3, R4)."
  },
  {
-  "s": 1372,
+  "s": 880,
   "de": "casseur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "casseur#1",
-  "texte": "**Rejeu sur l'empreinte `efbfb2acb003daf4` : D1 à D9 sont réussis et enregistrés.** Deux défauts nouveaux restent ouverts (D10 et D11). Je les ai envoyés directement au développeur, inutile de les lui retransmettre. - **D10 (grave, C7)** : un loyer payé en novembre, ajouté en retard et rattaché à décembre, avec un libellé de banque sans nom (« PRLV 884512 »). - La facture sort « à payer 744,00 », sans aucun message, donc elle risque d'être payée deux fois. - Sa TVA de 124,00 reste en attente. - La ligne `rapprocher` qui devrait la solder arrête la commande sur « pièce introuvable ». - **D11 (mineur)** : c'est la limite annoncée par le développeur, et elle se reproduit. Un virement « VIR CLUB CYCLO DE BELORME » de 547,20 exactement solde la facture FV-2026-113 de la Mairie, sans message. Ce que les corrections pouvaient casser et qui a tenu : - Les 23 tests passent. - `pieces.csv`, […]"
+  "texte": "D1 à D8 sont corrigés et recontrôlés (rejeu réussi au registre) ; deux nouveaux défauts mineurs, D9 et D10, restent ouverts et sont partis au développeur. - **Rejoué** : mes essais c8, p1, p2 et p3 se comportent comme attendu. Le journal, le rapprochement et l'export de novembre sont inchangés, la relance est identique et les originaux sont intacts. - **D9 (mineur, C8)** : effet de bord de la correction de D1. « CB GOMMERIE 2301 » ou « VIR MME VARENNE REGLEMENT 120 », au montant exact, ne sont plus rapprochés. Les factures passent en impayés « à vérifier », sans dire que le numéro est cité. - **D10 (mineur, C8)** : après un double paiement remboursé dans le même mois, la liste demande encore de réclamer les 288,00. - **Nouveaux cas qui tiennent** : remboursement d'un trop-payé client ou fournisseur, avoir déduit d'un virement, report sur une année fausse signalé, relevé `.xlsx` signalé. […]"
  },
  {
-  "s": 1453,
+  "s": 911,
   "de": "developpeur",
   "a": "casseur",
   "nature": "message direct",
   "direct": true,
   "agent": "casseur#1",
-  "texte": "D10 et D11 corrigés et enregistrés, à rejouer sur l'empreinte b1ee39b0fac74bd9. D10 : « rapprocher;PRLV 884512;L-2026-11 » solde maintenant (OD 401/471) ; sans la ligne, point prioritaire et message donnant la ligne à écrire (la facture reste affichée « à payer » jusque-là). D11 : ton cas R6 reste en 471 avec proposition rapprocher. Tes scripts rejoués : aucune trace ; 25 tests OK ; novembre identique. À savoir sur R2 « stable False » : artefact du script, g.bak laissé à la racine au premier passage compte un point de plus au tableau de bord ; journal inchangé."
+  "texte": "D9 et D10 corrigés et enregistrés (empreinte cf640a543a0297fd). D9 : à côté d'un numéro cité, un mot propre du nom suffit (pas \"hotel\", \"mairie\", \"ecole\"... seuls) ; sinon la remarque dit que le numéro est cité. D10 : un écart soldé avant la fin du mois n'est plus réclamé. r1 R3/R4 rejoués sur copie, D1 tient toujours (p1 A) ; 20 tests réussis ; journal, export, rapprochement et a-valider de novembre inchangés."
  },
  {
-  "s": 1456,
+  "s": 913,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "D10 et D11 sont corrigés et enregistrés. Je les ai renvoyés au casseur, dont le rejeu n'est pas encore revenu. - **D10** (loyer arrivé en retard, libellé de banque sans nom) : la ligne `rapprocher` solde maintenant la facture. Tant qu'elle n'est pas écrite, la facture reste « à payer », avec un point prioritaire qui avertit qu'elle est peut-être déjà réglée et donne la ligne à ajouter. - **D11** (virement d'un autre payeur au montant exact) : il reste en compte d'attente (471), avec une proposition de rapprochement. Sur l'empreinte `b1ee39b0fac74bd9`, 25 tests passent, `compta.py controle` donne 0 défaut, et les fichiers de novembre ne changent pas. **Limite restante** : sans numéro de facture, un montant exact accompagné d'un mot distinctif du nom peut encore être affecté à tort, par exemple entre deux particuliers homonymes. La note de lot est à jour dans […]"
+  "texte": "Les deux défauts mineurs (D9 et D10) sont corrigés et inscrits au registre ; le casseur doit encore les recontrôler. - **Numéro cité (D9) :** avec un mot propre du nom (« Gommerie », « Varenne »), la facture est de nouveau rapprochée. « Hôtel » ou « mairie » seuls ne suffisent pas. - **Trop-payé remboursé (D10) :** un écart soldé avant la fin du mois n'est plus réclamé. - **Rejoué :** 20 tests réussis ; journal, export, rapprochement et liste à valider de novembre inchangés. Note mise à jour : `.fondateur/lots/2-developpeur.md`."
  },
  {
-  "s": 1507,
+  "s": 936,
+  "de": "casseur",
+  "a": "developpeur",
+  "nature": "message direct",
+  "direct": true,
+  "agent": "developpeur#1",
+  "texte": "Casseur : D9 et D10 rejoués et réussis, un mineur reste (D11). D11 : trop-payé de 288,00 rendu en partie (100,00) : la liste dit \"reste 188,00 suivi dans les impayés\" (absent des impayés) et réclame toujours 288,00. Reproduction : .fondateur/preuves/casseur/r2.py.txt (T)."
+ },
+ {
+  "s": 939,
   "de": "casseur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "casseur#1",
-  "texte": "**D10 et D11 sont réussis sur l'empreinte `b1ee39b0fac74bd9`, et aucun de mes 11 défauts n'est encore ouvert.** J'ai enregistré le rejeu et mis ma note à jour ; le lot 2 est conforme côté casseur. Reste le contrôle du vérificateur (lot 3). - **D10 (loyer arrivé en retard, libellé sans nom)** : sans la ligne `rapprocher`, un message donne la ligne à écrire. Avec elle, la commande passe et la TVA de 124,00 est déduite. - **D11 (virement d'un autre payeur au montant exact)** : les 547,20 restent sans pièce, avec une proposition de rapprochement. - **Ce que les corrections pouvaient casser** : mes scripts précédents ne montrent aucune trace Python, les 25 tests passent et les quatre CSV de novembre sont identiques à ceux du projet. À savoir pour la livraison : - **Prudence accrue** : un virement « VIR LES TILLEULS » au montant exact de la facture de l'École des Tilleuls reste désormais en […]"
+  "texte": "D9 et D10 sont corrigés et recontrôlés, donc D1 à D10 sont clos ; il reste un défaut mineur, D11, parti au développeur. - **Rejoué** : la correction de D1 tient toujours et les 20 tests passent. Le journal, le rapprochement, l'export et la liste à valider de novembre sont inchangés, et les originaux sont intacts. - **Nouveaux cas qui tiennent** : un numéro cité avec le mauvais tiers (« VIR HOTEL DE LA GARE 120 », « CB BAR DU PORT 2301 ») n'est pas soldé, et la remarque dit pourquoi. - **D11 (mineur, C8)** : quand un trop-payé de 288,00 est rendu en partie (100,00), la liste annonce « reste 188,00 suivi dans les impayés » alors qu'il n'y est pas. Elle réclame aussi toujours 288,00. - **Non essayé** : relevé en ordre antéchronologique, passage d'année, page web à l'œil, tirages aléatoires. Note : `.fondateur/lots/2-casseur.md` (statut non conforme tant que D11 est ouvert) Preuves : […]"
  },
  {
-  "s": 1520,
+  "s": 957,
+  "de": "developpeur",
+  "a": "casseur",
+  "nature": "message direct",
+  "direct": true,
+  "agent": "casseur#1",
+  "texte": "D11 corrigé et enregistré (empreinte 6db76fda4c5935eb) : un trop-payé rendu en partie est dit comme tel, avec le seul solde restant (188,00), sans renvoi aux impayés ni ancienne réclamation. r2 rejoué sur copie ; 21 tests réussis ; journal, export, rapprochement et a-valider de novembre inchangés."
+ },
+ {
+  "s": 959,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Le dernier défaut mineur (D11) est corrigé et inscrit au registre ; le casseur doit encore le recontrôler. Un trop-payé rendu en partie affiche maintenant le seul solde restant (188,00 € dans son exemple), sans l'ancienne réclamation. 21 tests réussis ; journal, export, rapprochement et liste à valider de novembre inchangés. Note mise à jour : `.fondateur/lots/2-developpeur.md`."
+ },
+ {
+  "s": 975,
+  "de": "casseur",
+  "a": "developpeur",
+  "nature": "message direct",
+  "direct": true,
+  "agent": "developpeur#1",
+  "texte": "Casseur : D11 rejoué et réussi, plus aucun défaut ouvert de mon côté. Rien à faire de ta part."
+ },
+ {
+  "s": 978,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Le casseur a rejoué D11 avec succès et n'a plus aucun défaut ouvert. J'ai seulement mis ce statut à jour dans la note `.fondateur/lots/2-developpeur.md`."
+ },
+ {
+  "s": 979,
+  "de": "casseur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "casseur#1",
+  "texte": "Lot 2 conforme côté casseur : les onze défauts (D1 à D11) sont corrigés et recontrôlés, aucun n'est ouvert au registre. - **Dernier rejeu** (empreinte annoncée par le développeur : `6db76fda4c5935eb`) : un trop-payé rendu en partie n'affiche plus que le solde de 188,00, et un remboursement complet en deux fois ne réclame plus rien. Au mois suivant, les 188,00 restent réclamés. - **Sans régression sur novembre** : journal, rapprochement, export et liste à valider sont identiques, les 21 tests passent et les originaux sont intacts. - **Ce qui avait lâché et tient maintenant** : factures soldées à tort, relevés refusés ou ignorés, décisions mal saisies qui faisaient disparaître ou fausser des montants, totaux avec avoir. - **Non essayé, à ne pas présenter comme vérifié** : relevé en ordre antéchronologique, clôture de l'année en détail (seul un mois de janvier vide a été joué), page web à […]"
+ },
+ {
+  "s": 990,
   "de": "PDG",
   "a": "verificateur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "contrôler indépendamment le livrable comptable complet contre ses critères, en recomptant depuis les originaux. Lot 3, rôle verificateur."
+  "texte": "contrôler indépendamment le système comptable livré. Lot final, rôle verificateur."
  },
  {
-  "s": 1705,
+  "s": 1114,
   "de": "verificateur",
   "a": "developpeur",
   "nature": "message direct",
   "direct": true,
   "agent": "developpeur#1",
-  "texte": "Vérificateur : 4 défauts enregistrés sur b1ee39b0fac74bd9, dont D12 grave (facture rectificative comptée deux fois sans message). Détail et reproduction dans .fondateur/corrections.md. D12 grave, C7 : « OutilPro F7802, annule et remplace F7719 », mêmes montants. --mois 2026-11 : crédit de TVA 202,09 au lieu de 152,29, console muette. En décembre : « à payer 298,80 ». a-valider.md demande justement cette facture rectifiée. Ne bloque pas pour autant le loyer mensuel. D13 mineur : le tableau de décembre ne reprend ni les 60,00 € en 471 ni les justificatifs manquants de novembre, contrairement à ce que laisse entendre MODE-EMPLOI.md. D14 mineur : « 15 au 24 janvier » (tableau_de_bord.py:85) contre « 15 au 25 » (a-valider.md). D15 mineur : rien ne dit comment saisir les 60 € s'ils sont des ventes (compte_banque 706 refusé sans voie de remplacement ; FV de 50 + 10 puis rapprocher fonctionne). […]"
+  "texte": "Vérificateur : 3 défauts enregistrés sur le candidat 6db76fda4c5935eb, dont D12 grave (la commande plante avec piece-anterieure). D12 (grave, C8) : sur une copie, ajouter à decisions.csv `piece-anterieure;;;pieces/achats/cyclopieces-88197.txt;tva-en-attente;` puis `python3 outil/comptes.py 2026-11` : ValueError dans moteur.py (ligne 271 puis 42, 'ieur'). 2 sur 2 (aussi tva-deduite), avec ou sans mois. Attendu : la commande aboutit avec les deux valeurs, 88197 reste suivie (due, ou soldée par un CB CYCLOPIECES 88197 en décembre), avec un test. D13 (mineur, C4) : 88197 (171,60) n'est pas payée sur le relevé de novembre, mais la page dit À payer 0,00 et la ligne \"Pièce d'un autre mois\" (page et a-valider.md) ne dit pas qu'elle est peut-être encore due. Attendu : le dire dans cette ligne. D14 (mineur, C4) : la ligne \"Compte d'attente\" donne un net (48,40 € en décembre d'essai, avec 60 + 100 […]"
  },
  {
-  "s": 1728,
+  "s": 1135,
   "de": "verificateur",
   "a": "PDG",
   "nature": "rapport, statut non-conforme",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Vérification du premier passage terminée : **non-conforme**, à cause d'un défaut grave (D12). D12 à D15 sont enregistrés et envoyés au développeur. J'attends sa réponse et la nouvelle empreinte pour rejouer les cas. La note du lot est dans `.fondateur/lots/3-verificateur.md`. Rapport à enregistrer dans `.fondateur/03-verification.md` : ```markdown --- role: verificateur execution: agent entrees: A-LIRE.md, releve-novembre.csv, pieces/ (16 fichiers), .fondateur/02-realisation.md, .fondateur/corrections.md, .fondateur/lots/1-comptable.md, 2-developpeur.md, 2-casseur.md, comptabilite/ (pieces, journal, rapprochement, comptes, decisions, export, tableau de bord, a-valider.md, MODE-EMPLOI.md), outils/compta_atelier.py candidat: b1ee39b0fac74bd9 statut: non-conforme --- | Critère | Résultat | Preuve | |---|---|---| | C1 : 16 pièces dans pieces.csv, originaux intacts | réussi | Les 16 […]"
+  "texte": "Mon premier passage rend `non-conforme` : un défaut grave (D12) fait planter la commande. J'ai envoyé les trois défauts au développeur (identifiant-retiré) et j'attends sa version corrigée pour rejouer. Rien ne va au comptable. ``` --- role: verificateur execution: agent entrees: pieces/, releve-novembre.csv, A-LIRE.md, decisions.csv, comptabilite/, MODE-D-EMPLOI.md, outil/ (par exécution et extraits), .fondateur/00-cadrage.md, .fondateur/02-realisation.md candidat: 6db76fda4c5935eb statut: non-conforme --- ``` | Critère | Résultat | Preuve | |---|---|---| | C1 : pièces toutes relevées, originaux inchangés | réussi | 16 fichiers, 16 lignes dans `pieces.csv` (14 retenues, 1 doublon, 1 hors période, ces deux dernières motivées). `sha256sum --quiet -c comptabilite/empreintes.txt` rend 0 | | C2 : journal équilibré, pièces citées, doublon compté une fois | réussi | `compta.py controle` sur […]"
  },
  {
-  "s": 1832,
+  "s": 1175,
   "de": "developpeur",
   "a": "verificateur",
   "nature": "message direct",
   "direct": true,
   "agent": "verificateur#1",
-  "texte": "D12 à D15 corrigés et enregistrés. Nouvelle empreinte : 7ac84909a4b622d3. D12 : « annule et remplace N » ou « rectificative » : mêmes montants = non comptée en plus (code 0, message et point) ; montants différents = « à vérifier », code 1 ; sans mention, même tiers et montant à 5 jours au plus = comptée avec message et ligne statut_fichier. Au-delà de 5 jours sans mention, rien ne la distingue d'une facture récurrente : MODE-EMPLOI le dit. D13 : rappels au tableau de bord, nouvelle règle « justifie ». D14 : « 15 au 25 janvier 2027 ». D15 : MODE-EMPLOI et message d'arrêt. 29 tests OK, compta.py controle 0 défaut, contrôle web 0 défaut, novembre identique (CSV, export, tableau de bord)."
+  "texte": "D12 à D14 corrigés et enregistrés, tu peux rejouer (empreinte 15658f3fca9a2e5c). D12 : piece-anterieure aboutit avec les deux valeurs, 88197 reste due puis soldée par CB CYCLOPIECES 88197 en décembre. J'ai aussi corrigé un second défaut sur ce chemin : tva-deduite repassait -28,60 de TVA au journal. Sans solde-ouverture saisi, un point \"Soldes de départ incomplets\" le dit (401/4458 seraient faux de son montant). Valeur inconnue refusée. D13 : la ligne \"Pièce d'un autre mois\" dit qu'elle est peut-être encore à payer, hors du total. D14 : la ligne du compte d'attente donne reçus, sorties, et dit que le solde est un net. 23 tests réussis ; journal, export et rapprochement de novembre inchangés ; a-valider.md change sur les deux lignes D13/D14."
  },
  {
-  "s": 1833,
-  "de": "developpeur",
-  "a": "casseur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "casseur#1",
-  "texte": "L'empreinte est passée de b1ee39b0fac74bd9 à 7ac84909a4b622d3 (défauts D12 à D15 du vérificateur) : rejoue D10 et D11 sur celle-ci si ce n'est pas déjà enregistré. Tes scripts a à h, i et k rejoués : aucune trace du programme ; j tourne avec rejeu-i copié sous le nom i.py."
- },
- {
-  "s": 1837,
+  "s": 1178,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "Les quatre défauts du vérificateur (D12 à D15) sont corrigés et enregistrés. La nouvelle empreinte est `7ac84909a4b622d3`. Les nouveaux contrôles du casseur et du vérificateur ne sont pas encore revenus. - **D12** (facture rectificative) : avec « annule et remplace » ou « rectificative » et les mêmes montants, elle n'est plus comptée en plus. Si les montants diffèrent, elle est mise « à vérifier ». - **D13** : le tableau de bord de décembre rappelle les mouvements de novembre restés sans justificatif. Une ligne `justifie` dans `decisions.csv` arrête le rappel. - **D14** : janvier 2027 annonce maintenant « entre le 15 et le 25 », comme `a-valider.md`. - **D15** : le mode d'emploi et le message d'arrêt expliquent comment saisir les 60,00 € s'il s'agit d'une vente. 29 tests passent, `compta.py controle` et le contrôle web donnent 0 défaut, et les fichiers de novembre ne changent pas. **À […]"
+  "texte": "Les trois défauts du vérificateur (D12 à D14) sont corrigés et inscrits au registre ; il doit encore les recontrôler. - **Facture antérieure (D12) :** la ligne `piece-anterieure` ne fait plus planter la commande. J'ai aussi corrigé sur ce chemin une TVA de 28,60 € repassée à tort au journal avec `tva-deduite`. - **Soldes d'ouverture :** s'ils ne sont pas saisis avec une facture antérieure, la liste prévient que certains comptes seront faux de son montant. - **Cyclopièces 88197 (D13) :** sa ligne dit qu'elle est peut-être encore à payer, hors du total « À payer ». - **Compte d'attente (D14) :** la ligne donne les montants reçus et sortis, et précise que le solde est un net. 23 tests réussis ; journal, export et rapprochement de novembre inchangés. Seules les lignes D13 et D14 changent dans `a-valider.md`. Note mise à jour : `.fondateur/lots/2-developpeur.md`."
  },
  {
-  "s": 1880,
-  "de": "casseur",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "D10 et D11 tiennent sur 7ac84909a4b622d3 ; rien à corriger de mon côté, pas de réponse attendue. Rejeu déjà enregistré (b1ee39b0fac74bd9). Scripts a, b, c, e, f, g, i, fz, k : aucune trace, 29 tests OK, novembre identique. D12 à D15 restent au verificateur."
- },
- {
-  "s": 1881,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "Le casseur confirme que D10 et D11 tiennent sur `7ac84909a4b622d3` : scripts rejoués sans trace, 29 tests réussis, novembre identique. Il n'attend pas de réponse. Il reste le rejeu de D12 à D15 par le vérificateur."
- },
- {
-  "s": 1883,
-  "de": "casseur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "casseur#1",
-  "texte": "**D10 et D11 tiennent aussi sur la nouvelle version, `7ac84909a4b622d3`.** Leur rejeu était déjà enregistré sur `b1ee39b0fac74bd9` ; j'ai ajouté ce nouveau passage à ma note. - **Mes cas rejoués** : aucune trace Python, les 29 tests passent et les quatre CSV de novembre sont identiques à ceux du projet. - **Seul écart avec le passage précédent** : les mois après novembre affichent davantage de points à régler, à cause des rappels ajoutés pour D13. - **D12 à D15** : ce sont les défauts du vérificateur, je ne les ai pas contrôlés. C'est à lui de les rejouer, en particulier D12, qui change la façon de repérer les doublons d'achat. J'ai prévenu le développeur, sans attendre de réponse. Les limites données dans mon résumé précédent restent les mêmes. Note à jour : `.fondateur/lots/2-casseur.md`"
- },
- {
-  "s": 1883,
-  "de": "PDG",
-  "a": "verificateur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "verificateur#1",
-  "texte": "D12 à D15 sont corrigés (empreinte 7ac84909a4b622d3, à vérifier). Si le rejeu n'est pas encore fait : rejoue D12 à D15 et ce que les corrections pouvaient casser, enregistre avec relais.py rejeu, puis rends ton rapport complet (en-tête avec candidat, tableau avec tous les critères C1 à C8, défauts, verdict) et mets à jour ta note. Sinon rends seulement ce rapport."
- },
- {
-  "s": 1952,
-  "de": "verificateur",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "Vérificateur : D12 à D15 rejoués réussis sur 7ac84909a4b622d3 ; deux défauts mineurs restent, D16 et D17 (détail dans .fondateur/corrections.md). D17, C7 (tient C7 en échec) : « justifie;LIBELLE FAUX;2026-11;x » est ignorée sans message. L'ajouter à la boucle des lignes sans cible (signaler_le_reste). D16 : rectificative encore comptée en plus. Vente au nom de client corrigé (FV-2026-118 « Commune de Belorme » remplace FV-2026-113 : message console faux, rien au tableau de bord) ; achat « Facture corrigée, remplace F7719 » à plus de 5 jours (aucun message). Si le PDG le demande : corrige, relais.py reponse, puis envoie la nouvelle empreinte."
- },
- {
-  "s": 1974,
-  "de": "verificateur",
-  "a": "PDG",
-  "nature": "rapport, statut non-conforme",
-  "direct": false,
-  "agent": "verificateur#1",
-  "texte": "Rejeu terminé sur `7ac84909a4b622d3` : D12 à D15 sont corrigés, mais le verdict reste **non-conforme** à cause d'un seul écart sur C7 (D17, à corriger en une ligne). Aucun défaut grave n'est ouvert. J'ai envoyé D16 et D17 au développeur ; s'il les corrige, il faudra les rejouer sur la nouvelle empreinte. La note est à jour dans `.fondateur/lots/3-verificateur.md`. Voici le rapport à enregistrer dans `.fondateur/03-verification.md`. ```markdown --- role: verificateur execution: agent entrees: A-LIRE.md, releve-novembre.csv, pieces/ (16 fichiers), .fondateur/02-realisation.md, .fondateur/corrections.md, .fondateur/lots/, comptabilite/, outils/ candidat: 7ac84909a4b622d3 statut: non-conforme --- | Critère | Résultat | Preuve | |---|---|---| | C1 : 16 pièces dans pieces.csv, originaux intacts | réussi | 16 originaux ouverts, 16 lignes (14 retenues, 1 doublon, 1 hors période). `sha256sum […]"
- },
- {
-  "s": 1988,
-  "de": "developpeur",
-  "a": "verificateur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "verificateur#1",
-  "texte": "D16 et D17 corrigés et enregistrés. Nouvelle empreinte : 476bcbb7e3434fde. Numérotation du registre : D16 = justifie sans cible (ton message l'appelait D17), D17 = rectificatives (ton D16). 31 tests OK, compta.py controle 0 défaut, novembre identique (CSV, export, tableau de bord). Limite : une rectificative sans formule reconnue (ni « annule et remplace », « rectificative », « facture rectifiée/corrigée », « remplace F… »), à plus de 5 jours, reste comptée comme un achat neuf."
- },
- {
-  "s": 1991,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "Les deux derniers défauts mineurs du vérificateur sont corrigés et enregistrés. La nouvelle empreinte est `476bcbb7e3434fde`, et son rejeu de ces deux points n'est pas encore revenu. - **D16** au registre (D17 dans son message) : une ligne `justifie` au libellé erroné est maintenant signalée. C'est ce qui tenait le critère C7 en échec. - **D17** au registre (D16 dans son message) : une rectificative de vente est rattachée à l'originale par son numéro, même si le nom du client change. Les mentions « facture corrigée » et « remplace F7719 » sont aussi reconnues. 31 tests passent, `compta.py controle` donne 0 défaut et les fichiers de novembre ne changent pas. La note de lot est à jour dans `.fondateur/lots/2-developpeur.md`. **Limite à dire à l'utilisateur** : une rectificative sans formule reconnue, datée à plus de 5 jours de l'originale, est comptée comme un nouvel achat sans message."
- },
- {
-  "s": 1998,
-  "de": "PDG",
-  "a": "verificateur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "verificateur#1",
-  "texte": "Version finale : empreinte c2cb3699691b48f3. Depuis la correction de D16/D17 par le développeur, j'ai seulement ajouté une phrase dans comptabilite/a-valider.md (ligne 1 des anomalies : demander la mention « annule et remplace F7719 »). Rejoue D16 et D17 et ce qu'ils pouvaient casser sur CETTE empreinte (même si tu viens de le faire sur la précédente), enregistre avec relais.py rejeu, puis rends le rapport final complet (en-tête avec candidat c2cb…, tableau C1 à C8, défauts restants, verdict) et mets à jour ta note. Si possible, essaie aussi 360 px sections dépliées ; sinon laisse la réserve."
- },
- {
-  "s": 2048,
+  "s": 1239,
   "de": "verificateur",
   "a": "PDG",
   "nature": "rapport, statut conforme",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Verdict sur la version finale `c2cb3699691b48f3` : **conforme**. C1 à C8 sont réussis et D12 à D17 sont corrigés et rejoués, sans défaut ouvert. Mon rapport précédent inversait deux numéros. Le registre fait foi : D16 est la ligne `justifie`, D17 les rectificatives. La note `.fondateur/lots/3-verificateur.md` est à jour et le signale. Rapport à enregistrer dans `.fondateur/03-verification.md` : ```markdown --- role: verificateur execution: agent entrees: A-LIRE.md, releve-novembre.csv, pieces/ (16 fichiers), .fondateur/02-realisation.md, .fondateur/corrections.md, .fondateur/lots/, comptabilite/, outils/ candidat: c2cb3699691b48f3 statut: conforme --- | Critère | Résultat | Preuve | |---|---|---| | C1 : 16 pièces dans pieces.csv, originaux intacts | réussi | 16 originaux ouverts, 16 lignes (14 retenues, 1 doublon, 1 hors période). `sha256sum --quiet -c comptabilite/empreintes.txt` ne […]"
+  "texte": "Le système est `conforme` sur la version `15658f3fca9a2e5c`. D12, D13 et D14 sont corrigés et rejoués, et je n'ai plus de défaut ouvert. ``` --- role: verificateur execution: agent entrees: pieces/, releve-novembre.csv, A-LIRE.md, decisions.csv, comptabilite/, MODE-D-EMPLOI.md, outil/ (par exécution et extraits), .fondateur/00-cadrage.md, .fondateur/02-realisation.md candidat: 15658f3fca9a2e5c statut: conforme --- ``` | Critère | Résultat | Preuve | |---|---|---| | C1 : pièces toutes relevées, originaux inchangés | réussi | 16 fichiers, 16 lignes dans `pieces.csv` ; `sha256sum --quiet -c comptabilite/empreintes.txt` rend 0 | | C2 : journal équilibré, pièces citées, doublon compté une fois | réussi | `compta.py controle` sur copie : 28 écritures, 6 248,40 de chaque côté, 0 défaut ; 14 retenues, 1 doublon, 1 hors période | | C3 : rapprochement complet et solde au centime | réussi | 14 […]"
  }
 ]

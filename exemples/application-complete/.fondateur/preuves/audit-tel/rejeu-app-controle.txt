@@ -1,2 +1,0 @@
-== app axe-core : version 4.14.1, 27 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-app 
-== macommande axe-core : version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-macommande 

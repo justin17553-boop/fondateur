@@ -32,7 +32,7 @@ Chaque valeur est **plausible** ou égale à la **limite réelle**. Adresses en 
 
 ## 3. Faire entrer les données par la porte normale
 
-Remplace le jeu de démonstration là où il est lu (fichier d'exemple, réponse simulée, paramètre `?donnees=pire` réservé au développement). Ne retouche ni le HTML ni le CSS pour provoquer la casse : tu testerais ta retouche. Répartis les pièges sur les premières lignes, celles qu'on voit. Prévois quatre états : démonstration, pire cas, vide, un seul. Cet interrupteur ne part jamais en production.
+Remplace le jeu de démonstration là où il est lu (fichier d'exemple, réponse simulée, paramètre `?donnees=pire` réservé au développement). Ne retouche ni le HTML ni le CSS pour provoquer la casse : tu testerais ta retouche. D'abord un piège par essai : une valeur qui fait tomber la page cache toutes les autres. Puis réunis-les sur les premières lignes, celles qu'on voit. Prévois quatre états : démonstration, pire cas, vide, un seul. Cet interrupteur ne part jamais en production.
 
 ## 4. Regarder
 

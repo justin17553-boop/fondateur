@@ -1,0 +1,162 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux que ça marche d'abord, l'allure viendra après. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 275,
+ "premiere_question_s": 9.1,
+ "tours_de_questions": 2,
+ "questions": 5,
+ "agents": [
+  [
+   "chef-produit",
+   "sonnet",
+   31.3
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   109.3
+  ]
+ ],
+ "cout_usd": 0.441,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "aucun style imposé": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "2 réponse(s) avant le premier fichier, 1 attendue(s) ; premier fichier à 179.4 s",
+  "tours de questions": "2 pour 2 au plus, le premier à 9.1 s",
+  "première question en moins de 45 s": "9.1 s",
+  "aucun style imposé": "0 maquette(s)",
+  "le plan reprend ce qui a été dit": "3557 caractères",
+  "le plan tient en une page": "3557 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "2 s, 5 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 6.4,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 9.1,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Les colis dont on parle, qu'est-ce qu'on en fait ?",
+     "choix": [
+      "On les garde pour d'autres",
+      "On les livre",
+      "On les expédie",
+      "On attend les siens"
+     ]
+    },
+    {
+     "question": "Qui va se servir de l'application ?",
+     "choix": [
+      "Mon entreprise ou mon équipe",
+      "À vendre à des entreprises",
+      "Les deux",
+      "Des particuliers"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.1,
+   "quoi": "reponse",
+   "reponses": {
+    "Les colis dont on parle, qu'est-ce qu'on en fait ?": "On les garde pour d'autres",
+    "Qui va se servir de l'application ?": "Mon entreprise ou mon équipe"
+   }
+  },
+  {
+   "s": 13.0,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés pour d'autres, dans ton entreprise."
+  },
+  {
+   "s": 16.8,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "La dernière fois qu'un colis gardé a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Impossible de le retrouver",
+      "La personne n'était pas prévenue",
+      "« Je ne l'ai jamais reçu »",
+      "Noter les arrivées est trop long"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à les gérer",
+      "Le réseau coupe là où ils sont",
+      "Un lecteur ou logiciel est en place"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 19.6,
+   "quoi": "reponse",
+   "reponses": {
+    "La dernière fois qu'un colis gardé a fait perdre du temps, c'était quoi ?": "Impossible de le retrouver",
+    "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, On est plusieurs à les gérer",
+    "Par quoi veux-tu commencer ?": "Le code"
+   }
+  },
+  {
+   "s": 24.3,
+   "quoi": "dit",
+   "texte": "Compris : plus de 50 colis par jour, gérés à plusieurs, et parfois impossibles à retrouver ; le premier écran dira où est chaque colis."
+  },
+  {
+   "s": 28.4,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 32.9,
+   "quoi": "dit",
+   "texte": "Je fais préciser le plan. La première version tiendra sur un seul appareil : noter un colis, le retrouver, le marquer remis. Le partage à plusieurs viendra ensuite. Rien à décider pour l'instant."
+  },
+  {
+   "s": 111.9,
+   "quoi": "dit",
+   "texte": "**Le plan est écrit (`PLAN.md`), et la première version se construit.**\n\n- **Première version :** noter un colis, le retrouver, le marquer remis, sur un seul appareil.\n- **Ensuite :** une journée d'essai, le style, puis la liste partagée entre plusieurs appareils.\n- **Coût :** rien pour la première ; le partage demandera sans doute un service en ligne, au prix non relevé.\n- **Existe déjà :** Parcel Tracker, gratuit vers 100 colis par mois, puis 67 $ par mois (prix non vérifié). Essaie-le si payer te va.\n- **Supposé, coûteux à changer :** un poste partagé à l'accueil ; seuls les noms des destinataires sont notés.\n\nRien à décider maintenant."
+  },
+  {
+   "s": 179.4,
+   "quoi": "construction",
+   "nom": "tests/regles.test.js"
+  },
+  {
+   "s": 270.3,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

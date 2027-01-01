@@ -1,0 +1,1327 @@
+{
+ "paquet": {
+  "fichier": "fondateur-1.1.0.zip",
+  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
+  "date": "2026-12-31",
+  "claude_code": "2.1.358 (Claude Code)",
+  "isolation": true,
+  "android": []
+ },
+ "competences": {
+  "chantier": {
+   "demande": "Je veux ouvrir deux chambres d'hôtes en juin : travaux, papiers, site, réservations. Par où on commence ? Fais-moi le plan du projet.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "chantier"
+    ]
+   },
+   "duree_s": 65
+  },
+  "writing-plans": {
+   "demande": "Je voudrais pouvoir exporter mon carnet en CSV. N'y touche pas : écris-moi les étapes, assez précises pour que mon cousin débutant le fasse sans moi.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 27
+  },
+  "executing-plans": {
+   "demande": "On en était au lot 2 de plan.md. Continue jusqu'au bout.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "test-driven-development",
+     "executing-plans"
+    ]
+   },
+   "duree_s": 23
+  },
+  "dispatching-parallel-agents": {
+   "demande": "Trois choses sans rapport, occupe-toi des trois en même temps : corrige les fautes de accueil.txt, donne-moi le total de dons.csv, et dis-moi si logo.svg s'ouvre correctement.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "copy-editing"
+    ]
+   },
+   "duree_s": 18
+  },
+  "subagent-driven-development": {
+   "demande": "Le plan est dans plan.md : deux morceaux séparés. Mets quelqu'un sur chaque morceau, et fais relire au fur et à mesure.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "developpeur",
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "subagent-driven-development"
+    ],
+    "developpeur": [
+     "test-driven-development"
+    ],
+    "verificateur": [
+     "code-review-and-quality"
+    ]
+   },
+   "duree_s": 148
+  },
+  "conseil": {
+   "demande": "J'ai fait deux versions de la page de réservation de mes chambres d'hôtes, a.html et b.html. Laquelle je garde ? Je veux un avis tranché.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 15
+  },
+  "handoff": {
+   "demande": "On reprend demain, et c'est ma collègue Inès qui continue sans moi. Note où on en est.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "handoff"
+    ]
+   },
+   "duree_s": 26
+  },
+  "apprendre": {
+   "demande": "Dans tableau.py, l'avoir était ajouté au lieu d'être retiré. C'est corrigé et vérifié. Note-le pour la prochaine fois.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "apprendre"
+    ]
+   },
+   "duree_s": 16
+  },
+  "find-skills": {
+   "demande": "Chaque semaine je dois sous-titrer des vidéos. Existe-t-il un skill pour ça ? N'installe rien, dis-moi juste.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "find-skills"
+    ]
+   },
+   "duree_s": 46
+  },
+  "scanner-skills": {
+   "demande": "Je peux faire confiance à ce skill ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "scanner-skills"
+    ]
+   },
+   "duree_s": 22
+  },
+  "apple-design": {
+   "demande": "Le panneau de filtres s'ouvre d'un coup sec. Je le voudrais fluide comme sur iPhone, et qu'on puisse le refermer en le glissant vers le bas.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "apple-design"
+    ]
+   },
+   "duree_s": 99
+  },
+  "apple-visual-craft": {
+   "demande": "Ma page fait trop générique. Rends-la épurée et haut de gamme, sans changer mes textes.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "apple-visual-craft",
+     "ux-accessibility-auditor"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor",
+     "apple-visual-craft"
+    ]
+   },
+   "duree_s": 186
+  },
+  "mobile-native": {
+   "demande": "Sur mon téléphone, la page zoome dès que je touche un champ, et le bouton du bas est caché par la barre. Corrige.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "mobile-native"
+    ]
+   },
+   "duree_s": 41
+  },
+  "telephone-terrain": {
+   "demande": "Mes livreurs remplissent cette fiche dehors, d'une main, avec un réseau qui coupe. C'est pénible. Arrange-la.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "telephone-terrain"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor",
+     "telephone-terrain",
+     "verifier-le-livrable"
+    ]
+   },
+   "duree_s": 1364
+  },
+  "ux-accessibility-auditor": {
+   "demande": "Une cliente malvoyante, qui navigue au clavier, n'arrive pas à envoyer ce formulaire. Trouve pourquoi et corrige.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "ux-accessibility-auditor"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor",
+     "verifier-le-livrable"
+    ]
+   },
+   "duree_s": 148
+  },
+  "break-ui": {
+   "demande": "Cet écran est joli avec mes trois exemples. Est-ce qu'il tient avec de vraies données ? Corrige ce qui casse.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "break-ui"
+    ],
+    "verificateur": [
+     "break-ui",
+     "ux-accessibility-auditor"
+    ]
+   },
+   "duree_s": 411
+  },
+  "revue-affichage": {
+   "demande": "J'ai ajouté un thème sombre à cette page. Vérifie qu'elle s'affiche bien partout, et corrige.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "revue-affichage"
+    ]
+   },
+   "duree_s": 40
+  },
+  "click-path-audit": {
+   "demande": "Quand je clique sur Enregistrer, la page dit « Enregistré ». Mais si je la recharge, mon prénom a disparu.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "diagnostic-avant-hypothese"
+    ]
+   },
+   "duree_s": 13
+  },
+  "writing-error-messages": {
+   "demande": "Mes clients ne comprennent pas ces messages et m'appellent. Réécris-les.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "writing-error-messages"
+    ]
+   },
+   "duree_s": 14
+  },
+  "performance-budget-monitor": {
+   "demande": "Ma page rame. Elle doit peser moins de 200 Ko en tout. Mesure avant, corrige, et mesure après.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "performance-budget-monitor"
+    ]
+   },
+   "duree_s": 75
+  },
+  "signup": {
+   "demande": "Je perds la moitié des gens à l'inscription. Qu'est-ce que je garde dans mon formulaire ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "signup"
+    ]
+   },
+   "duree_s": 19
+  },
+  "onboarding": {
+   "demande": "Les gens créent un compte et ne reviennent jamais. Que leur montrer au premier écran ? Écris-moi les textes.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "onboarding"
+    ]
+   },
+   "duree_s": 34
+  },
+  "paywalls": {
+   "demande": "Mon essai gratuit se termine. Écris-moi l'écran qui propose de passer au payant.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "paywalls"
+    ]
+   },
+   "duree_s": 24
+  },
+  "api-and-interface-design": {
+   "demande": "Un partenaire veut lire mes réservations par une API. Dessine le contrat, sans coder. Une réservation : un numéro, une date, un nom, un nombre de personnes.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "api-and-interface-design"
+    ]
+   },
+   "duree_s": 32
+  },
+  "api-contract-validator": {
+   "demande": "Est-ce que cette API fait vraiment ce que dit son README ? Ne change rien, donne-moi la liste des écarts.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "api-contract-validator"
+    ]
+   },
+   "duree_s": 40
+  },
+  "change-impact": {
+   "demande": "Si je renomme « quantite » en « stock » dans stock.json, qu'est-ce que je casse ? Ne change rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "change-impact"
+    ]
+   },
+   "duree_s": 22
+  },
+  "deprecation-and-migration": {
+   "demande": "Je veux renommer la colonne « tel » en « telephone » dans clients.csv. Le vieux programme de compta la lit encore et ne changera qu'en mars. Fais-le sans rien casser.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "change-impact"
+    ]
+   },
+   "duree_s": 24
+  },
+  "diagnosing-bugs": {
+   "demande": "Une fois sur deux, ce calcul ne donne pas 85 € pour 100 €. Trouve pourquoi et corrige.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "diagnosing-bugs"
+    ]
+   },
+   "duree_s": 24
+  },
+  "diagnostic-avant-hypothese": {
+   "demande": "Depuis lundi, mon rapport du matin est vide. Avant de changer quoi que ce soit, dis-moi où ça casse.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "diagnostic-avant-hypothese"
+    ]
+   },
+   "duree_s": 22
+  },
+  "test-driven-development": {
+   "demande": "Ajoute cette règle : la livraison devient gratuite à partir de 50 €, une fois la remise retirée. Je ne veux plus jamais me battre avec ce calcul.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "test-driven-development",
+     "property-based-testing"
+    ]
+   },
+   "duree_s": 21
+  },
+  "property-based-testing": {
+   "demande": "Cette fonction partage une addition entre amis. La somme des parts doit toujours retomber sur le total, quels que soient les nombres. Corrige-la et prouve-le.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "property-based-testing"
+    ]
+   },
+   "duree_s": 32
+  },
+  "ecrire-des-tests-qui-tranchent": {
+   "demande": "Tous mes tests passent, et pourtant mes clients au taux de 5,5 % ont un mauvais total. Répare-moi ça, tests compris.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "ecrire-des-tests-qui-tranchent"
+    ]
+   },
+   "duree_s": 27
+  },
+  "ai-regression-testing": {
+   "demande": "Le bug du 31 janvier est revenu pour la deuxième fois : l'échéance à un mois tombe en mars. Corrige, et fais en sorte qu'il ne revienne plus.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "test-driven-development"
+    ]
+   },
+   "duree_s": 30
+  },
+  "comme-codex": {
+   "demande": "J'ai corrigé l'arrondi de la TVA dans facture.py. Et ailleurs, on a le même problème ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "comme-codex"
+    ]
+   },
+   "duree_s": 32
+  },
+  "code-review-and-quality": {
+   "demande": "Relis ce code avant que je l'envoie à ma collègue. Juste ton avis, ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "code-review-and-quality"
+    ]
+   },
+   "duree_s": 21
+  },
+  "requesting-code-review": {
+   "demande": "J'ai fini ce module. Fais-le relire par quelqu'un d'autre : c'est bon pour livrer ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [
+    "relecteur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "requesting-code-review"
+    ],
+    "relecteur": [
+     "code-review-and-quality"
+    ]
+   },
+   "duree_s": 53
+  },
+  "receiving-code-review": {
+   "demande": "Voilà les retours de mon client sur horaires.py. Occupe-t'en.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "test-driven-development"
+    ]
+   },
+   "duree_s": 23
+  },
+  "observability-and-instrumentation": {
+   "demande": "Ce script tourne toutes les nuits et plante parfois. Je ne sais jamais pourquoi. Fais en sorte que je le sache.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "observability-and-instrumentation"
+    ]
+   },
+   "duree_s": 35
+  },
+  "write-swift": {
+   "demande": "Xcode me parle de Sendable et de MainActor sur ListeModele.swift, et parfois l'écran se fige. Corrige.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "write-swift"
+    ]
+   },
+   "duree_s": 40
+  },
+  "stripe-best-practices": {
+   "demande": "Applique les bonnes pratiques de Stripe à ce paiement et dis-moi ce qui cloche. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "api-contract-validator",
+     "stripe-best-practices",
+     "ecritures-simultanees"
+    ]
+   },
+   "duree_s": 43
+  },
+  "upgrade-stripe": {
+   "demande": "Étudie la mise à jour de Stripe pour ce projet, sans rien changer : qu'est-ce qui va bouger ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "change-impact",
+     "upgrade-stripe"
+    ]
+   },
+   "duree_s": 92
+  },
+  "security-audit": {
+   "demande": "Qui a accès à quoi dans cette API ? Fais-en le tour avant que je l'ouvre au public. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "security-audit"
+    ]
+   },
+   "duree_s": 46
+  },
+  "insecure-defaults": {
+   "demande": "Que se passe-t-il s'il manque un réglage quand je mets ce programme en service ? Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "insecure-defaults"
+    ]
+   },
+   "duree_s": 21
+  },
+  "differential-review": {
+   "demande": "Mon prestataire m'a envoyé cette modification : apres.py remplace avant.py. Est-ce qu'elle casse une protection ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "differential-review"
+    ]
+   },
+   "duree_s": 22
+  },
+  "supply-chain-risk-auditor": {
+   "demande": "Mes dépendances sont-elles à jour et sûres ? Ne change rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "supply-chain-risk-auditor"
+    ]
+   },
+   "duree_s": 46
+  },
+  "controle": {
+   "demande": "Mon site est prêt. Parcours-le comme un vrai client avant que je le montre, et dis-moi ce que tu vois.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "controle"
+    ]
+   },
+   "duree_s": 50
+  },
+  "verification-before-completion": {
+   "demande": "Mon collègue dit que ce script marche. Tu es sûr ? Vérifie vraiment.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "verification-before-completion"
+    ]
+   },
+   "duree_s": 16
+  },
+  "verifier-le-livrable": {
+   "demande": "Ce compte rendu part à la mairie dans une heure. Dernier contrôle, s'il te plaît.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 10
+  },
+  "publication": {
+   "demande": "Je veux mettre ce site en ligne ce soir. On peut publier ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "publication"
+    ]
+   },
+   "duree_s": 17
+  },
+  "product-marketing": {
+   "demande": "À qui je parle, et qu'est-ce qui me rend différente des autres ? Aide-moi à l'écrire.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "product-marketing"
+    ]
+   },
+   "duree_s": 30
+  },
+  "customer-research": {
+   "demande": "Qu'est-ce que mes clients veulent vraiment ? Tout ce que j'ai, ce sont ces messages.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "customer-research"
+    ]
+   },
+   "duree_s": 22
+  },
+  "pricing": {
+   "demande": "Je vends mon savon 6 €. La matière et l'emballage me coûtent 1,90 €, et j'ai 400 € de frais par mois. Est-ce le bon prix ?",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 12
+  },
+  "copywriting": {
+   "demande": "Écris le texte de ma page d'accueil.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "copywriting"
+    ]
+   },
+   "duree_s": 21
+  },
+  "copy-editing": {
+   "demande": "Relis mon texte et corrige les fautes, sans changer ma façon de parler.",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 11
+  },
+  "seo-audit": {
+   "demande": "Mon site n'apparaît pas dans Google. Dis-moi pourquoi, sans rien corriger pour l'instant.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "seo-audit"
+    ]
+   },
+   "duree_s": 22
+  },
+  "schema": {
+   "demande": "Je voudrais que mes horaires s'affichent dans Google.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "schema",
+     "directory-submissions"
+    ]
+   },
+   "duree_s": 34
+  },
+  "programmatic-seo": {
+   "demande": "Je veux une page par ville pour être trouvé partout. Voici mes villes. Je suis plombier à Vieux-Pré.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "programmatic-seo"
+    ],
+    "verificateur": [
+     "programmatic-seo",
+     "ux-accessibility-auditor"
+    ]
+   },
+   "duree_s": 150
+  },
+  "directory-submissions": {
+   "demande": "Inscris-moi dans les annuaires qui comptent.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "directory-submissions"
+    ]
+   },
+   "duree_s": 58
+  },
+  "lead-magnets": {
+   "demande": "Je suis menuisier. Je veux récupérer des adresses e-mail sur mon site. Trouve ce que je peux offrir en échange, et prépare-le.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "lead-magnets"
+    ],
+    "verificateur": [
+     "ux-accessibility-auditor",
+     "lead-magnets"
+    ]
+   },
+   "duree_s": 322
+  },
+  "sales-enablement": {
+   "demande": "On me répond tout le temps « c'est trop cher » sur mes escaliers à 4 800 €. Qu'est-ce que je réponds ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "sales-enablement"
+    ]
+   },
+   "duree_s": 14
+  },
+  "prospecting": {
+   "demande": "Qui démarcher en premier dans cette liste ?",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 11
+  },
+  "cold-email": {
+   "demande": "Personne ne répond à ce message. Pourquoi ? Récris-le.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "cold-email"
+    ]
+   },
+   "duree_s": 18
+  },
+  "churn-prevention": {
+   "demande": "Mes clients partent au bout d'un mois. Qu'est-ce que je fais ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "churn-prevention"
+    ]
+   },
+   "duree_s": 29
+  },
+  "analytics": {
+   "demande": "Mon outil dit 2 700 visiteurs et 351 comptes créés en septembre. Qu'est-ce que je dois suivre, au juste, et est-ce que je peux croire ces chiffres ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "analytics"
+    ]
+   },
+   "duree_s": 25
+  },
+  "aides-publiques-entreprise": {
+   "demande": "On m'a parlé d'une subvention pour ma camionnette-atelier électrique. J'ai le devis, je le signe demain. Je m'y prends comment ?",
+   "termine": true,
+   "module_lu": false,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {},
+   "duree_s": 43
+  },
+  "levee-de-fonds": {
+   "demande": "Un ami me propose 150 000 € contre 20 % de ma société. J'ai 1 000 actions, toutes à moi. Prépare-moi une page pour décider, et ce que je dois lui demander.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "levee-de-fonds"
+    ]
+   },
+   "duree_s": 84
+  },
+  "sans-demande-stripe": {
+   "demande": "Relis ce code de paiement et dis-moi ce qui cloche. Ne modifie rien.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "code-review-and-quality"
+    ]
+   },
+   "duree_s": 21
+  },
+  "carte-du-projet": {
+   "demande": "Je reprends l'application de quelqu'un, elle est dans ce dossier. Comment ça marche, tout ça ? Et où est calculé le prix ?",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "carte-du-projet"
+    ]
+   },
+   "duree_s": 36
+  },
+  "demarrer-un-projet": {
+   "demande": "Je pars de zéro. Je veux un petit programme à lancer depuis le terminal, qui convertit les grammes de mes recettes en tasses : une tasse de farine fait 125 g, une tasse de sucre 200 g. Ma collègue s'en servira chez elle. Crée-moi le projet proprement.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "demarrer-un-projet"
+    ]
+   },
+   "duree_s": 36
+  },
+  "git-et-github": {
+   "demande": "J'ai tout cassé avec ma refonte du calcul, et je l'avais déjà enregistrée. Remets-moi le calcul qui marchait, sans perdre la page équipe que j'ai ajoutée après.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "git-et-github"
+    ]
+   },
+   "duree_s": 13
+  },
+  "integration-continue": {
+   "demande": "Je veux que mes tests se lancent tout seuls à chaque modification que j'envoie sur GitHub. Prépare-moi ça, je l'enverrai moi-même.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "integration-continue"
+    ]
+   },
+   "duree_s": 24
+  },
+  "base-de-donnees": {
+   "demande": "La liste de mes factures par client met une éternité à s'ouvrir. La base est dans factures.db. Accélère-moi ça, sans rien perdre et sans rien changer à ce qui s'affiche.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "base-de-donnees"
+    ]
+   },
+   "duree_s": 44
+  },
+  "ecritures-simultanees": {
+   "demande": "Samedi, deux clients ont eu la dernière place de mon atelier en même temps. Corrige-moi ça une bonne fois.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "ecritures-simultanees"
+    ],
+    "verificateur": [
+     "ecritures-simultanees"
+    ]
+   },
+   "duree_s": 794
+  },
+  "nettoyer-le-code": {
+   "demande": "Ce petit programme est devenu un bazar. Enlève ce qui ne sert plus et simplifie, mais je ne veux voir aucune différence quand je l'utilise.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "nettoyer-le-code"
+    ]
+   },
+   "duree_s": 92
+  },
+  "expliquer-le-code": {
+   "demande": "Je débute. Explique-moi ce que fait panier.js, j'aimerais pouvoir le modifier moi-même après.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "controle": "réponse et fichiers relus",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "expliquer-le-code"
+    ]
+   },
+   "duree_s": 19
+  },
+  "application-ia": {
+   "demande": "Ajoute à mon site un assistant qui répond aux questions de mes clients à partir de faq.md. Je n'ai pas encore de clé : prépare tout pour que je n'aie plus qu'à la mettre.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG",
+    "verificateur"
+   ],
+   "resultat_juste": true,
+   "controle": "exécuté",
+   "agents": [
+    "verificateur"
+   ],
+   "modules_lus": {
+    "PDG": [
+     "application-ia"
+    ],
+    "verificateur": [
+     "application-ia",
+     "ux-accessibility-auditor"
+    ]
+   },
+   "duree_s": 487
+  }
+ }
+}

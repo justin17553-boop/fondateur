@@ -88,7 +88,7 @@ def lire(dossier, nom, obligatoire=True):
         if any(c.strip() for c in ligne):
             if len(ligne) > len(entete):
                 arret(f"{f.name}, ligne {numero} : {len(ligne)} cases pour {len(entete)} colonnes")
-            resultat.append({**{c: v.strip() for c, v in zip(entete, ligne)}, "_l": numero})
+            resultat.append({**dict.fromkeys(entete, ""), **{c: v.strip() for c, v in zip(entete, ligne)}, "_l": numero})  # une dernière case omise est une case vide
     return resultat
 
 
@@ -279,7 +279,7 @@ def totaux(b, pieces, journal):
               ("achats HT", somme("achat", "ht"), None, ZERO), ("TVA déductible", somme("achat", "tva"), -compte("4456"), -attente["achat"]))
     for nom, registre, livre, en_attente in paires:
         if livre is None:  # une charge sans pièce, comme des frais bancaires, passe aussi par la classe 6
-            livre = -sum((l["credit"] - l["debit"] for l in journal if l["compte"][0] in "26" and any(q in {p["piece"] for p in retenues} for q in pieces_citees(l["piece"]))), ZERO)
+            livre = -sum((l["credit"] - l["debit"] for l in journal if l["compte"][:1] in ("2", "6") and any(q in {p["piece"] for p in retenues} for q in pieces_citees(l["piece"]))), ZERO)
         precision = f", dont {eur(en_attente)} en attente du règlement (4458)" if en_attente else ""
         if registre == livre + en_attente:
             print(f"OK {nom} : {eur(registre)}, pièces et journal d'accord{precision}")
@@ -344,6 +344,8 @@ def export(o):
 
 
 if __name__ == "__main__":
+    for flux in (sys.stdout, sys.stderr):  # sous Windows, une sortie redirigée serait en cp1252
+        flux.reconfigure(encoding="utf-8", errors="replace")
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="commande", required=True)
     c = s.add_parser("controle")

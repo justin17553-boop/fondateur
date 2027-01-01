@@ -1,0 +1,47 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+const fs=require('fs');
+const remplir=async(p,tel)=>{await p.getByRole('button',{name:'Ajouter un petit panier'}).click();await p.locator('[role=radio]').nth(0).click();await p.fill('#prenom','Zoé');await p.fill('#telephone',tel);};
+const ou=p=>p.evaluate(()=>{const a=[...document.querySelectorAll('[role=alert]')].filter(e=>e.getBoundingClientRect().height>0).pop();if(!a)return 'aucune alerte';const r=a.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {texte:a.innerText.slice(0,40),top:Math.round(r.top),h:innerHeight,visible:!!h&&a.contains(h)}});
+(async()=>{
+ for(const [w,h] of [[320,568],[390,844]]){
+  const {b,c,p}=await ouvrir(w,h);
+  await p.goto(U+'/app/',{waitUntil:'networkidle'});await remplir(p,'06 22 33 44 55');
+  await p.route('**/api/commandes',r=>r.abort());
+  await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(800);
+  console.log(w,'coupure',await ou(p));await p.screenshot({path:`${O}/app-coupure-${w}.png`});
+  await p.unroute('**/api/commandes');await p.route('**/api/commandes',r=>r.fulfill({status:429,contentType:'application/json',body:'{"erreur":"trop_de_demandes"}'}));
+  await p.getByRole('button',{name:'Réessayer'}).click();await p.waitForTimeout(800);console.log(w,'429',await ou(p));await p.screenshot({path:`${O}/app-429-${w}.png`});
+  // chargement / erreur au chargement
+  await p.unroute('**/api/commandes');
+  await p.route('**/api/semaine',r=>r.abort());await p.reload({waitUntil:'networkidle'});console.log(w,'hors ligne',await p.locator('body').ariaSnapshot());await p.screenshot({path:`${O}/app-sans-reseau-${w}.png`});
+  await b.close();
+ }
+ // texte 200 %
+ for(const [w,h] of [[320,568],[390,844]]){
+  const {b,p}=await ouvrir(w,h);await p.goto(U+'/app/',{waitUntil:'networkidle'});
+  const cdp=await p.context().newCDPSession(p);
+  await p.evaluate(()=>{document.documentElement.style.fontSize='200%';window.dispatchEvent(new Event('resize'))});await p.waitForTimeout(500);
+  console.log(w,'200',JSON.stringify(await p.evaluate(mesures)));await p.screenshot({path:`${O}/app-200-haut-${w}.png`});
+  await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(600);await p.screenshot({path:`${O}/app-200-erreurs-${w}.png`});
+  console.log(w,'200 onglets',await p.evaluate(()=>[...document.querySelectorAll('[role=navigation] a')].map(a=>[a.innerText,a.scrollWidth,a.clientWidth,a.getBoundingClientRect().height])));
+  await p.locator('#telephone').scrollIntoViewIfNeeded();await p.screenshot({path:`${O}/app-200-champs-${w}.png`});
+  await b.close();
+ }
+ // clavier ouvert (hauteur réduite)
+ {const {b,p}=await ouvrir(360,640);await p.goto(U+'/app/',{waitUntil:'networkidle'});await p.locator('#telephone').focus();await p.setViewportSize({width:360,height:300});await p.waitForTimeout(500);
+  await p.evaluate(()=>document.activeElement.scrollIntoView({block:'nearest'}));
+  console.log('clavier',await p.evaluate(()=>{const r=document.activeElement.getBoundingClientRect();return [r.top,r.bottom,innerHeight,document.querySelector('[role=navigation]').getBoundingClientRect().top]}));await p.screenshot({path:`${O}/app-clavier-360.png`});await b.close();}
+ // Ma commande : hors ligne, annulation, focus après annulation, après la limite, introuvable
+ {const b=await require('playwright').chromium.launch();const c=await b.newContext({viewport:{width:320,height:568},storageState:__dirname+'/etat.json',isMobile:true,hasTouch:true,reducedMotion:'reduce'});const p=await c.newPage();
+  await p.route('**/api/ma-commande',r=>r.abort());await p.goto(U+'/app/#ma-commande',{waitUntil:'networkidle'});console.log('MC hors ligne',await p.locator('main').ariaSnapshot());await p.unroute('**/api/ma-commande');
+  await p.reload({waitUntil:'networkidle'});await p.screenshot({path:`${O}/app-macommande-320.png`,fullPage:true});console.log('MC',JSON.stringify(await p.evaluate(mesures)));
+  await p.route('**/api/ma-commande',async r=>{if(r.request().method()==='DELETE')return r.fulfill({status:409,contentType:'application/json',body:'{"erreur":"trop_tard"}'});return r.continue();});
+  await p.getByRole('button',{name:'Annuler la commande'}).click();await p.waitForTimeout(300);await p.screenshot({path:`${O}/app-dialogue-320.png`});await p.getByRole('button',{name:'Oui, annuler'}).click();await p.waitForTimeout(600);
+  console.log('trop tard',await p.locator('main').ariaSnapshot(),await p.evaluate(()=>document.activeElement.tagName+' '+document.activeElement.innerText.slice(0,40)));await p.screenshot({path:`${O}/app-troptard-320.png`});
+  await p.unroute('**/api/ma-commande');await p.reload({waitUntil:'networkidle'});
+  await p.getByRole('button',{name:'Annuler la commande'}).click();await p.waitForTimeout(300);await p.getByRole('button',{name:'Oui, annuler'}).click();await p.waitForTimeout(1000);
+  console.log('annulee',await p.locator('main').ariaSnapshot(),await p.evaluate(()=>document.activeElement.tagName+' '+document.activeElement.innerText.slice(0,40)));
+  console.log('anim',await p.evaluate(()=>document.getAnimations().length));
+  await p.evaluate(()=>localStorage.setItem('lysande.commandes',JSON.stringify(['a'.repeat(43)])));await p.reload({waitUntil:'networkidle'});console.log('404',await p.locator('main').ariaSnapshot());
+  await b.close();}
+})();

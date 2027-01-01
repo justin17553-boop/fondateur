@@ -22,7 +22,7 @@ N'emploie jamais le mot du dessous pour l'état du dessus. Un manque (compte, si
 |---|---|
 | Version | empreinte ou numéro, égal à celui du rapport de vérification `conforme`. Le dossier de publication change l'empreinte : crée-le **avant** ce dernier contrôle |
 | Construction | commande rejouée depuis un dossier propre, sans avertissement inexpliqué |
-| Contenu | aucun texte d'exemple, lien mort, donnée fictive ni fichier de travail (`.fondateur/`, `.env`, `contexte-produit.md`, sources de test) |
+| Contenu | aucun texte d'exemple, lien mort, donnée fictive ni fichier de travail (`.fondateur/`, `maquettes/`, `PLAN.md`, `.env`, `contexte-produit.md`, sources de test) |
 | Secrets | aucun dans les fichiers livrés, y compris le code envoyé au navigateur |
 | Autorisations | pour une application : celles lues **dans le fichier construit** sont toutes expliquées dans la fiche, ou retirées ; les bibliothèques en ajoutent |
 | Réglages | chaque variable attendue est nommée, avec son rôle ; aucune valeur réelle recopiée |

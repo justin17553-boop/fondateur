@@ -1,0 +1,225 @@
+Fri Jan  1 04:00:10 UTC 2027
+TAP version 13
+# Subtest: hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+not ok 1 - hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+  ---
+  duration_ms: 1.314176
+  type: 'test'
+  location: 'server/tests/regles.test.js:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-08'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-08'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:8:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: hiver : mercredi 20:00:00 vise le vendredi suivant
+not ok 2 - hiver : mercredi 20:00:00 vise le vendredi suivant
+  ---
+  duration_ms: 0.186249
+  type: 'test'
+  location: 'server/tests/regles.test.js:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-15'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-15'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:11:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: été : la limite suit l’heure de Paris (UTC+2), pas UTC
+not ok 3 - été : la limite suit l’heure de Paris (UTC+2), pas UTC
+  ---
+  duration_ms: 0.144568
+  type: 'test'
+  location: 'server/tests/regles.test.js:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-07-09'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-07-09'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:14:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+not ok 4 - jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+  ---
+  duration_ms: 0.230433
+  type: 'test'
+  location: 'server/tests/regles.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-15'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-15'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:18:52)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+not ok 5 - le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+  ---
+  duration_ms: 0.135763
+  type: 'test'
+  location: 'server/tests/regles.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-15'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-15'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:22:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+not ok 6 - la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+  ---
+  duration_ms: 0.098375
+  type: 'test'
+  location: 'server/tests/regles.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'iso')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:25:38)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+not ok 7 - semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+  ---
+  duration_ms: 0.146819
+  type: 'test'
+  location: 'server/tests/regles.test.js:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-08'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-08'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:32:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dates : ajout de jours à travers les années, vendredi réel seulement
+not ok 8 - dates : ajout de jours à travers les années, vendredi réel seulement
+  ---
+  duration_ms: 0.108266
+  type: 'test'
+  location: 'server/tests/regles.test.js:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + null
+    - '2027-01-17'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-17'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/regles.test.js:37:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.585706
+code de retour : 1

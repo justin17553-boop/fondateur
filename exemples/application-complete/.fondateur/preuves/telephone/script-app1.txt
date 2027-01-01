@@ -1,0 +1,42 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+const snap=p=>p.locator('body').ariaSnapshot();
+(async()=>{
+ const {b,c,p}=await ouvrir(390,844);
+ await p.goto(U+'/app/',{waitUntil:'networkidle'});
+ console.log(await snap(p));console.log(JSON.stringify(await p.evaluate(mesures)));
+ console.log('FOCUS',await focus(p,14));
+ // erreurs
+ await p.reload({waitUntil:'networkidle'});
+ await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(500);
+ console.log('ERREURS',await snap(p));console.log('actif',await p.evaluate(()=>document.activeElement.getAttribute('aria-label')));
+ console.log(await p.evaluate(()=>({alerts:document.querySelectorAll('[role=alert]').length,live:[...document.querySelectorAll('[aria-live]')].map(e=>e.innerText),desc:[...document.querySelectorAll('input')].map(i=>[i.id,i.getAttribute('aria-describedby'),i.getAttribute('aria-invalid'),i.required,i.autocomplete,i.type,i.inputMode,i.enterKeyHint,getComputedStyle(i).fontSize]),radios:[...document.querySelectorAll('[role=radio]')].map(r=>[r.tabIndex,r.getAttribute('aria-describedby')]),group:document.querySelector('[role=radiogroup]').outerHTML.slice(0,200),h2:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].map(h=>h.tagName+':'+h.getAttribute('aria-level')+':'+h.innerText)})));
+ await p.screenshot({path:`${O}/app-erreurs-390.png`});
+ await p.screenshot({path:`${O}/app-erreurs-390.png`});
+ // radios au clavier
+ await p.reload({waitUntil:'networkidle'});
+ await p.locator('[role=radio]').first().focus();await p.keyboard.press('ArrowDown');console.log('radio',await p.evaluate(()=>[...document.querySelectorAll('[role=radio]')].map(r=>r.getAttribute('aria-checked')+' '+r.tabIndex)));
+ // + au clavier puis bouton devient inactif
+ const plus=p.getByRole('button',{name:'Ajouter un petit panier'});await plus.focus();for(let i=0;i<5;i++)await p.keyboard.press('Enter');
+ console.log('plus',await plus.getAttribute('aria-disabled'),await p.evaluate(()=>document.activeElement.getAttribute('aria-label')),await p.locator('[data-testid=nombre-petits]').innerText());
+ console.log('lien lieu', JSON.stringify(await p.evaluate(mesures)));
+ await p.screenshot({path:`${O}/app-rempli-390.png`});
+ // reseau coupe à l'envoi
+ await p.fill('#prenom','Maximilienne-Alexandrine Élisabeth');await p.fill('#telephone','06 11 22 33 44');
+ await c.setOffline(true);await p.keyboard.press('Enter');await p.waitForTimeout(800);console.log('COUPE',(await snap(p)).split('\n').filter(l=>/alert|Réessayer|sauv|réponse/.test(l)));await p.screenshot({path:`${O}/app-coupure-390.png`});
+ console.log(await p.evaluate(()=>{const a=document.querySelector('[role=alert]');const r=a.getBoundingClientRect();return {top:r.top,bottom:r.bottom,h:innerHeight}}));
+ await c.setOffline(false);
+ for(const [nom,st,corps] of [['429',429,{erreur:'trop_de_demandes',message:'x'}],['complet',409,{erreur:'complet',message:'x',restants:2}],['changee',409,{erreur:'semaine_changee',message:'x'}],['telephone',422,{erreur:'invalide',champ:'petits',message:'5 paniers au plus par numéro de téléphone et par vendredi, commandes déjà passées comprises.'}]]){
+  await p.route('**/api/commandes',r=>r.fulfill({status:st,contentType:'application/json',body:JSON.stringify(corps)}));
+  await p.locator('[role=button]').filter({hasText:/^(Commander|Réessayer|Confirmer.*)$/}).first().click();await p.waitForTimeout(800);
+  console.log(nom,(await snap(p)).split('\n').filter(l=>/alert|Erreur|Il ne reste|limite|Trop|Confirmer|status/.test(l)),await p.evaluate(()=>document.activeElement.getAttribute('aria-label')));
+  await p.screenshot({path:`${O}/app-${nom}-390.png`});await p.unroute('**/api/commandes');}
+ // confirmation
+ await p.locator('[role=button]').filter({hasText:/^(Commander|Réessayer|Confirmer.*)$/}).first().click();await p.waitForTimeout(1500);
+ console.log('CONF',await snap(p),await p.evaluate(()=>document.activeElement.innerText));await p.screenshot({path:`${O}/app-confirmee-390.png`});console.log(JSON.stringify(await p.evaluate(mesures)));
+ await p.getByRole('button',{name:'Annuler la commande'}).focus();await p.keyboard.press('Enter');await p.waitForTimeout(600);
+ console.log('DIALOGUE',await snap(p),await p.evaluate(()=>[document.activeElement.innerText,[...document.querySelectorAll('[role=dialog],[aria-modal]')].map(d=>d.outerHTML.slice(0,200))]));
+ await p.screenshot({path:`${O}/app-dialogue-390.png`});console.log(await focus(p,5));
+ await p.keyboard.press('Escape');await p.waitForTimeout(500);console.log('apres echap',await p.evaluate(()=>document.activeElement.innerText.slice(0,40)),await p.locator('[role=dialog]').count());
+ require('fs').writeFileSync(__dirname+'/etat.json',JSON.stringify(await c.storageState()));
+ await b.close();
+})();

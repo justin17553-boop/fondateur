@@ -1,28 +1,25 @@
 ---
 role: designer
 execution: agent
-entrees: activite.md, produit.md, .fondateur/00-cadrage.md, .fondateur/lots/1-chef-produit.md
+entrees: activite.md, .fondateur/00-cadrage.md, references/web.md (1, 2, 4), modules/mobile-native.md
 statut: pret
 ---
 ## Périmètre
-Direction visuelle, jetons, signe, structure du site, écrans et états de l'application et de la gestion, textes. Pas de code d'application, pas de textes légaux (lot juriste), pas de visuels de magasin.
+`.fondateur/01-brief.md`, `site/assets/logo.svg`, `site/assets/visuel.svg`, `site/assets/app-icone.svg`, cette note. Aucun code.
 
 ## Données
-Fourni : activité, produit, cadrage. Choix du designer (aucun logo ni couleur fournis) : palette, plaque de 40, signe, thème clair seul, nom sous l'icône « Paniers Lysande », adresses `/confidentialite.html` et `/mentions.html`.
+Activité fictive. À compléter par la personne : adresses de la ferme et du café, contact, responsable, mentions légales.
 
 ## Résultats
-Livré : `.fondateur/01-brief.md`, `design/signe.svg`. À respecter :
-- Lot 3 : le serveur doit donner publiquement la date visée, sa limite et le nombre de paniers libres (site et application), et les refus doivent être distinguables (stock, limite de 4, date dépassée, trop d'essais).
-- Lot 4 : les textes légaux sont publiés en `site/confidentialite.html` et `site/mentions.html`.
-- Lot 5 : icônes PNG à produire depuis le SVG (opaque pour iOS).
-- Lots 5 et 6 : dates toujours venues du serveur.
+Style unique « l'étiquette de cagette » ; jetons, site, application et ses états, gestion, textes, critères C11 à C22.
 
 ## Preuves
-Contrastes calculés à la main avec la formule WCAG, à confirmer par le script.
-Non vérifié : rendu du signe et des écrans (rôle sans commandes, rien n'est construit) ; contrastes par outil ; clavier logiciel et encoche sur appareil réel.
+Contrastes estimés à la main, à confirmer par le script. SVG et rendu navigateur non vérifiés à l'écran.
 
 ## Dépendances
-Attend : rien. Attendent ce lot : 5, 6. Restent `[à compléter]` : numéro de la maraîchère, adresses des lieux de retrait.
+- Lot 3 : servir `gestion.html` à `/gestion`, les autres pages sous leur nom `.html`, et les SVG de `site/assets/`.
+- Lot 4 : convertir `app-icone.svg` en PNG ; reprendre logo et jetons dans `app/`.
+- Lots 5 et 7 : textes juridiques à poser dans les pages du brief §5.
 
 ## Corrections
 aucune

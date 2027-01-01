@@ -1,0 +1,194 @@
+// Parcours complet à 390 px contre le vrai serveur (en processus, horloge réglable). Usage : node essai.mjs <projet> <dossier temporaire neuf>
+import { spawn } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const [P, T] = process.argv.slice(2);
+const { creerServeur } = await import(`${P}/server/app.js`);
+const { ouvrirBase } = await import(`${P}/server/base.js`);
+const preuves = `${P}/.fondateur/preuves/developpeur`;
+let maintenant = null;
+const db = ouvrirBase(`${T}/b.sqlite`);
+const neuf = () => creerServeur({ db, motDePasse: 'essai-fictif-local', site: `${P}/site`, application: `${P}/app/dist`, horloge: () => maintenant ?? new Date(), journal: () => {} });
+let serveur = neuf();
+await new Promise((r) => serveur.listen(0, '127.0.0.1', r));
+const port = serveur.address().port, base = `http://127.0.0.1:${port}`;
+const arreter = () => new Promise((r) => { serveur.close(r); serveur.closeAllConnections(); });
+const relancer = () => { serveur = neuf(); return new Promise((r) => serveur.listen(port, '127.0.0.1', r)); };
+
+const chrome = spawn('google-chrome', ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', `--user-data-dir=${T}/profil`, 'about:blank'], { stdio: 'ignore' });
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+let dport;
+for (let i = 0; i < 100 && !dport; i++) { await dormir(100); try { dport = readFileSync(`${T}/profil/DevToolsActivePort`, 'utf8').split('\n')[0]; } catch {} }
+const cible = (await (await fetch(`http://127.0.0.1:${dport}/json/list`)).json()).find((c) => c.type === 'page');
+const ws = new WebSocket(cible.webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let n = 0; const attente = new Map(); const journal = [];
+ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id) attente.get(m.id)?.(m); else if (m.method === 'Runtime.exceptionThrown') journal.push(m.params.exceptionDetails.exception?.description); else if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') journal.push(m.params.entry.text); else if (m.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(m.params.type)) journal.push(m.params.args.map((a) => a.value ?? a.description).join(' ')); };
+const cdp = (method, params = {}) => new Promise((r, ko) => { const id = ++n; attente.set(id, (m) => (m.error ? ko(new Error(m.error.message)) : r(m.result))); ws.send(JSON.stringify({ id, method, params })); });
+const js = async (x) => { const r = await cdp('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(x + ' → ' + r.exceptionDetails.exception.description); return r.result.value; };
+for (const m of ['Page.enable', 'Runtime.enable', 'Log.enable']) await cdp(m);
+const taille = (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: true });
+await taille(390, 844);
+const texte = () => js(`(document.querySelector('[aria-modal]')?.innerText ?? '') + ' ' + document.body.innerText`).then((t) => t.replace(/\u00a0/g, ' ').replace(/\s+/g, ' '));
+const attendre = async (motif, quoi) => { for (let i = 0; i < 60; i++) { if (motif.test(await texte())) return console.log('ok  ', quoi); await dormir(100); } console.log('RATE', quoi, '\n     ', (await texte()).slice(0, 700)); process.exitCode = 1; };
+const verifier = (ok, quoi) => { console.log(ok ? 'ok  ' : 'RATE', quoi); if (!ok) process.exitCode = 1; };
+const visibles = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length)`;
+async function toucher(nom) {
+  const p = await js(`(() => { const e = ${visibles('[role=button],[role=radio],[role=link],a,button')}.find((e) => (e.getAttribute('aria-label') || e.innerText).replace(/\\u00a0/g, ' ').includes(${JSON.stringify(nom)})); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+  if (!p) { verifier(false, `bouton introuvable : ${nom}`); return; }
+  for (const type of ['mousePressed', 'mouseReleased']) await cdp('Input.dispatchMouseEvent', { type, ...p, button: 'left', clickCount: 1 });
+  await dormir(150);
+}
+const ecrire = async (id, v) => { await js(`document.getElementById('${id}').focus()`); await cdp('Input.insertText', { text: v }); await dormir(50); };
+const capture = async (nom) => writeFileSync(`${preuves}/${nom}.png`, Buffer.from((await cdp('Page.captureScreenshot')).data, 'base64'));
+const aller = async (u) => { await cdp('Page.navigate', { url: 'about:blank' }); await cdp('Page.navigate', { url: base + u }); await dormir(300); };
+const largeur = async (quoi) => { const d = await js(`(() => [...document.querySelectorAll('*')].filter((e) => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth + 1).length)()`); verifier(d === 0, `${quoi} : rien ne dépasse en largeur`); };
+const focus = () => js(`document.activeElement?.id || document.activeElement?.innerText || ''`).then((t) => t.replace(/\u00a0/g, ' '));
+const nb = (sql) => db.prepare(sql).get().n;
+
+try {
+  maintenant = new Date('2027-01-04T10:00:00+01:00');
+  await aller('/app/');
+  await attendre(/Retrait vendredi 8 janvier.*jusqu’au mercredi 6 janvier à 20 h.*40 paniers restants sur 40/, 'semaine affichée');
+  await capture('commander-390');
+  verifier(await js(`document.querySelectorAll('[data-testid=case-libre]').length`) === 40, 'casier : 40 cases libres');
+  await toucher('Commander'); await toucher('Commander');
+  await js(`0`);
+  await attendre(/Choisissez au moins un panier.*Choisissez un lieu.*Indiquez votre prénom.*numéro de téléphone valide/, 'quatre erreurs');
+  await capture('erreurs-390');
+  await toucher('Ajouter un petit panier'); await toucher('Ajouter un grand panier');
+  await toucher('Café Le Zinc Vert');
+  await ecrire('prenom', 'Camille'); await ecrire('telephone', '06 00 00 00 00');
+  await attendre(/Total : 36 € à payer sur place/, 'total');
+  await arreter();
+  await toucher('Commander');
+  await attendre(/pas reçu de réponse.*Réessayer/, 'serveur coupé : saisie conservée');
+  verifier(await js(`document.getElementById('prenom').value`) === 'Camille', 'prénom toujours là');
+  await relancer();
+  await toucher('Réessayer');
+  await attendre(/Commande confirmée, Camille\..*Retrait vendredi 8 janvier.*1 petit panier, 1 grand panier.*Zinc Vert, 17 h à 20 h.*36 € à payer/, 'commande confirmée');
+  verifier(nb('select count(*) n from commandes') === 1, 'une seule ligne en base');
+  verifier(await focus() === 'Ma commande', 'focus sur le titre');
+  await capture('confirmee-390');
+  await aller('/app/#ma-commande');
+  await attendre(/Retrait vendredi 8 janvier.*Annulation possible jusqu’au mercredi 6 janvier/, 'revue après rechargement');
+  await toucher('Annuler la commande');
+  await attendre(/Annuler la commande \?.*remis en vente/, 'dialogue');
+  await dormir(200);
+  verifier((await focus()).includes('Garder ma commande'), 'focus sur « Garder ma commande »');
+  await capture('dialogue-390');
+  await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+  await dormir(300);
+  verifier(await js(`!document.querySelector('[aria-modal]')`) && (await focus()).includes('Annuler la commande'), 'Échap ferme, focus rendu');
+  await toucher('Annuler la commande'); await toucher('Oui, annuler');
+  await attendre(/Commande annulée\. Votre prénom et votre téléphone ont été effacés\..*Commander à nouveau/, 'annulée');
+  verifier(nb("select count(*) n from commandes where statut = 'annulee' and prenom = '' and telephone = ''") === 1, 'effacée en base');
+  await toucher('Commander à nouveau');
+  await attendre(/40 paniers restants sur 40/, 'retour à Commander');
+
+  // Limite par téléphone (422 du serveur).
+  const passer = async (petits, tel = '0600000001') => {
+    for (let i = 0; i < petits; i++) await toucher('Ajouter un petit panier');
+    await toucher('À la ferme'); await ecrire('prenom', 'Dominique'); await ecrire('telephone', tel); await toucher('Commander');
+  };
+  await passer(5); await attendre(/Commande confirmée, Dominique/, '5 paniers');
+  await toucher('Commander'); await passer(1);
+  await attendre(/Erreur : .*5 paniers/, '6e panier du même téléphone refusé avec la phrase du serveur');
+  await capture('limite-telephone-390');
+  // Annulation après la limite : refusée par le serveur alors que l'appareil se croit avant.
+  maintenant = new Date('2027-01-06T20:00:01+01:00');
+  await js(`window.__D = Date.now; Date.now = () => 0;
+    window.__Date = Date; window.Date = class extends window.__Date { constructor(...a) { super(...(a.length ? a : [window.__Date.parse('2027-01-04T10:00:00+01:00')])); } }`);
+  await toucher('Ma commande');
+  await attendre(/Annuler la commande/, 'appareil en retard : bouton encore là');
+  await toucher('Annuler la commande'); await toucher('Oui, annuler');
+  await attendre(/Il n’est plus possible d’annuler : la limite était le mercredi 6 janvier à 20 h\..*Assistance/, 'trop_tard du serveur');
+  await capture('trop-tard-390');
+
+  // La limite passe pendant la saisie : semaine_changee, puis confirmation.
+  maintenant = new Date('2027-01-13T19:59:00+01:00');
+  await aller('/app/');
+  await attendre(/Retrait vendredi 15 janvier/, 'semaine du 15');
+  maintenant = new Date('2027-01-13T20:00:01+01:00');
+  await passer(1, '0600000002');
+  await attendre(/La date de retrait a changé|La limite vient de passer.*22 janvier.*Confirmer pour le 22 janvier/, 'semaine changée : rien envoyé');
+  await attendre(/Confirmer pour le 22 janvier/, 'bouton de confirmation');
+  await toucher('Confirmer pour le');
+  await attendre(/Commande confirmée, Dominique.*Retrait vendredi 22 janvier/, 'confirmée pour le 22');
+
+  // Complet.
+  maintenant = new Date('2027-01-18T10:00:00+01:00');
+  const plein = db.prepare(`insert into commandes (cle, jeton_hash, vendredi, petits, grands, lieu, prenom, telephone, total, cree_le) values (?, ?, '2027-01-22', 5, 0, 'ferme', 'Fictif', ?, 70, '2027-01-18')`);
+  const dejaLa = nb("select coalesce(sum(petits+grands),0) n from commandes where vendredi='2027-01-22' and statut='confirmee'");
+  for (let i = 0; i < 7; i++) plein.run(`k${i}`, `h${i}`, `07000000${10 + i}`);
+  await aller('/app/');
+  await attendre(new RegExp(`${5 - dejaLa} paniers restants sur 40`), 'presque complet');
+  db.prepare("update commandes set petits = petits where 0").run();
+  await passer(4, '0600000003');
+  await attendre(/Commande confirmée/, 'les derniers paniers');
+  await aller('/app/');
+  await attendre(/Complet pour ce vendredi.*Les 40 paniers sont réservés.*mercredi 20 janvier à 20 h.*Actualiser/, 'écran complet');
+  await capture('complet-390');
+  const remplir = async (tel) => { await toucher('À la ferme'); await ecrire('prenom', 'Dominique'); await ecrire('telephone', tel); };
+  // D7 : à 320 et 390 px, le message d'échec d'envoi est à l'écran, non recouvert, et a le focus.
+  const enVue = (motif) => js(`(() => { const a = [...document.querySelectorAll('[role=alert]')].find((e) => e.getClientRects().length && ${motif}.test(e.innerText)); if (!a) return false; const r = a.getBoundingClientRect(); const h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.top >= 0 && r.bottom <= innerHeight && a.contains(h) && document.activeElement.contains(a); })()`);
+  maintenant = new Date('2027-01-25T10:00:00+01:00');
+  for (const [w, h] of [[320, 640], [390, 844]]) {
+    await taille(w, h); await aller('/app/'); await attendre(/Retrait vendredi 29 janvier/, `semaine du 29 (${w})`);
+    await passer(0, '0033 6 00 00 00 04'); // saisie sans panier : l'écran reste, on ajoute ensuite
+    await toucher('Ajouter un petit panier');
+    await arreter(); await toucher('Commander avec'); await attendre(/pas reçu de réponse.*Réessayer avec obligation de paiement/, `coupure (${w})`);
+    await dormir(200); verifier(await enVue(/pas reçu/), `D7 coupure visible à ${w}`);
+    await capture(`d7-coupure-${w}`); await relancer();
+  }
+  // D7 : il reste des paniers, mais moins que demandé.
+  const reste = db.prepare(`insert into commandes (cle, jeton_hash, vendredi, petits, grands, lieu, prenom, telephone, total, cree_le) values (?, ?, '2027-02-05', ?, 0, 'ferme', 'Fictif', ?, 0, '2027-02-01')`);
+  maintenant = new Date('2027-02-01T10:00:00+01:00');
+  await taille(320, 640); await aller('/app/'); await attendre(/Retrait vendredi 5 février/, 'semaine du 5 février');
+  await toucher('Ajouter un petit panier'); await toucher('Ajouter un petit panier'); await toucher('Ajouter un petit panier'); await remplir('0600000005');
+  for (let i = 0; i < 7; i++) reste.run(`r${i}`, `rr${i}`, 5, `07100000${10 + i}`);
+  reste.run('r7', 'rr7', 3, '0710000099');
+  await toucher('Commander avec'); await attendre(/Il ne reste que 2 paniers/, 'complet partiel');
+  await dormir(200); verifier(await enVue(/ne reste que/), 'D7 reste 2 visible à 320'); await capture('d7-reste-320');
+  // D8 : plus rien à l'envoi : écran complet, focus sur le titre, pas de bandeau de date.
+  await toucher('Retirer un petit panier');
+  reste.run('r8', 'rr8', 2, '0710000098');
+  await toucher('Commander avec'); await attendre(/Complet pour ce vendredi/, 'complet à l’envoi');
+  await dormir(300); verifier((await focus()) === 'Complet pour ce vendredi', 'D8 focus sur « Complet »');
+  verifier(!/prochain retrait ouvert|limite de cette semaine/.test(await texte()), 'D8 pas de bandeau sur complet');
+
+  // Annulation par la maraîchère : « Ma commande » affiche le statut reçu.
+  await taille(390, 844);
+  maintenant = new Date('2027-01-04T10:00:00+01:00');
+  await js(`localStorage.clear()`);
+  await aller('/app/'); await attendre(/Retrait vendredi 8 janvier/, 'semaine du 8');
+  await toucher('Ajouter un petit panier'); await remplir('0600000006'); await toucher('Commander avec');
+  await attendre(/Commande confirmée/, 'commande à annuler par la maraîchère');
+  db.prepare("update commandes set statut='annulee', prenom='', telephone='' where telephone='0600000006'").run();
+  await aller('/app/#ma-commande');
+  await attendre(/La commande du vendredi 8 janvier a été annulée\..*Commander à nouveau/, 'annulation par la maraîchère affichée');
+  verifier(!/Annuler la commande|à payer sur place|confirmée/.test(await js(`document.querySelector('[role=main]').innerText`)), 'plus de carte ni de bouton');
+  await capture('annulee-maraichere-390');
+  // D8 : le focus va à l'état après annulation par le client.
+  await toucher('Commander à nouveau'); await toucher('Ajouter un petit panier'); await remplir('0600000007'); await toucher('Commander avec');
+  await attendre(/Commande confirmée/, 'nouvelle commande'); await toucher('Annuler la commande'); await toucher('Oui, annuler');
+  await attendre(/Commande annulée\./, 'annulée par le client'); await dormir(300);
+  verifier((await focus()).includes('Commande annulée'), 'D8 focus sur « annulée »');
+  // D8, D9 : erreurs annoncées et liées, un seul arrêt sur le lieu, libellés.
+  await aller('/app/'); await attendre(/Pour vous prévenir en cas d’imprévu et limiter à 5 paniers par numéro\..*Mentions légales/, 'D9 aide et lien Mentions');
+  await toucher('Commander avec');
+  verifier(await js(`['erreur-petits','erreur-lieu'].every((i) => document.getElementById(i)?.getAttribute('role') === 'alert' && document.querySelector('[aria-describedby="' + i + '"]'))`), 'D8 erreurs annoncées et liées');
+  verifier(await js(`[...document.querySelectorAll('[role=radio]')].filter((e) => e.tabIndex === 0).length`) === 1, 'D8 un seul arrêt sur le lieu');
+
+  maintenant = new Date('2027-01-04T10:00:00+01:00');
+  await taille(320, 640);
+  await aller('/app/'); await attendre(/paniers restants/, '320 px'); await largeur('Commander à 320');
+  await js(`document.documentElement.style.fontSize = '200%'; dispatchEvent(new Event('resize'))`);
+  await dormir(300); await largeur('Commander à 320, texte 200 %'); await capture('texte-200-320');
+  await aller('/app/#ma-commande'); await attendre(/Retrait vendredi|Aucune commande/, 'Ma commande 320'); await largeur('Ma commande à 320'); await capture('ma-commande-320');
+  await arreter();
+  await js(`0`);
+  await relancer();
+} catch (e) { console.log('ARRET', e.message); process.exitCode = 1; }
+console.log('console :', journal.length ? journal.join('\n  ') : 'rien');
+ws.close(); chrome.kill(); await arreter(); db.close();

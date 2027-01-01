@@ -1,0 +1,89 @@
+// node corrections.mjs <dossier captures> : D10, D5 et D1 (partie gestion), serveur monté en mémoire
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+const P = '';
+const { creerServeur } = await import(P + '/server/app.js');
+const { ouvrirBase } = await import(P + '/server/base.js');
+const { chromium } = createRequire(import.meta.url)('playwright');
+const out = process.argv[2];
+const db = ouvrirBase(join(mkdtempSync(join(tmpdir(), 'corr-')), 'b.sqlite'));
+const motDePasse = 'essai-' + randomUUID();
+let maintenant = new Date('2027-01-04T10:00:00+01:00');
+const fermetures = [];
+const serveur = creerServeur({ db, motDePasse, fermetures, site: P + '/site', application: P + '/app/dist', horloge: () => maintenant, journal: () => {} });
+await new Promise((r) => serveur.listen(0, r));
+const base = 'http://localhost:' + serveur.address().port;
+const commander = async (prenom, tel, vendredi) => assert.equal((await fetch(base + '/api/commandes', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ prenom, telephone: tel, petits: 2, grands: 3, lieu: 'zinc', vendredi, cle: randomUUID() }) })).status, 201);
+await commander('Marie-Clémentine', '06 00 00 00 01', '2027-01-08');
+fermetures.push('2027-01-15');
+await commander('Camille', '06 00 00 00 02', '2027-01-08');
+// une commande sur le 22, deux vendredis plus loin
+maintenant = new Date('2027-01-07T10:00:00+01:00');
+await commander('Dominique', '06 00 00 00 03', '2027-01-22');
+maintenant = new Date('2027-01-04T10:00:00+01:00');
+
+const nav = await chromium.launch();
+const page = await nav.newPage({ viewport: { width: 320, height: 700 } });
+const erreurs = [];
+page.on('pageerror', (e) => erreurs.push(String(e)));
+await page.goto(base + '/gestion');
+await page.locator('#mdp').fill(motDePasse);
+await page.locator('#ouvrir').click();
+await page.locator('.resume').waitFor();
+const texte = async () => (await page.locator('#liste').innerText()).replace(/\s+/g, ' ');
+const debord = () => page.evaluate(() => [document.documentElement.scrollWidth - innerWidth,
+  ...[...document.querySelectorAll('#liste *, dialog[open], dialog[open] *')].filter((e) => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && e.tagName !== 'SELECT').map((e) => e.tagName + '.' + e.className)]);
+// D10
+for (const taille of ['100%', '200%']) {
+  await page.evaluate((t) => { document.documentElement.style.fontSize = t; }, taille);
+  console.log('débordement à 320 px, texte', taille, JSON.stringify(await debord()));
+  assert.deepEqual(await debord(), [0]);
+  await page.screenshot({ path: `${out}/d10-gestion-320-${parseInt(taille)}.png`, fullPage: true });
+}
+// D5 : la confirmation nomme la personne ; « Garder » a le focus
+await page.getByRole('button', { name: 'Annuler la commande de Camille' }).click();
+assert.equal(await page.evaluate(() => document.activeElement.id), 'garder');
+assert.match(await page.locator('dialog').innerText(), /Camille/);
+assert.deepEqual(await debord(), [0]);
+await page.screenshot({ path: out + '/d5-dialogue-320-200.png' });
+await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+await page.screenshot({ path: out + '/d5-dialogue-320.png' });
+await page.keyboard.press('Escape');
+assert.match(await texte(), /Camille/);
+await page.getByRole('button', { name: 'Annuler la commande de Camille' }).click();
+await page.locator('#confirmer').click();
+await page.getByText('Commande de Camille annulée.').waitFor();
+assert.doesNotMatch((await page.locator('#contenu-liste').innerText()), /Camille/);
+assert.match(await texte(), /5 paniers sur 40/);
+const l = db.prepare("select prenom, telephone, statut from commandes order by id").all()[1];
+assert.deepEqual({ ...l }, { prenom: '', telephone: '', statut: 'annulee' });
+// D5 : réponse perdue
+await page.route('**/api/gestion/commandes/*', (r) => r.abort());
+await page.getByRole('button', { name: /Annuler la commande de Marie/ }).click();
+await page.locator('#confirmer').click();
+await page.getByText('L’annulation n’a pas été confirmée.').waitFor();
+await page.unroute('**/api/gestion/commandes/*');
+// D1 : le 15 fermé et vide est sauté ; le 22 est atteint par « Vendredi suivant »
+await page.locator('#suivant').click();
+await page.getByText('Dominique').first().waitFor();
+assert.match(await page.locator('#titre-liste').innerText(), /22\sjanvier/);
+// D1 : le lundi 18, le 8 passé reste atteignable
+maintenant = new Date('2027-01-18T10:00:00+01:00');
+await page.locator('#ce').click();
+await page.getByText('Votre session a expiré.').waitFor(); // session de 8 h
+await page.locator('#mdp').fill(motDePasse);
+await page.locator('#ouvrir').click();
+await page.locator('.resume').waitFor();
+await page.locator('#autre').selectOption('2027-01-08');
+await page.getByText('Marie-Clémentine').first().waitFor();
+console.log('vendredi passé :', await page.locator('#titre-liste').innerText());
+assert.deepEqual(await debord(), [0]);
+await page.screenshot({ path: out + '/d1-passe-320.png', fullPage: true });
+assert.deepEqual(erreurs, []);
+console.log('OK D10, D5, D1 (gestion)');
+await nav.close(); serveur.close(); serveur.closeAllConnections();

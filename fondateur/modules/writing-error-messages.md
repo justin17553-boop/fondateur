@@ -50,7 +50,7 @@ Garde seulement les morceaux utiles : une ou deux phrases à l'écran, le détai
 | Bad request | Projet non créé : le champ `nom` manque. Ajoutez-le au corps de la demande. |
 
 - **Un vide n'est pas une erreur**, et une erreur n'est pas un vide : « Aucune facture » alors que le chargement a échoué est un mensonge.
-- « Réessayez » est une promesse : recommencer ne crée ni doublon, ni second débit. Sinon, dis d'attendre.
+- « Réessayez » est une promesse : recommencer ne crée ni doublon, ni second débit. C'est faux, ou tu n'as pas pu le vérifier : écris un texte vrai dans les deux cas (« Avant de recommencer, regardez si votre réservation est enregistrée »), pas « réessayez » suivi d'une réserve dans ta réponse.
 - « Conservé », « non débité », « nous vérifions » s'écrivent seulement si c'est vrai dans le code.
 - Voix active, présent, un verbe par geste, le même que sur le bouton. Le libellé du champ est repris tel quel. Les limites sont chiffrées : « 12 caractères au moins », « moins de 10 Mo ».
 - Le même « vous » (ou « tu ») partout. Ni « Oups », ni point d'exclamation, ni reproche, ni mot de métier : invalide, illégal, requête, serveur, exception.
@@ -77,7 +77,7 @@ const MESSAGES = {                                   // code stable du serveur :
 const messagePour = (code, reference) => MESSAGES[code] ??
   `La demande n'a pas abouti. Rechargez la page. Si cela continue, écrivez-nous avec la référence ${reference}.`;
 
-// <label for="montant">Montant</label> <input id="montant" name="montant" aria-describedby="montant-erreur"> <p id="montant-erreur"></p>
+// <label for="montant">Montant</label> <input id="montant" name="montant" aria-describedby="montant-erreur"> <p id="montant-erreur" role="alert"></p>
 function montrerErreurs(formulaire, erreurs) {       // { montant: 'Écrivez un montant, par exemple 1250,00.' }
   for (const champ of formulaire.querySelectorAll('[name]')) {
     const zone = document.getElementById(`${champ.name}-erreur`), texte = erreurs[champ.name] ?? '';

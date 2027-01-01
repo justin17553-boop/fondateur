@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const [U]=process.argv.slice(2);
+(async()=>{const br=await chromium.launch();const p=await br.newPage({viewport:{width:320,height:640}});
+const m=()=>p.evaluate(()=>[...document.querySelectorAll('a[href],button,input,select')].map(e=>{const r=e.getBoundingClientRect();const inl=e.tagName==='A'&&e.parentElement.tagName==='P'&&e.parentElement.textContent.trim()!==e.textContent.trim();return r.width&&r.bottom>0&&!inl?[(e.innerText||e.id).slice(0,30),Math.round(r.width),Math.round(r.height)]:null}).filter(x=>x&&(x[1]<44||x[2]<44)));
+for(const u of ['/','/confidentialite.html','/mentions.html','/assistance.html','/gestion']){await p.goto(U+u);await p.waitForTimeout(500);console.log(u,JSON.stringify(await m()))}
+await p.locator('input[type=password]').fill('essai-verif-phrase-42');await p.keyboard.press('Enter');await p.locator('#suivant').click();await p.getByText('8 janvier').first().waitFor();await p.waitForTimeout(500);console.log('gestion liste',JSON.stringify(await m()));await br.close()})();

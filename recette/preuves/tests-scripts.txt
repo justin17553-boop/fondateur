@@ -1,11 +1,14 @@
-Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98
 Tableau : 13 tests
-Compta : 12 tests
-Relais : 30 tests
-Suivi : 16 tests
-Web : 40 tests
-Projet : 30 tests
-141 réussi(s) sur 141, 0 échec(s), 0 ignoré(s)
+Compta : 13 tests
+Relais : 33 tests
+Demandes : 18 tests
+Suivi : 20 tests
+Comparer : 6 tests
+Retouche : 85 tests
+Projet : 31 tests
+Web : 51 tests
+270 réussi(s) sur 270, 0 échec(s)
 
-Les quatre programmes Python, avec Python 3.9.25 : 101 réussi(s) sur 101, 0 échec(s)
-Les mêmes, dans un environnement vierge (env -i), comme sur GitHub : 101 réussi(s) sur 101, 0 échec(s)
+En deux fois : les groupes sans navigateur dans un environnement vierge, le groupe Web avec Playwright.
+Sous Python 3.9, les groupes sans navigateur : 218 réussi(s) sur 219, 0 échec(s), 1 ignoré(s)

@@ -1,0 +1,66 @@
+const {chromium}=require('playwright');
+const url='file://app/index.html', P='.fondateur/preuves/auditeur';
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+const out=(...a)=>console.log(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));
+(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const errs=[];
+async function page(W,H){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true,deviceScaleFactor:1});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>{out('dialog',d.type());d.accept()});await p.goto(url);await p.waitForSelector('.vide-accueil');return p}
+const geo=(p,sels)=>p.evaluate(s=>{const o={scrollY:scrollY,vh:innerHeight};for(const q of s){const e=document.querySelector(q);if(!e){o[q]=null;continue}const r=e.getBoundingClientRect();o[q]=[Math.round(r.top),Math.round(r.bottom)]}return o},sels);
+const visibles=p=>p.evaluate(()=>{const nav=document.querySelector('nav').getBoundingClientRect().top;return {navTop:Math.round(nav),total:document.querySelectorAll('.ligne').length,entieres:[...document.querySelectorAll('.ligne')].filter(l=>{const r=l.getBoundingClientRect();return r.top>=0&&r.bottom<=nav}).length}});
+const petites=p=>p.evaluate(()=>[...document.querySelectorAll('button,input')].filter(e=>e.offsetParent||e.closest('nav')).map(e=>{const r=e.getBoundingClientRect();return [(e.innerText||e.id||e.ariaLabel||'').slice(0,25),Math.round(r.width),Math.round(r.height)]}).filter(x=>x[1]&&(x[1]<44||x[2]<44)));
+const deb=p=>p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,hors:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.right>document.documentElement.clientWidth+1}).slice(0,5).map(e=>e.tagName+'.'+e.className)}));
+for(const [W,H,KH] of [[390,844,460],[320,568,300]]){
+ out('=== largeur',W);
+ const p=await page(W,H);
+ await p.tap('[data-action=charger]');await p.waitForSelector('text=120 colis en attente');await w(500);
+ out('accueil',await geo(p,['#q','.derniere','nav']),'petites',await petites(p),await deb(p));
+ await p.screenshot({path:`${P}/accueil-ex-${W}.png`});
+ await p.tap('#q');await p.setViewportSize({width:W,height:KH});await p.type('#q','mar');await w(150);
+ out('recherche clavier(simulé)',KH,await geo(p,['#q','.ligne','nav']),await visibles(p));
+ await p.screenshot({path:`${P}/recherche-clavier-${W}.png`});
+ await p.setViewportSize({width:W,height:H});
+ out('recherche sans clavier',await visibles(p),await petites(p));
+ await p.fill('#q','alice petit');await p.screenshot({path:`${P}/homonymes-${W}.png`});
+ out('homonymes',await p.locator('.ligne').allInnerTexts());
+ await p.fill('#q','julie martin');await p.tap('.ligne');await w(500);
+ out('fiche',await geo(p,['#retour','.geant','#remettre','nav']),await deb(p));
+ await p.screenshot({path:`${P}/fiche-ecran-${W}.png`});
+ await p.tap('#remettre');await p.waitForSelector('.succes');await w(500);
+ out('remis',await geo(p,['#suivant','.succes [data-annuler-remise]','nav']),await petites(p));
+ await p.screenshot({path:`${P}/remis-${W}.png`});
+ await p.tap('#suivant');out('apres suivant: focus',await p.evaluate(()=>document.activeElement.id),'q=',await p.inputValue('#q'));
+ // retour aux onglets : ancienne recherche conservee
+ await p.fill('#q','benali');await p.tap('nav [data-ecran=arrivee]');await p.tap('nav [data-ecran=retrouver]');
+ out('retrouver apres arrivee: q=',await p.inputValue('#q'),'focus',await p.evaluate(()=>document.activeElement.tagName+' '+(document.activeElement.dataset.ecran||'')));
+ await p.tap('nav [data-ecran=retrouver]');out('retoucher Retrouver: q=',await p.inputValue('#q'),await p.evaluate(()=>document.activeElement.tagName+'#'+document.activeElement.id));
+ await p.screenshot({path:`${P}/retrouver-ancienne-recherche-${W}.png`});
+ // arrivee
+ await p.tap('nav [data-ecran=arrivee]');await w(100);
+ const S=['#destinataire','[data-place=A1]','[data-place=E4]','#transporteurs','.barre','#enregistrer','nav'];
+ out('arrivee',await geo(p,S),await petites(p),await deb(p));
+ await p.screenshot({path:`${P}/arrivee-ecran-${W}.png`});
+ await p.tap('#destinataire');await p.setViewportSize({width:W,height:KH});await p.type('#destinataire','Zoé Lambert');await w(100);
+ out('arrivee clavier(simulé)',KH,await geo(p,S));
+ await p.screenshot({path:`${P}/arrivee-clavier-${W}.png`});
+ await p.press('#destinataire','Enter');await w(200);
+ out('Entree sans case: focus',await p.evaluate(()=>document.activeElement.dataset.place),await geo(p,['[data-place=A1]','.barre','nav']));
+ await p.screenshot({path:`${P}/arrivee-entree-${W}.png`});
+ await p.setViewportSize({width:W,height:H});await p.evaluate(()=>scrollTo(0,0));
+ // erreur sans case
+ await p.tap('#enregistrer');await w(300);
+ out('sans case',await geo(p,['#message .erreur','[data-place=A1]','[data-place=E4]','.barre']),'focus',await p.evaluate(()=>document.activeElement.outerHTML.slice(0,70)));
+ await p.screenshot({path:`${P}/erreur-case-${W}.png`});
+ await p.tap('[data-place=C3]');await p.tap('#enregistrer');await p.waitForSelector('.bandeau');await w(500);
+ out('noté',await geo(p,['.bandeau','#destinataire','[data-place=A1]','#annuler-note']),'focus',await p.evaluate(()=>document.activeElement.id),await petites(p));
+ await p.screenshot({path:`${P}/note-${W}.png`});
+ await p.type('#destinataire','P');out('apres 1re lettre',await geo(p,['#destinataire','[data-place=A1]']),'bandeau',await p.locator('.bandeau').count());
+ // saisie au rechargement
+ await p.fill('#destinataire','Paul Nouveau');await p.tap('[data-place=D2]');await p.reload();await w(500);
+ await p.tap('nav [data-ecran=arrivee]');out('apres rechargement nom=',await p.inputValue('#destinataire'));
+ // back depuis arrivee
+ out('history.length',await p.evaluate(()=>history.length));
+ await p.context().close();
+}
+out('erreurs',errs);await b.close();
+})().catch(e=>{console.log(e);process.exit(1)});

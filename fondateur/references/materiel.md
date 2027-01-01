@@ -24,6 +24,8 @@ Relis la liste des skills de la session. Si l'un concerne la carte (`mcu-skills`
 - **Outils** : chaîne de compilation, programmateur, instruments disponibles.
 - **Accès** : appareil appartenant à l'utilisateur ou autorisé.
 
+**Lecteur de codes, terminal** : ils tapent comme un clavier, sans pilote, s'ils sont réglés ainsi. **Imprimante d'étiquettes** : elle reçoit une page ; avant l'achat, vérifie qu'un pilote existe pour l'appareil qui imprimera. À relever : la langue du clavier émulé, l'Entrée envoyée après le code, les types de codes lus (les DataMatrix demandent un lecteur 2D), la largeur du rouleau. Puis `modules/lire-des-codes.md` §3 et §5.
+
 Prends les limites dans la fiche technique du fabricant, avec révision et page. Une valeur non trouvée reste « à vérifier ».
 
 ## 2. Prévenir les dommages
@@ -50,3 +52,4 @@ Ouvre ceux dont le cas correspond à la demande, un à trois en général. En é
 | Fichier de `modules/` | Quand |
 |---|---|
 | `diagnostic-avant-hypothese.md` | l'appareil ne répond pas, plusieurs pièces se suivent |
+| `lire-des-codes.md` | lecteur de codes, terminal, imprimante d'étiquettes |

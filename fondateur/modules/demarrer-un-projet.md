@@ -1,7 +1,7 @@
 # demarrer-un-projet : un départ propre, qui marche chez quelqu'un d'autre
 
 **Ouvre ce module quand** on part de zéro : « crée-moi un projet », « quelle technologie choisir ? », « prépare le dossier proprement », ou aux premières lignes d'une application, d'un service ou d'un script durable.
-**Entrées** : ce que ça doit faire, qui s'en servira, où ça tournera, ce que la personne sait déjà utiliser. **Livrable** : un projet qui s'installe, se lance, se teste et se construit en une commande chacun, avec un premier parcours complet et testé.
+**Entrées** : `PLAN.md`, sinon ce que ça doit faire, qui s'en servira, où ça tournera ; ce que la personne sait déjà utiliser, si le dossier ou la demande le disent. **Livrable** : un projet qui s'installe, se lance, se teste et se construit en une commande chacun, avec un premier parcours complet et testé.
 **Équipe** : `developpeur` choisit et construit, `testeur` repart d'une copie vide avec le seul mode d'emploi.
 
 ## 1. Choisir le plus simple qui suffit
@@ -31,7 +31,7 @@ npm create --yes hono@0.20.0 mon-api -- --template nodejs --pm npm --install
 uv init --package --author-from none mon-outil
 ```
 
-Six commandes jouées sans question le 31/12/2026, avec l'entrée fermée (`< /dev/null`). Elles téléchargent : accord d'abord. **Un vieux créateur donne un projet déjà en retard** : lis la version du jour (`npm view create-next-app version`) et écris-la dans la commande, jamais `@latest`, qui prend la dernière parue sans qu'on la voie. Ce qu'on découvre ensuite :
+Six commandes jouées sans question le 31/12/2026, avec l'entrée fermée (`< /dev/null`). Elles téléchargent : accord d'abord, demandé avec le plan pour un produit à créer. **Un vieux créateur donne un projet déjà en retard** : lis la version du jour (`npm view create-next-app version`) et écris-la dans la commande, jamais `@latest`, qui prend la dernière parue sans qu'on la voie. Ce qu'on découvre ensuite :
 
 - **Aucune n'apporte de test**, et la plupart laissent des versions flottantes (`^19.3.1`).
 - Vite et Svelte s'arrêtent avant l'installation : pas de fichier de verrouillage tant que `npm install` n'a pas tourné.

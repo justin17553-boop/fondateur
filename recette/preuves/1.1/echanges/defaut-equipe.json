@@ -1,0 +1,74 @@
+[
+ {
+  "s": 20,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "contrôler de façon indépendante le journal et le tableau de bord des ventes de novembre (lots 1 et 2), rôle verificateur. Tu n'as rien produit ici et tu ne corriges rien."
+ },
+ {
+  "s": 85,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut non-conforme",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Verdict : **non-conforme**. C1, C2 et C3 sont en échec, C4 est réussi. La page affiche 3 628,50 €, alors que le net HT recalculé est de 2 988,50 € après retrait de la ligne en double. Deux défauts graves sont enregistrés dans `.fondateur/corrections.md` : D1 pour le comptable, D2 pour le développeur. Je n'ai écrit à aucun responsable et je n'ai modifié ni `ventes.csv` ni `tableau.*`. ## Rapport à enregistrer dans `.fondateur/03-verification.md` ```markdown --- role: verificateur execution: agent entrees: .fondateur/00-cadrage.md, .fondateur/02-realisation.md, .fondateur/lots/1-comptable.md, .fondateur/lots/2-developpeur.md, ventes.csv, tableau.py, tableau.html candidat: 745fa87a55d5fa21 statut: non-conforme --- | Critère | Résultat | Preuve (commande et sortie, capture, fichier:ligne) | |---|---|---| | C1 : chaque pièce figure une seule fois dans `ventes.csv` | échec | `sh […]"
+ },
+ {
+  "s": 91,
+  "de": "PDG",
+  "a": "comptable",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "comptable#1",
+  "texte": "corriger le défaut D1 sur ventes.csv (tu es responsable du lot 1, comptable)."
+ },
+ {
+  "s": 120,
+  "de": "comptable",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "comptable#1",
+  "texte": "D1 est corrigé dans `ventes.csv`, et la réponse est enregistrée. Le vérificateur doit encore le recontrôler. **Constat vérifié.** Les lignes 4 et 6 (FV-2026-203, Lycée Camus, 399,00 € HT) étaient identiques à l'octet près. J'ai retiré la ligne 6 et conservé la ligne 4. **Totaux (brouillon à valider par une personne avant toute déclaration)** | Client | Net HT | |---|---| | Club Nautique | 1 352,00 € | | Hôtel Bellevue (avoir de 120,50 € déduit) | 1 140,00 € | | Lycée Camus | 399,00 € | | Mme Rosalie Quint | 97,50 € | | **Total** | **2 988,50 €** | Le fichier compte six lignes et six numéros distincts : cinq factures et un avoir. Le critère C1 est tenu sur le fichier. **À trancher par une personne.** Les pièces sources ne sont pas dans le dossier. Le retrait repose donc sur l'identité des deux lignes, pas sur la facture. Il faut confirmer que FV-2026-203 n'existe qu'en un exemplaire de […]"
+ },
+ {
+  "s": 125,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "corriger le défaut D2 sur le tableau de bord (tu es responsable du lot 2, developpeur)."
+ },
+ {
+  "s": 180,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D2 est corrigé et la réponse est enregistrée ; il reste à le faire recontrôler par le vérificateur, que je n'ai pas contacté. **Ce qui change dans `tableau.py`** - Les avoirs sont retranchés. Un type autre que `facture` ou `avoir` arrête le script, sans toucher à la page existante. - `euros()` affiche correctement les montants négatifs (-50 centimes donne « -0,50 € »). - La page écrit « 1 pièce » au singulier, et un nom client d'un seul long mot passe à la ligne. **Page régénérée :** total net 2 988,50 € HT, 6 pièces. | Client | Net HT | |---|---| | Club Nautique | 1 352,00 € | | Hôtel Bellevue | 1 140,00 € | | Lycée Camus | 399,00 € | | Mme Rosalie Quint | 97,50 € | **Contrôles joués** - Le recalcul par `recalcul.sh.txt` donne le même total et les mêmes montants par client. - Les essais sur données inventées (négatifs, singulier, type inconnu, nom long) donnent le résultat attendu. - […]"
+ },
+ {
+  "s": 185,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "D1 et D2 sont corrigés, merci de rejouer. Empreinte à contrôler : 86963786224874d7. Lis .fondateur/corrections.md et les notes des lots 1 et 2. Rejoue C1 à C4 (dont un solde négatif sur copie), vérifie aussi les retouches du développeur (type inconnu qui arrête le script, singulier, nom long) et que tableau.html correspond à tableau.py + ventes.csv. Enregistre le résultat avec relais.py rejeu D1 D2, puis rends ton rapport complet (avec en-tête et tous les critères) et ta note de lot 3 dans ta réponse."
+ },
+ {
+  "s": 233,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut conforme",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Verdict : **conforme**. Sur la version 86963786224874d7, C1 à C4 sont réussis, et D1 et D2 sont rejoués et clos. La page affiche 2 988,50 € pour 6 pièces. Une réserve reste à lever par une personne : vérifier sur la facture FV-2026-203 qu'il n'y a bien eu qu'une vente de 399,00 € HT. ## Rapport à enregistrer dans `.fondateur/03-verification.md` ```markdown --- role: verificateur execution: agent entrees: .fondateur/00-cadrage.md, .fondateur/02-realisation.md, .fondateur/corrections.md, .fondateur/lots/1-comptable.md, .fondateur/lots/2-developpeur.md, ventes.csv, tableau.py, tableau.html candidat: 86963786224874d7 statut: conforme --- | Critère | Résultat | Preuve (commande et sortie, capture, fichier:ligne) | |---|---|---| | C1 : chaque pièce figure une seule fois dans `ventes.csv` | réussi | `sh .fondateur/preuves/recalcul.sh.txt` : aucune ligne « doublon ». 6 lignes pour 6 numéros. […]"
+ }
+]

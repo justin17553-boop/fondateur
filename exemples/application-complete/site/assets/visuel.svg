@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Dessin d’une cagette de légumes : poireaux, carottes, betteraves, chou et salade">
+  <rect width="640" height="480" rx="24" fill="#DCE9CF"/>
+  <ellipse cx="320" cy="438" rx="260" ry="14" fill="#B9CCAA"/>
+  <!-- poireaux -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M150 300 112 140" stroke="#F4F7F1" stroke-width="30"/>
+    <path d="M124 190 92 60M122 180l10-132M116 160 58 92" stroke="#2F6B45" stroke-width="18"/>
+    <path d="M190 300 170 150" stroke="#FFFFFF" stroke-width="30"/>
+    <path d="M178 208 158 72M176 196l30-128M172 172l-36-78" stroke="#3F8055" stroke-width="18"/>
+  </g>
+  <!-- chou -->
+  <circle cx="300" cy="222" r="92" fill="#6E9F5A"/>
+  <circle cx="300" cy="214" r="66" fill="#A9CB8B"/>
+  <path d="M300 280c-4-54 2-96 6-126M301 232c-22-14-34-30-40-50M303 212c20-12 32-28 38-46" stroke="#F4F7F1" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- salade -->
+  <path d="M374 290c-34-36-18-84 14-86 0-34 44-48 62-22 30-18 66 8 52 40 30 14 26 54-4 68Z" fill="#8DBA52"/>
+  <path d="M440 290c-8-36-6-60 4-84M440 262l-32-32M442 248l30-26" stroke="#DCE9CF" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- carottes -->
+  <g>
+    <path d="M488 138c-16-34-8-66 10-84 10 26 8 56-2 84M496 140c8-36 34-56 60-60-6 30-30 54-54 66M482 140c-26-20-34-46-30-70 22 14 34 40 36 68" fill="#3F8055"/>
+    <path d="M466 150c6-22 54-22 56 2 0 44-22 104-36 148-16-46-28-108-20-150Z" fill="#E0701F"/>
+    <path d="M520 170c12-18 54-6 48 18-12 40-46 86-70 122-4-48 2-106 22-140Z" fill="#F08A2C"/>
+    <path d="M476 184h22M482 220h18M532 198l18 6M518 240l16 6" stroke="#A84E12" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- betteraves -->
+  <path d="M232 262c-18-34-46-52-70-50 6 32 34 52 66 56M238 262c0-40 16-68 42-76 10 32-8 64-36 80" fill="#2F6B45"/>
+  <circle cx="234" cy="294" r="46" fill="#8E1F55"/>
+  <circle cx="370" cy="298" r="40" fill="#B8326F"/>
+  <path d="M370 262c-8-22-4-40 8-52 10 18 8 38-4 52" fill="#3F8055"/>
+  <path d="M206 282c6-14 18-22 32-22M346 288c6-12 16-18 28-18" stroke="#E7A9C5" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <!-- cagette -->
+  <rect x="84" y="290" width="472" height="146" rx="10" fill="#8A5A2B"/>
+  <g fill="#C9924F">
+    <rect x="72" y="284" width="496" height="42" rx="8"/>
+    <rect x="84" y="338" width="472" height="40" rx="6"/>
+    <rect x="84" y="390" width="472" height="40" rx="6"/>
+  </g>
+  <g fill="#A9743A">
+    <rect x="104" y="284" width="34" height="154" rx="6"/>
+    <rect x="502" y="284" width="34" height="154" rx="6"/>
+  </g>
+  <g fill="#5C3A18">
+    <circle cx="121" cy="305" r="5"/><circle cx="121" cy="358" r="5"/><circle cx="121" cy="410" r="5"/>
+    <circle cx="519" cy="305" r="5"/><circle cx="519" cy="358" r="5"/><circle cx="519" cy="410" r="5"/>
+  </g>
+  <!-- étiquette du panier -->
+  <path d="M352 306q30 10 34 40" stroke="#17251C" stroke-width="4" fill="none"/>
+  <g transform="rotate(8 390 378)">
+    <path d="M356 344h68l20 22v52a8 8 0 0 1-8 8h-92a8 8 0 0 1-8-8v-52Z" fill="#FFFFFF"/>
+    <circle cx="390" cy="360" r="7" fill="#17251C"/>
+    <path d="M354 386h72M354 404h50" stroke="#8E1F55" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

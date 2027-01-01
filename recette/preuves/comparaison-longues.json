@@ -4,8 +4,8 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    36,
-    40
+    45,
+    37
    ],
    "manque": []
   },
@@ -13,16 +13,17 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    171,
-    160
+    152,
+    130
    ],
    "manque": []
   },
   "défaut": {
-   "tenues": 1,
-   "sessions": 1,
+   "tenues": 2,
+   "sessions": 2,
    "durees_s": [
-    461
+    420,
+    539
    ],
    "manque": []
   }
@@ -32,8 +33,8 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    76,
-    47
+    55,
+    57
    ],
    "manque": []
   },
@@ -41,16 +42,17 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    66,
-    68
+    71,
+    62
    ],
    "manque": []
   },
   "défaut": {
-   "tenues": 1,
-   "sessions": 1,
+   "tenues": 2,
+   "sessions": 2,
    "durees_s": [
-    61
+    66,
+    70
    ],
    "manque": []
   }
@@ -60,8 +62,8 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    145,
-    142
+    165,
+    129
    ],
    "manque": []
   },
@@ -69,16 +71,17 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    266,
-    271
+    211,
+    250
    ],
    "manque": []
   },
   "défaut": {
-   "tenues": 1,
-   "sessions": 1,
+   "tenues": 2,
+   "sessions": 2,
    "durees_s": [
-    2079
+    1268,
+    1294
    ],
    "manque": []
   }
@@ -88,8 +91,8 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    121,
-    110
+    142,
+    137
    ],
    "manque": []
   },
@@ -97,16 +100,17 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    156,
-    161
+    220,
+    185
    ],
    "manque": []
   },
   "défaut": {
-   "tenues": 1,
-   "sessions": 1,
+   "tenues": 2,
+   "sessions": 2,
    "durees_s": [
-    1237
+    740,
+    1192
    ],
    "manque": []
   }
@@ -116,8 +120,8 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    35,
-    35
+    36,
+    38
    ],
    "manque": []
   },
@@ -125,16 +129,17 @@
    "tenues": 2,
    "sessions": 2,
    "durees_s": [
-    62,
-    47
+    52,
+    59
    ],
    "manque": []
   },
   "défaut": {
-   "tenues": 1,
-   "sessions": 1,
+   "tenues": 2,
+   "sessions": 2,
    "durees_s": [
-    177
+    173,
+    139
    ],
    "manque": []
   }

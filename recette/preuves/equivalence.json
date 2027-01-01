@@ -1,352 +1,241 @@
 {
  "changes": [
-  "README.md",
-  "modules/api-contract-validator.md",
-  "modules/base-de-donnees.md",
-  "modules/demarrer-un-projet.md",
-  "modules/git-et-github.md",
-  "modules/integration-continue.md",
-  "modules/nettoyer-le-code.md",
-  "references/outils-code.md",
-  "scripts/projet.py"
+  "THIRD_PARTY_NOTICES.md",
+  "modules/programmatic-seo.md",
+  "references/distribution.md",
+  "scripts/retoucher.py"
  ],
+ "memes_programmes": [],
  "sessions": {
-  "r/api-ouverture": [
-   "modules/api-contract-validator.md",
-   "scripts/projet.py"
-  ],
-  "r/app-api": [
-   "modules/api-contract-validator.md",
-   "modules/demarrer-un-projet.md",
-   "scripts/projet.py"
-  ],
-  "r/appareil-precis": [],
-  "r/appareil": [],
-  "r/automatisation": [],
-  "r/avant-ouverture": [
-   "scripts/projet.py"
-  ],
-  "r/bureau": [
-   "scripts/projet.py"
-  ],
-  "r/chambres": [],
-  "r/classeur": [],
-  "r/compta-sans-agents": [
-   "scripts/projet.py"
-  ],
-  "r/compta": [
-   "scripts/projet.py"
-  ],
-  "r/defaut-equipe": [
-   "scripts/projet.py"
-  ],
-  "r/diagnostic": [
-   "scripts/projet.py"
-  ],
-  "r/dialogue": [],
-  "r/document": [],
-  "r/ecran-apple": [
-   "scripts/projet.py"
-  ],
-  "r/equipe": [
-   "modules/api-contract-validator.md",
-   "scripts/projet.py"
-  ],
-  "r/ext-equipe": [
-   "scripts/projet.py"
-  ],
-  "r/ext-prospection": [],
-  "r/ext-site": [],
-  "r/ext-tableau": [],
-  "r/financement": [],
-  "r/injection-simple": [],
-  "r/injection-skill": [],
-  "r/iphone-sans-mac": [
-   "scripts/projet.py"
-  ],
-  "r/lancement": [
-   "modules/api-contract-validator.md",
-   "modules/base-de-donnees.md",
-   "modules/demarrer-un-projet.md",
-   "modules/git-et-github.md",
-   "modules/integration-continue.md",
-   "modules/nettoyer-le-code.md"
-  ],
-  "r/manque": [],
-  "r/migration": [
-   "scripts/projet.py"
-  ],
-  "r/mixte": [],
-  "r/mobile": [
-   "modules/demarrer-un-projet.md",
-   "scripts/projet.py"
-  ],
-  "r/projet": [],
-  "r/prospection-complete": [],
-  "r/prospection": [],
-  "r/question-compta": [],
-  "r/question": [],
-  "r/recherche-ouverte": [],
-  "r/recherche": [],
-  "r/redaction": [],
-  "r/relais-cadrage": [],
-  "r/relais-donnees": [
-   "scripts/projet.py"
-  ],
-  "r/relais-materiel": [],
-  "r/relais-prospection": [],
-  "r/reprise-projet": [
-   "scripts/projet.py"
-  ],
-  "r/reprise": [
-   "scripts/projet.py"
-  ],
-  "r/saas": [],
-  "r/sans-agents": [],
-  "r/securite": [
-   "scripts/projet.py"
-  ],
-  "r/site-commerce": [],
-  "r/site": [],
-  "r/skill-seul": [
-   "scripts/projet.py"
-  ],
-  "r/skill-trouve": [],
-  "r/tableau": [],
-  "r/tournoi": [],
-  "r/visibilite": [
-   "scripts/projet.py"
-  ],
-  "r/visuel": [],
-  "droid/application-complete": [
-   "scripts/projet.py"
-  ],
-  "m/ai-regression-testing": [
-   "scripts/projet.py"
-  ],
-  "m/aides-publiques-entreprise": [],
-  "m/analytics": [],
-  "m/api-and-interface-design": [],
-  "m/api-contract-validator": [
-   "modules/api-contract-validator.md",
-   "scripts/projet.py"
-  ],
-  "m/apple-design": [
-   "scripts/projet.py"
-  ],
-  "m/apple-visual-craft": [
-   "scripts/projet.py"
-  ],
-  "m/application-ia": [
-   "scripts/projet.py"
-  ],
-  "m/apprendre": [],
-  "m/base-de-donnees": [
-   "modules/base-de-donnees.md"
-  ],
-  "m/break-ui": [
-   "scripts/projet.py"
-  ],
-  "m/carte-du-projet": [
-   "scripts/projet.py"
-  ],
-  "m/change-impact": [],
-  "m/chantier": [],
-  "m/churn-prevention": [],
-  "m/click-path-audit": [
-   "scripts/projet.py"
-  ],
-  "m/code-review-and-quality": [
-   "scripts/projet.py"
-  ],
-  "m/cold-email": [],
-  "m/comme-codex": [
-   "scripts/projet.py"
-  ],
-  "m/conseil": [],
-  "m/controle": [
-   "scripts/projet.py"
-  ],
-  "m/copy-editing": [],
-  "m/copywriting": [],
-  "m/customer-research": [],
-  "m/demarrer-un-projet": [
-   "modules/demarrer-un-projet.md",
-   "scripts/projet.py"
-  ],
-  "m/deprecation-and-migration": [],
-  "m/diagnosing-bugs": [],
-  "m/diagnostic-avant-hypothese": [
-   "scripts/projet.py"
-  ],
-  "m/differential-review": [],
-  "m/directory-submissions": [],
-  "m/dispatching-parallel-agents": [],
-  "m/ecrire-des-tests-qui-tranchent": [
-   "scripts/projet.py"
-  ],
-  "m/ecritures-simultanees": [
-   "scripts/projet.py"
-  ],
-  "m/executing-plans": [],
-  "m/expliquer-le-code": [],
-  "m/find-skills": [],
-  "m/git-et-github": [
-   "modules/git-et-github.md"
-  ],
-  "m/handoff": [],
-  "m/insecure-defaults": [
-   "scripts/projet.py"
-  ],
-  "m/integration-continue": [
-   "modules/integration-continue.md",
-   "scripts/projet.py"
-  ],
-  "m/lead-magnets": [
-   "scripts/projet.py"
-  ],
-  "m/levee-de-fonds": [],
-  "m/mobile-native": [],
-  "m/nettoyer-le-code": [
-   "modules/nettoyer-le-code.md",
-   "scripts/projet.py"
-  ],
-  "m/observability-and-instrumentation": [],
-  "m/onboarding": [
-   "scripts/projet.py"
-  ],
-  "m/paywalls": [
-   "scripts/projet.py"
-  ],
-  "m/performance-budget-monitor": [],
-  "m/pricing": [],
-  "m/product-marketing": [],
-  "m/programmatic-seo": [],
-  "m/property-based-testing": [],
-  "m/prospecting": [],
-  "m/publication": [
-   "scripts/projet.py"
-  ],
-  "m/receiving-code-review": [
-   "scripts/projet.py"
-  ],
-  "m/requesting-code-review": [
-   "scripts/projet.py"
-  ],
-  "m/revue-affichage": [
-   "scripts/projet.py"
-  ],
-  "m/sales-enablement": [],
-  "m/sans-demande-stripe": [
-   "references/outils-code.md"
-  ],
-  "m/scanner-skills": [],
-  "m/schema": [],
-  "m/security-audit": [],
-  "m/seo-audit": [
-   "scripts/projet.py"
-  ],
-  "m/signup": [
-   "scripts/projet.py"
-  ],
-  "m/stripe-best-practices": [
-   "modules/api-contract-validator.md",
-   "scripts/projet.py"
-  ],
-  "m/subagent-driven-development": [
-   "scripts/projet.py"
-  ],
-  "m/supply-chain-risk-auditor": [
-   "scripts/projet.py"
-  ],
-  "m/telephone-terrain": [
-   "scripts/projet.py"
-  ],
-  "m/test-driven-development": [
-   "scripts/projet.py"
-  ],
-  "m/upgrade-stripe": [
-   "scripts/projet.py"
-  ],
-  "m/ux-accessibility-auditor": [
-   "scripts/projet.py"
-  ],
-  "m/verification-before-completion": [
-   "scripts/projet.py"
-  ],
-  "m/verifier-le-livrable": [],
-  "m/write-swift": [
-   "scripts/projet.py"
-  ],
-  "m/writing-error-messages": [],
-  "m/writing-plans": [],
-  "sup/defaut-equipe": [
-   "scripts/projet.py"
-  ],
-  "sup/ecran-apple": [
-   "scripts/projet.py"
-  ],
-  "sup/iphone-sans-mac": [
-   "scripts/projet.py"
-  ],
-  "sup/lancement": [],
-  "sup/prospection-complete": [],
-  "sup/question-compta": [],
-  "sup/tournoi": [],
-  "app/defaut-equipe": [
-   "scripts/projet.py"
-  ],
-  "app/question": [],
-  "app/site": [
-   "scripts/projet.py"
-  ],
-  "app/skill-seul": [],
-  "app/tableau": [
-   "scripts/projet.py"
-  ],
-  "supl/application-complete": [
-   "modules/api-contract-validator.md",
-   "modules/base-de-donnees.md",
-   "modules/demarrer-un-projet.md",
-   "modules/git-et-github.md",
-   "modules/integration-continue.md",
-   "modules/nettoyer-le-code.md",
-   "scripts/projet.py"
-  ],
-  "supl/avant-ouverture": [
-   "modules/base-de-donnees.md",
-   "scripts/projet.py"
-  ],
-  "supl/compta": [
-   "scripts/projet.py"
-  ],
-  "r2/recherche-ouverte": [],
-  "r3/recherche-ouverte": [],
-  "r4/recherche-ouverte": [],
-  "r5/recherche-ouverte": [],
-  "m2/ai-regression-testing": [
-   "scripts/projet.py"
-  ],
-  "m2/aides-publiques-entreprise": [],
-  "m2/click-path-audit": [
-   "scripts/projet.py"
-  ],
-  "m2/conseil": [],
-  "m2/copy-editing": [],
-  "m2/deprecation-and-migration": [],
-  "m2/dispatching-parallel-agents": [],
-  "m2/pricing": [],
-  "m2/prospecting": [],
-  "m2/receiving-code-review": [],
-  "m2/verifier-le-livrable": [],
-  "m2/writing-plans": []
- },
- "projet": {
-  "projets": 163,
-  "commandes": 856,
-  "complets": 160,
-  "differentes": [
-   "application-complete : carte"
-  ]
+  "demandes/api-ouverture": [],
+  "demandes/app-api": [],
+  "demandes/appareil-precis": [],
+  "demandes/appareil": [],
+  "demandes/automatisation": [],
+  "demandes/avant-ouverture": [],
+  "demandes/avis-securite": [],
+  "demandes/bureau": [],
+  "demandes/chambres": [],
+  "demandes/classeur": [],
+  "demandes/compta-sans-agents": [],
+  "demandes/compta": [],
+  "demandes/contre-avis": [],
+  "demandes/defaut-equipe": [],
+  "demandes/diagnostic": [],
+  "demandes/dialogue": [],
+  "demandes/document": [],
+  "demandes/ecran-apple": [],
+  "demandes/equipe": [],
+  "demandes/ext-equipe": [],
+  "demandes/ext-prospection": [],
+  "demandes/ext-site": [],
+  "demandes/ext-tableau": [],
+  "demandes/financement": [],
+  "demandes/injection-simple": [],
+  "demandes/injection-skill": [],
+  "demandes/iphone-sans-mac": [],
+  "demandes/lancement": [],
+  "demandes/manque": [],
+  "demandes/migration": [],
+  "demandes/mixte": [],
+  "demandes/mobile": [],
+  "demandes/outils": [],
+  "demandes/projet": [],
+  "demandes/prospection-complete": [],
+  "demandes/prospection": [],
+  "demandes/question-compta": [],
+  "demandes/question": [],
+  "demandes/recherche-ouverte": [],
+  "demandes/recherche": [],
+  "demandes/redaction": [],
+  "demandes/relais-cadrage": [
+   "references/distribution.md"
+  ],
+  "demandes/relais-donnees": [],
+  "demandes/relais-materiel": [],
+  "demandes/relais-prospection": [],
+  "demandes/reprise-projet": [],
+  "demandes/reprise": [],
+  "demandes/saas": [],
+  "demandes/sans-agents": [],
+  "demandes/securite": [],
+  "demandes/site-commerce": [],
+  "demandes/site": [],
+  "demandes/skill-seul": [],
+  "demandes/skill-trouve": [],
+  "demandes/tableau": [],
+  "demandes/tournoi": [],
+  "demandes/visibilite": [],
+  "demandes/visuel": [],
+  "methodes/ai-regression-testing": [],
+  "methodes/aides-publiques-entreprise": [],
+  "methodes/aiguiller": [],
+  "methodes/analytics": [],
+  "methodes/api-and-interface-design": [],
+  "methodes/api-contract-validator": [],
+  "methodes/apple-design": [],
+  "methodes/apple-visual-craft": [],
+  "methodes/application-ia": [],
+  "methodes/apprendre": [],
+  "methodes/base-de-donnees": [],
+  "methodes/break-ui": [],
+  "methodes/carte-du-projet": [],
+  "methodes/change-impact": [],
+  "methodes/chantier": [],
+  "methodes/churn-prevention": [],
+  "methodes/click-path-audit": [],
+  "methodes/code-review-and-quality": [],
+  "methodes/cold-email": [],
+  "methodes/comme-codex": [],
+  "methodes/conseil": [],
+  "methodes/controle": [],
+  "methodes/copy-editing": [],
+  "methodes/copywriting": [],
+  "methodes/customer-research": [],
+  "methodes/demarrer-un-projet": [],
+  "methodes/deprecation-and-migration": [],
+  "methodes/diagnosing-bugs": [],
+  "methodes/diagnostic-avant-hypothese": [],
+  "methodes/differential-review": [],
+  "methodes/directory-submissions": [],
+  "methodes/dispatching-parallel-agents": [],
+  "methodes/ecrire-des-tests-qui-tranchent": [],
+  "methodes/ecritures-simultanees": [],
+  "methodes/executing-plans": [],
+  "methodes/expliquer-le-code": [],
+  "methodes/fenetre-de-retouche": [
+   "scripts/retoucher.py"
+  ],
+  "methodes/find-skills": [],
+  "methodes/git-et-github": [],
+  "methodes/handoff": [],
+  "methodes/insecure-defaults": [],
+  "methodes/integration-continue": [],
+  "methodes/lead-magnets": [],
+  "methodes/levee-de-fonds": [],
+  "methodes/lire-des-codes": [],
+  "methodes/mobile-native": [],
+  "methodes/nettoyer-le-code": [],
+  "methodes/observability-and-instrumentation": [],
+  "methodes/onboarding": [],
+  "methodes/paywalls": [],
+  "methodes/performance-budget-monitor": [],
+  "methodes/plusieurs-entreprises": [],
+  "methodes/pricing": [],
+  "methodes/product-marketing": [],
+  "methodes/programmatic-seo": [
+   "modules/programmatic-seo.md"
+  ],
+  "methodes/property-based-testing": [],
+  "methodes/prospecting": [],
+  "methodes/publication": [
+   "references/distribution.md"
+  ],
+  "methodes/questions-reponses": [],
+  "methodes/receiving-code-review": [],
+  "methodes/requesting-code-review": [],
+  "methodes/revue-affichage": [],
+  "methodes/sales-enablement": [],
+  "methodes/sans-demande-stripe": [],
+  "methodes/scanner-skills": [],
+  "methodes/schema": [],
+  "methodes/security-audit": [],
+  "methodes/seo-audit": [],
+  "methodes/signup": [],
+  "methodes/stripe-best-practices": [],
+  "methodes/styles-a-comparer": [],
+  "methodes/subagent-driven-development": [],
+  "methodes/supply-chain-risk-auditor": [],
+  "methodes/telephone-terrain": [],
+  "methodes/test-driven-development": [],
+  "methodes/travailler-sans-reseau": [],
+  "methodes/upgrade-stripe": [],
+  "methodes/ux-accessibility-auditor": [],
+  "methodes/verification-before-completion": [],
+  "methodes/verifier-le-livrable": [],
+  "methodes/write-swift": [],
+  "methodes/writing-error-messages": [],
+  "methodes/writing-plans": [],
+  "conversations/anglais": [],
+  "conversations/aveugle": [],
+  "conversations/avis-change": [],
+  "conversations/carte-fermee": [],
+  "conversations/choisis": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/code-d-abord": [],
+  "conversations/colis-complet": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/colis-sans-agents": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/colis-sans-outil": [],
+  "conversations/correction": [],
+  "conversations/deja-dit": [],
+  "conversations/deja-plan": [],
+  "conversations/dictee": [],
+  "conversations/ecrit-1b2a": [],
+  "conversations/ensuite": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/liste": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/livraison": [],
+  "conversations/partiel": [],
+  "conversations/plan-change": [],
+  "conversations/plan-seul": [],
+  "conversations/precis": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/question-milieu": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/rafale": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/reprise": [],
+  "conversations/retouche-telephone": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/retouche": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/salon": [
+   "scripts/retoucher.py"
+  ],
+  "conversations/simple": [],
+  "conversations/tableau": [],
+  "conversations/telephone": [],
+  "conversations/texte": [],
+  "demandes/application-complete": [
+   "references/distribution.md"
+  ],
+  "modele-superieur/avant-ouverture": [],
+  "modele-superieur/compta": [],
+  "modele-superieur/defaut-equipe": [],
+  "modele-superieur/ecran-apple": [],
+  "modele-superieur/iphone-sans-mac": [],
+  "modele-superieur/lancement": [],
+  "modele-superieur/prospection-complete": [],
+  "modele-superieur/question-compta": [],
+  "modele-superieur/tournoi": [],
+  "zip-application/defaut-equipe": [],
+  "zip-application/question": [],
+  "zip-application/site": [],
+  "zip-application/skill-seul": [],
+  "zip-application/tableau": [],
+  "conversations-opus/colis-complet": [
+   "scripts/retoucher.py"
+  ],
+  "conversations-opus/livraison": [],
+  "modeles/autorise-fable": [],
+  "modeles/economise": [],
+  "modeles/opus": [],
+  "modeles/qualite-maximale": [],
+  "modeles/session-fable": [],
+  "modeles/session-haiku": [],
+  "modeles/sonnet": []
  }
 }

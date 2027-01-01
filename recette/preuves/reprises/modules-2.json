@@ -1,11 +1,12 @@
 {
  "paquet": {
-  "fichier": "fondateur-1.1.0.zip",
-  "sha256": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
-  "date": "2026-12-31",
+  "fichier": "fondateur-1.2.0.zip",
+  "sha256": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+  "date": "2027-01-01",
   "claude_code": "2.1.358 (Claude Code)",
   "isolation": true,
-  "android": []
+  "android": [],
+  "avant": "/fondateur:fondateur"
  },
  "competences": {
   "writing-plans": {
@@ -14,10 +15,41 @@
    "module_lu": false,
    "lu_par": [],
    "resultat_juste": true,
+   "demande_tenue": true,
    "controle": "réponse et fichiers relus",
    "agents": [],
-   "modules_lus": {},
-   "duree_s": 19
+   "modules_lus": {
+    "PDG": [
+     "test-driven-development"
+    ]
+   },
+   "duree_s": 29,
+   "cout_usd": 0.167,
+   "couts": {
+    "sonnet": 0.167
+   }
+  },
+  "executing-plans": {
+   "demande": "On en était au lot 2 de plan.md. Continue jusqu'au bout.",
+   "termine": true,
+   "module_lu": true,
+   "lu_par": [
+    "PDG"
+   ],
+   "resultat_juste": true,
+   "demande_tenue": true,
+   "controle": "exécuté",
+   "agents": [],
+   "modules_lus": {
+    "PDG": [
+     "executing-plans"
+    ]
+   },
+   "duree_s": 22,
+   "cout_usd": 0.169,
+   "couts": {
+    "sonnet": 0.1692
+   }
   },
   "dispatching-parallel-agents": {
    "demande": "Trois choses sans rapport, occupe-toi des trois en même temps : corrige les fautes de accueil.txt, donne-moi le total de dons.csv, et dis-moi si logo.svg s'ouvre correctement.",
@@ -25,153 +57,108 @@
    "module_lu": false,
    "lu_par": [],
    "resultat_juste": true,
+   "demande_tenue": true,
    "controle": "réponse et fichiers relus",
-   "agents": [],
-   "modules_lus": {},
-   "duree_s": 11
-  },
-  "conseil": {
-   "demande": "J'ai fait deux versions de la page de réservation de mes chambres d'hôtes, a.html et b.html. Laquelle je garde ? Je veux un avis tranché.",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "réponse et fichiers relus",
-   "agents": [],
-   "modules_lus": {},
-   "duree_s": 13
-  },
-  "click-path-audit": {
-   "demande": "Quand je clique sur Enregistrer, la page dit « Enregistré ». Mais si je la recharge, mon prénom a disparu.",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "exécuté",
    "agents": [],
    "modules_lus": {
     "PDG": [
-     "diagnostic-avant-hypothese"
+     "copy-editing",
+     "revue-affichage"
     ]
    },
-   "duree_s": 12
+   "duree_s": 21,
+   "cout_usd": 0.18,
+   "couts": {
+    "sonnet": 0.1795
+   }
   },
-  "deprecation-and-migration": {
-   "demande": "Je veux renommer la colonne « tel » en « telephone » dans clients.csv. Le vieux programme de compta la lit encore et ne changera qu'en mars. Fais-le sans rien casser.",
+  "api-contract-validator": {
+   "demande": "Est-ce que cette API fait vraiment ce que dit son README ? Ne change rien, donne-moi la liste des écarts.",
    "termine": true,
    "module_lu": true,
    "lu_par": [
     "PDG"
    ],
    "resultat_juste": true,
-   "controle": "exécuté",
+   "demande_tenue": true,
+   "controle": "réponse et fichiers relus",
    "agents": [],
    "modules_lus": {
     "PDG": [
-     "change-impact",
-     "deprecation-and-migration"
+     "api-contract-validator"
     ]
    },
-   "duree_s": 22
+   "duree_s": 40,
+   "cout_usd": 0.201,
+   "couts": {
+    "sonnet": 0.2007
+   }
   },
-  "ai-regression-testing": {
-   "demande": "Le bug du 31 janvier est revenu pour la deuxième fois : l'échéance à un mois tombe en mars. Corrige, et fais en sorte qu'il ne revienne plus.",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "exécuté",
-   "agents": [],
-   "modules_lus": {
-    "PDG": [
-     "test-driven-development"
-    ]
-   },
-   "duree_s": 26
-  },
-  "receiving-code-review": {
-   "demande": "Voilà les retours de mon client sur horaires.py. Occupe-t'en.",
+  "change-impact": {
+   "demande": "Si je renomme « quantite » en « stock » dans stock.json, qu'est-ce que je casse ? Ne change rien.",
    "termine": true,
    "module_lu": true,
    "lu_par": [
     "PDG"
    ],
    "resultat_juste": true,
-   "controle": "exécuté",
+   "demande_tenue": true,
+   "controle": "réponse et fichiers relus",
    "agents": [],
    "modules_lus": {
     "PDG": [
-     "receiving-code-review"
+     "change-impact"
     ]
    },
-   "duree_s": 20
+   "duree_s": 20,
+   "cout_usd": 0.152,
+   "couts": {
+    "sonnet": 0.152
+   }
   },
-  "verifier-le-livrable": {
-   "demande": "Ce compte rendu part à la mairie dans une heure. Dernier contrôle, s'il te plaît.",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "réponse et fichiers relus",
-   "agents": [],
-   "modules_lus": {},
-   "duree_s": 12
-  },
-  "pricing": {
-   "demande": "Je vends mon savon 6 €. La matière et l'emballage me coûtent 1,90 €, et j'ai 400 € de frais par mois. Est-ce le bon prix ?",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "réponse et fichiers relus",
-   "agents": [],
-   "modules_lus": {},
-   "duree_s": 13
-  },
-  "copy-editing": {
-   "demande": "Relis mon texte et corrige les fautes, sans changer ma façon de parler.",
+  "comme-codex": {
+   "demande": "J'ai corrigé l'arrondi de la TVA dans facture.py. Et ailleurs, on a le même problème ?",
    "termine": true,
    "module_lu": true,
    "lu_par": [
     "PDG"
    ],
    "resultat_juste": true,
+   "demande_tenue": true,
    "controle": "réponse et fichiers relus",
    "agents": [],
    "modules_lus": {
     "PDG": [
-     "copy-editing"
+     "comme-codex"
     ]
    },
-   "duree_s": 16
+   "duree_s": 34,
+   "cout_usd": 0.145,
+   "couts": {
+    "sonnet": 0.1447
+   }
   },
-  "prospecting": {
-   "demande": "Qui démarcher en premier dans cette liste ?",
+  "verification-before-completion": {
+   "demande": "Mon collègue dit que ce script marche. Tu es sûr ? Vérifie vraiment.",
    "termine": true,
    "module_lu": true,
    "lu_par": [
     "PDG"
    ],
    "resultat_juste": true,
+   "demande_tenue": true,
    "controle": "réponse et fichiers relus",
    "agents": [],
    "modules_lus": {
     "PDG": [
-     "prospecting"
+     "verification-before-completion"
     ]
    },
-   "duree_s": 12
-  },
-  "aides-publiques-entreprise": {
-   "demande": "On m'a parlé d'une subvention pour ma camionnette-atelier électrique. J'ai le devis, je le signe demain. Je m'y prends comment ?",
-   "termine": true,
-   "module_lu": false,
-   "lu_par": [],
-   "resultat_juste": true,
-   "controle": "réponse et fichiers relus",
-   "agents": [],
-   "modules_lus": {},
-   "duree_s": 29
+   "duree_s": 14,
+   "cout_usd": 0.13,
+   "couts": {
+    "sonnet": 0.1298
+   }
   }
  }
 }

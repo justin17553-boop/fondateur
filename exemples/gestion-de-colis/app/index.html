@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f3f5f8">
+<title>Quel nom ?</title>
+<meta name="description" content="Noter les colis qui arrivent, les retrouver par le nom et les marquer remis.">
+<style>
+:root{
+  --fond:#f3f5f8; --surface:#ffffff; --texte:#12161c; --doux:#525c6b; --trait:#dde2ea; --bord:#7b8597;
+  --bleu:#0a5fd6; --bleu-fonce:#084aa8; --bleu-pale:#e8f1fd;
+  --retard:#9c3a00; --retard-pale:#fff0e4; --ok:#146c37; --ok-pale:#e5f5eb;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+  --rayon:14px; --rayon-grand:22px;
+  --t-petit:.875rem; --t-base:1.0625rem; --t-nom:1.1875rem; --t-titre:2rem; --t-champ:1.5rem; --t-place:min(7rem,32vw); --nav-h:0px; --barre-h:0px;
+  --police:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-bottom:calc(var(--nav-h) + var(--barre-h) + 16px);background:var(--fond);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior:none;margin:0;background:var(--fond);color:var(--texte);font:var(--t-base)/1.4 var(--police);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button:active{filter:brightness(.94)}
+button{user-select:none;-webkit-user-select:none;cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+h1{font-size:var(--t-titre);line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:var(--t-petit);font-weight:600;color:var(--doux);margin:var(--e5) var(--e1) var(--e2)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);padding:calc(var(--e3) + env(safe-area-inset-top,0px)) var(--e4) 0;max-width:1180px;margin:0 auto}
+.exemples{font-size:var(--t-petit);margin-left:auto;border:1px solid var(--bord);border-radius:22px;min-height:44px;padding:0 var(--e4);background:var(--surface)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e2);padding:var(--e2) var(--e3) calc(var(--e2) + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--trait)}
+nav button{min-width:0;font-size:min(1.0625rem,6.5vw);line-height:1.2;overflow-wrap:anywhere;min-height:52px;border-radius:var(--rayon);font-weight:600;color:var(--doux)}
+nav button[aria-current="page"]{background:var(--bleu-pale);color:var(--bleu-fonce)}
+main{max-width:1180px;margin:0 auto;padding:var(--e3) var(--e4) calc(var(--nav-h) + 32px)}
+
+.champ{position:relative}
+.champ input{width:100%;min-height:64px;padding:0 56px 0 var(--e4);font-size:var(--t-champ);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon);appearance:none;-webkit-appearance:none}
+.champ input::placeholder{color:var(--doux);opacity:1}
+.champ input:focus{border-color:var(--bleu)}
+input::-webkit-search-cancel-button{display:none}
+.vider{position:absolute;right:8px;top:10px;width:44px;height:44px;border-radius:50%;font-size:26px;color:var(--doux)}
+.titre-champ{display:block;margin:var(--e2) 0 var(--e3)}
+
+.liste{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--rayon-grand);overflow:hidden}
+.liste li+li{border-top:1px solid var(--trait)}
+.ligne{display:flex;align-items:center;gap:var(--e3);width:100%;min-height:76px;padding:var(--e3) var(--e4);text-align:left}
+.ligne:focus-visible{outline-offset:-4px}
+.ligne[aria-pressed="true"]{background:var(--bleu-pale);box-shadow:inset 4px 0 var(--bleu)}
+.qui{flex:1;min-width:0}
+.nom{display:block;font-size:var(--t-nom);font-weight:600;overflow-wrap:anywhere}
+.nom mark{background:none;color:var(--bleu-fonce);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.infos{display:block;font-size:var(--t-petit);color:var(--doux)}
+.retard{display:inline-block;background:var(--retard-pale);color:var(--retard);font-weight:700;border-radius:6px;padding:0 6px}
+.case{flex:none;min-width:58px;padding:var(--e2);border-radius:12px;background:var(--bleu);color:#fff;font-size:1.5rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.note{color:var(--doux);margin:var(--e3) var(--e1)}
+
+.vide{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5)}
+.vide p{margin:0 0 var(--e4);overflow-wrap:anywhere}
+.principal{display:block;width:100%;min-height:60px;border-radius:var(--rayon);background:var(--bleu);color:#fff;font-size:1.25rem;font-weight:700;padding:var(--e3) var(--e4);overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.ligne:hover{background:var(--bleu-pale)}.principal:hover{background:var(--bleu-fonce)}}
+.principal:active{transform:scale(.98)}
+.lien{min-height:44px;padding:0 var(--e3);color:var(--bleu);font-weight:600;border-radius:10px}
+
+.fiche{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5);text-align:center}
+.fiche .nom{overflow-wrap:anywhere;font-size:1.625rem;line-height:1.2}
+.ou{margin:var(--e4) 0 0;color:var(--doux)}
+.geant{display:block;font-size:var(--t-place);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--bleu)}
+.geant+p{margin:0;font-weight:600}
+.etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:280px;margin:var(--e3) auto var(--e4);padding-bottom:6px;border-bottom:5px solid var(--bord)}
+.etagere span{padding:var(--e2) 0;border-radius:6px;border:1px solid var(--trait);font-size:var(--t-petit);color:var(--doux)}
+.etagere span.ici{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:700}
+.fiche .infos{font-size:var(--t-base);margin-bottom:var(--e4)}
+.retour{margin:0 0 var(--e2) calc(-1 * var(--e2))}
+.succes{background:var(--ok-pale);border-radius:var(--rayon-grand);padding:var(--e6) var(--e5);text-align:center;animation:entre .2s ease-out}
+.succes svg{width:72px;height:72px}
+.succes strong{display:block;font-size:1.625rem;line-height:1.2;color:var(--ok);margin:var(--e3) 0;overflow-wrap:anywhere}
+.succes p{margin:0 0 var(--e5)}
+.attente{display:none}
+.vide-accueil{margin-top:var(--e4)}
+.bloc{display:block;width:100%;margin-top:var(--e2)}
+.ex{display:inline-block;border:1px solid var(--bord);border-radius:6px;padding:0 6px;color:var(--texte)}
+.derniere{display:flex;align-items:center;gap:var(--e3);margin-top:var(--e4);padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:var(--rayon);background:var(--surface);color:var(--doux);font-size:var(--t-petit)}
+.derniere span{flex:1;min-width:0;overflow-wrap:anywhere}
+#etat .erreur{margin-bottom:var(--e3)}
+.garde{margin-top:var(--e5);font-size:var(--t-petit);color:var(--doux)}
+.garde .lien{padding-left:0}
+.fiche:focus{outline:none}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--e2);margin-top:var(--e3)}
+.fiche label{display:block;text-align:left;font-weight:700;margin:0 0 var(--e3)}
+.fiche input,.fiche select{display:block;width:100%;min-height:52px;margin-top:var(--e1);padding:0 var(--e3);font:inherit;font-size:1.25rem;font-weight:400;color:var(--texte);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon)}
+.fiche .erreur{margin-bottom:var(--e3)}
+.fiche .secondaire{display:block;width:100%;margin-top:var(--e2)}
+#erreur-place .erreur{margin-bottom:var(--e2)}
+.bandeau+.erreur{margin-top:var(--e2)}
+.hors-ecran{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes entre{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transform:none!important}}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.etiquette{display:block;font-weight:700;margin:var(--e4) 0 var(--e2);padding:0}
+legend span,.etiquette span{font-weight:400;color:var(--doux)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.puce{min-height:44px;padding:var(--e2) var(--e4);border-radius:22px;background:var(--surface);border:1px solid var(--bord);text-align:left;overflow-wrap:anywhere;max-width:100%}
+.puce[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:600}
+#suggestions{margin-top:var(--e2)}
+.rangee{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.emplacement{min-height:52px;border-radius:10px;background:var(--surface);border:1px solid var(--bord);font-size:1.1875rem;font-weight:700;line-height:1.15}
+.emplacement small{display:block;font-size:.75rem;font-weight:400;color:var(--doux)}
+.emplacement[aria-pressed="true"]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.emplacement[aria-pressed="true"] small{color:#fff}
+#message{margin:var(--e3) 0 0}
+.bandeau{display:flex;align-items:center;gap:var(--e3);padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:var(--rayon);background:var(--ok-pale);color:var(--ok);font-weight:600;animation:entre .2s ease-out}
+.bandeau span{flex:1;min-width:0;overflow-wrap:anywhere}
+.erreur{color:var(--retard);background:var(--retard-pale);padding:var(--e3) var(--e4);border-radius:var(--rayon);font-weight:600;margin:0}
+.barre{position:sticky;bottom:var(--nav-h);padding:var(--e3) 0;margin-top:var(--e3);background:var(--fond)}
+
+@media (max-width:899px){
+  body.ouvert #zone-recherche,body.ouvert #resultats,body.ouvert .garde{display:none}
+  #remettre{position:sticky;bottom:calc(var(--nav-h) + 8px);box-shadow:0 0 0 8px var(--surface)}
+}
+/* Écran bas : petit téléphone, paysage */
+@media (max-width:899px) and (max-height:640px){
+  .fiche{padding:var(--e4)}
+  .geant{font-size:min(4.5rem,24vw)}
+  .ou{margin-top:var(--e2)}
+  body.ouvert header .exemples{display:none}
+}
+@media (max-width:899px) and (max-height:500px){
+  .fiche{padding:var(--e2) var(--e4)}
+  .retour{margin-bottom:0}
+  .ou,.geant+p,.fiche .etagere{display:none}
+  .geant{font-size:min(3.5rem,20vw)}
+  .fiche .infos{margin:0 0 var(--e2)}
+}
+/* Clavier ouvert pendant une recherche : la place va aux noms */
+@media (max-width:899px) and (max-height:520px){
+  body.cherche header{display:none}
+  body.cherche h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body.cherche .champ input{min-height:48px}
+  body.cherche .vider{top:2px}
+  body.cherche h2{margin:var(--e2) var(--e1) var(--e1)}
+  body.cherche .ligne{min-height:60px;padding-top:var(--e2);padding-bottom:var(--e2)}
+}
+@media (min-width:900px){
+  header{padding:var(--e4) var(--e6) 0;justify-content:flex-start}
+  nav{position:static;display:flex;background:none;border:0;padding:0}
+  nav button{padding:0 var(--e5);min-height:48px}
+  main{padding:var(--e5) var(--e6) var(--e6)}
+  .colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--e6);align-items:start}
+  #detail{position:sticky;top:var(--e5)}
+  .retour{display:none}
+  .attente{display:block;border:2px dashed var(--bord);border-radius:var(--rayon-grand);padding:var(--e6);text-align:center;color:var(--doux)}
+  #formulaire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:auto auto 1fr;grid-template-areas:"nom place" "transport place" "barre place";column-gap:var(--e6);align-items:start}
+  .z-nom{grid-area:nom}.z-place{grid-area:place}.z-transport{grid-area:transport}
+  .barre{grid-area:barre;position:static}
+  #ecran-arrivee h1{margin-bottom:var(--e3)}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Écrans">
+    <button type="button" data-ecran="retrouver">Retrouver</button>
+    <button type="button" data-ecran="arrivee">Noter une arrivée</button>
+  </nav>
+  <button type="button" class="exemples" id="bouton-exemples" hidden>Charger des exemples</button>
+</header>
+
+<main>
+  <noscript><p class="erreur">Cette application a besoin de JavaScript.</p></noscript>
+  <div id="etat"></div>
+  <div id="annonce" class="hors-ecran" role="status"></div>
+  <section id="ecran-retrouver" class="colonnes">
+    <div>
+      <div id="zone-recherche">
+        <h1><label class="titre-champ" for="q">Quel nom ?</label></h1>
+        <div class="champ">
+          <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Trois lettres suffisent">
+          <button type="button" class="vider" id="vider" aria-label="Effacer le nom">×</button>
+        </div>
+      </div>
+      <div id="resultats"></div>
+      <div class="garde">
+        <p>La liste est gardée dans ce navigateur, sur cet appareil seulement. Effacer les données de navigation la supprime.</p>
+        <button type="button" class="lien" id="copie" hidden>Enregistrer une copie (fichier pour tableur)</button>
+      </div>
+    </div>
+    <div id="detail"></div>
+  </section>
+
+  <section id="ecran-arrivee" hidden>
+    <h1>Nouveau colis</h1>
+    <form id="formulaire" novalidate>
+      <div class="z-nom">
+        <div id="message" aria-live="polite"></div>
+        <label class="etiquette" for="destinataire">Destinataire</label>
+        <div class="champ">
+          <input id="destinataire" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Prénom et nom" enterkeyhint="next">
+        </div>
+        <div id="suggestions" class="puces"></div>
+      </div>
+      <fieldset class="z-place">
+        <legend>Emplacement <span>(étagère et case)</span></legend>
+        <div id="erreur-place"></div>
+        <div id="emplacements"></div>
+      </fieldset>
+      <fieldset class="z-transport">
+        <legend>Transporteur <span>(facultatif)</span></legend>
+        <div id="transporteurs" class="puces"></div>
+      </fieldset>
+      <div class="barre"><button class="principal" type="submit" id="enregistrer">Enregistrer</button></div>
+    </form>
+  </section>
+</main>
+
+<script>
+const TRANSPORTEURS=["Colissimo","Chronopost","UPS","DHL","Amazon","GLS","Mondial Relay"];
+const etat={charge:false, panne:"", ecran:"retrouver", q:"", choisi:null, remis:null, place:"", transporteur:"", note:null, erreur:"", champErreur:"", alerte:"", annulee:"", remplacer:"", mode:"", corr:null, toutes:false};
+let colis=[], illisibles=[];
+
+const $=s=>document.querySelector(s);
+const ordi=matchMedia("(min-width:900px)");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- Conservation sur cet appareil (IndexedDB) ---------- */
+let ouverture=null;
+function base(){
+  return ouverture||=new Promise((ok,ko)=>{
+    const delai=setTimeout(()=>ko(new Error("Pas de réponse du stockage")),8000);
+    const r=indexedDB.open("gestion-colis",1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("lignes",{keyPath:"id"});
+    r.onsuccess=()=>{clearTimeout(delai);const db=r.result;db.onversionchange=()=>{db.close();ouverture=null};db.onclose=()=>{ouverture=null};ok(db)};
+    r.onerror=()=>{clearTimeout(delai);ko(r.error)};
+  }).catch(e=>{ouverture=null;throw e});
+}
+/* Une transaction : la promesse ne réussit qu'une fois l'écriture terminée. */
+async function transaction(mode,travail){
+  const db=await base();
+  return new Promise((ok,ko)=>{
+    let resultat;
+    const t=db.transaction("lignes",mode,{durability:"strict"});
+    t.oncomplete=()=>ok(resultat);
+    t.onabort=()=>ko(t.error||new Error("Écriture abandonnée"));
+    try{travail(t.objectStore("lignes"),v=>{resultat=v})}catch(e){try{t.abort()}catch(_){}ko(e)}
+  });
+}
+const voisins="BroadcastChannel" in window?new BroadcastChannel("gestion-colis"):null;
+async function modifier(travail){
+  const r=await transaction("readwrite",travail);
+  if(voisins)voisins.postMessage("change");
+  return r;
+}
+const cle=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(36).padStart(2,"0")).join("");
+const lisible=o=>!!o&&typeof o.id==="string"&&typeof o.nom==="string"&&!!o.nom.trim()&&typeof o.place==="string"&&!!o.place
+  &&typeof o.transporteur==="string"&&Number.isFinite(o.arrive)&&(o.remis===null||Number.isFinite(o.remis));
+const refus=e=>e&&e.name==="QuotaExceededError"?"L’appareil n’a plus de place.":"Le navigateur a refusé d’écrire.";
+
+let lecture=0;
+async function rafraichir(){
+  const moi=++lecture;
+  let lignes;
+  try{
+    lignes=await transaction("readonly",(s,fin)=>{s.getAll().onsuccess=e=>fin(e.target.result)});
+  }catch(e){
+    if(moi!==lecture)return;
+    etat.panne="Impossible de lire ou de garder les colis sur cet appareil (stockage refusé, navigation privée ou données illisibles). Rien n’a été effacé. Ne notez rien ici : essayez de recharger la page ou un autre navigateur.";
+    etat.charge=true;afficher();return;
+  }
+  if(moi!==lecture)return;
+  etat.panne="";etat.charge=true;
+  colis=lignes.filter(lisible);illisibles=lignes.filter(o=>!lisible(o));
+  if(etat.remis!==null&&!colis.some(c=>c.id===etat.remis&&c.remis))etat.remis=null;
+  if(etat.note!==null&&!colis.some(c=>c.id===etat.note&&!c.remis))etat.note=null;
+  afficher();
+}
+
+/* ---------- Règles ---------- */
+const jourCivil=ms=>{const d=new Date(ms);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const jours=c=>Math.max(0,jourCivil(Date.now())-jourCivil(c.arrive));
+const enRetard=c=>jours(c)>14;
+const enStock=()=>colis.filter(c=>!c.remis);
+const parId=id=>colis.find(c=>c.id===id);
+
+/* Texte sans majuscules ni accents, avec la position d'origine de chaque caractère */
+function plier(t){
+  let s="";const pos=[];let i=0;
+  for(const c of String(t)){
+    const f=c.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/ø/g,"o").replace(/ł/g,"l").replace(/đ/g,"d").replace(/ß/g,"ss").replace(/['’‘ʼ]/g,"");
+    for(let k=0;k<f.length;k++){s+=f[k];pos.push(i)}
+    i+=c.length;
+  }
+  return [s,pos];
+}
+const motsDe=t=>plier(t)[0].split(/[\s-]+/).filter(Boolean);
+/* 0 : chaque mot tapé commence un mot du nom ; 1 : il se trouve ailleurs dans le nom ; -1 : absent */
+function rang(nom,q){
+  const tapes=motsDe(q), mots=motsDe(nom), tout=mots.join(" ");
+  if(!tapes.length)return -1;
+  if(tapes.every(m=>mots.some(x=>x.startsWith(m))))return 0;
+  return tapes.every(m=>tout.includes(m))?1:-1;
+}
+function surligne(nom){
+  const [s,pos]=plier(nom), marques=new Array(nom.length).fill(false);
+  for(const m of motsDe(etat.q)){
+    let k=s.indexOf(m);
+    for(let j=k;j>=0;j=s.indexOf(m,j+1)) if(j===0||/[\s-]/.test(s[j-1])){k=j;break}
+    if(k<0)continue;
+    const fin=pos[k+m.length-1]+1;
+    for(let i=pos[k];i<fin;i++)marques[i]=true;
+  }
+  let h="";
+  for(let i=0,j;i<nom.length;i=j){
+    for(j=i+1;j<nom.length&&marques[j]===marques[i];j++);
+    const bout=esc(nom.slice(i,j));h+=marques[i]?"<mark>"+bout+"</mark>":bout;
+  }
+  return h;
+}
+
+/* ---------- Exemples ---------- */
+function exemples(){
+  const fixes=[["Julie Martin","B3","Colissimo",2],["Paul Martin","D1","Chronopost",0],["Marie-Charlotte de La Rochefoucauld-Delaunay","A2","UPS",1],["Karim Benali","C4","DHL",23],["Sophie Nguyen","A1","Colissimo",0],["Lucas Bernard","E2","Mondial Relay",4],["Fatou Diallo","B1","Amazon",0],["Émile Roux","C2","GLS",16]];
+  const P=["Alice","Hugo","Nora","Théo","Inès","Marc","Léa","Yanis"],N=["Petit","Moreau","Garcia","Leroy","Faure","Mercier","Blanc","Girard","Chevalier","Robin","Morel","Fontaine","Henry","Perrin"];
+  for(let i=0;i<112;i++) fixes.push([P[i%8]+" "+N[i%14], "ABCDE"[i%5]+(1+i%4), TRANSPORTEURS[i%5], i%7]);
+  return fixes.map(([nom,place,transporteur,j],i)=>{
+    const d=new Date();d.setDate(d.getDate()-j);
+    return {id:"exemple-"+i,nom,place,transporteur,arrive:d.getTime(),remis:null,exemple:true};
+  });
+}
+const chargerExemples=()=>modifier(s=>{for(const x of exemples()) s.get(x.id).onsuccess=e=>{if(e.target.result===undefined)s.put(x)}});
+const retirerExemples=()=>modifier(s=>{s.openCursor().onsuccess=e=>{const c=e.target.result;if(!c)return;if(lisible(c.value)&&c.value.exemple===true)c.delete();c.continue()}});
+
+/* ---------- Affichage ---------- */
+const depuis=j=>j===0?"arrivé aujourd’hui":j===1?"arrivé hier":"arrivé il y a "+j+" jours";
+const infos=c=>(c.exemple?'<span class="ex">Exemple</span> ':'')
+  +(enRetard(c)?'<span class="retard">En retard : '+jours(c)+' jours</span>':depuis(jours(c)))
+  +(c.transporteur?" · "+esc(c.transporteur):"");
+
+function ligne(c){
+  return '<li><button type="button" class="ligne" data-colis="'+esc(c.id)+'" aria-pressed="'+(etat.choisi===c.id)+'">'
+    +'<span class="qui"><span class="nom">'+surligne(c.nom)+'</span><span class="infos">'+infos(c)+'</span></span>'
+    +'<span class="case">'+esc(c.place)+'</span></button></li>';
+}
+
+function annoncer(t){if($("#annonce").textContent!==t)$("#annonce").textContent=t}
+
+function afficherResultats(){
+  const stock=enStock(), q=etat.q.trim();
+  let h="", dit="";
+  if(!etat.charge) h='<p class="note">Lecture des colis…</p>';
+  else if(etat.panne) h="";
+  else if(!q){
+    const tard=stock.filter(enRetard).sort((a,b)=>a.arrive-b.arrive), nbEx=stock.filter(c=>c.exemple).length;
+    if(!stock.length){
+      h='<div class="vide vide-accueil"><p><strong>Aucun colis en attente.</strong><br>Notez un colis quand il arrive : son nom et sa case. Vous le retrouverez ici en tapant quelques lettres.</p>'
+        +'<button type="button" class="principal" data-ecran="arrivee">Noter une arrivée</button>'
+        +(colis.length?'':'<button type="button" class="lien bloc" data-action="charger">Essayer avec 120 colis d’exemple</button>')+'</div>';
+    }else{
+      h='<p class="note">'+stock.length+' colis en attente'+(nbEx?', dont '+nbEx+' d’exemple':'')+'</p>'
+        +(tard.length?'<h2>En retard, plus de 14 jours</h2><ul class="liste">'+tard.map(ligne).join("")+'</ul>':'');
+    }
+    const remises=colis.filter(c=>c.remis&&jourCivil(c.remis)===jourCivil(Date.now())).sort((a,b)=>b.remis-a.remis);
+    if(remises.length){
+      h+='<h2>Remis aujourd’hui</h2>'+(etat.toutes?remises:remises.slice(0,3)).map(c=>'<div class="derniere"><span>'+esc(c.nom)+' ('+esc(c.place)+')</span>'
+        +'<button type="button" class="lien" data-annuler-remise="'+esc(c.id)+'" aria-label="Annuler la remise de '+esc(c.nom)+'">Annuler</button></div>').join("")
+        +(remises.length>3&&!etat.toutes?'<button type="button" class="lien bloc" id="toutes">Voir les '+remises.length+' remises du jour</button>':'');
+    }
+  }else{
+    const r=stock.map(c=>[rang(c.nom,q),c]).filter(x=>x[0]>=0)
+      .sort((a,b)=>a[0]-b[0]||a[1].nom.localeCompare(b[1].nom,"fr")||a[1].arrive-b[1].arrive).map(x=>x[1]);
+    if(!r.length){
+      dit="Aucun colis pour "+q;
+      h='<h2>Aucun colis</h2><div class="vide"><p>Rien en attente au nom de « '+esc(q)+' ».</p>'
+        +'<button type="button" class="principal" id="noter">Noter une arrivée pour '+esc(q)+'</button></div>';
+    }else{
+      dit=r.length+" colis pour "+q;
+      h='<h2>'+r.length+' colis pour « '+esc(q)+' »</h2><ul class="liste">'+r.slice(0,30).map(ligne).join("")+'</ul>'
+        +(r.length>30?'<p class="note">Encore '+(r.length-30)+'. Tapez une lettre de plus.</p>':'');
+    }
+  }
+  $("#resultats").innerHTML=h;
+  document.body.classList.toggle("cherche",etat.ecran==="retrouver"&&!!q&&etat.choisi===null&&etat.remis===null);
+  annoncer(etat.choisi===null&&etat.remis===null?dit:"");
+}
+
+function afficherDetail(){
+  let h='<p class="attente">Touchez un nom pour voir où est le colis et le remettre.</p>';
+  if(etat.remis!==null&&parId(etat.remis)){
+    const c=parId(etat.remis);
+    h='<div class="succes" role="status">'
+      +'<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#146c37"/><path d="M21 37l10 10 21-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      +'<strong>Remis à '+esc(c.nom)+'</strong><p>La case '+esc(c.place)+' a un colis de moins. Il reste '+enStock().length+' colis en attente.</p>'
+      +'<button type="button" class="principal" id="suivant">Chercher un autre nom</button>'
+      +'<button type="button" class="lien" data-annuler-remise="'+esc(c.id)+'">Annuler la remise</button></div>';
+  }else if(etat.choisi!==null){
+    const c=parId(etat.choisi);
+    /* Une correction en cours n'est pas redessinée par un autre onglet */
+    const f=$("#correction");
+    if(etat.mode==="corriger"&&c&&!c.remis&&f&&f.dataset.id===c.id&&!f.querySelector(".erreur")&&!etat.corr.erreur)return;
+    h='<button type="button" class="lien retour" id="retour">‹ Retour aux noms</button>';
+    if(!c||c.remis) h+='<div class="fiche" tabindex="-1"><p>Ce colis n’est plus en attente : il a été remis ou retiré, peut-être depuis un autre onglet.</p></div>';
+    else if(etat.mode==="corriger"){
+      const k=etat.corr, places=[..."ABCDE"].flatMap(l=>[1,2,3,4].map(n=>l+n));
+      if(!places.includes(k.place))places.push(k.place);
+      h+='<form class="fiche" id="correction" data-id="'+esc(c.id)+'" novalidate>'
+        +(k.erreur?'<p class="erreur" role="alert" id="erreur-corr">'+esc(k.erreur)+'</p>':'')
+        +'<label>Destinataire<input id="corr-nom" autocomplete="off" spellcheck="false" value="'+esc(k.nom)+'"'+(k.erreur&&!k.nom.trim()?' aria-invalid="true" aria-describedby="erreur-corr"':'')+'></label>'
+        +'<label>Emplacement<select id="corr-place">'+places.map(x=>'<option'+(x===k.place?' selected':'')+'>'+esc(x)+'</option>').join("")+'</select></label>'
+        +'<button type="submit" class="principal">Enregistrer la correction</button>'
+        +'<button type="button" class="lien secondaire" data-mode="">Ne rien changer</button></form>';
+    }else if(etat.mode==="supprimer"){
+      h+='<div class="fiche" tabindex="-1"><p><strong>Supprimer le colis de '+esc(c.nom)+' ('+esc(c.place)+') ?</strong><br>Il sera effacé, sans être noté comme remis.</p>'
+        +'<button type="button" class="principal" id="confirmer-suppression">Supprimer ce colis</button>'
+        +'<button type="button" class="lien secondaire" data-mode="">Garder ce colis</button></div>';
+    }else{
+      const lettre=c.place[0];
+      h+='<div class="fiche" tabindex="-1"><span class="nom">'+esc(c.nom)+'</span>'
+        +'<p class="ou">Le colis est en</p><span class="geant">'+esc(c.place)+'</span>'
+        +'<p>Étagère '+esc(lettre)+', case '+esc(c.place.slice(1))+'</p>'
+        +'<div class="etagere" aria-hidden="true">'+[1,2,3,4].map(n=>'<span class="'+(c.place===lettre+n?"ici":"")+'">'+esc(lettre)+n+'</span>').join("")+'</div>'
+        +'<p class="infos">'+infos(c)+'</p>'
+        +'<button type="button" class="principal" id="remettre">Remis</button>'
+        +'<div class="actions"><button type="button" class="lien" data-mode="corriger">Corriger</button><button type="button" class="lien" data-mode="supprimer">Supprimer</button></div></div>';
+    }
+  }
+  $("#detail").innerHTML=h;
+  document.body.classList.toggle("ouvert",etat.ecran==="retrouver"&&(etat.choisi!==null||etat.remis!==null));
+}
+
+function afficherSuggestions(){
+  const v=$("#destinataire").value.trim();
+  let noms=[];
+  if(v.length>1) noms=[...new Set(colis.map(c=>c.nom))].filter(n=>rang(n,v)===0&&plier(n)[0]!==plier(v)[0]).slice(0,4);
+  $("#suggestions").innerHTML=noms.map(n=>'<button type="button" class="puce" data-nom="'+esc(n)+'">'+esc(n)+'</button>').join("");
+}
+
+function afficherArrivee(){
+  const stock=enStock();
+  $("#transporteurs").innerHTML=TRANSPORTEURS.map(t=>'<button type="button" class="puce" data-transporteur="'+t+'" aria-pressed="'+(etat.transporteur===t)+'">'+t+'</button>').join("");
+  $("#emplacements").innerHTML=[..."ABCDE"].map(l=>'<div class="rangee">'+[1,2,3,4].map(n=>{
+    const p=l+n, nb=stock.filter(c=>c.place===p).length;
+    return '<button type="button" class="emplacement" data-place="'+p+'" aria-pressed="'+(etat.place===p)+'">'+p+'<small>'+nb+' colis</small></button>';
+  }).join("")+'</div>').join("");
+  $("#enregistrer").textContent=etat.place?"Enregistrer en "+etat.place:"Enregistrer";
+  let m="";
+  if(etat.note!==null&&parId(etat.note)){
+    const c=parId(etat.note);
+    m='<div class="bandeau"><span>Noté : '+esc(c.nom)+', en '+esc(c.place)+'. Au suivant.</span><button type="button" class="lien" id="annuler-note">Annuler</button></div>';
+  }else if(etat.annulee) m='<div class="bandeau"><span>'+esc(etat.annulee)+'</span></div>';
+  const surPlace=etat.champErreur==="place";
+  if(etat.erreur&&!surPlace) m+='<p class="erreur" role="alert" id="texte-erreur">'+esc(etat.erreur)+'</p>';
+  if(etat.remplacer) m+='<p class="erreur">Ce nom tapé n’est pas encore enregistré. <button type="button" class="lien" id="remplacer">Le remplacer par '+esc(etat.remplacer)+'</button></p>';
+  $("#erreur-place").innerHTML=etat.erreur&&surPlace?'<p class="erreur" role="alert" id="texte-erreur">'+esc(etat.erreur)+'</p>':'';
+  const champ=$("#destinataire"), surNom=!!etat.erreur&&etat.champErreur==="nom";
+  surNom?champ.setAttribute("aria-invalid","true"):champ.removeAttribute("aria-invalid");
+  surNom?champ.setAttribute("aria-describedby","texte-erreur"):champ.removeAttribute("aria-describedby");
+  const zone=$(".z-place");
+  etat.erreur&&surPlace?zone.setAttribute("aria-describedby","texte-erreur"):zone.removeAttribute("aria-describedby");
+  $("#message").innerHTML=m;
+  afficherSuggestions();
+}
+
+function afficherEtat(){
+  let h="";
+  if(etat.panne) h+='<p class="erreur" role="alert">'+esc(etat.panne)+'</p>';
+  if(etat.alerte) h+='<p class="erreur" role="alert">'+esc(etat.alerte)+'</p>';
+  if(illisibles.length) h+='<p class="erreur">'+illisibles.length+' fiche(s) illisible(s) sur cet appareil. Elles ne sont ni affichées ni effacées ; « Enregistrer une copie » les inclut.</p>';
+  if($("#etat").innerHTML!==h)$("#etat").innerHTML=h;
+  const b=$("#bouton-exemples"), presents=colis.some(c=>c.exemple);
+  b.hidden=!etat.charge||!!etat.panne||(!presents&&colis.length>0);
+  b.textContent=presents?"Retirer les exemples":"Charger des exemples";
+  b.dataset.action=presents?"retirer":"charger";
+  $("#copie").hidden=!(colis.some(c=>!c.exemple)||illisibles.length);
+}
+
+function afficher(){
+  const actif=document.activeElement, repere=actif&&["colis","place","transporteur","nom"].find(k=>actif.dataset&&actif.dataset[k]!==undefined);
+  const valeur=repere&&actif.dataset[repere];
+  $("#ecran-retrouver").hidden=etat.ecran!=="retrouver";
+  $("#ecran-arrivee").hidden=etat.ecran!=="arrivee";
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.ecran===etat.ecran?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  $("#vider").hidden=!etat.q;
+  afficherEtat();
+  afficherResultats();
+  afficherDetail();
+  afficherArrivee();
+  if(repere&&!actif.isConnected){const e=document.querySelector('[data-'+repere+'="'+CSS.escape(valeur)+'"]');if(e)e.focus({preventScroll:true})}
+}
+
+/* ---------- Gestes ---------- */
+/* Un double toucher ne doit pas agir sur le bouton qui vient d'apparaître sous le doigt. */
+let armeA=0, enCours=false, dernierEnregistrement=-1e9;
+const desarmer=()=>{armeA=performance.now()+350};
+const tropTot=()=>performance.now()<armeA;
+
+async function ecrireSur(travail,echec){
+  if(enCours)return {ok:false};
+  enCours=true;
+  try{const r=await modifier(travail);etat.alerte="";return {ok:true,r}}
+  catch(e){etat.alerte=refus(e)+" "+echec;afficher();scrollTo(0,0);return {ok:false}}
+  finally{enCours=false}
+}
+function fermerFiche(){if(history.state&&history.state.fiche)history.back()}
+
+async function remettre(id){
+  const {ok,r}=await ecrireSur((s,fin)=>{s.get(id).onsuccess=e=>{
+    const c=e.target.result;
+    if(!c||c.remis){fin("absent");return}
+    c.remis=Date.now();s.put(c);fin("fait");
+  }},"Le colis est toujours noté en attente.");
+  if(!ok)return;
+  if(r==="fait"){etat.remis=id;etat.choisi=null}
+  desarmer();await rafraichir();
+  const b=$("#suivant");if(b){b.focus({preventScroll:true});scrollTo(0,0)}
+}
+async function annulerRemise(id){
+  const surFiche=etat.remis===id;
+  const {ok}=await ecrireSur(s=>{s.get(id).onsuccess=e=>{const c=e.target.result;if(c&&c.remis){c.remis=null;s.put(c)}}},"La remise n’est pas annulée.");
+  if(!ok)return;
+  if(surFiche){etat.remis=null;etat.choisi=id}
+  desarmer();await rafraichir();
+}
+async function annulerNote(){
+  const c=parId(etat.note);
+  if(!c)return;
+  const {ok,r}=await ecrireSur((s,fin)=>{s.get(c.id).onsuccess=e=>{const x=e.target.result;if(x&&!x.remis){s.delete(c.id);fin(true)}}},"La note est toujours là.");
+  if(!ok)return;
+  etat.note=null;
+  if(r){
+    /* La saisie du colis suivant, déjà commencée, n'est pas écrasée */
+    if(!$("#destinataire").value.trim()&&!etat.place){$("#destinataire").value=c.nom;etat.place=c.place;etat.transporteur=c.transporteur;garderBrouillon()}
+    else etat.annulee="Annulé : "+c.nom+", en "+c.place+", n’est plus noté.";
+  }
+  desarmer();await rafraichir();
+}
+async function basculerExemples(action){
+  const retrait=action==="retirer";
+  if(enCours||tropTot())return;
+  enCours=true;
+  try{await (retrait?retirerExemples():chargerExemples());etat.alerte="";etat.choisi=null;etat.remis=null;etat.note=null}
+  catch(e){etat.alerte=refus(e)+(retrait?" Les exemples sont toujours là.":" Les exemples ne sont pas chargés.")}
+  finally{enCours=false}
+  desarmer();await rafraichir();
+}
+
+function copier(){
+  const date=ms=>ms?new Date(ms).toLocaleDateString("fr-FR"):"";
+  const cellule=v=>{let t=String(v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const rangees=[["Nom","Emplacement","Transporteur","Arrivé le","Remis le"],
+    ...colis.filter(c=>!c.exemple).sort((a,b)=>a.arrive-b.arrive).map(c=>[c.nom,c.place,c.transporteur,date(c.arrive),date(c.remis)]),
+    ...illisibles.map(o=>["Fiche illisible",JSON.stringify(o)])];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+rangees.map(r=>r.map(cellule).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const d=new Date();
+  a.download="colis-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+".csv";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* Nom tapé non enregistré : retrouvé après un rechargement */
+function garderBrouillon(){try{sessionStorage.setItem("colis-brouillon",$("#destinataire").value)}catch(_){}}
+function ouvrirMode(mode){
+  const c=parId(etat.choisi);if(!c)return;
+  etat.mode=mode;etat.corr=mode==="corriger"?{nom:c.nom,place:c.place,erreur:""}:null;
+  desarmer();afficherDetail();if(!ordi.matches)scrollTo(0,0);
+  const e=$(mode==="corriger"?"#corr-nom":mode==="supprimer"?'#detail [data-mode=""]':"#detail .fiche");if(e)e.focus({preventScroll:true});
+}
+async function supprimer(id){
+  const {ok}=await ecrireSur(s=>{s.get(id).onsuccess=e=>{const c=e.target.result;if(c&&!c.remis)s.delete(id)}},"Le colis n’est pas supprimé.");
+  if(!ok)return;
+  etat.choisi=null;etat.mode="";fermerFiche();desarmer();await rafraichir();$("#q").focus({preventScroll:true});
+}
+async function corriger(){
+  const k=etat.corr,id=etat.choisi, nom=k.nom.normalize("NFC").trim().replace(/\s+/g," ");
+  if(!nom){k.erreur="Écrivez le nom du destinataire.";afficherDetail();$("#corr-nom").focus();return}
+  const {ok}=await ecrireSur(s=>{s.get(id).onsuccess=e=>{const c=e.target.result;if(c&&!c.remis){c.nom=nom;c.place=k.place;s.put(c)}}},"La correction n’est pas enregistrée.");
+  if(!ok)return;
+  etat.mode="";$("#detail").innerHTML="";desarmer();await rafraichir();
+  const f=$("#detail .fiche");if(f)f.focus({preventScroll:true});
+}
+document.addEventListener("input",e=>{
+  if(e.target.id==="corr-nom")etat.corr.nom=e.target.value;
+  if(e.target.id==="corr-place")etat.corr.place=e.target.value;
+});
+document.addEventListener("submit",e=>{if(e.target.id==="correction"){e.preventDefault();if(!enCours)corriger()}});
+
+function nouvelleRecherche(){
+  etat.q="";etat.choisi=null;etat.remis=null;$("#q").value="";
+  fermerFiche();afficher();$("#q").focus();
+}
+
+$("#q").addEventListener("input",e=>{
+  etat.q=e.target.value;etat.choisi=null;etat.remis=null;
+  $("#vider").hidden=!etat.q;
+  afficherResultats();afficherDetail();
+});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur()});
+$("#destinataire").addEventListener("input",()=>{
+  garderBrouillon();
+  if(etat.erreur||etat.remplacer){etat.erreur="";etat.remplacer="";afficherArrivee()}
+  afficherSuggestions();
+});
+$("#destinataire").addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return;
+  e.preventDefault();
+  if(etat.place) $("#formulaire").requestSubmit(); else $("[data-place]").focus();
+});
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  const d=b.dataset;
+  if(d.ecran){
+    etat.erreur="";etat.remplacer="";etat.ecran=d.ecran;
+    if(d.ecran==="retrouver"){etat.choisi=null;etat.remis=null;etat.mode="";etat.q="";$("#q").value="";fermerFiche()}
+    afficher();scrollTo(0,0);
+    if(d.ecran==="retrouver")$("#q").focus({preventScroll:true});
+  }
+  else if(d.action) basculerExemples(d.action);
+  else if(d.colis){
+    etat.choisi=d.colis;etat.remis=null;etat.mode="";$("#q").blur();
+    if(!(history.state&&history.state.fiche))history.pushState({fiche:true},"");
+    desarmer();afficherResultats();afficherDetail();
+    if(!ordi.matches)scrollTo(0,0);
+    $("#detail .fiche").focus({preventScroll:true});
+  }
+  else if(b.id==="vider") nouvelleRecherche();
+  else if(b.id==="suivant"){if(!tropTot())nouvelleRecherche()}
+  else if(b.id==="retour"){
+    const id=etat.choisi;etat.choisi=null;fermerFiche();afficher();
+    const l=document.querySelector('[data-colis="'+CSS.escape(id)+'"]');(l||$("#q")).focus();
+  }
+  else if(b.id==="remettre"){if(!tropTot())remettre(etat.choisi)}
+  else if(d.annulerRemise!==undefined){if(!tropTot())annulerRemise(d.annulerRemise)}
+  else if(b.id==="noter"){
+    const champ=$("#destinataire"), voulu=etat.q.trim(), tape=champ.value.trim();
+    etat.ecran="arrivee";etat.erreur="";etat.remplacer="";
+    if(tape&&tape!==voulu)etat.remplacer=voulu;else{champ.value=voulu;garderBrouillon()}
+    afficher();scrollTo(0,0);
+  }
+  else if(b.id==="remplacer"){$("#destinataire").value=etat.remplacer;etat.remplacer="";garderBrouillon();afficherArrivee()}
+  else if(b.id==="toutes"){etat.toutes=true;afficherResultats()}
+  else if(d.mode!==undefined) ouvrirMode(d.mode);
+  else if(b.id==="confirmer-suppression"){if(!tropTot())supprimer(etat.choisi)}
+  else if(d.nom){$("#destinataire").value=d.nom;garderBrouillon();$("#destinataire").blur();afficherSuggestions()}
+  else if(d.transporteur){
+    etat.transporteur=etat.transporteur===d.transporteur?"":d.transporteur;afficherArrivee();
+    $('[data-transporteur="'+d.transporteur+'"]').focus();
+  }
+  else if(d.place){etat.place=d.place;etat.erreur="";afficherArrivee();$('[data-place="'+d.place+'"]').focus()}
+  else if(b.id==="annuler-note"){if(!tropTot())annulerNote()}
+  else if(b.id==="copie") copier();
+});
+
+$("#formulaire").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(enCours||!etat.charge)return;
+  const champ=$("#destinataire"), saisi=champ.value, nom=saisi.normalize("NFC").trim().replace(/\s+/g," ");
+  if(!nom&&performance.now()-dernierEnregistrement<800)return; /* second toucher */
+  etat.remplacer="";etat.champErreur=!nom?"nom":!etat.place?"place":"";
+  etat.erreur=!nom?"Écrivez le nom du destinataire.":!etat.place?"Touchez la case où vous posez le colis.":"";
+  if(!etat.erreur){
+    const c={id:cle(),nom,place:etat.place,transporteur:etat.transporteur,arrive:Date.now(),remis:null};
+    enCours=true;
+    try{
+      if(etat.panne)throw new Error("stockage indisponible");
+      await modifier(s=>{s.add(c)});
+      etat.alerte="";etat.note=c.id;etat.annulee="";etat.place="";etat.transporteur="";
+      if(champ.value===saisi){champ.value="";garderBrouillon()}
+      dernierEnregistrement=performance.now();desarmer();
+    }catch(err){
+      etat.champErreur="";etat.erreur=refus(err)+" Ce colis n’est PAS enregistré. Votre saisie reste à l’écran : notez-la ailleurs si cela continue.";
+    }
+    enCours=false;
+    if(!etat.erreur){colis.push(c);await rafraichir()}
+  }
+  afficherArrivee();
+  if(etat.champErreur==="place"){
+    $(".z-place").scrollIntoView({block:"start"});$("[data-place]").focus({preventScroll:true});
+  }else{scrollTo(0,0);if(!nom||!etat.erreur)champ.focus({preventScroll:true})}
+});
+
+addEventListener("popstate",()=>{
+  if(history.state&&history.state.fiche)return;
+  if(etat.choisi===null&&etat.remis===null)return;
+  etat.choisi=null;etat.remis=null;etat.mode="";afficher();
+});
+/* Autre onglet, retour sur la page, changement de jour */
+if(voisins)voisins.onmessage=()=>rafraichir();
+addEventListener("focus",()=>rafraichir());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)rafraichir()});
+let jourAffiche=jourCivil(Date.now());
+setInterval(()=>{const j=jourCivil(Date.now());if(j!==jourAffiche){jourAffiche=j;rafraichir()}},60000);
+addEventListener("beforeunload",e=>{if($("#destinataire").value.trim()){e.preventDefault();e.returnValue=""}});
+
+/* Hauteur réelle des barres fixes, quelle que soit la taille du texte */
+function mesurer(){
+  const h=(s,pos)=>{const e=$(s);return getComputedStyle(e).position===pos?e.offsetHeight:0};
+  document.documentElement.style.setProperty("--nav-h",h("nav","fixed")+"px");
+  document.documentElement.style.setProperty("--barre-h",(etat.ecran==="arrivee"?h(".barre","sticky"):0)+"px");
+}
+if("ResizeObserver" in window){const o=new ResizeObserver(mesurer);o.observe($("nav"));o.observe($(".barre"))}
+addEventListener("resize",mesurer);
+try{const b=sessionStorage.getItem("colis-brouillon");if(b){$("#destinataire").value=b;etat.ecran="arrivee"}}catch(_){}
+if(history.state&&history.state.fiche)history.replaceState(null,"");
+afficher();
+rafraichir().then(()=>{if(ordi.matches&&etat.ecran==="retrouver")$("#q").focus()});
+</script>
+</body>
+</html>

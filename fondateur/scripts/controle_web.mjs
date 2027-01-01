@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const option = (nom, defaut) => { const i = args.indexOf(nom); return i >= 0 ? args[i + 1] : defaut; };
-const cible = args[0];
+const cible = /^file:/i.test(args[0] || '') ? fileURLToPath(args[0]) : args[0];
 if (!cible || cible.startsWith('--')) { console.error('Usage : controle_web.mjs <page.html | URL locale> [--sortie dossier] [--largeurs a,b] [--autorise] [--inconnu]'); process.exit(2); }
 const largeurs = String(option('--largeurs', '320,390,768,1440')).split(',').map(Number);
 if (largeurs.some((l) => !Number.isInteger(l) || l < 200)) { console.error('Largeurs invalides.'); process.exit(2); }
@@ -109,10 +109,18 @@ function auditer() {
       || (!champ && expose(e).trim())
       || (/^(submit|button|reset)$/.test(e.type) && e.tagName === 'INPUT' && (e.value || e.type !== 'button')) || (e.type === 'image' && e.alt) || e.title?.trim() || '';
   };
+  // Mots écrits sur un bouton ou un lien court, absents du nom lu à voix haute : « Valider » à l'écran, « Terminer » à l'oreille.
+  const tus = (e) => {
+    let vu = ''; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest('svg,style,script') && getComputedStyle(w.currentNode.parentElement).visibility === 'visible' && !/icon|symbol|awesome/i.test(getComputedStyle(w.currentNode.parentElement).fontFamily)) vu += ' ' + w.currentNode.nodeValue;
+    const net = (s) => s.normalize('NFKC').toLowerCase(), nom = net(nomAcc(e)), mots = net(vu).match(/\p{L}{3,}/gu) ?? [];
+    return vu.trim().length <= 60 && mots.some((m) => !nom.includes(m)) ? [vu.replace(/\s+/g, ' ').trim(), nomAcc(e).replace(/\s+/g, ' ').slice(0, 60)] : null;
+  };
   const interactifs = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link]')];
   for (const e of interactifs) {
     if (!visible(e)) continue;
     if (!nomAcc(e)) res.push(['nom accessible', `contrôle sans nom : ${nommer(e)}`]);
+    else if (e.matches('a,button,summary,[role=button],[role=link]') && (e.getAttribute('aria-label') || e.getAttribute('aria-labelledby')) && tus(e)) res.push(['nom accessible', `on lit « ${tus(e)[0]} », le lecteur d'écran dit « ${tus(e)[1]} »`]);
     const r = e.getBoundingClientRect(), dansTexte = e.tagName === 'A' && getComputedStyle(e).display === 'inline';
     if (!dansTexte && e.localName !== 'summary' && (r.width < 23.5 || r.height < 23.5) && r.width > 2 && !(e.labels?.length)) res.push(['cible', `cible de ${Math.round(r.width)}×${Math.round(r.height)} px : ${nommer(e)}`]);
   }
@@ -179,7 +187,7 @@ function auditer() {
   }
   document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== couche); scrollTo({ top: 0, behavior: 'instant' });
   const coupes = [...vus].filter((e) => { const r = e.getBoundingClientRect(); return r.left < innerWidth && r.right > document.documentElement.clientWidth + 1; });
-  if (coupes.length) notes.push(`${coupes.length} texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : ${nommer(coupes[0])}`);
+  if (coupes.length && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1) notes.push(`${coupes.length} texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : ${nommer(coupes[0])}`);
   // Mot, date ou nombre coupé au milieu, sans trait d'union : colonne trop étroite, ou « overflow-wrap: anywhere » posé trop large.
   const NOMBRE = String.raw`\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?(?!\d)|\d{4}-\d\d-\d\d(?!\d)|\d+(?:[.,:/]\d+)*(?![\d\p{L}])`, JETON = new RegExp(`(?<![\\p{L}\\p{N}])(?:(${NOMBRE})|[\\p{Script=Latin}\\p{Script=Greek}\\p{Script=Cyrillic}\\p{M}\\p{N}]+(?:['’][\\p{L}\\p{M}]+)*)`, 'gu');
   const horsVue = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const r = p.getBoundingClientRect(); if (r.right <= 0 || r.bottom + scrollY <= 0 || ((r.width <= 2 || r.height <= 2) && getComputedStyle(p).overflow !== 'visible')) return true; } return false; };
@@ -269,7 +277,7 @@ try {
   for (const l of largeurs) {
     await page.setViewportSize({ width: l, height: l < 768 ? 844 : 900 });
     const rep = await ouvrir();
-    if (rep && rep.status() >= 400) defaut('réponse', `statut HTTP ${rep.status()}`, l);
+    if (rep && rep.status() >= 400 && !vus.has('statut')) { vus.add('statut'); defaut('réponse', `statut HTTP ${rep.status()}${rep.status() === 404 ? ' (voulu si c\'est ta page « introuvable » que tu contrôles)' : ''}`); }
     // Parcourt la page pour déclencher les contenus chargés ou révélés au défilement.
     await page.evaluate(async () => { for (let y = 0; y < Math.min(document.documentElement.scrollHeight, 30000); y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); });
     await page.waitForTimeout(500); suivre();
@@ -409,7 +417,8 @@ try {
   if (!fixes) infos.push('des couleurs changent seules : thème sombre non contrôlé, à regarder s\'il existe');
   else if (sombre) {
     for (const [r, d] of (await page.evaluate(auditer)).res) if (r === 'contraste' && !vus.has(r + d)) defaut(r, `en thème sombre, ${d}`);
-    await page.screenshot({ path: ecrire('theme-sombre.png'), fullPage: true }); infos.push('thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png');
+    for (const l of [390, 1440]) { await page.setViewportSize({ width: l, height: l < 768 ? 844 : 900 }); await ouvrir(); await page.screenshot({ path: ecrire(`sombre-${l}.png`), fullPage: true }); }
+    infos.push('thème sombre détecté : contrastes contrôlés, rendu à regarder sur sombre-390.png et sombre-1440.png');
   }
 
   suivre();

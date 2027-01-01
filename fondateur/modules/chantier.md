@@ -9,7 +9,7 @@
 - La demande en une phrase, et le livrable que l'utilisateur ouvrira.
 - Trois à dix critères `C1`, `C2`… : quoi observer, où, avec quelle valeur.
 - Hors périmètre : ce que la demande pourrait laisser croire et qui ne sera pas fait.
-- Hypothèses retenues, chacune réversible. Une seule question à l'utilisateur, et seulement si tout le reste en dépend.
+- Un produit neuf passe d'abord par `modules/questions-reponses.md` : `PLAN.md` donne les décisions, ne les redemande pas. Autre chantier : hypothèses réversibles, et une seule question, si tout le reste en dépend.
 
 ## 2. Recenser ce qui manque dès le départ
 
@@ -21,7 +21,7 @@ Un manque bloque **un lot**, pas le chantier : place ce lot en dernier et fais a
 
 ## 3. Découper
 
-Un bon lot a un seul responsable, un fichier livré, un contrôle, et tient dans une séance d'agent. Le **premier lot traverse tout** le système, même très mince (un écran, un appel, une donnée, un export) : il montre tôt les erreurs de liaison.
+Un bon lot a un seul responsable, un fichier livré, un contrôle, et tient dans une séance d'agent. Le **premier lot de code traverse tout** le système, même très mince (un écran, un appel, une donnée, un export) : il montre tôt les erreurs de liaison.
 
 | Lot | Spécialiste | Exécutant | Contrôleur | Modules | Reçoit | Livre | Après | Vague |
 |---|---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Un bon lot a un seul responsable, un fichier livré, un contrôle, et tient dans
 
 ## 4. Poser les jalons
 
-Un jalon est un état **montrable**, pas une date : « on saisit une facture et elle apparaît dans le journal ». Pour chacun : la preuve attendue, la décision à prendre (continuer, corriger, arrêter), et ce qu'on coupe si l'on prend du retard. Les coupes se choisissent maintenant, pas dans l'urgence.
+Un jalon est un état **montrable**, pas une date : « on saisit une facture et elle apparaît dans le journal ». Pour chacun : la preuve attendue, la décision à prendre (continuer, corriger, arrêter), et ce qu'on coupe si l'on prend du retard. Les coupes se choisissent maintenant, pas dans l'urgence. Ce qui engage de l'argent (devis signé, acompte, bail) passe après ce qui peut l'annuler ou le payer : autorisation rendue, aide demandée (`modules/aides-publiques-entreprise.md` §1).
 
 ## 5. Suivre
 
@@ -45,7 +45,7 @@ Travail d'une seule séance et d'un seul métier : saute ce module, une liste de
 
 - Chaque critère est couvert par au moins un lot, chaque lot sert au moins un critère.
 - Chaque lot a un responsable, un livrable, une preuve et un contrôleur différent de l'exécutant.
-- Les dépendances ne tournent pas en rond ; le premier lot traverse le système.
+- Les dépendances ne tournent pas en rond ; le premier lot de code traverse le système, après ce que la personne a demandé à voir d'abord.
 - Chaque accès manquant est rattaché au lot qu'il bloque et à la personne qui le débloque.
 
 *Méthode écrite pour Fondateur : aucun original public de ce nom n'a été trouvé.*

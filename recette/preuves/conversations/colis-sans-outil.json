@@ -1,0 +1,167 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 439,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   58.4
+  ],
+  [
+   "designer",
+   "sonnet",
+   59.8
+  ],
+  [
+   "designer",
+   "sonnet",
+   61.2
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   64.5
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   223.0
+  ]
+ ],
+ "cout_usd": 1.272,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 343.5 s",
+  "tours de questions": "0 pour 0 au plus",
+  "première question en moins de 45 s": "9.8 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 127.6 s, tous à 130.5 s ; étapes et défauts : 3/3/rien, 3/3/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "3305 caractères",
+  "le plan tient en une page": "3305 caractères"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 9.8,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, puis je m'y mets. Le dossier est vide, on part donc de zéro.\n\n**1. Avec ces colis, on fait quoi ?**\n- **A. On les garde** (accueil, point relais) : savoir où est chaque colis et qui l'a retiré\n- **B. On les livre** : suivre une tournée et prouver la remise\n- **C. On les expédie** : préparer les envois et suivre leur trajet\n\n**2. L'application est pour qui ?**\n- **A. Ton entreprise** : faite pour votre façon de travailler\n- **B. À vendre à des entreprises** : chacune a son compte et ses données séparées\n- **C. Les deux** : la tienne d'abord, prête à être vendue ensuite\n\nRéponds par exemple « 1A 2C » ou avec tes mots, ou écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 17.1,
+   "quoi": "réponse écrite",
+   "texte": "1A 2A"
+  },
+  {
+   "s": 23.0,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés pour des gens, dans ton entreprise. Encore trois questions.\n\n**3. La dernière fois qu'un colis t'a fait perdre du temps, c'était quoi ?**\n- **A. Introuvable** : le premier écran cherche un colis et dit où il est rangé\n- **B. Retrait contesté** : le premier écran enregistre la remise, avec signature\n- **C. Jamais retiré** : le premier écran liste les colis qui attendent, à relancer\n\n**4. Qu'est-ce qui est vrai chez toi ?** (plusieurs réponses possibles)\n- **A.** Plus de 50 colis par jour\n- **B.** Vous êtes plusieurs à vous en occuper\n- **C.** Le réseau coupe parfois\n- **D.** Vous avez déjà un lecteur de codes-barres ou un logiciel (dis lequel)\n- **E.** Rien de tout ça\n\n**5. Par quoi commencer ?**\n- **A. Les designs** (conseillé) : trois styles à essayer avant de construire\n- **B. Le code** : une version simple qui marche, le style ensuite\n- **C. Juste le plan** : une page à lire\n\nRéponds par exemple « 3A 4AB 5A », avec tes mots, ou « vas-y » et je choisis."
+  },
+  {
+   "s": 30.7,
+   "quoi": "réponse écrite",
+   "texte": "3A 4AB 5A"
+  },
+  {
+   "s": 34.4,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés par plusieurs personnes, plus de 50 par jour, et du temps perdu à retrouver le bon. Le premier écran dira où il est rangé."
+  },
+  {
+   "s": 49.4,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 66.1,
+   "quoi": "dit",
+   "texte": "L'équipe est au travail : trois styles se dessinent, chacun avec les mêmes écrans (retrouver un colis et le remettre, noter une arrivée), et le plan se complète en parallèle.\n\nRien à décider pour l'instant. Je te montre le plan dès qu'il est prêt, puis les trois styles à essayer."
+  },
+  {
+   "s": 95.9,
+   "quoi": "dit",
+   "texte": "Le plan est prêt, dans `PLAN.md` :\n\n- **Première version** (sur un appareil) : noter une arrivée, retrouver par le nom, marquer remis.\n- **Ensuite** : les mêmes colis partagés entre vous, avec un accès par personne.\n- **Coût** : la première version, rien ; le partage, à chiffrer avant de le construire.\n- **Existe déjà** : [Parcel Tracker](https://www.capterra.com/p/190220/Parcel-Tracker/pricing/) et PackageLog, vus en extraits de recherche seulement. Ils préviennent les destinataires ; version française non vérifiée.\n- **Je suppose** qu'internet passe là où vous rangez : sinon, le partage sera plus cher.\n\nRien à décider maintenant. Les trois styles sont encore en cours."
+  },
+  {
+   "s": 127.6,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 130.5,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 130.5,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 135.2,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 136.2,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 173.6,
+   "quoi": "dit",
+   "texte": "Les trois styles sont dessinés et le geste principal passe dans chacun ; je fais corriger deux détails d'affichage avant de te les montrer."
+  },
+  {
+   "s": 174.4,
+   "quoi": "dit",
+   "texte": "J'en retouche encore un."
+  },
+  {
+   "s": 201.3,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts. Je prendrais **A** : tu as demandé que l'écran dise où le colis est rangé, et il le fait avec le moins de choses à regarder.\n\n**Lequel on construit ?** Ouvre `maquettes/comparer.html`, cherche « Martin », remets le colis de Camille, puis note une arrivée. Pour les voir d'un coup d'œil : `maquettes/apercu.png`.\n\n- **A, « Quel nom ? »** (conseillé), clair : tu tapes un nom et la case s'affiche en grand. Tu perds la vue d'ensemble de la réserve, et il faut choisir une case à chaque arrivée.\n- **B, « La réserve »**, sombre : tes étagères sont dessinées à l'écran et la case du colis s'allume. Avec 150 colis, les cases ne montrent que quelques noms, et le dessin est à refaire si un meuble bouge.\n- **C, « Le vestiaire »**, vert : chaque colis reçoit un numéro à écrire au feutre sur le carton, sans étagère à choisir. Il faut poser les cartons dans l'ordre des numéros, sinon on les cherche à l'œil.\n- **Pas encore** : rien ne se construit, dis-moi ce qui te gêne.\n\nRéponds A, B, C ou « pas encore » ; un mélange marche aussi. Un oui lance la première version décrite dans `PLAN.md`.\n\nLe retrait de Camille a été joué automatiquement dans les trois, en format téléphone et ordinateur. Elles n'ont pas été essayées sur un vrai téléphone, et les noms sont inventés."
+  },
+  {
+   "s": 208.8,
+   "quoi": "réponse écrite",
+   "texte": "A"
+  },
+  {
+   "s": 213.5,
+   "quoi": "dit",
+   "texte": "A, « Quel nom ? », c'est parti : tu pourras noter une arrivée, retrouver un colis par le nom et le marquer remis."
+  },
+  {
+   "s": 226.4,
+   "quoi": "dit",
+   "texte": "La première version se construit. Rien à faire de ton côté : je te dis quoi ouvrir et quoi essayer dès qu'elle tient debout."
+  },
+  {
+   "s": 343.5,
+   "quoi": "construction",
+   "nom": "app/index.html"
+  },
+  {
+   "s": 434.1,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

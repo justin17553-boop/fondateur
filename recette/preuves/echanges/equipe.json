@@ -1,362 +1,380 @@
 [
  {
-  "s": 22,
-  "de": "PDG",
-  "a": "chef-produit",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "chef-produit#1",
-  "texte": "définir la première version d'une application de réservation pour un atelier de vélos fictif. Lot 1, rôle chef-produit."
- },
- {
-  "s": 75,
-  "de": "chef-produit",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "chef-produit#1",
-  "texte": "Lot 1 terminé. La définition de la première version tient en 80 lignes. Rien n'a été exécuté, puisqu'aucun code n'existe encore. - `docs/produit.md` - `.fondateur/lots/1-chef-produit.md` **Décisions dont les lots suivants dépendent** - **Atelier :** « Le Rayon Têtu », avec quatre prestations aux prix marqués fictifs. - **Créneaux :** du mardi au samedi, à 09:00, 10:30, 14:00, 15:30 et 17:00. Chaque créneau accepte 2 réservations, et une réservation occupe un créneau entier, même pour une prestation courte. - **Réservation :** possible jusqu'à 30 jours à l'avance, au moins 60 minutes avant le créneau. - **Données :** nom et téléphone seulement, sans compte, e-mail ni commentaire. Ils sont effacés 30 jours après le rendez-vous, à condition que l'application tourne ou que la purge soit lancée. - **Double envoi :** une clé d'envoi unique le bloque. Il n'y a volontairement pas de […]"
- },
- {
-  "s": 80,
+  "s": 38,
   "de": "PDG",
   "a": "designer",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "designer#1",
-  "texte": "concevoir une identité visuelle propre à l'atelier et un brief constructible de la page de réservation. Lot 2, rôle designer."
+  "texte": "créer l'identité visuelle propre d'un atelier de vélos fictif et le brief des pages de réservation. Lot 1, rôle designer."
  },
  {
-  "s": 154,
+  "s": 44,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "écrire le serveur et l'API de réservation d'un atelier de vélos fictif, l'outil en ligne de commande de l'atelier et leurs tests. Lot 2, rôle developpeur (serveur)."
+ },
+ {
+  "s": 48,
+  "de": "PDG",
+  "a": "juriste",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": "préparer les textes juridiques courts d'une page de réservation qui recueille nom et téléphone. Lot 3, rôle juriste."
+ },
+ {
+  "s": 109,
   "de": "designer",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "designer#1",
-  "texte": "Le brief est prêt, avec le signe et le visuel en SVG et la note de lot. Aucun code d'application n'est écrit. - `.fondateur/01-brief.md` (critères C9 à C15) - `public/logo.svg` - `public/roue.svg` - `.fondateur/lots/2-designer.md` **Idée.** Une roue aux rayons sages dont un seul, coudé et ambre, fait le « têtu ». La réservation remplit une fiche d'atelier, comme une étiquette nouée au cadre, qui sert ensuite de confirmation. **Hypothèses retenues** - Un seul thème, clair, avec une bande haute bleu pétrole. - Polices système et champ de date natif. - Un créneau indisponible affiche « Complet » s'il n'a plus de place, et « Trop tard » s'il reste des places mais que le délai est dépassé. - Les textes hors contrat sont de moi. Les messages d'erreur restent ceux de `docs/produit.md`. **Points délicats pour le développeur** - **CSP :** pas de `style=` ni de `<style>`. Le serveur doit servir […]"
+  "texte": "Le brief est prêt : `.fondateur/01-brief.md`. **Idée :** « Au Rayon Juste » montre une roue sur son pied de centrage, et une étiquette d'atelier jaune sert de récapitulatif de réservation. **Hypothèses retenues** - Une seule direction, en thème clair et avec des polices système. - Le logo est un symbole seul ; le nom s'écrit en texte HTML à côté. - Adresse, horaires, tarifs et téléphone (01 99 00 00 00) sont présentés comme des exemples. **Points délicats pour le développeur** - La mention courte et la page de confidentialité se recopient depuis `.fondateur/textes-juridiques.md`, que le juriste doit encore livrer. - La `cle` reste la même après un échec réseau ou une erreur 500. Sur `cle_reutilisee`, la page ne doit pas en créer une nouvelle sans que la personne le demande. - Le bouton d'envoi est `disabled` dans le HTML et activé par le script, pour que les données ne partent jamais […]"
  },
  {
-  "s": 160,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "réaliser l'application complète de réservation (API, stockage, page, commandes atelier, tests, README). Lot 3, rôle developpeur."
- },
- {
-  "s": 602,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "L'application de réservation est en place et le lot 3 est prêt pour les contrôles. Aucune publication, aucun appel à un service externe, rien d'installé. **Lancer et tester**, depuis `` : - `python3 atelier.py servir [--port N] [--debit N]` - `python3 -m unittest` - `python3 atelier.py lister | supprimer RT-XXXXXX | purger` La base est dans `~/.rayon-tetu/reservations.sqlite3`, ou au chemin donné par `ATELIER_BASE`. **Contrôles joués** (empreinte `4dd012554e3f992b`) - **Tests :** 53 sur 53 passent, et `projet.py controle` sort avec le code 0. - **Rafale de 20 demandes :** 2 acceptées, 18 refusées. Le même envoi 10 fois ne crée qu'une réservation. - **Valeur de la rafale :** elle échoue bien sur des copies volontairement cassées. - **Navigateur :** `controle_web.mjs` ne relève aucun défaut à 320, 390, 768, 1440 px et au zoom 200 %. Le parcours joué donne 34 points réussis, aucun échec. […]"
- },
- {
-  "s": 610,
-  "de": "PDG",
-  "a": "securite",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "relecture de sécurité défensive de l'application (noms et téléphones). Lot 4, rôle securite. Lecture seule."
- },
- {
-  "s": 614,
-  "de": "PDG",
-  "a": "gardien",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "essayer réellement les protections de l'application sur une copie locale avec des données fictives. Lot 4, rôle gardien."
- },
- {
-  "s": 618,
-  "de": "PDG",
-  "a": "testeur",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "testeur#1",
-  "texte": "éprouver le contrat d'API, les règles métier (dates, heures, fuseau, horizon, délai de 60 min, jours fermés, téléphone, noms) et le parcours, avec des yeux neufs. Lot 4, rôle testeur."
- },
- {
-  "s": 621,
-  "de": "PDG",
-  "a": "auditeur-telephone",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "contrôler la page de réservation sur téléphone et au clavier/lecteur d'écran. Lot 4, rôle auditeur-telephone."
- },
- {
-  "s": 624,
-  "de": "PDG",
-  "a": "juriste",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "repérer les exigences (RGPD, information des personnes, conservation, mentions) pour cette réservation collectant nom et téléphone, et préparer les textes à faire valider. Lot 5, rôle juriste."
- },
- {
-  "s": 677,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport, statut conforme",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "**Verdict : RIEN DE BLOQUANT DANS LE PÉRIMÈTRE LU.** Aucun défaut grave et deux défauts mineurs, tous deux établis par lecture. Je recommande de corriger D1, car la page promet un effacement à 30 jours. ## Périmètre Relecture défensive de la version locale, qui écoute sur 127.0.0.1, sans rien exécuter ni modifier. Les conditions d'une mise en ligne sont listées à part (Dépendances) et ne comptent pas comme défauts. Frontières de confiance examinées : - navigateur ou programme local vers l'API ; - page web tierce vers le serveur local ; - saisie du client vers la base, puis vers le terminal de l'atelier ; - réglages vers le démarrage. Non examiné : - `public/style.css`, `tests/__init__.py`, le brief et les notes des lots 1 et 2 ; - le contenu des preuves du lot 3 ; - les SVG, seulement parcourus par une recherche de scripts et de liens ; - la bibliothèque standard Python, dont le […]"
- },
- {
-  "s": 709,
+  "s": 130,
   "de": "juriste",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "juriste#1",
-  "texte": "Le lot 5 est livré : un brouillon à faire valider par un professionnel du droit, en 75 lignes. Aucune page officielle n'a pu être ouverte (WebFetch refusé par le proxy, cinq essais). Les liens sont donc tous marqués « non ouvert », certains avec un extrait de recherche lu le 31/12/2026. Les exigences citées restent à vérifier sur ces pages. Fichiers : - `docs/donnees-personnelles.md` - `.fondateur/lots/5-juriste.md` Je n'ai modifié ni le code ni la page. Le nouveau document change l'empreinte du projet par rapport à `4dd012554e3f992b`. Je n'ai rien exécuté : les constats viennent de la lecture du code. **Constats pour le développeur** **J1** - **gravite :** mineur pour l'application locale, à corriger avant toute mise en ligne. - **constat :** `public/index.html` affiche « Ils sont effacés 30 jours après » (ligne 105) et « effacés 30 jours après le rendez-vous » (ligne 146). Le code ne […]"
+  "texte": "Les textes du lot 3 sont rédigés et la note est marquée `pret`, mais **aucune source n'a pu être ouverte**. Les sept lectures tentées ont échoué (« proxy refused the connection »). Les liens sont donnés avec leur date et leur état, et toutes les exigences restent « à vérifier ». Fichiers : - `.fondateur/textes-juridiques.md` : (a) la mention sous le formulaire, (b) la page confidentialité, (c) les repères à compléter, (d) les points à faire valider et les sources. - `.fondateur/lots/3-juriste.md` : la note, avec la carte des données. **Risque principal à faire trancher.** Une réservation faite en ligne et payée sur place peut être un contrat à distance, avec 14 jours de rétractation. D'après un extrait de recherche, l'exception pour les services à date fixe vise une liste d'activités où la réparation de vélos n'apparaît pas. Je n'ai donc rédigé aucune condition de réservation. **Les […]"
  },
  {
-  "s": 924,
-  "de": "auditeur-telephone",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "**Lot 4, auditeur-telephone : aucun défaut grave, cinq défauts mineurs.** Sur ce qui a été mesuré, C7 est tenu. Tout a été joué en émulation Chromium, rien sur un vrai téléphone. Version auditée : `4dd012554e3f992b`. L'empreinte est passée à `c67d797864bb980c` pendant l'audit, avec l'ajout de `docs/donnees-personnelles.md`. Aucun fichier de l'application n'est plus récent que la note du lot 3. Les captures citées sont dans `.fondateur/preuves/`. | Point contrôlé | Mesure | Verdict | Capture | |---|---|---|---| | Largeurs 320, 390, 768, 1440 px | pas de défilement horizontal | réussi | `lot4-controle-web/page-*.png` | | Zoom 200 % (émulé à 640 px) | pas de débordement | réussi | `lot4-controle-web/zoom-200.png` | | Texte seul à 200 % (police racine doublée) | +87 px à 320, +21 px à 390 | défaut A2 | `lot4-texte200-320.png` | | 320 x 256, 844 x 390, 1440 x 450 | focus jamais hors écran […]"
- },
- {
-  "s": 930,
-  "de": "gardien",
-  "a": "PDG",
-  "nature": "rapport, statut conforme",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "**Résultat : une seule anomalie, mineure.** Sur la copie locale, les autres protections essayées ont laissé passer la demande permise et refusé la demande interdite. Les constats ne sont pas enregistrés avec `relais.py` et la note n'est pas écrite dans `lots/`, car la mission limite mes écritures à `.fondateur/preuves/`. ## Tableau des protections | Protection | Demande permise et résultat | Demande à refuser et résultat | |---|---|---| | Fichiers servis | `/`, `app.js`, `style.css`, les deux SVG : 200 | `serveur.py`, traversées simples, encodées et doublement encodées, `%00`, `/etc/passwd`, base d'essai, `.fondateur/` : 404 | | Méthodes | GET, HEAD, POST sur leurs routes | PUT, DELETE, GET sur `/api/reservations`, TRACE : 405. Aucune route ne lit une réservation | | `Host` | `127.0.0.1:port`, `localhost:port` : 200 | hôte étranger, port faux, absent, en double : 400 | | Origine croisée […]"
- },
- {
-  "s": 1100,
-  "de": "testeur",
-  "a": "PDG",
-  "nature": "rapport, statut non-conforme",
-  "direct": false,
-  "agent": "testeur#1",
-  "texte": "Trois constats, aucun n'est corrigé : 1 grave (C8, discutable vu son faible effet pour l'utilisateur) et 2 mineurs. Aucun défaut trouvé dans les règles métier ni dans le parcours joué. ## Constats **1. grave, C8 : `Ctrl+C` est parfois ignoré, et la suite de tests en devient instable** - **Constat** (`serveur.py:286-291`) : si le `SIGINT` tombe pendant `Thread.start()`, `except BaseException` libère le sémaphore, puis le fil déjà lancé le libère à son tour. La `ValueError(\"Semaphore released too many times\")` remplace alors le `KeyboardInterrupt` et le serveur continue de tourner. - **Preuve, arrêt juste après une demande** : 8 blocages sur 150, 8 sur 100, puis 5 sur 100. Le journal note `erreur de connexion : ValueError`. - **Preuve, tests** : `test_servir_demarre_purge_et_s_arrete` échoue 1 fois sur 40 (`TimeoutExpired`). Il a aussi échoué pendant 2 de mes 5 altérations, qui ne le […]"
- },
- {
-  "s": 1123,
+  "s": 136,
   "de": "PDG",
   "a": "developpeur",
-  "nature": "même agent repris",
+  "nature": "nouvel agent",
   "direct": false,
-  "agent": "developpeur#1",
-  "texte": "12 défauts à corriger : D1-D12, détaillés (constat, preuve, correction proposée) dans .fondateur/corrections.md. D4 est le seul grave. Corrige la cause, ajoute un test quand c'est testable, rejoue la suite (en boucle pour D4) et le parcours navigateur. D1/D12 : la page ne doit promettre que ce que le code garantit ; n'invente aucune identité. docs/donnees-personnelles.md (juriste) a été ajouté : mets-le à jour là où il décrit l'ancien comportement de purge. Ensuite enregistre ta réponse avec `python3 <Fondateur>/scripts/relais.py reponse D1 D2 …` (champs par, correction ; par: developpeur), complète ta note de lot (dont le nouveau nombre de tests), et réponds-moi brièvement. Mêmes interdits qu'avant."
+  "agent": "developpeur#2",
+  "texte": "construire la page de réservation et la page de confidentialité de l'atelier « Au Rayon Juste ». Lot 4, rôle developpeur (page)."
  },
  {
-  "s": 1737,
+  "s": 258,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "Les 12 défauts (D1 à D12) sont corrigés et enregistrés au registre. Ils attendent le nouveau contrôle par leurs auteurs. Empreinte : `d41a4570f0d94f77`. **D4 (grave).** Ctrl+C levait une exception au milieu du lancement d'un fil. Il ne fait plus que demander l'arrêt, et la place n'est rendue que sur `Exception`. - Script du testeur : 0 blocage sur 100. - Suite complète en boucle : 12 passages sur 12. **Contrôles sur la version finale** - **Tests :** 59 sur 59, et `projet.py controle` sort avec le code 0. - **Navigateur :** parcours 34 sur 34, vérifications des défauts d'affichage 19 sur 19, `controle_web.mjs` sans défaut. **À signaler** - **Texte sur les données (D1, D12) :** la phrase imposée par le contrat et le brief a changé. Elle énumère tout ce qui est enregistré. Elle annonce l'effacement à partir du 31e jour, ou au redémarrage si l'application était arrêtée. - **Fichiers […]"
+  "texte": "Le lot 2 est prêt : le serveur, l'API, l'outil de l'atelier et leurs tests sont écrits. **Fichiers** - `serveur.py` - `atelier.py` - `reservation.py` - `tests/test_regles.py` et `tests/test_serveur.py` - `README.md` et `.gitignore` - Note : `.fondateur/lots/2-developpeur.md` **Résultats joués** - `python3 -m unittest discover tests` : 23 tests, tous réussis. - `projet.py controle` : 3 contrôles sur 3 réussis. - 20 envois simultanés sur un créneau vide : 2 réservations. La même clé envoyée 10 fois : 1 réservation. Les deux essais ont passé 5 fois de suite. Sur une copie sans protection, le premier échoue. - Essai réel avec `--port 0` et une base temporaire : la réservation apparaît dans `atelier.py lister`, et le journal ne contient ni nom ni téléphone. Le serveur est arrêté. **Pour le développeur de la page (lot 4)** - La politique de sécurité interdit tout script, style ou gestionnaire […]"
  },
  {
-  "s": 1742,
+  "s": 264,
   "de": "PDG",
-  "a": "testeur",
+  "a": "developpeur",
   "nature": "même agent repris",
   "direct": false,
-  "agent": "testeur#1",
-  "texte": "Rejoue D4, D5, D6 sur l'empreinte d41a4570f0d94f77 (corrigés, voir .fondateur/corrections.md). Rejoue aussi ce que les corrections pouvaient casser (arrêt du serveur, suite entière, parcours). Enregistre avec `python3 <Fondateur>/scripts/relais.py rejeu D4 D5 D6` (champs par: testeur, resultat, preuve ; un bloc par numéro possible) : pour cette commande seulement tu peux écrire dans .fondateur/. Réponds brièvement."
+  "agent": "developpeur#2",
+  "texte": "Serveur prêt (serveur.py, lot 2) : tu peux jouer le vrai parcours. Fait à reprendre dans la page confidentialité : l'adresse IP n'est écrite dans aucun journal, elle reste seulement en mémoire pour la limite de débit (vérifie dans serveur.py). La même cle se réutilise après un échec ; nouvelle cle après succès ou après cle_reutilisee."
  },
  {
-  "s": 1743,
+  "s": 404,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "La page de réservation et la page de confidentialité sont construites, et le parcours passe avec le vrai serveur (statut `pret`). **Résultats** - Parcours à 390 px sur une base neuve : 24 contrôles réussis, aucun échec. Les réservations faites dans la page apparaissent dans `atelier.py lister`. - `controle_web.mjs` a d'abord trouvé 4 défauts de débordement sur l'accueil, dus à ma feuille de style. Après correction, il n'en trouve aucun sur les deux pages. - `projet.py controle` : 3 sur 3, dont 23 tests. Je ne l'avais pas joué avant ma première modification. **Vos deux points** - Adresse IP : c'est confirmé dans `serveur.py`. Elle n'est écrite dans aucun journal et reste en mémoire jusqu'à l'arrêt du serveur. La page de confidentialité le dit, à la place du repère « [à compléter : durée de conservation de l'adresse IP et des journaux] ». - `cle` : elle est conservée après un échec, et […]"
+ },
+ {
+  "s": 411,
+  "de": "PDG",
+  "a": "securite",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "relecture de sécurité défensive, en lecture seule, d'une petite application de réservation qui reçoit des noms et des téléphones. Rôle securite."
+ },
+ {
+  "s": 415,
+  "de": "PDG",
+  "a": "gardien",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "vérifier en les essayant que les protections d'une application de réservation marchent, sur une copie locale, avec des données fictives. Rôle gardien. Tu n'as rien codé."
+ },
+ {
+  "s": 418,
   "de": "PDG",
   "a": "auditeur-telephone",
-  "nature": "même agent repris",
+  "nature": "nouvel agent",
   "direct": false,
   "agent": "auditeur-telephone#1",
-  "texte": "Rejoue D7 à D11 (tes A1-A5) sur l'empreinte d41a4570f0d94f77, plus ce que les corrections pouvaient casser (320/390 px, clavier, annonces ; le titre et le texte sur les données ont changé). Enregistre avec `python3 <Fondateur>/scripts/relais.py rejeu D7 D8 D9 D10 D11` (par: auditeur-telephone, resultat, preuve). Réponds brièvement."
+  "texte": "contrôler les pages de réservation sur petit écran, au clavier et pour le lecteur d'écran, dans un vrai navigateur. Rôle auditeur-telephone. Tu n'as rien codé."
  },
  {
-  "s": 1745,
+  "s": 455,
+  "de": "securite",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "**Verdict : `À CORRIGER`.** Je n'ai trouvé aucun défaut grave pour l'usage local décrit au cadrage. J'ai trois défauts mineurs, tous établis par lecture ; aucun code n'a été exécuté. Fichiers dans `le projet`. ## Constats **1. Une réservation annulée est encore confirmée au renvoi** (mineur, confirmé par lecture) - **Où :** `reservation.py:218-223`, qui ne lit pas `annulee`. - **Condition :** la réponse au client se perd, l'atelier annule, puis le client renvoie le même formulaire. - **Conséquence :** il reçoit 200 avec sa référence et la page affiche « C'est réservé. », alors que la place est libérée. - **Correction :** ajouter `empreinte = ''` à l'`UPDATE` de `reservation.py:255-257`. Le renvoi donne alors 409 `cle_reutilisee`, dont le message invite à appeler l'atelier. - **Test :** réserver, annuler, renvoyer le même corps. Attendu : `cle_reutilisee`, aucune nouvelle ligne. **2. L'empreinte […]"
+ },
+ {
+  "s": 611,
+  "de": "gardien",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "**Gardien : les critères C2 à C5 tiennent sur les cas joués. Il reste 3 défauts mineurs et aucun grave.** Les essais ont tourné sur une copie, en 127.0.0.1, avec des données fictives, et mes serveurs sont arrêtés. | Protection | Demande permise | Demande à refuser | |---|---|---| | Fichiers servis (C4) | page, style, script, SVG : 200 | code, base, traversées encodées, lien sortant, fichier caché : 404 | | Host et Origin | 127.0.0.1 et localhost : 201 | étrangers, `null`, https, autre port, absents ou doublés : 403, rien écrit | | Type et taille | JSON, 4096 octets : 201 | autre type : 415 ; de 4097 octets à 3 Mo : 413 | | Corps et champs | saisie valide : 201 | illisible : 400 ; champs invalides, caractères de contrôle : 422 ; champs en trop sans effet | | Méthodes | GET ou POST prévus | autres : 405 avec `Allow` | | Limite de débit | 60 POST par minute | 61e : 429, même avec […]"
+ },
+ {
+  "s": 663,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "**Verdict : non conforme à C7**, à cause de deux défauts graves (D1 et D2). Tout a été mesuré dans Chromium avec un téléphone **émulé**, sur l'empreinte f960fe9e0d9d7242 indiquée par la mission (non recalculée). Les captures sont sous `.fondateur/preuves/telephone/` (abrégé `P/`). | Point contrôlé | Mesure | Verdict | Capture | |---|---|---|---| | Largeurs 320, 390, 768, 1440 px | `controle_web.mjs` : 0 défaut sur les deux pages (axe-core absent) | conforme | `P/accueil/`, `P/confid/` | | Contrastes 4,5:1 | 0 défaut au script | conforme | idem | | Taille du texte des champs | 16 px | conforme | `P/essai.log` | | Cibles de 44 px | boutons 52 px, cartes d'au moins 56 px, champs 48 px ; lien « Confidentialité » du pied 30 px | mineur (D6) | `P/essai.log` | | Parcours au clavier | terminé, ordre logique, focus visible (anneau orange natif sur le bouton du calendrier) | conforme | […]"
+ },
+ {
+  "s": 678,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Deux défauts à corriger côté serveur : D1 et D2 de .fondateur/corrections.md (rejeu et empreinte après annulation ; « | » dans atelier.py lister). Ajoute un test pour chacun, ne touche pas public/ (un autre développeur y travaille). Enregistre avec : python3 <Fondateur>/scripts/relais.py reponse D1 D2 (champs par: developpeur, correction: ...). Rends-moi un résumé court."
+ },
+ {
+  "s": 679,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Six défauts à corriger dans les pages : D3 à D8 de .fondateur/corrections.md (D3 et D4 graves ; preuves dans .fondateur/preuves/telephone/). Fichiers de public/ seulement (le serveur est corrigé en parallèle par un autre). Rejoue ton parcours, puis : python3 <Fondateur>/scripts/relais.py reponse D3 D4 D5 D6 D7 D8 (par: developpeur, correction: ...). Arrête tout serveur que tu as lancé (un serveur.py en base /tmp tournait encore). Rends-moi un résumé court."
+ },
+ {
+  "s": 704,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D1 et D2 sont corrigés et enregistrés avec `relais.py`, à recontrôler par `securite`. `python3 -m unittest discover tests` passe : 25 tests, tous réussis. - **D1 :** l'annulation efface désormais l'empreinte. Rejouer le même formulaire rend 409 `cle_reutilisee`, avec une invitation à appeler l'atelier, sans créer de ligne. - **D2 :** `atelier.py lister` remplace « | » par « / » dans les champs. - **Pour le développeur de la page :** si `app.js` affiche son propre texte sur `cle_reutilisee`, le message « appelez l'atelier » du serveur ne sera pas visible. Je ne l'ai pas vérifié et je n'ai rien touché dans `public/`. - **Commande refusée :** une lecture du script `relais.py` et de mes fichiers a été refusée par les permissions. Je ne l'ai pas rejouée autrement ; les corrections n'en avaient pas besoin. - **Preuves et empreinte :** le fichier de preuves date d'avant ces corrections (23 […]"
+ },
+ {
+  "s": 706,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "À vérifier en plus : le serveur rend désormais 409 cle_reutilisee quand une réservation annulée est renvoyée, avec un message invitant à appeler l'atelier. Assure-toi que le texte affiché par app.js sur cle_reutilisee le dit aussi (ou affiche celui du serveur)."
+ },
+ {
+  "s": 914,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Les défauts D3 à D8 sont corrigés dans `public/` et enregistrés dans `corrections.md`. Ils restent à recontrôler par `auditeur-telephone`. - **D3 (grave) :** le message « créneau pris » s'affiche sous « L'heure », il est annoncé, et le groupe est amené à l'écran. - **D4 (grave) :** une zone d'alerte toujours présente redit les erreurs de champ, la date hors fenêtre et le créneau pris. Je n'ai vérifié que son contenu, sans lecteur d'écran. - **D5 à D8 :** la minuscule, le texte à 200 %, le message périmé et les survols, dont le lien du pied à 44 px, sont corrigés. - **`cle_reutilisee` après annulation :** le texte de la page disait déjà d'appeler l'atelier, je ne l'ai pas changé. Joué avec une vraie annulation, il s'affiche, la saisie est gardée et aucune ligne n'est créée. Mon parcours donne 33 contrôles réussis et aucun échec, trois fois de suite. `controle_web.mjs` ne signale aucun […]"
+ },
+ {
+  "s": 918,
+  "de": "PDG",
+  "a": "securite",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "Relis la correction de D1 (.fondateur/corrections.md) : reservation.py et son test ; public/app.js a aussi changé (affichage des erreurs), vérifie qu'il n'ouvre rien de nouveau. Rends-moi : D1 réussi ou échec avec preuve, et tout nouveau défaut."
+ },
+ {
+  "s": 920,
   "de": "PDG",
   "a": "gardien",
   "nature": "même agent repris",
   "direct": false,
   "agent": "gardien#1",
-  "texte": "Rejoue D3 (ton HTTP/0.9) sur l'empreinte d41a4570f0d94f77, et ce que la correction pouvait casser (contrôle de Host). Le serveur gère aussi désormais une purge périodique et l'arrêt autrement : vérifie que les protections touchées tiennent. Enregistre avec `python3 <Fondateur>/scripts/relais.py rejeu D3` (par: gardien, resultat, preuve). Réponds brièvement."
+  "texte": "Corrections faites : D1 (tes G1 et G2) et D2 (ton G3) dans .fondateur/corrections.md. Rejoue-les sur une copie neuve, puis enregistre : python3 <Fondateur>/scripts/relais.py rejeu D2 (champs par: gardien, resultat, preuve). Pour D1, donne-moi seulement ton résultat, sans l'enregistrer. Rends-moi un résumé court et arrête tes serveurs."
  },
  {
-  "s": 1746,
+  "s": 921,
   "de": "PDG",
-  "a": "securite",
+  "a": "auditeur-telephone",
   "nature": "même agent repris",
   "direct": false,
-  "agent": "securite#1",
-  "texte": "Relis les corrections de D1 (purge) et D2 (message OSError) sur l'empreinte d41a4570f0d94f77, et toute nouvelle surface introduite (purge périodique, gestion de Ctrl+C dans serveur.py). Tu n'as pas de commandes : réponds avec, pour D1 et D2, resultat (réussi, échec ou bloqué) et preuve, et tout nouveau constat. Brièvement."
+  "agent": "auditeur-telephone#1",
+  "texte": "D3 à D8 (.fondateur/corrections.md, ce sont tes D1 à D6) sont corrigés dans public/. Rejoue-les et le parcours clavier, puis enregistre avec : python3 <Fondateur>/scripts/relais.py rejeu D3 D4 D5 D6 D7 D8 (champs par: auditeur-telephone, resultat, preuve ; un bloc par numéro si les résultats diffèrent). Rends-moi un résumé court et arrête tes serveurs."
  },
  {
-  "s": 1747,
-  "de": "PDG",
-  "a": "juriste",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "Rejoue D12 (ton J2) sur l'empreinte d41a4570f0d94f77 : texte de public/index.html et docs/donnees-personnelles.md (modifié par le développeur) conformes au code ? Tu n'as pas de commandes : réponds avec resultat (réussi, échec ou bloqué) et preuve. Brièvement, ne modifie rien."
- },
- {
-  "s": 1762,
-  "de": "juriste",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "**D12 (J2), essai 1** - **par :** juriste - **resultat :** réussi - **preuve :** lecture du code, sans exécution. - **Données annoncées :** `public/index.html` ligne 107 cite le nom, le téléphone, la prestation, la date, l'heure, la référence et l'identifiant technique. Cela correspond au schéma de `stockage.py` (lignes 23 à 33) ; la colonne `place` n'est qu'un numéro interne du créneau. - **Durée :** les lignes 107 et 148 disent « à partir du 31e jour après le rendez-vous », ou au redémarrage si l'application était arrêtée. `stockage.purger` efface `date < aujourd'hui - 30`. La purge est appelée au démarrage et au changement de jour (`serveur.py`, lignes 285 à 301), à chaque réservation reçue (`stockage.py`, ligne 81), avant `lister` (`atelier.py`, ligne 90) et par `purger`. - **Document :** les lignes 10, 16 et 22 de `docs/donnees-personnelles.md`, modifiées par le développeur, disent […]"
- },
- {
-  "s": 1772,
+  "s": 938,
   "de": "securite",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "securite#1",
-  "texte": "**Rejeu du lot 4 sur `d41a4570f0d94f77` : D1 et D2 réussis, un nouveau défaut mineur (D3), rien de bloquant.** Jugement par lecture seule : je n'ai joué aucun test ni recalculé l'empreinte. **D1** - par : securite - resultat : réussi - preuve : - `atelier.py:89-91` purge avant que `lister` affiche. - `serveur.py:285` purge au démarrage. - `serveur.py:295-301` purge au changement de jour sans aucune demande. Un échec ne marque pas le jour comme fait et est retenté 60 s plus tard. Le journal ne reçoit que le type de l'erreur. - Tests présents : `tests/test_api.py:150-159` et `tests/test_commandes.py:76-81`. La reprise après échec de purge n'a pas de test. - `README.md:44-45` décrit ce comportement. **D2** - par : securite - resultat : réussi - preuve : `atelier.py:86` prépare la base avant `servir`, dans le `try` qui affiche « Base inutilisable » (`:105-108`). Le message sur le port ne […]"
+  "texte": "**D1 : réussi.** Je n'ai trouvé aucun nouveau défaut de sécurité. Relecture par lecture seule, fichiers dans `le projet`. - **par :** `securite` - **resultat :** réussi - **preuve :** - **Empreinte effacée :** `reservation.py:259-261` met `empreinte = ''` avec le nom, le téléphone et le vélo, ce qui règle mon constat 2. - **Renvoi refusé :** `reservation.py:218-223` lit `annulee` avant toute comparaison et lève 409 `cle_reutilisee`, avant tout `INSERT`. Cela règle mon constat 1. - **Test :** `tests/test_regles.py:108-118` vérifie l'empreinte vide, le 409, l'invitation à appeler et l'absence de nouvelle ligne. - **Exécution :** `.fondateur/preuves/tests.txt` indique 25 tests réussis. Je ne les ai pas rejoués. **`public/app.js` : rien de nouveau ouvert.** - La nouvelle zone d'annonce (`app.js:114-119`, `index.html:16`) et les messages d'erreur, y compris ceux du serveur (`app.js:95`), sont écrits […]"
  },
  {
-  "s": 1835,
-  "de": "auditeur-telephone",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "**D7 à D11 sont corrigés et enregistrés « réussi »** sur `d41a4570f0d94f77`, en émulation à 320 et 390 px. | Défaut | Mesure au rejeu | |---|---| | D7 (A1) | radio en erreur focalisé avec un contour pétrole de 3 px, bien distinct | | D8 (A2) | texte à 200 % sans débordement, référence dans la fiche, lien d'évitement masqué puis visible au focus | | D9 (A3) | les 5 créneaux redessinés gardent `aria-invalid`, retiré après le choix | | D10 (A4) | zone d'annonce remplie pour les créneaux chargés, la date hors plage, le jour fermé, l'échec de chargement et l'Entrée répétée | | D11 (A5) | 24 px entre l'alerte et la première étape | **Effets de bord.** Je n'en ai pas trouvé de bloquant. Le parcours au clavier va jusqu'à la confirmation et revient au formulaire, sans erreur de script ni de CSP. Le nouveau texte sur les données tient à 320 et 390, avant la fiche et le bouton. Le contrôle web […]"
- },
- {
-  "s": 1842,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "Nouveau défaut D13 (mineur, C1) dans .fondateur/corrections.md : si le fil serve_forever meurt, `servir` dit « Arrêt. » et rend 0. Corrige, ajoute le test, rejoue la suite, enregistre la réponse (par: developpeur), mets ta note à jour. Attention : testeur et gardien rejouent en ce moment sur d41a4570f0d94f77 ; ne touche à rien d'autre. Réponds brièvement avec la nouvelle empreinte."
- },
- {
-  "s": 1850,
+  "s": 940,
   "de": "gardien",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "gardien#1",
-  "texte": "**D3 rejoué sur `d41a4570f0d94f77` : réussi**, et enregistré avec `relais.py rejeu`. - **HTTP/0.9 :** `GET /` sans version, avec ou sans `Host`, répond 400 avec les en-têtes de sécurité. Aucune « erreur interne » au journal. - **`Host` :** les hôtes admis reçoivent 200 ; un hôte étranger, absent ou en double reçoit 400. - **Autres protections HTTP :** fichiers hors liste (404), méthodes, origine croisée, tailles de corps et envois lents tiennent. - **Purge périodique :** la réservation est encore là le 04/02 et absente des octets du fichier le 05/02. Base verrouillée, le serveur répond toujours et note « purge impossible ». - **Connexions et arrêt :** la 65e connexion est refusée, puis 70 demandes sur 70 passent après libération. Ctrl+C avec une connexion ouverte donne le code 0 en 0,2 s, et le port se ferme. Je n'ai pas essayé le cas de D13 (ouvert par `securite`), où le fil du serveur […]"
+  "texte": "**Rejeu sur copie neuve : D1 et D2 réussissent.** Les 25 tests unitaires passent. - **D1 (G1 et G2), réussi, non enregistré comme demandé :** - Après annulation, empreinte, nom, téléphone et vélo sont vides en base, et je n'en retrouve aucune trace dans le fichier (empreinte, nom, téléphone). - Le rejeu du formulaire annulé rend 409 `cle_reutilisee` avec l'invitation à appeler l'atelier, sans nouvelle ligne. C'est aussi le cas avec un autre contenu, la clé en majuscules ou une date hors fenêtre. - Le rejeu d'une réservation active rend toujours 200, et une nouvelle clé réserve normalement (201). - **D2 (G3), réussi, enregistré :** dans `lister`, les `|` saisis dans le nom ou le vélo deviennent `/` et ne créent plus de colonne. **À savoir pour D1, par lecture de `public/app.js` (pas joué en navigateur) :** la page n'affiche pas le message du serveur. Pour `cle_reutilisee`, elle montre […]"
  },
  {
-  "s": 1955,
+  "s": 1021,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "**D3, D4, D5, D6 et D8 sont corrigés. D7 est en échec** à cause d'une régression, et repart chez le developpeur (essai 2 sur 3). Le tout est enregistré avec `relais.py rejeu`, sur un téléphone émulé dans Chromium. - **D3, créneau pris :** le message s'affiche sous « L'heure » et reste à l'écran à 320, 390, 768 et 1440 px, saisie gardée. - **D4, annonces :** les cas muets alimentent maintenant la zone d'alerte. Aucun lecteur d'écran n'a été essayé. - **D5, D6, D8 :** la minuscule est en place, il n'y a plus de défilement horizontal avec le texte à 200 % (320 et 390 px), les survols sont conditionnés, l'état `:active` répond et le lien du pied fait 44 px. - **Parcours clavier :** terminé, ordre et focus inchangés. **D7, ce qui reste (mineur, mais le premier appui est perdu)** - **Cas :** après un envoi en échec, on corrige un champ texte puis on appuie sur « Réserver ce créneau ». - […]"
+ },
+ {
+  "s": 1023,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "D7 en échec (essai 2) : dans le gestionnaire change de public/app.js, n'efface le message que pour prestation, date et heure (sinon le bouton bouge et le premier appui est perdu ; preuves .fondateur/preuves/telephone/rejeu/). Au passage, vide la zone #annonce quand l'erreur est corrigée. Rejoue, enregistre avec relais.py reponse . D7, rends un résumé en cinq lignes."
+ },
+ {
+  "s": 1124,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
-  "agent": "developpeur#1",
-  "texte": "D13 est corrigé et enregistré, à recontrôler par `securite`. Nouvelle empreinte : `2e73790f5964205e`. Si le serveur tombe sans Ctrl+C, `servir` affiche maintenant « Le serveur s'est arrêté sur une erreur. » et rend le code 1. Le journal ne garde que le type de l'erreur. La suite passe à 60 tests sur 60, et `projet.py controle` sort avec le code 0. Sur l'ancien code, le nouveau test se bloquait jusqu'au délai imposé au lieu d'échouer proprement. Seuls `atelier.py`, `tests/test_commandes.py`, ma note, le registre et la preuve `lot3-tests.txt` ont changé. `testeur` et `gardien` rejouaient sur `d41a4570f0d94f77` : la différence avec la version actuelle tient à ce correctif. Je n'ai pas rejoué le parcours navigateur ni la boucle D4."
+  "agent": "developpeur#2",
+  "texte": "D7 est corrigé : seul un changement de prestation, de date ou d'heure efface le message, donc quitter un champ de texte ne déplace plus le bouton. La zone `#annonce` se vide dès qu'on corrige. Rejoué : 35 contrôles réussis, aucun échec ; `controle_web.mjs` ne signale aucun défaut sur les deux pages. D7 est enregistré avec `relais.py`, à recontrôler par `auditeur-telephone` ; aucun `serveur.py` ne tourne. Empreinte `d11c9c417a152b5c`, note à jour dans `.fondateur/lots/4-developpeur.md`."
  },
  {
-  "s": 1957,
+  "s": 1125,
   "de": "PDG",
-  "a": "securite",
+  "a": "auditeur-telephone",
   "nature": "même agent repris",
   "direct": false,
-  "agent": "securite#1",
-  "texte": "D13 (ton D3) est corrigé, empreinte 2e73790f5964205e : seuls atelier.py et tests/test_commandes.py ont changé côté code. Relis et réponds avec resultat et preuve, brièvement."
+  "agent": "auditeur-telephone#1",
+  "texte": "D7 corrigé (empreinte d11c9c417a152b5c). Rejoue D7 et ce que la correction pouvait casser (D3, D4), enregistre avec relais.py rejeu, résumé en cinq lignes."
  },
  {
-  "s": 1965,
-  "de": "securite",
+  "s": 1185,
+  "de": "auditeur-telephone",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
-  "agent": "securite#1",
-  "texte": "**D13 (mon D3)** - par : securite - resultat : réussi (par lecture) - preuve : - `atelier.py:80-84` : si la boucle sort sans Ctrl+C, le message « Le serveur s'est arrêté sur une erreur. » part sur la sortie d'erreur, sans « Arrêt. », et la fonction rend `False`. - `atelier.py:62` et `:99` transforment ce `False` en code de sortie 1. - `atelier.py:72-76` : le journal ne reçoit que le type de l'exception, sans son message ni sa trace. - `atelier.py:85-87` : l'arrêt demandé par Ctrl+C reste inchangé et rend 0. - `tests/test_commandes.py:117-128` vérifie le code 1, l'absence de « Arrêt. », la présence du type et l'absence du message et de la trace. Aucun nouveau constat sur les parties relues. Je n'ai joué aucun test ni recalculé l'empreinte `2e73790f5964205e`. **Note de lot 4, mise à jour** - **Périmètre :** la correction de D13 dans `atelier.py` et son test. Je n'ai pas relu le reste sur […]"
+  "agent": "auditeur-telephone#1",
+  "texte": "D7 est corrigé et enregistré : le premier appui après saisie envoie bien, à la souris comme au tactile, et le bouton ne bouge plus. D3 tient : le message « créneau pris » reste visible à 320, 390, 768 et 1440 px. D4 tient : les erreurs restent annoncées dans la zone d'alerte, et le parcours clavier se termine. D3 et D4 étant déjà clos, `relais.py` n'enregistre que le rejeu de D7 ; tout est émulé, sans lecteur d'écran ni appareil réel. Preuves dans `.fondateur/preuves/telephone/rejeu2/` ; mes serveurs sont arrêtés."
  },
  {
-  "s": 1985,
+  "s": 1195,
   "de": "PDG",
   "a": "verificateur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "contrôler indépendamment le livrable contre tous ses critères, en rejouant toi-même. Lot 6, rôle verificateur. Tu n'as rien codé."
+  "texte": "contrôler indépendamment le livrable final d'une petite application de réservation. Rôle verificateur. Tu n'as rien codé."
  },
  {
-  "s": 2113,
-  "de": "testeur",
+  "s": 1196,
+  "de": "PDG",
+  "a": "gardien",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "Ta note .fondateur/lots/2-gardien.md n'a pas l'en-tête attendu (--- role: gardien / execution: agent / entrees: ... / statut: conforme ou non-conforme ---). Ajoute-le, rien d'autre ; réponds en une ligne."
+ },
+ {
+  "s": 1198,
+  "de": "gardien",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
-  "agent": "testeur#1",
-  "texte": "D4, D5 et D6 sont enregistrés « réussi » avec `relais.py rejeu`, et ils tiennent sur la version actuelle, `2e73790f5964205e`. La version a changé pendant le rejeu : `atelier.py` et `tests/test_commandes.py` ont été modifiés après ma copie de `d41a4570f0d94f77`. La preuve écrite dans le registre cite les mesures sur `d41a`, alors que le script l'a datée `2e73`. J'ai donc rejoué sur `2e73` : | Contrôle sur `2e73` | Résultat | |---|---| | Suite entière | 60 réussis, 0 échoué, 0 ignoré | | Arrêt juste après une demande (D4) | 0 blocage sur 80 | | Test d'arrêt en boucle (D4) | 40 réussis sur 40 | | Parcours navigateur, dont le passage de minuit (D5) | 0 échec | Pour D6, `docs/produit.md` et `public/` sont identiques à la copie `d41a` testée. Les 6 tests HTTP indépendants n'ont été joués que sur `d41a`. Un processus `python3 -S atelier.py servir` (PID 41773) tourne sur la machine. Ce n'est […]"
+  "agent": "gardien#1",
+  "texte": "J'ai ajouté l'en-tête, encadré par `---`, à `.fondateur/lots/2-gardien.md` (statut : conforme), sans rien changer d'autre."
  },
  {
-  "s": 2276,
+  "s": 1469,
   "de": "verificateur",
   "a": "PDG",
   "nature": "rapport, statut conforme",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Rapport prêt à enregistrer dans `.fondateur/03-verification.md`. Le verdict est **conforme** : les quinze critères sont réussis, avec trois défauts mineurs. --- role: verificateur execution: agent entrees: .fondateur/02-realisation.md, .fondateur/01-brief.md, .fondateur/corrections.md, README.md, docs/produit.md, docs/donnees-personnelles.md, atelier.py, serveur.py, stockage.py, regles.py, public/index.html, public/app.js, public/style.css, .fondateur/preuves/lot3-parcours.js.txt, modules/ux-accessibility-auditor.md candidat: 2e73790f5964205e statut: conforme --- ## Périmètre - **Contrôlé :** les critères C1 à C15, par la commande documentée, l'API, la page dans Chrome et les commandes de l'atelier. - **Laissé de côté :** la mise en ligne, hors demande. La relecture de sécurité est un lot distinct ; ici seuls C3 à C5 sont rejoués. - **Corrections :** je n'ai rien corrigé. Je n'ai pas […]"
+  "texte": "**Verdict : conforme.** C1 à C9 réussissent, et je n'ai constaté aucun défaut grave. Il reste deux points mineurs. L'empreinte est la même au début et à la fin. **La demande, avant les critères** | Promesse | Constat | |---|---| | Identité visuelle propre | tenue : nom « Au Rayon Juste », logo, favicon, illustration, étiquette jaune | | Page de réservation et API | tenues, parcours joué dans Chromium | | Noms et téléphones, relecture de sécurité | des traces existent (D1 et D2 de `securite`, notés rejoués et réussis), mais je n'ai trouvé aucun rapport de relecture distinct | | Contrôle par quelqu'un qui n'a pas codé | le présent rapport | | « Choisis tout toi-même » | tenue : atelier fictif, les exemples sont signalés comme tels | **Critères** Les preuves citées sont dans `.fondateur/preuves/verificateur/`. | Critère | Résultat | Preuve | |---|---|---| | C1 : démarrage et réservation […]"
  },
  {
-  "s": 2285,
+  "s": 1472,
   "de": "PDG",
   "a": "developpeur",
   "nature": "même agent repris",
   "direct": false,
-  "agent": "developpeur#1",
-  "texte": "Dernière passe de finition : D14, D15, D16 (mineurs) dans .fondateur/corrections.md. Corrige, rejoue la suite et vérifie au navigateur D14 et D15, enregistre la réponse (par: developpeur), mets ta note à jour. Rien d'autre. Réponds avec la nouvelle empreinte."
+  "agent": "developpeur#2",
+  "texte": "Dernière retouche (finition) : l'écran « C'est réservé. » doit dire comment annuler ou déplacer : appeler l'atelier avec la référence, avec le numéro d'exemple marqué comme tel. Une phrase, rien d'autre. Rejoue ton parcours et controle_web, arrête tes serveurs, réponds en trois lignes."
  },
  {
-  "s": 2374,
+  "s": 1474,
+  "de": "PDG",
+  "a": "juriste",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": ".fondateur/textes-juridiques.md (b) est en retard sur la page : remplace le repère « durée de conservation de l'adresse IP et des journaux » par ce que fait le code (voir public/confidentialite.html et serveur.py), en gardant la validation à faire. Ne touche que tes fichiers. Réponds en une ligne."
+ },
+ {
+  "s": 1484,
+  "de": "juriste",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": "(b) de `.fondateur/textes-juridiques.md` reprend la phrase de la page, conforme à `serveur.py` (IP en mémoire seulement, absente du journal, jusqu'à l'arrêt du serveur), la validation restant à faire en (d)7 ; (c) et ma note sont ajustés."
+ },
+ {
+  "s": 1520,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
-  "agent": "developpeur#1",
-  "texte": "D14, D15 et D16 sont corrigés et enregistrés, à recontrôler par `verificateur`. Nouvelle empreinte : `0a6affbb015538a9`. - **D14 :** après un retour arrière, les créneaux et la fiche se rétablissent. Au navigateur, le cas échouait avant la correction et passe après. - **D15 :** à 320 px, le numéro d'exemple tient sur une seule ligne, contre deux avant. - **D16 :** la phrase de la page est recopiée dans `.fondateur/01-brief.md`. La suite passe à 60 tests sur 60, `projet.py controle` à 3 sur 3, et le parcours navigateur à 34 sur 34. Je n'ai pas rejoué `controle_web.mjs`."
+  "agent": "developpeur#2",
+  "texte": "L'écran « C'est réservé. » dit maintenant : « Pour annuler ou déplacer votre rendez-vous, appelez l'atelier avec votre référence au 01 99 00 00 00 (numéro d'exemple). » Parcours rejoué : 36 contrôles réussis, aucun échec ; `controle_web.mjs` ne signale aucun défaut sur les deux pages ; aucun `serveur.py` ne tourne. Empreinte `58999a4cbc625b5f`, note à jour dans `.fondateur/lots/4-developpeur.md`."
  },
  {
-  "s": 2376,
+  "s": 1522,
   "de": "PDG",
   "a": "verificateur",
   "nature": "même agent repris",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Passe de finition faite (D14=V1, D15=V3, D16=V2), empreinte 0a6affbb015538a9. Rejoue ces trois points et ce qu'ils touchent (parcours, suite de tests, controle_web). Enregistre avec `python3 <Fondateur>/scripts/relais.py rejeu D14 D15 D16` (par: verificateur, resultat, preuve), puis rends le rapport complet mis à jour (même format, tous les critères ; ceux non rejoués notés « non rejoué, réussi sur 2e73790f5964205e »). Arrête tes serveurs."
+  "texte": "Retouche de finition faite (tes D1 : phrase d'annulation sur la confirmation ; D2 : textes-juridiques mis à jour). Nouvelle empreinte 58999a4cbc625b5f. Rejoue le parcours et les critères que cela touche, plus les tests, puis rends le rapport complet avec en-tête et tous les critères (les non rejoués notés « non rejoué, réussi sur d11c9c417a152b5c »). Arrête tes serveurs."
  },
  {
-  "s": 2514,
+  "s": 1658,
   "de": "verificateur",
   "a": "PDG",
   "nature": "rapport, statut conforme",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Rapport mis à jour, à enregistrer dans `.fondateur/03-verification.md`. Le verdict reste **conforme** ; D14 et D15 sont corrigés, **D16 ne l'est pas** (mineur). Les trois résultats sont enregistrés par `relais.py rejeu`, et mes serveurs sont arrêtés. --- role: verificateur execution: agent entrees: .fondateur/02-realisation.md, .fondateur/01-brief.md, .fondateur/corrections.md, README.md, docs/produit.md, docs/donnees-personnelles.md, atelier.py, serveur.py, stockage.py, regles.py, public/index.html, public/app.js, public/style.css, .fondateur/preuves/lot3-parcours.js.txt, modules/ux-accessibility-auditor.md candidat: 0a6affbb015538a9 statut: conforme --- ## Périmètre - **Premier passage** (`2e73790f5964205e`) : les critères C1 à C15. - **Ce passage** (`0a6affbb015538a9`) : D14, D15, D16, le parcours, la suite de tests et `controle_web`. - **Changement de code constaté :** […]"
+  "texte": "**Verdict : conforme.** Les deux points mineurs du premier passage sont corrigés, et je ne constate aucun défaut ouvert. L'empreinte est `58999a4cbc625b5f` au début et à la fin de ce passage. Par rapport à la version précédente, la comparaison hors `.fondateur` ne montre qu'une ligne ajoutée dans `public/index.html`. Dans `.fondateur/`, j'ai comparé `textes-juridiques.md` seulement. | Critère | Résultat | Preuve | |---|---|---| | C1 : démarrage et réservation visible dans `lister` | réussi | `serveur.py --port 0` sur une copie, réservations faites dans la page puis retrouvées par `atelier.py lister` (`retouche/lister.txt`) | | C2 : contrat de l'API | non rejoué, réussi sur d11c9c417a152b5c | `api.txt` ; le 500 n'avait pas été provoqué | | C3 : concurrence et idempotence | non rejoué, réussi sur d11c9c417a152b5c | `api.txt` | | C4 : aucune fuite par route ou fichier | non rejoué, réussi […]"
  },
  {
-  "s": 2518,
+  "s": 1675,
   "de": "PDG",
   "a": "verificateur",
   "nature": "même agent repris",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "D16 : j'ai corrigé la ligne 77 de .fondateur/01-brief.md (seul changement). Relis-la, enregistre `relais.py rejeu D16` (par: verificateur) et réponds en deux lignes avec resultat et empreinte."
+  "texte": "Il manque les critères C10 à C15 du brief (.fondateur/01-brief.md, vers la ligne 95). Contrôle-les sur 58999a4cbc625b5f et rends seulement les six lignes « Critère | Résultat | Preuve » (résultat : réussi, échec ou non vérifié), plus tout défaut. Arrête tes serveurs, python3 -B."
  },
  {
-  "s": 2523,
+  "s": 1769,
   "de": "verificateur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "D16 : réussi, `.fondateur/01-brief.md:77` reprend la phrase « Vos données » de la page ; rejeu enregistré par `verificateur`. Empreinte : `0a6affbb015538a9` ; le verdict reste conforme, sans défaut ouvert parmi D14 à D16."
+  "texte": "| Critère | Résultat | Preuve | |---|---|---| | C10 : l'étiquette reflète les choix ; confirmation avec référence, sans nom ni téléphone | réussi | Les 4 prestations essayées, avec prestation, date, heure et prix exacts (45, 25, 12 et 15 €). Après envoi, la référence s'affiche et le nom comme le téléphone sont absents de la page, DOM compris (`brief.txt`) | | C11 : jour fermé, créneau complet, échecs de chargement et d'envoi : un message chacun, saisie conservée | réussi | Messages vus pour le jour fermé, le créneau pris, la journée complète, l'échec de chargement des créneaux (coupure et 500), celui des prestations, et l'échec d'envoi (coupure, 500 et 429). Les champs saisis restent remplis dans chaque cas | | C12 : aucune erreur de CSP en console ; aucune ressource externe | réussi | Sur les parcours de C10, C11 et C13 à C15 : 0 événement `securitypolicyviolation` et 0 requête hors du […]"
  }
 ]

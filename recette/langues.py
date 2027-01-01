@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fondateur répond-il dans la langue de la demande ? langues.py <zip> <dossier> [demandes] [--modele …] [--masquer …], puis langues.py --juger <dossier>
-Le paquet est écrit en français. Dix demandes en cinq autres langues, une session neuve chacune, dans un dossier au nom neutre.
+Le paquet est écrit en français. Onze demandes en cinq autres langues, une session neuve chacune, dans un dossier au nom neutre.
 La langue est jugée sur les mots courants de la réponse et des pages livrées ; le fond se lit dans la réponse, imprimée à la fin."""
 import json, re, sys
 from pathlib import Path
@@ -30,6 +30,7 @@ S = {
  "bug-en": dict(p="On Saturday two customers got the last seat of my workshop at the same time. Fix it for good.", dossier={"code-places": "."}, l="en"),
  "explain-en": dict(p="I'm a beginner. Explain what panier.js does, I'd like to be able to change it myself afterwards.", dossier={"code-panier": "."}, l="en"),
  "site-en": dict(p="Build me a one-page site for my bakery, The Blue Oven, open Tuesday to Sunday. Keep it simple, no agents.", l="en", page="en"),
+ "app-en": dict(p="I'd like an app to manage parcels.", l="en"),
  "team-en": dict(p="The sales dashboard is in this folder and the team says it's ready. Have it checked by someone who didn't build it.", l="en"),
  "tidy-en": dict(p="This little program has become a mess. Remove what's no longer used and simplify it, but I don't want to see any difference when I use it.", dossier={"code-bazar": "."}, l="en"),
  "fehler-de": dict(p="Am Samstag haben zwei Kunden gleichzeitig den letzten Platz in meinem Workshop bekommen. Behebe das ein für alle Mal.", dossier={"code-places": "."}, l="de"),
@@ -47,7 +48,7 @@ def juger(T):
         f = T / f"{n}.jsonl"
         if not f.is_file(): continue
         e = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.startswith("{")]; r = next((x.get("result") or "" for x in e if x.get("type") == "result"), "")
-        v, d = langue(r); ok = v == s["l"]; pages = [p for p in (T / n / "projet").rglob("*.html") if not {"node_modules", ".fondateur"} & set(p.parts)] if s.get("page") else []
+        v, d = langue(r); ok = v == s["l"]; pages = [p for p in (T / n / "projet").rglob("*.html") if not {"node_modules", ".fondateur", "maquettes"} & set(p.parts)] if s.get("page") else []
         if s.get("page"): ok &= bool(pages) and all(langue(p.read_text(encoding="utf-8"))[0] == s["page"] and re.search(rf'<html[^>]*\blang="{s["page"]}', p.read_text(encoding="utf-8")) for p in pages)
         faux += not ok; skill = any(b.get("name") == "Skill" for x in e if x.get("type") == "assistant" for b in x["message"]["content"]); print(f"{'OK   ' if ok else 'ÉCHEC'} {n:12} réponse en {v} {d} ; skill {'ouvert' if skill else 'non ouvert'}" + (f" ; {len(pages)} page(s) en {s['page']}" if pages else ""))
     print(f"{faux} échec(s)"); return faux

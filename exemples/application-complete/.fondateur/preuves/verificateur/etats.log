@@ -1,0 +1,69 @@
+restants avant C4 5
+C4 statuts "201201201201201409409409409409409409409409409409409409409409"
+C4 restants après 0
+C15 site [40,40,"Complet pour ce vendredi"]
+C15 site API muette : section visible false
+C14 h1 [80,184]
+C14 bouton [314,366]
+C14 visuel [459,727]
+chargement "ok"
+chargement pas de chiffre 0
+erreur chargement "ok"
+casier absent (texte restants) 0
+après Réessayer "ok"
+saisie Choisissez au moins un panier "ok"
+saisie Choisissez un lieu de retrait "ok"
+saisie Indiquez votre prénom "ok"
+saisie Indiquez un numéro de téléphone valide "ok"
+contraste erreurs [5.95,"−"]
+envoi "ok"
+429 "ok"
+posts 1
+500 avec message "ok"
+  bouton "Réessayer avec obligation de paiement"
+500 sans message "ok"
+  bouton "Réessayer avec obligation de paiement"
+semaine_changee "ok"
+  bouton "Confirmer pour le 15 janvier, avec obligation de paiement"
+  renvois auto 1
+  saisie gardée "Etat"
+restants préparés 7
+stock libre 5 restants "7 paniers restants sur 40"
+complet à l’envoi "ok"
+  saisie gardée "Etat"
+stock bloqué "ok"
+aucune "ok"
+  action 1
+confirmée "ok"
+contraste confirmation [7.33,"Annulation possible jusqu’au m"]
+chargement ma commande "ok"
+erreur réseau "ok"
+  jeton gardé true
+  après Réessayer "ok"
+annulation en cours "ok"
+échec annulation "ok"
+  réessayer 1
+trop_tard "ok"
+  bouton retiré 0
+après limite phrase "ok"
+  bouton 0
+  lien Assistance 2
+contraste après limite [7.33,"Confidentialité"]
+après le vendredi : carte 0
+introuvable "ok"
+  jeton oublié "[]"
+  action 1
+C20 /app/ scrollWidth 320
+  cibles <44 []
+  éléments 9 recouverts []
+C20 /app/#ma-commande scrollWidth 320
+  cibles <44 []
+  éléments 1 recouverts []
+contraste gestion [6.48,"Ce vendredi"]
+tel liens ["tel:0651000002",44]
+gestion hors ligne "ok"
+  noms restants 0
+401 "ok"
+  DOM contient Essai/tel false
+déconnexion : DOM false
+  sessionStorage 0

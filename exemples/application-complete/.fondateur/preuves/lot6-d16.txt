@@ -1,5 +1,0 @@
-ok    D16 accueil 320 px, texte 200 % : page 320, h1 288/288
-ok    D16 accueil 390 px, texte 200 % : page 390, h1 358/358
-ok    D16 accueil 320 px, texte 100 % : page 320, h1 288/288
-ok    D16 accueil 390 px, texte 100 % : page 390, h1 358/358
-ok    D16 accueil 1440 px, texte 100 % : page 1440, h1 602/602

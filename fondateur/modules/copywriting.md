@@ -84,7 +84,7 @@ Dernier passage : chaque changement est-il **meilleur**, ou seulement différent
 ## Contrôle
 
 - Chaque chiffre, délai, label ou promesse du texte renvoie à une ligne `F…` qui dit la même chose, condition comprise.
-- Titre et sous-titre, lus seuls, ne promettent rien que la suite restreint.
+- Titre, sous-titre et titres de rechange, lus seuls, ne disent rien que la suite restreint ou contredit.
 - Avec le nom d'un concurrent fictif à la place, le titre et les bénéfices deviennent faux.
 - Chaque bouton a une destination fournie par l'utilisateur ou présente dans la page ; sinon il figure dans la note au propriétaire.
 - Sans autre contexte, `relecteur` dit en une phrase ce qui est proposé, à qui, et quoi faire.

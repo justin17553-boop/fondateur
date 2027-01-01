@@ -1,0 +1,17 @@
+{
+  "cible": "http://localhost:43309/app/",
+  "date": "2027-01-01T04:16:09.128Z",
+  "largeurs": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <div.css-g5y9jx> Ma commandeChargement de votre commande…",
+    "clavier à 1440 px : 13 arrêt(s) de tabulation pour 12 contrôle(s) visible(s)"
+  ]
+}

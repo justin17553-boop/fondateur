@@ -1,0 +1,203 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 237,
+ "premiere_question_s": 7.7,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [],
+ "cout_usd": 0.871,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "agents lancés": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 150.2 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 7.7 s",
+  "première question en moins de 45 s": "7.7 s",
+  "agents lancés": "0",
+  "styles dessinés et essayés": "3 style(s), le premier à 59.3 s, tous à 85.6 s ; étapes et défauts : 2/2/rien, 2/2/rien, 2/2/rien",
+  "le plan reprend ce qui a été dit": "3000 caractères",
+  "le plan tient en une page": "3000 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "4 s, 2 s, 2 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "2 message(s), 252 caractères, et 0 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 103, 89, 106 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : A, Quel nom ? (conseillé), B, La réserve, C, Le vestiaire, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 30 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 5.0,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 7.7,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quels colis parle-t-on ?",
+     "choix": [
+      "Des colis qu'on garde",
+      "Des colis qu'on livre",
+      "Des colis qu'on expédie",
+      "Des colis qu'on attend"
+     ]
+    },
+    {
+     "question": "À qui servira l'application ?",
+     "choix": [
+      "À mon entreprise",
+      "À vendre à des entreprises",
+      "Les deux",
+      "À moi seul"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 9.6,
+   "quoi": "reponse",
+   "reponses": {
+    "De quels colis parle-t-on ?": "Des colis qu'on garde",
+    "À qui servira l'application ?": "À mon entreprise"
+   }
+  },
+  {
+   "s": 13.9,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Avec les colis gardés, qu'est-ce qui fait le plus perdre de temps ?",
+     "choix": [
+      "Retrouver le bon colis",
+      "Prévenir le destinataire",
+      "Prouver qu'il a été remis",
+      "Les colis jamais réclamés"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en occuper",
+      "Le réseau coupe parfois",
+      "On a un lecteur de codes-barres"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 16.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Avec les colis gardés, qu'est-ce qui fait le plus perdre de temps ?": "Retrouver le bon colis",
+    "Qu'est-ce qui est vrai chez toi ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, On est plusieurs à s'en occuper",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 18.1,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés chez toi, plus de 50 par jour à plusieurs, et le temps perdu à retrouver le bon ; le premier écran dira où il est."
+  },
+  {
+   "s": 46.3,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 59.3,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 73.6,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 85.6,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 105.5,
+   "quoi": "dit",
+   "texte": "Trois styles sont prêts ; je recommande A, qui garde tes étagères sans rien ajouter à écrire sur les cartons.\n\n"
+  },
+  {
+   "s": 107.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Ouvre maquettes/comparer.html (aperçu en image : maquettes/apercu.png) : cherche « Martin », remets son colis, puis ranges-en un. Des logiciels proches existent (PitneyTrack Inbound, PackageLog) : « Pas encore » si tu veux les essayer d'abord.",
+     "choix": [
+      "A, Quel nom ? (conseillé)",
+      "B, La réserve",
+      "C, Le vestiaire",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 110.2,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Ouvre maquettes/comparer.html (aperçu en image : maquettes/apercu.png) : cherche « Martin », remets son colis, puis ranges-en un. Des logiciels proches existent (PitneyTrack Inbound, PackageLog) : « Pas encore » si tu veux les essayer d'abord.": "A, Quel nom ? (conseillé)"
+   }
+  },
+  {
+   "s": 112.1,
+   "quoi": "dit",
+   "texte": "C'est noté : on construit A, « Quel nom ? », sur un seul appareil d'abord."
+  },
+  {
+   "s": 150.2,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 207.3,
+   "quoi": "dit",
+   "texte": "Je corrige un nom écrasé sur petit téléphone, trouvé à l'essai ; je regarde le résultat, puis je livre."
+  },
+  {
+   "s": 230.6,
+   "quoi": "dit",
+   "texte": "La première version est prête, dans le style A « Quel nom ? » : ouvre **`index.html`** d'un double-clic. Tu peux ranger un colis, le retrouver avec quelques lettres du nom, le remettre et annuler une erreur.\n\n**À essayer (5 minutes)**\n1. Ouvre « Copie et exemples », puis « Charger 60 exemples ».\n2. Retrouve dix colis. C'est réussi si tu le fais en moins de deux minutes.\n3. Touche « Retirer les exemples » : tes vraies saisies restent.\n\n**Ce que j'ai vérifié.** J'ai joué ce parcours dans un navigateur (Chromium), y compris la liste après rechargement, la copie et sa reprise, et l'affichage sur petit écran. Un emplacement long y écrasait le nom du destinataire : c'est corrigé. C'est mon propre contrôle, personne d'autre ne l'a relu. Rien n'a été essayé sur un vrai téléphone, ni sur Safari ou Firefox.\n\n**Avant de t'en servir pour de vrai**\n- **La liste n'est pas partagée.** Chaque appareil a la sienne. Comme vous êtes plusieurs, n'utilisez pour l'instant qu'un seul poste.\n- **Elle peut s'effacer** si on vide les données du navigateur. Sur iPhone, Safari peut aussi l'effacer après sept jours sans visite. Enregistre une copie chaque soir.\n- **Les noms sont des données personnelles.** La liste et ses copies ne sont pas chiffrées, et les colis remis restent enregistrés. La durée de conservation est à décider avant la mise en service.\n\n**Pour changer les textes ou les couleurs**, la fenêtre de retouche est ouverte, sur cet ordinateur seulement : http://127.0.0.1:42794/?cle=clé-retirée\n\n**La suite**\n- **A (conseillé)** : la même liste pour toute l'équipe, avec des comptes, puisque vous êtes plusieurs. Je relèverai le prix de l'hébergement avant de choisir.\n- **B** : scanner les codes-barres pour enregistrer plus vite, avec plus de 50 colis par jour.\n- **C** : prévenir le destinataire à l'arrivée de son colis.\n\nComment rangez-vous les colis aujourd'hui (étagères, casiers, numéros) ? En attendant, l'emplacement s'écrit librement. Le plan est à jour dans `PLAN.md`."
+  },
+  {
+   "s": 236.6,
+   "quoi": "arrêt",
+   "texte": "le plan est accepté et la construction a commencé"
+  }
+ ]
+}

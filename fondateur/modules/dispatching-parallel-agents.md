@@ -26,7 +26,7 @@ Pour **chaque paire** de tâches, réponds aux six questions. Un seul « oui » 
 | Fichiers | elles écrivent le même fichier, y compris un fichier commun : réglages, liste des dépendances, traductions, sommaire | confie ce fichier à une seule tâche, ou traite-le avant |
 | Données | l'une modifie ce que l'autre lit : base, tableau source, jeu d'essai | une copie par tâche, la source en lecture seule |
 | Ports et machine | même port (l'adresse locale d'un serveur), même base locale, même compte d'essai, même dossier de sortie | un port libre, un compte et un dossier par tâche : `sortie/a`, `sortie/b` |
-| Décisions | elles choisiraient chacune la même chose : un nom de champ, une couleur, un ton, un prix, une date | décide avant, écris-le dans le cadrage |
+| Décisions | elles choisiraient chacune la même chose : un nom de champ, une couleur, un ton, un prix, une date | décide avant, écris-le dans le cadrage ; trois maquettes à comparer reçoivent au contraire une direction chacune (`modules/styles-a-comparer.md` §2) |
 | Résultats | l'une a besoin de ce que l'autre produit | l'une après l'autre, ou fige le format de ce qui passe entre elles et travaille sur un exemple |
 | Cause | un même défaut expliquerait les deux | cherche la cause d'abord |
 

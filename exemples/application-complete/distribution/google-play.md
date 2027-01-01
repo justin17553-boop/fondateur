@@ -1,105 +1,125 @@
-# Dossier Google Play (non soumis)
+# Google Play : fiche et déclarations (préparées le 01/01/2027, rien n'est déposé)
 
-Les textes de fiche sont des **propositions à valider** par la maraîchère. Les déclarations engagent l'éditeur.
+Les réponses sont des propositions : la personne les valide dans la Play Console et en répond.
+L'aide Play Console (support.google.com) n'a pas pu être ouverte (proxy) : les libellés et limites marqués « à vérifier » le sont dans la console.
 
-## Fiche
+## Identité
 
-| Champ | Valeur | Longueur / limite |
+- Identifiant (définitif après le premier envoi) : `fr.lespaniersdelysande.app`
+- Version 1.0.0, code de version 1 (à augmenter à chaque nouvel envoi)
+- Langue par défaut : français (France). Application, gratuite. Catégorie : Cuisine et boissons
+- E-mail de contact (public) : [à compléter]. Téléphone : [à compléter]. Site : [à compléter : adresse publique]
+- Politique de confidentialité : [à compléter : adresse publique]/confidentialite.html
+
+## Fiche (limites 30 / 80 / 4 000, relevé Fondateur du 28/12/2026, à vérifier)
+
+### nom
+<!-- champ:gp-nom:30 -->
+Les Paniers de Lysande
+<!-- fin -->
+
+### description courte
+<!-- champ:gp-courte:80 -->
+Réservez votre panier de légumes de saison, à retirer le vendredi.
+<!-- fin -->
+
+### description complète
+<!-- champ:gp-description:4000 -->
+Les Paniers de Lysande : des légumes de saison, préparés par une maraîchère à Saint-Aubry-les-Prés.
+
+Réservez en quelques gestes, retirez le vendredi, payez sur place.
+
+LES PANIERS
+• Petit panier : 14 €
+• Grand panier : 22 €
+40 paniers par semaine au plus, 5 au plus par numéro de téléphone et par vendredi.
+
+OÙ RETIRER
+• À la ferme, le vendredi de 16 h à 19 h
+• Au café Le Zinc Vert, le vendredi de 17 h à 20 h
+
+QUAND COMMANDER
+Commandez jusqu'au mercredi 20 h pour le vendredi de la même semaine. Après, la commande vaut pour le vendredi suivant. Vous pouvez annuler jusqu'à la même limite, depuis le téléphone qui a passé la commande.
+
+VOS DONNÉES
+Aucun compte à créer, aucune publicité, aucun traceur. Un prénom et un téléphone suffisent ; ils sont effacés dès l'annulation, sinon 30 jours après le retrait.
+
+L'application a besoin d'une connexion à Internet. Aucun paiement ne se fait dans l'application.
+<!-- fin -->
+
+Nouveautés (1.0.0) : « Première version : réserver, revoir et annuler son panier. »
+
+## Visuels (dans `captures/`)
+
+| Fichier | Taille | Usage |
 |---|---|---|
-| Nom | Les Paniers de Lysande | 22 / 30 |
-| Description courte | Commandez votre panier de légumes de saison, à retirer le vendredi. | 67 / 80 |
-| Catégorie | Alimentation et boissons (proposée) | |
-| E-mail, téléphone | [à compléter] (visibles sur la fiche) | |
-| Site | https://[à compléter : domaine]/ | |
-| Politique de confidentialité | https://[à compléter : domaine]/confidentialite.html | page publique |
-| Nom sous l'icône | Paniers Lysande | |
+| `google-play-icone-512.png` | 512 x 512 | icône de la fiche |
+| `google-play-presentation-1024x500.png` | 1024 x 500 | image de présentation |
+| `google-play-1` à `5-*.png` | 1080 x 1920 | captures téléphone, dans l'ordre des numéros |
 
-Description complète (moins de 4 000) :
+Les captures viennent de la version web de la même application (Chromium, données fictives), pas d'un téléphone : à comparer avec l'application installée et à refaire si l'écran diffère.
+À partir d'avril 2027 : 3 captures « pliables » en plus (relevé du 28/12/2026, à vérifier).
 
-> Les Paniers de Lysande, à Saint-Aubry-les-Prés : des paniers de légumes de saison à retirer le vendredi.
->
-> - Petit panier 14 €, grand panier 22 €, payés sur place au retrait.
-> - Retrait à la ferme de 16 h à 19 h, ou au café Le Zinc Vert de 17 h à 20 h.
-> - 40 paniers par semaine au plus, 4 par numéro de téléphone.
-> - Commande et annulation jusqu'au mercredi 20 h.
-> - Aucun compte à créer : un prénom et un téléphone, effacés le samedi qui suit le retrait.
-> - Votre commande reste lisible sans réseau, et un rappel peut vous prévenir le vendredi à 14 h.
-
-La dernière ligne décrit des fonctions natives jamais essayées : la garder seulement après l'essai sur téléphone.
-
-## Visuels (`captures/`)
-
-| Fichier | Taille | Rôle |
-|---|---|---|
-| `icone-google-play-512.png` | 512 × 512, PNG avec canal alpha, carré plein | icône |
-| `visuel-google-play-1024x500.png` | 1 024 × 500, sans alpha | image de présentation |
-| `google-play/1` à `4` | 1 080 × 2 160 | téléphone |
-
-Les captures viennent de la **version web** (même code, données fictives, date simulée au 4 janvier 2027), pas de l'APK : à refaire sur un téléphone avant l'envoi. Le bouton du rappel n'y figure pas. À partir d'avril 2027, des captures pour écran pliable sont annoncées (relevé du 28/12/2026, non rouvert).
-
-## Déclarations proposées (à partir de `textes/a-valider.md` §4)
-
-| Question | Réponse | Justification |
-|---|---|---|
-| Collecte | Oui : Nom, Numéro de téléphone, Historique des achats | envoyés au serveur à la commande |
-| Obligatoire, éphémère | obligatoire, non éphémère | enregistrés en base |
-| Finalités | fonctionnement ; téléphone : aussi prévention des abus | limite de 4 par numéro |
-| Partage | Non | hébergeur sous-traitant (à confirmer une fois choisi) |
-| Chiffrement en transit | Oui, **seulement si** le serveur est en https | |
-| Suppression | Oui : annulation dans l'application, ou appel | pas de compte |
-| Compte | aucun | |
-| Publicité, identifiant publicitaire | Non | aucune autorisation `AD_ID` dans les fichiers |
-| Identifiants d'appareil | Non, **à confirmer** (voir ci-dessous) | |
-| Adresse IP | **à trancher** par un professionnel | gardée jusqu'à 8 jours en mémoire |
-| Public cible | 18 ans et plus (choix proposé) | |
-| Santé, finance | Aucune | |
-| Accès de test | pas de connexion | |
-| Classification du contenu | questionnaire : aucun contenu sensible | à remplir dans la console |
-| Professionnel (UE) | oui : nom, adresse, téléphone affichés | |
-
-**Bibliothèques Google embarquées.** La bibliothèque de notifications apporte dans l'APK et l'AAB `firebase-messaging` 25.0.1, `firebase-installations` 18.0.0, `datatransport` et `installreferrer` 2.2, avec leurs composants dans le manifeste. Le projet n'a pas de fichier de configuration Firebase et l'application n'envoie pas de notification par serveur : on s'attend à ce que rien ne parte, mais **je ne l'ai pas observé**. Avant de répondre « Non », observer le trafic de l'application sur un téléphone, et relire les consignes de ces SDK.
-
-## Autorisations (lues dans les fichiers)
+## Autorisations (lues dans l'APK et l'AAB construits, voir `etat.md`)
 
 | Autorisation | Pourquoi |
 |---|---|
-| `INTERNET` | joindre le serveur |
-| `POST_NOTIFICATIONS` | rappel du vendredi, demandée au toucher du bouton |
-| `RECEIVE_BOOT_COMPLETED` | garder le rappel après redémarrage |
-| `WAKE_LOCK`, `ACCESS_NETWORK_STATE` | ajoutées par la bibliothèque de notifications |
-| `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | protection interne AndroidX |
+| `android.permission.INTERNET` | joindre le serveur des commandes |
+| `fr.lespaniersdelysande.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | interne, ajoutée par la bibliothèque AndroidX ; ne donne accès à rien et n'est pas demandée à l'utilisateur |
 
-## Gestes, dans l'ordre
+## Sécurité des données
 
-1. Choisir personne ou société **avant de payer** (société : numéro D-U-N-S, jusqu'à 28 jours). Ouvrir le compte : 25 US$ une fois.
-2. Mettre le web en ligne (`web.md`) : la fiche a besoin de l'adresse et de la politique.
-3. Choisir l'identifiant définitif (il ne se change plus ; `com.example` est refusé) dans `app/app.config.js`.
-4. Créer la clé d'importation, la garder et la sauvegarder, hors du projet. Ne la donner à personne.
-5. Reconstruire depuis une copie neuve, avec JDK 17 et le SDK Android :
-   ```sh
-   npm ci --prefix app && cd app
-   export EXPO_PUBLIC_API_URL=https://[domaine]
-   npx --no -- expo prebuild --platform android --clean
-   cd android && ./gradlew assembleRelease bundleRelease
-   ```
-   Puis signer l'AAB avec votre clé (il sort signé avec la clé d'essai) :
-   ```sh
-   F=app/build/outputs/bundle/release/app-release.aab
-   zip -d "$F" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF'
-   jarsigner -keystore /chemin/hors/projet/importation.jks -sigalg SHA256withRSA -digestalg SHA-256 "$F" <alias>
-   keytool -printcert -jarfile "$F"   # le nom affiché doit être le vôtre, pas « Android Debug »
-   ```
-6. Essayer sur un vrai téléphone : commander, annuler, rappel, mode avion, bouton retour, liens légaux.
-7. Créer l'application dans la console, accepter la signature par Google, envoyer en test interne.
-8. Compte personnel créé après le 13/11/2023 : test fermé avec **12 testeurs inscrits 14 jours d'affilée** avant de pouvoir demander la production ([aide Google](https://support.google.com/googleplay/android-developer/answer/14151465), extrait lu le 31/12/2026).
-9. Remplir fiche et déclarations, demander la production.
+Source : `carte-des-donnees.md` §2 (juriste), recoupée avec le code : seuls le prénom, le téléphone et la commande partent vers le serveur.
 
-## Retour arrière
+| Question | Réponse proposée | Justification |
+|---|---|---|
+| Collecte ou partage de données | Oui (collecte) | prénom, téléphone, commande envoyés au serveur |
+| Partage avec des tiers | Non | l'hébergeur est un prestataire ; à confirmer une fois choisi |
+| Chiffrement en transit | Oui, **à cocher seulement après** essai du HTTPS réel | aucune adresse à ce jour |
+| Création de compte | Aucune | pas d'URL de suppression de compte |
+| Demander la suppression des données | Oui | contact de la politique ; la maraîchère efface depuis la gestion |
+| Infos personnelles > Nom | collecté, non partagé, obligatoire, non éphémère ; fonctionnement de l'application | champ « Prénom » |
+| Infos personnelles > Numéro de téléphone | idem, plus prévention des fraudes, sécurité et conformité | limite de 5 paniers par numéro |
+| Infos financières > Historique des achats | collecté, non partagé, obligatoire ; fonctionnement de l'application | commandes enregistrées |
+| Position, contacts, photos, messages, fichiers, activité, diagnostics, identifiants d'appareil | Non | aucun code ni SDK ne les lit |
 
-Une version installée ne se rappelle pas. On peut suspendre la diffusion progressive ou dépublier (les installations restent), puis envoyer une version corrigée avec un `versionCode` plus grand. Le serveur doit donc rester compatible avec les versions déjà installées. Non essayé.
+Adresse IP : non déclarée (limite de débit, en mémoire seulement), à confirmer par le professionnel.
 
-## Exigences relues
+## Autres déclarations
 
-- API 36 au moins depuis le 31/08/2026 : [page ouverte](https://developer.android.com/google/play/requirements/target-sdk) le 31/12/2026. Fichiers : 36.
-- Captures 2 à 8, côtés de 320 à 3 840 px, rapport 2,3 au plus ; image 1 024 × 500 sans alpha : [aide](https://support.google.com/googleplay/android-developer/answer/9866151), extrait du 31/12/2026 (page refusée par le proxy).
-- Limites de texte (30, 80, 4 000), taille d'icône, AAB, coût du compte : reprises du relevé Fondateur du 28/12/2026, non rouvertes.
+| Déclaration | Réponse proposée |
+|---|---|
+| Publicité ; identifiant publicitaire | Non ; non (pas d'autorisation AD_ID) |
+| Accès pour l'examen | Tout est accessible sans connexion. Prévenir que la commande passée par l'examinateur est réelle : l'annuler depuis la gestion |
+| Public cible | 18 ans et plus (commande avec obligation de paiement) ; ne s'adresse pas aux enfants |
+| Classification du contenu (questionnaire IARC) | catégorie utilitaire ; violence, sexe, langage, drogues, jeux d'argent : non ; contenu d'utilisateurs, échanges entre utilisateurs : non ; position partagée : non ; achat de biens numériques : non |
+| Santé ; finance ; actualités ; administration | Non |
+| Statut de professionnel (Union européenne) | Oui, professionnel : nom, adresse, téléphone seront affichés [à compléter] |
+| Autorisations sensibles | aucune |
+
+## Reconstruire avec la vraie adresse
+
+Les fichiers actuels visent `https://paniers.example.invalid` : **ils ne joignent aucun serveur**. Il faut Node 22, JDK 17, le SDK Android. Sur une copie neuve de `app/` :
+
+```sh
+npm ci
+export EXPO_PUBLIC_API_URL=https://[à compléter : adresse du serveur]
+export JAVA_HOME=[dossier du JDK 17] ANDROID_HOME=[dossier du SDK]
+npx --no -- expo prebuild --platform android --no-install
+cd android
+./gradlew assembleRelease          # APK d'essai, signé avec la clé d'essai
+./gradlew bundleRelease \
+  -Pandroid.injected.signing.store.file=$HOME/cles/paniers-importation.jks \
+  -Pandroid.injected.signing.store.password="$MDP" \
+  -Pandroid.injected.signing.key.alias=importation \
+  -Pandroid.injected.signing.key.password="$MDP"
+```
+
+La clé d'importation est créée et gardée par la personne, hors du projet (jamais par un agent), puis sauvegardée en deux endroits :
+
+```sh
+keytool -genkeypair -v -keystore $HOME/cles/paniers-importation.jks -alias importation -keyalg RSA -keysize 4096 -validity 10000
+read -rs MDP   # le mot de passe choisi, sans qu'il reste dans l'historique
+```
+
+Vérifier ensuite l'adresse dans le fichier : `unzip -p app-release.apk assets/index.android.bundle | grep -aoE "https://[a-z0-9.-]+"`.

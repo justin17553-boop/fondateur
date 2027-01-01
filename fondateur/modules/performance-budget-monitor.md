@@ -59,7 +59,7 @@ Dépassement : cherche d'abord le plus gros morceau (image non dimensionnée ou 
 
 ## 5. Garder la surveillance
 
-Range le script de mesure et le budget dans le projet, avec la commande. Il échoue (code de retour différent de zéro) au-dessus du budget. Ne branche rien à un service externe sans accord.
+Range le script de mesure et le budget dans le projet, avec la commande et ce qu'elle demande d'installé. Il échoue (code de retour différent de zéro) au-dessus du budget. Ne branche rien à un service externe sans accord.
 
 ## Contrôle
 

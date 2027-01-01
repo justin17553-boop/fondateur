@@ -1,7 +1,7 @@
 {
   "name": "fondateur",
-  "version": "1.1.1",
-  "description": "Un seul point d'entrée en langage naturel : Fondateur choisit parmi 75 méthodes, coordonne jusqu'à vingt agents spécialisés, réalise et vérifie le livrable.",
+  "version": "1.2.0",
+  "description": "Un seul point d'entrée en langage naturel : Fondateur questionne avant de créer, choisit parmi 82 méthodes, coordonne jusqu'à vingt et un agents spécialisés, réalise et vérifie le livrable.",
   "author": { "name": "Contributeurs de Fondateur" },
   "license": "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0 AND Apache-2.0",
   "keywords": ["fondateur", "équipe", "projet", "design", "développement", "github", "base de données", "comptabilité", "données", "documents", "prospection", "juridique"]

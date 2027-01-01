@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois styles à comparer</title>
+<style>
+:root { color-scheme: light dark; --fond: #f2f3f5; --carte: #fff; --encre: #14161a; --calme: #565c66; --trait: #d5d8de; --actif: #14161a; --surActif: #fff; }
+@media (prefers-color-scheme: dark) { :root { --fond: #101216; --carte: #1a1d23; --encre: #f2f3f5; --calme: #a8afba; --trait: #343943; --actif: #f2f3f5; --surActif: #14161a; } }
+* { box-sizing: border-box; }
+html { background: var(--fond); }
+body { --bord: clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; max-width: 92rem; margin: auto; color: var(--encre); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { padding: 1.25rem var(--bord) .75rem; }
+h1 { margin: 0; font-size: clamp(1.15rem, .9rem + 1.2vw, 1.85rem); line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+header p { margin: 0; color: var(--calme); }
+nav { background: var(--fond); }
+nav > div { display: flex; flex-wrap: wrap; justify-content: end; gap: .75rem 1.5rem; padding: .75rem var(--bord); }
+fieldset { display: inline-flex; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--trait); border-radius: .75rem; background: var(--carte); min-width: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button { font: inherit; font-size: .9375rem; min-height: 2.75rem; min-width: 2.75rem; padding: 0 .9rem; border: 0; border-radius: .55rem; background: none; color: inherit; cursor: pointer; }
+button:hover { background: var(--fond); }
+button[aria-pressed="true"] { background: var(--actif); color: var(--surActif); }
+:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+main { grid-column: 1 / -1; display: grid; align-items: end; gap: 2rem clamp(1rem, 2.5vw, 2.5rem); padding: .5rem var(--bord) 3rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+section { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.texte { align-self: stretch; margin-bottom: 1rem; }
+h2 { margin: 0 0 .35rem; font-size: 1.2rem; line-height: 1.25; display: flex; gap: .6rem; align-items: center; }
+h2 b { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--actif); color: var(--surActif); font-size: 1rem; }
+.texte p { margin: 0 0 .35rem; color: var(--calme); }
+.texte button { padding: 0; min-width: 0; text-decoration: underline; text-underline-offset: .2em; border-radius: .25rem; }
+.texte button:hover { background: none; text-decoration-thickness: 2px; }
+.ecran { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--trait); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 32px rgb(0 0 0 / .12); }
+iframe { border: 0; display: block; transform-origin: 0 0; background: #fff; }
+.un main { grid-template-columns: minmax(0, 1fr); }
+.un section:not(.vu) { display: none; }
+#choix { display: none; }
+.un #choix { display: inline-flex; }
+#choix button { display: flex; align-items: center; gap: .4rem; line-height: 1.15; text-align: start; }
+/* Petit écran : la maquette à essayer passe devant, les noms en haut, le texte dessous. */
+@media (max-width: 900px) {
+  body { display: block; }
+  header { padding-block: .75rem 0; }
+  nav { position: sticky; top: 0; z-index: 2; } nav > div { justify-content: start; padding-block: .5rem; }
+  main { padding-top: .25rem; } .un .texte { order: 1; margin: 1rem 0 0; } .un .texte h2 { display: none; }
+}
+@media (max-width: 600px) {
+  header p, #vues { display: none; }
+  #choix { flex: 1; } #choix button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 0 .4rem; font-size: .875rem; } #choix span { overflow-wrap: anywhere; }
+}
+</style>
+</head>
+<body>
+<header><h1>Trois styles à comparer</h1><p>Les écrans répondent. Pour choisir : une lettre, ou un mélange, « A avec les couleurs de C ».</p></header>
+<nav aria-label="Taille de l&#x27;écran"><div>
+<fieldset id="vues"><legend>Taille de l&#x27;écran</legend><button type="button" data-vue="390,844" aria-pressed="false">Téléphone</button><button type="button" data-vue="1280,800" aria-pressed="false">Ordinateur</button></fieldset>
+<fieldset id="choix"><legend>Style affiché</legend><button type="button" data-style="0" aria-pressed="false"><b>A</b><span>Quel nom ?</span></button><button type="button" data-style="1" aria-pressed="false"><b>B</b><span>La réserve</span></button><button type="button" data-style="2" aria-pressed="false"><b>C</b><span>Le numéro</span></button></fieldset>
+</div></nav>
+<main>
+<section><div class="texte"><h2><b>A</b><span>Quel nom ?</span></h2><p>On tape trois lettres d&#x27;un nom et la case du colis s&#x27;affiche, comme dans les applis du téléphone. On ne voit pas les étagères d&#x27;un coup d&#x27;œil, et il faut choisir une case à chaque arrivée.</p><button type="button" data-seul="0" aria-label="Ouvrir seul : Quel nom ?">Ouvrir seul</button></div><div class="ecran"><iframe title="Maquette du style A : Quel nom ?" sandbox="allow-scripts allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Quel nom ?&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;On tape trois lettres d&#x27;un nom et la case du colis s&#x27;affiche, comme dans les applis du téléphone. On ne voit pas les étagères d&#x27;un coup d&#x27;œil, et il faut choisir une case à chaque arrivée.&quot;&gt;
+&lt;style&gt;
+:root{
+  --fond:#f3f5f8; --surface:#ffffff; --texte:#12161c; --doux:#525c6b; --trait:#dde2ea; --bord:#7b8597;
+  --bleu:#0a5fd6; --bleu-fonce:#084aa8; --bleu-pale:#e8f1fd;
+  --retard:#9c3a00; --retard-pale:#fff0e4; --ok:#146c37; --ok-pale:#e5f5eb;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+  --rayon:14px; --rayon-grand:22px;
+  --t-petit:14px; --t-base:17px; --t-nom:19px; --t-titre:32px; --t-champ:24px; --t-place:112px;
+  --police:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:var(--t-base)/1.4 var(--police);-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+h1{font-size:var(--t-titre);line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:var(--t-petit);font-weight:600;color:var(--doux);margin:var(--e5) var(--e1) var(--e2)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:var(--e4);padding:var(--e3) var(--e4) 0;max-width:1180px;margin:0 auto}
+.exemples{font-size:var(--t-petit);color:var(--doux);margin:0;margin-left:auto}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--e2);padding:var(--e2) var(--e3) calc(var(--e2) + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--trait)}
+nav button{min-height:52px;border-radius:var(--rayon);font-weight:600;color:var(--doux)}
+nav button[aria-current=&quot;page&quot;]{background:var(--bleu-pale);color:var(--bleu-fonce)}
+main{max-width:1180px;margin:0 auto;padding:var(--e3) var(--e4) 100px}
+
+.champ{position:relative}
+.champ input{width:100%;min-height:64px;padding:0 56px 0 var(--e4);font-size:var(--t-champ);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon);appearance:none;-webkit-appearance:none}
+.champ input::placeholder{color:var(--doux);opacity:1}
+.champ input:focus{border-color:var(--bleu)}
+input::-webkit-search-cancel-button{display:none}
+.vider{position:absolute;right:8px;top:10px;width:44px;height:44px;border-radius:50%;font-size:26px;color:var(--doux)}
+.titre-champ{display:block;margin:var(--e2) 0 var(--e3)}
+
+.liste{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--rayon-grand);overflow:hidden}
+.liste li+li{border-top:1px solid var(--trait)}
+.ligne{display:flex;align-items:center;gap:var(--e3);width:100%;min-height:76px;padding:var(--e3) var(--e4);text-align:left}
+.ligne:hover{background:var(--bleu-pale)}
+.ligne:focus-visible{outline-offset:-4px}
+.ligne[aria-pressed=&quot;true&quot;]{background:var(--bleu-pale);box-shadow:inset 4px 0 var(--bleu)}
+.qui{flex:1;min-width:0}
+.nom{display:block;font-size:var(--t-nom);font-weight:600;overflow-wrap:anywhere}
+.nom mark{background:none;color:var(--bleu-fonce);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.infos{display:block;font-size:var(--t-petit);color:var(--doux)}
+.retard{display:inline-block;background:var(--retard-pale);color:var(--retard);font-weight:700;border-radius:6px;padding:0 6px}
+.case{flex:none;min-width:58px;padding:var(--e2);border-radius:12px;background:var(--bleu);color:#fff;font-size:24px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.note{color:var(--doux);margin:var(--e3) var(--e1)}
+
+.vide{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5)}
+.vide p{margin:0 0 var(--e4);overflow-wrap:anywhere}
+.principal{display:block;width:100%;min-height:60px;border-radius:var(--rayon);background:var(--bleu);color:#fff;font-size:20px;font-weight:700;padding:var(--e3) var(--e4);overflow-wrap:anywhere}
+.principal:hover{background:var(--bleu-fonce)}
+.principal:active{transform:scale(.98)}
+.lien{min-height:44px;padding:0 var(--e3);color:var(--bleu);font-weight:600;border-radius:10px}
+
+.fiche{background:var(--surface);border-radius:var(--rayon-grand);padding:var(--e5);text-align:center}
+.fiche .nom{font-size:26px;line-height:1.2}
+.ou{margin:var(--e4) 0 0;color:var(--doux)}
+.geant{display:block;font-size:var(--t-place);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--bleu)}
+.geant+p{margin:0;font-weight:600}
+.etagere{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:280px;margin:var(--e3) auto var(--e4);padding-bottom:6px;border-bottom:5px solid var(--bord)}
+.etagere span{padding:var(--e2) 0;border-radius:6px;border:1px solid var(--trait);font-size:var(--t-petit);color:var(--doux)}
+.etagere span.ici{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:700}
+.fiche .infos{font-size:var(--t-base);margin-bottom:var(--e4)}
+.retour{margin:0 0 var(--e2) calc(-1 * var(--e2))}
+.succes{background:var(--ok-pale);border-radius:var(--rayon-grand);padding:var(--e6) var(--e5);text-align:center;animation:entre .2s ease-out}
+.succes svg{width:72px;height:72px}
+.succes strong{display:block;font-size:26px;line-height:1.2;color:var(--ok);margin:var(--e3) 0;overflow-wrap:anywhere}
+.succes p{margin:0 0 var(--e5)}
+.attente{display:none}
+@keyframes entre{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transform:none!important}}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.etiquette{display:block;font-weight:700;margin:var(--e4) 0 var(--e2);padding:0}
+legend span,.etiquette span{font-weight:400;color:var(--doux)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e2)}
+.puce{min-height:44px;padding:var(--e2) var(--e4);border-radius:22px;background:var(--surface);border:1px solid var(--bord);text-align:left;overflow-wrap:anywhere;max-width:100%}
+.puce[aria-pressed=&quot;true&quot;]{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:600}
+#suggestions{margin-top:var(--e2)}
+.rangee{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}
+.emplacement{min-height:52px;border-radius:10px;background:var(--surface);border:1px solid var(--bord);font-size:19px;font-weight:700;line-height:1.15}
+.emplacement small{display:block;font-size:12px;font-weight:400;color:var(--doux)}
+.emplacement[aria-pressed=&quot;true&quot;]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.emplacement[aria-pressed=&quot;true&quot;] small{color:#fff}
+#message{margin:var(--e3) 0 0}
+.bandeau{display:flex;align-items:center;gap:var(--e3);padding:var(--e2) var(--e2) var(--e2) var(--e4);border-radius:var(--rayon);background:var(--ok-pale);color:var(--ok);font-weight:600;animation:entre .2s ease-out}
+.bandeau span{flex:1;min-width:0;overflow-wrap:anywhere}
+.erreur{color:var(--retard);background:var(--retard-pale);padding:var(--e3) var(--e4);border-radius:var(--rayon);font-weight:600;margin:0}
+.barre{position:sticky;bottom:calc(69px + env(safe-area-inset-bottom));padding:var(--e3) 0;margin-top:var(--e3);background:var(--fond)}
+
+@media (max-width:899px){
+  body.ouvert #zone-recherche,body.ouvert #resultats{display:none}
+}
+@media (min-width:900px){
+  header{padding:var(--e4) var(--e6) 0;justify-content:flex-start}
+  nav{position:static;display:flex;background:none;border:0;padding:0}
+  nav button{padding:0 var(--e5);min-height:48px}
+  main{padding:var(--e5) var(--e6) var(--e6)}
+  .colonnes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:var(--e6);align-items:start}
+  #detail{position:sticky;top:var(--e5)}
+  .retour{display:none}
+  .attente{display:block;border:2px dashed var(--bord);border-radius:var(--rayon-grand);padding:var(--e6);text-align:center;color:var(--doux)}
+  #formulaire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:auto auto 1fr;grid-template-areas:&quot;nom place&quot; &quot;transport place&quot; &quot;barre place&quot;;column-gap:var(--e6);align-items:start}
+  .z-nom{grid-area:nom}.z-place{grid-area:place}.z-transport{grid-area:transport}
+  .barre{grid-area:barre;position:static}
+  #ecran-arrivee h1{margin-bottom:var(--e3)}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;nav aria-label=&quot;Écrans&quot;&gt;
+    &lt;button type=&quot;button&quot; data-ecran=&quot;retrouver&quot;&gt;Retrouver&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-ecran=&quot;arrivee&quot;&gt;Noter une arrivée&lt;/button&gt;
+  &lt;/nav&gt;
+  &lt;p class=&quot;exemples&quot;&gt;Exemples&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id=&quot;ecran-retrouver&quot; class=&quot;colonnes&quot;&gt;
+    &lt;div&gt;
+      &lt;div id=&quot;zone-recherche&quot;&gt;
+        &lt;h1&gt;&lt;label class=&quot;titre-champ&quot; for=&quot;q&quot;&gt;Quel nom ?&lt;/label&gt;&lt;/h1&gt;
+        &lt;div class=&quot;champ&quot;&gt;
+          &lt;input id=&quot;q&quot; type=&quot;search&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot; spellcheck=&quot;false&quot; placeholder=&quot;Trois lettres suffisent&quot; data-geste=&quot;1&quot; data-saisie=&quot;Martin&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;vider&quot; id=&quot;vider&quot; aria-label=&quot;Effacer le nom&quot;&gt;×&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;resultats&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;detail&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;ecran-arrivee&quot; hidden&gt;
+    &lt;h1&gt;Nouveau colis&lt;/h1&gt;
+    &lt;form id=&quot;formulaire&quot; novalidate&gt;
+      &lt;div class=&quot;z-nom&quot;&gt;
+        &lt;div id=&quot;message&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+        &lt;label class=&quot;etiquette&quot; for=&quot;destinataire&quot;&gt;Destinataire&lt;/label&gt;
+        &lt;div class=&quot;champ&quot;&gt;
+          &lt;input id=&quot;destinataire&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; autocapitalize=&quot;words&quot; spellcheck=&quot;false&quot; placeholder=&quot;Prénom et nom&quot; enterkeyhint=&quot;next&quot;&gt;
+        &lt;/div&gt;
+        &lt;div id=&quot;suggestions&quot; class=&quot;puces&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;fieldset class=&quot;z-place&quot;&gt;
+        &lt;legend&gt;Emplacement &lt;span&gt;(étagère et case)&lt;/span&gt;&lt;/legend&gt;
+        &lt;div id=&quot;emplacements&quot;&gt;&lt;/div&gt;
+      &lt;/fieldset&gt;
+      &lt;fieldset class=&quot;z-transport&quot;&gt;
+        &lt;legend&gt;Transporteur &lt;span&gt;(facultatif)&lt;/span&gt;&lt;/legend&gt;
+        &lt;div id=&quot;transporteurs&quot; class=&quot;puces&quot;&gt;&lt;/div&gt;
+      &lt;/fieldset&gt;
+      &lt;div class=&quot;barre&quot;&gt;&lt;button class=&quot;principal&quot; type=&quot;submit&quot; id=&quot;enregistrer&quot;&gt;Enregistrer&lt;/button&gt;&lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+/* Données d&#x27;exemple */
+const colis = [
+ {nom:&quot;Julie Martin&quot;, place:&quot;B3&quot;, transporteur:&quot;Colissimo&quot;, jours:2, suivi:&quot;4821&quot;},
+ {nom:&quot;Paul Martin&quot;, place:&quot;D1&quot;, transporteur:&quot;Chronopost&quot;, jours:0, suivi:&quot;0937&quot;},
+ {nom:&quot;Marie-Charlotte de La Rochefoucauld-Delaunay&quot;, place:&quot;A2&quot;, transporteur:&quot;UPS&quot;, jours:1, suivi:&quot;7714&quot;},
+ {nom:&quot;Karim Benali&quot;, place:&quot;C4&quot;, transporteur:&quot;DHL&quot;, jours:23, suivi:&quot;1150&quot;},
+ {nom:&quot;Sophie Nguyen&quot;, place:&quot;A1&quot;, transporteur:&quot;Colissimo&quot;, jours:0, suivi:&quot;6602&quot;},
+ {nom:&quot;Lucas Bernard&quot;, place:&quot;E2&quot;, transporteur:&quot;Mondial Relay&quot;, jours:4, suivi:&quot;3389&quot;},
+ {nom:&quot;Fatou Diallo&quot;, place:&quot;B1&quot;, transporteur:&quot;Amazon&quot;, jours:0, suivi:&quot;5246&quot;},
+ {nom:&quot;Émile Roux&quot;, place:&quot;C2&quot;, transporteur:&quot;GLS&quot;, jours:16, suivi:&quot;9013&quot;}
+];
+const P=[&quot;Alice&quot;,&quot;Hugo&quot;,&quot;Nora&quot;,&quot;Théo&quot;,&quot;Inès&quot;,&quot;Marc&quot;,&quot;Léa&quot;,&quot;Yanis&quot;],N=[&quot;Petit&quot;,&quot;Moreau&quot;,&quot;Garcia&quot;,&quot;Leroy&quot;,&quot;Faure&quot;,&quot;Mercier&quot;,&quot;Blanc&quot;,&quot;Girard&quot;,&quot;Chevalier&quot;,&quot;Robin&quot;,&quot;Morel&quot;,&quot;Fontaine&quot;,&quot;Henry&quot;,&quot;Perrin&quot;];
+for(let i=0;i&lt;112;i++) colis.push({nom:P[i%8]+&quot; &quot;+N[i%14], place:&quot;ABCDE&quot;[i%5]+(1+i%4), transporteur:[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;][i%5], jours:i%7, suivi:String(1000+(i*73)%9000)});
+
+const TRANSPORTEURS=[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;,&quot;GLS&quot;,&quot;Mondial Relay&quot;];
+const etat={ecran:&quot;retrouver&quot;, q:&quot;&quot;, choisi:null, remis:null, place:&quot;&quot;, transporteur:&quot;&quot;, note:null, erreur:&quot;&quot;};
+
+const $=s=&gt;document.querySelector(s);
+const ordi=matchMedia(&quot;(min-width:900px)&quot;);
+const esc=t=&gt;String(t).replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;}[c]));
+const simple=t=&gt;t.normalize(&quot;NFD&quot;).replace(/[\u0300-\u036f]/g,&quot;&quot;).toLowerCase().trim();
+const enStock=()=&gt;colis.filter(c=&gt;!c.remis);
+
+/* Chaque mot tapé doit commencer un mot du nom */
+function correspond(nom,q){
+  const mots=simple(nom).split(/[\s-]+/);
+  return simple(q).split(/[\s-]+/).every(m=&gt;mots.some(x=&gt;x.startsWith(m)));
+}
+function surligne(nom){
+  const debuts=simple(etat.q).split(/[\s-]+/).filter(Boolean);
+  return nom.split(/([\s-]+)/).map(mot=&gt;{
+    const d=debuts.find(x=&gt;simple(mot).startsWith(x));
+    return d ? &quot;&lt;mark&gt;&quot;+esc(mot.slice(0,d.length))+&quot;&lt;/mark&gt;&quot;+esc(mot.slice(d.length)) : esc(mot);
+  }).join(&quot;&quot;);
+}
+const depuis=j=&gt;j===0?&quot;arrivé aujourd&#x27;hui&quot;:j===1?&quot;arrivé hier&quot;:&quot;arrivé il y a &quot;+j+&quot; jours&quot;;
+const infos=c=&gt;(c.jours&gt;14?&#x27;&lt;span class=&quot;retard&quot;&gt;En retard : &#x27;+c.jours+&#x27; jours&lt;/span&gt;&#x27;:depuis(c.jours))
+  +(c.transporteur?&quot; · &quot;+esc(c.transporteur):&quot;&quot;)+(c.suivi?&quot; · n° …&quot;+c.suivi:&quot;&quot;);
+
+function ligne(c){
+  const i=colis.indexOf(c);
+  return &#x27;&lt;li&gt;&lt;button type=&quot;button&quot; class=&quot;ligne&quot; data-colis=&quot;&#x27;+i+&#x27;&quot; aria-pressed=&quot;&#x27;+(etat.choisi===i)+&#x27;&quot;&#x27;+(i===0?&#x27; data-geste=&quot;2&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;
+    +&#x27;&lt;span class=&quot;qui&quot;&gt;&lt;span class=&quot;nom&quot;&gt;&#x27;+surligne(c.nom)+&#x27;&lt;/span&gt;&lt;span class=&quot;infos&quot;&gt;&#x27;+infos(c)+&#x27;&lt;/span&gt;&lt;/span&gt;&#x27;
+    +&#x27;&lt;span class=&quot;case&quot;&gt;&#x27;+c.place+&#x27;&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;&#x27;;
+}
+
+function afficherResultats(){
+  const stock=enStock(), q=etat.q.trim();
+  let h;
+  if(!q){
+    const tard=stock.filter(c=&gt;c.jours&gt;14).sort((a,b)=&gt;b.jours-a.jours);
+    h=&#x27;&lt;p class=&quot;note&quot;&gt;&#x27;+stock.length+&#x27; colis en attente&lt;/p&gt;&#x27;
+      +(tard.length?&#x27;&lt;h2&gt;En retard, plus de 14 jours&lt;/h2&gt;&lt;ul class=&quot;liste&quot;&gt;&#x27;+tard.map(ligne).join(&quot;&quot;)+&#x27;&lt;/ul&gt;&#x27;:&#x27;&#x27;);
+  }else{
+    const r=stock.filter(c=&gt;correspond(c.nom,q)).sort((a,b)=&gt;a.nom.localeCompare(b.nom,&quot;fr&quot;));
+    if(!r.length){
+      h=&#x27;&lt;h2&gt;Aucun colis&lt;/h2&gt;&lt;div class=&quot;vide&quot;&gt;&lt;p&gt;Rien en attente au nom de « &#x27;+esc(q)+&#x27; ».&lt;/p&gt;&#x27;
+        +&#x27;&lt;button type=&quot;button&quot; class=&quot;principal&quot; id=&quot;noter&quot;&gt;Noter une arrivée pour &#x27;+esc(q)+&#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
+    }else{
+      h=&#x27;&lt;h2&gt;&#x27;+r.length+&#x27; colis pour « &#x27;+esc(q)+&#x27; »&lt;/h2&gt;&lt;ul class=&quot;liste&quot;&gt;&#x27;+r.slice(0,30).map(ligne).join(&quot;&quot;)+&#x27;&lt;/ul&gt;&#x27;
+        +(r.length&gt;30?&#x27;&lt;p class=&quot;note&quot;&gt;Encore &#x27;+(r.length-30)+&#x27;. Tapez une lettre de plus.&lt;/p&gt;&#x27;:&#x27;&#x27;);
+    }
+  }
+  $(&quot;#resultats&quot;).innerHTML=h;
+}
+
+function afficherDetail(){
+  let h=&#x27;&lt;p class=&quot;attente&quot;&gt;Touchez un nom pour voir où est le colis et le remettre.&lt;/p&gt;&#x27;;
+  if(etat.remis!==null){
+    const c=colis[etat.remis];
+    h=&#x27;&lt;div class=&quot;succes&quot; data-geste=&quot;fin&quot; role=&quot;status&quot;&gt;&#x27;
+      +&#x27;&lt;svg viewBox=&quot;0 0 72 72&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;36&quot; cy=&quot;36&quot; r=&quot;36&quot; fill=&quot;#146c37&quot;/&gt;&lt;path d=&quot;M21 37l10 10 21-22&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;
+      +&#x27;&lt;strong&gt;Remis à &#x27;+esc(c.nom)+&#x27;&lt;/strong&gt;&lt;p&gt;La case &#x27;+c.place+&#x27; a un colis de moins. Il reste &#x27;+enStock().length+&#x27; colis en attente.&lt;/p&gt;&#x27;
+      +&#x27;&lt;button type=&quot;button&quot; class=&quot;principal&quot; id=&quot;suivant&quot;&gt;Chercher un autre nom&lt;/button&gt;&#x27;
+      +&#x27;&lt;button type=&quot;button&quot; class=&quot;lien&quot; id=&quot;annuler-remise&quot;&gt;Annuler la remise&lt;/button&gt;&lt;/div&gt;&#x27;;
+  }else if(etat.choisi!==null){
+    const c=colis[etat.choisi], lettre=c.place[0];
+    h=&#x27;&lt;button type=&quot;button&quot; class=&quot;lien retour&quot; id=&quot;retour&quot;&gt;‹ Retour aux noms&lt;/button&gt;&#x27;
+      +&#x27;&lt;div class=&quot;fiche&quot;&gt;&lt;span class=&quot;nom&quot;&gt;&#x27;+esc(c.nom)+&#x27;&lt;/span&gt;&#x27;
+      +&#x27;&lt;p class=&quot;ou&quot;&gt;Le colis est en&lt;/p&gt;&lt;span class=&quot;geant&quot;&gt;&#x27;+c.place+&#x27;&lt;/span&gt;&#x27;
+      +&#x27;&lt;p&gt;Étagère &#x27;+lettre+&#x27;, case &#x27;+c.place.slice(1)+&#x27;&lt;/p&gt;&#x27;
+      +&#x27;&lt;div class=&quot;etagere&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+[1,2,3,4].map(n=&gt;&#x27;&lt;span class=&quot;&#x27;+(c.place===lettre+n?&quot;ici&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+lettre+n+&#x27;&lt;/span&gt;&#x27;).join(&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;
+      +&#x27;&lt;p class=&quot;infos&quot;&gt;&#x27;+infos(c)+&#x27;&lt;/p&gt;&#x27;
+      +&#x27;&lt;button type=&quot;button&quot; class=&quot;principal&quot; id=&quot;remettre&quot;&#x27;+(etat.choisi===0?&#x27; data-geste=&quot;3&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;Remis&lt;/button&gt;&lt;/div&gt;&#x27;;
+  }
+  $(&quot;#detail&quot;).innerHTML=h;
+  document.body.classList.toggle(&quot;ouvert&quot;,etat.ecran===&quot;retrouver&quot;&amp;&amp;(etat.choisi!==null||etat.remis!==null));
+}
+
+function afficherSuggestions(){
+  const v=$(&quot;#destinataire&quot;).value.trim();
+  let noms=[];
+  if(v.length&gt;1) noms=[...new Set(colis.map(c=&gt;c.nom))].filter(n=&gt;correspond(n,v)&amp;&amp;simple(n)!==simple(v)).slice(0,4);
+  $(&quot;#suggestions&quot;).innerHTML=noms.map(n=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;puce&quot; data-nom=&quot;&#x27;+esc(n)+&#x27;&quot;&gt;&#x27;+esc(n)+&#x27;&lt;/button&gt;&#x27;).join(&quot;&quot;);
+}
+
+function afficherArrivee(){
+  const stock=enStock();
+  $(&quot;#transporteurs&quot;).innerHTML=TRANSPORTEURS.map(t=&gt;&#x27;&lt;button type=&quot;button&quot; class=&quot;puce&quot; data-transporteur=&quot;&#x27;+t+&#x27;&quot; aria-pressed=&quot;&#x27;+(etat.transporteur===t)+&#x27;&quot;&gt;&#x27;+t+&#x27;&lt;/button&gt;&#x27;).join(&quot;&quot;);
+  $(&quot;#emplacements&quot;).innerHTML=[...&quot;ABCDE&quot;].map(l=&gt;&#x27;&lt;div class=&quot;rangee&quot;&gt;&#x27;+[1,2,3,4].map(n=&gt;{
+    const p=l+n, nb=stock.filter(c=&gt;c.place===p).length;
+    return &#x27;&lt;button type=&quot;button&quot; class=&quot;emplacement&quot; data-place=&quot;&#x27;+p+&#x27;&quot; aria-pressed=&quot;&#x27;+(etat.place===p)+&#x27;&quot;&gt;&#x27;+p+&#x27;&lt;small&gt;&#x27;+nb+&#x27; colis&lt;/small&gt;&lt;/button&gt;&#x27;;
+  }).join(&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;).join(&quot;&quot;);
+  $(&quot;#enregistrer&quot;).textContent=etat.place?&quot;Enregistrer en &quot;+etat.place:&quot;Enregistrer&quot;;
+  let m=&quot;&quot;;
+  if(etat.erreur) m=&#x27;&lt;p class=&quot;erreur&quot;&gt;&#x27;+etat.erreur+&#x27;&lt;/p&gt;&#x27;;
+  else if(etat.note!==null){
+    const c=colis[etat.note];
+    m=&#x27;&lt;div class=&quot;bandeau&quot;&gt;&lt;span&gt;Noté : &#x27;+esc(c.nom)+&#x27;, en &#x27;+c.place+&#x27;. Au suivant.&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;lien&quot; id=&quot;annuler-note&quot;&gt;Annuler&lt;/button&gt;&lt;/div&gt;&#x27;;
+  }
+  $(&quot;#message&quot;).innerHTML=m;
+  afficherSuggestions();
+}
+
+function afficher(){
+  $(&quot;#ecran-retrouver&quot;).hidden=etat.ecran!==&quot;retrouver&quot;;
+  $(&quot;#ecran-arrivee&quot;).hidden=etat.ecran!==&quot;arrivee&quot;;
+  document.querySelectorAll(&quot;nav button&quot;).forEach(b=&gt;b.dataset.ecran===etat.ecran?b.setAttribute(&quot;aria-current&quot;,&quot;page&quot;):b.removeAttribute(&quot;aria-current&quot;));
+  $(&quot;#vider&quot;).hidden=!etat.q;
+  afficherResultats();
+  afficherDetail();
+  afficherArrivee();
+}
+
+function nouvelleRecherche(){
+  etat.q=&quot;&quot;;etat.choisi=null;etat.remis=null;$(&quot;#q&quot;).value=&quot;&quot;;
+  afficher();$(&quot;#q&quot;).focus();
+}
+
+$(&quot;#q&quot;).addEventListener(&quot;input&quot;,e=&gt;{
+  etat.q=e.target.value;etat.choisi=null;etat.remis=null;
+  $(&quot;#vider&quot;).hidden=!etat.q;
+  afficherResultats();afficherDetail();
+});
+$(&quot;#q&quot;).addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key===&quot;Enter&quot;)e.target.blur()});
+$(&quot;#destinataire&quot;).addEventListener(&quot;input&quot;,()=&gt;{
+  if(etat.erreur||etat.note!==null){etat.erreur=&quot;&quot;;etat.note=null;$(&quot;#message&quot;).innerHTML=&quot;&quot;}
+  afficherSuggestions();
+});
+$(&quot;#destinataire&quot;).addEventListener(&quot;keydown&quot;,e=&gt;{
+  if(e.key!==&quot;Enter&quot;)return;
+  e.preventDefault();
+  if(etat.place) $(&quot;#formulaire&quot;).requestSubmit(); else $(&quot;[data-place]&quot;).focus();
+});
+
+document.addEventListener(&quot;click&quot;,e=&gt;{
+  const b=e.target.closest(&quot;button&quot;);
+  if(!b)return;
+  const d=b.dataset;
+  if(d.ecran){etat.ecran=d.ecran;etat.note=null;etat.erreur=&quot;&quot;;afficher();scrollTo(0,0)}
+  else if(d.colis){etat.choisi=+d.colis;etat.remis=null;$(&quot;#q&quot;).blur();afficherResultats();afficherDetail();if(!ordi.matches)scrollTo(0,0)}
+  else if(b.id===&quot;vider&quot;||b.id===&quot;suivant&quot;) nouvelleRecherche();
+  else if(b.id===&quot;retour&quot;){etat.choisi=null;afficher()}
+  else if(b.id===&quot;remettre&quot;){colis[etat.choisi].remis=true;etat.remis=etat.choisi;etat.choisi=null;afficher()}
+  else if(b.id===&quot;annuler-remise&quot;){colis[etat.remis].remis=false;etat.choisi=etat.remis;etat.remis=null;afficher()}
+  else if(b.id===&quot;noter&quot;){
+    etat.ecran=&quot;arrivee&quot;;etat.note=null;etat.erreur=&quot;&quot;;$(&quot;#destinataire&quot;).value=etat.q.trim();afficher();scrollTo(0,0);
+  }
+  else if(d.nom){$(&quot;#destinataire&quot;).value=d.nom;$(&quot;#destinataire&quot;).blur();afficherSuggestions()}
+  else if(d.transporteur){
+    etat.transporteur=etat.transporteur===d.transporteur?&quot;&quot;:d.transporteur;afficherArrivee();
+    $(&#x27;[data-transporteur=&quot;&#x27;+d.transporteur+&#x27;&quot;]&#x27;).focus();
+  }
+  else if(d.place){etat.place=d.place;etat.erreur=&quot;&quot;;afficherArrivee();$(&#x27;[data-place=&quot;&#x27;+d.place+&#x27;&quot;]&#x27;).focus()}
+  else if(b.id===&quot;annuler-note&quot;){
+    const c=colis.splice(etat.note,1)[0];
+    etat.note=null;etat.choisi=null;etat.remis=null;
+    $(&quot;#destinataire&quot;).value=c.nom;etat.place=c.place;etat.transporteur=c.transporteur;afficher();
+  }
+});
+
+$(&quot;#formulaire&quot;).addEventListener(&quot;submit&quot;,e=&gt;{
+  e.preventDefault();
+  const nom=$(&quot;#destinataire&quot;).value.trim().replace(/\s+/g,&quot; &quot;);
+  etat.note=null;
+  etat.erreur=!nom?&quot;Écrivez le nom du destinataire.&quot;:!etat.place?&quot;Touchez la case où vous posez le colis.&quot;:&quot;&quot;;
+  if(!etat.erreur){
+    colis.push({nom, place:etat.place, transporteur:etat.transporteur, jours:0, suivi:&quot;&quot;});
+    etat.note=colis.length-1;etat.place=&quot;&quot;;etat.transporteur=&quot;&quot;;$(&quot;#destinataire&quot;).value=&quot;&quot;;
+  }
+  afficherArrivee();
+  scrollTo(0,0);
+  if(!nom||!etat.erreur) $(&quot;#destinataire&quot;).focus({preventScroll:true});
+});
+
+afficher();
+if(ordi.matches) $(&quot;#q&quot;).focus();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div></section>
+<section><div class="texte"><h2><b>B</b><span>La réserve</span></h2><p>Tes étagères dessinées à l&#x27;écran, et la bonne case s&#x27;allume quand tu cherches un nom. Il faudra redessiner le plan si tu changes un meuble.</p><button type="button" data-seul="1" aria-label="Ouvrir seul : La réserve">Ouvrir seul</button></div><div class="ecran"><iframe title="Maquette du style B : La réserve" sandbox="allow-scripts allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Tes étagères dessinées à l&#x27;écran, et la bonne case s&#x27;allume quand tu cherches un nom. Il faudra redessiner le plan si tu changes un meuble.&quot;&gt;
+&lt;title&gt;La réserve&lt;/title&gt;
+&lt;style&gt;
+:root{
+  --fond:#121518; --surface:#1c2126; --case:#272e34; --trait:#3a434b; --bord:#6f7b85;
+  --texte:#f5f6f1; --doux:#b3bdc5; --jaune:#ffd100; --encre:#121518; --retard:#ff8f6b;
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px;
+  --rayon:3px; --cible:44px;
+  --police:&quot;Avenir Next Condensed&quot;,&quot;Roboto Condensed&quot;,&quot;Arial Narrow&quot;,&quot;Liberation Sans Narrow&quot;,&quot;Nimbus Sans Narrow&quot;,&quot;DejaVu Sans Condensed&quot;,sans-serif-condensed,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--fond);color-scheme:dark}
+body{font:500 17px/1.3 var(--police);font-stretch:condensed;color:var(--texte);background:var(--fond);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;font-stretch:condensed;color:inherit}
+button{cursor:pointer;background:var(--case);border:1px solid transparent;border-radius:var(--rayon);min-height:var(--cible)}
+:focus-visible{outline:3px solid var(--texte);outline-offset:2px}
+h1,h2,.gros,.code{font-weight:800;text-transform:uppercase;line-height:1}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4);padding:var(--e3) var(--e3) 0;border-bottom:4px solid var(--jaune)}
+h1{font-size:28px}
+.meta{color:var(--doux);font-size:15px;margin-right:auto}
+#retards{background:none;border-color:var(--retard);color:var(--retard);padding:0 var(--e3);font-weight:800}
+#retards[aria-pressed=true]{background:var(--retard);color:var(--encre)}
+nav{display:flex;width:100%;gap:var(--e1)}
+nav button{flex:1;background:var(--surface);font-weight:800;font-size:18px;text-transform:uppercase;border-radius:var(--rayon) var(--rayon) 0 0}
+nav button[aria-current=page]{background:var(--jaune);color:var(--encre)}
+main{padding:var(--e3)}
+label,.titre{display:block;font-size:15px;color:var(--doux);margin-bottom:var(--e1)}
+input{width:100%;height:56px;padding:0 var(--e3);background:var(--surface);border:2px solid var(--bord);border-radius:var(--rayon);font-size:26px;font-weight:700}
+input::placeholder{color:var(--doux);font-weight:500}
+input:focus{border-color:var(--jaune)}
+
+/* résultats et colis choisi */
+#zone{margin:var(--e2) 0 var(--e3)}
+.liste{display:grid;gap:var(--e1)}
+.res{display:grid;grid-template-columns:64px 1fr;gap:var(--e3);align-items:center;text-align:left;padding:var(--e1);min-height:56px;width:100%}
+.res .code{background:var(--jaune);color:var(--encre);font-size:30px;text-align:center;padding:9px 0;border-radius:var(--rayon)}
+.res b{display:block;font-size:20px;overflow-wrap:anywhere}
+.res small{font-size:15px;color:var(--doux)}
+.tard{color:var(--retard)!important;font-weight:800}
+.note{color:var(--doux);font-size:16px;padding:var(--e1) 0}
+.fiche{background:var(--jaune);color:var(--encre);border-radius:var(--rayon);padding:var(--e3);display:grid;grid-template-columns:auto 1fr;gap:var(--e2) var(--e4);align-items:center}
+.fiche .gros{font-size:92px;letter-spacing:-.02em}
+.fiche h2{font-size:28px;overflow-wrap:anywhere}
+.fiche p{font-size:16px;margin-top:var(--e1)}
+.fiche .alerte{display:inline-block;background:var(--encre);color:var(--retard);padding:2px var(--e2);font-weight:800}
+.fiche button{grid-column:1/-1;background:var(--encre);color:var(--texte);min-height:56px;font-size:26px;font-weight:800;text-transform:uppercase}
+.fiche :focus-visible{outline-color:var(--encre)}
+.retour{background:none;border-color:var(--bord);padding:0 var(--e3);margin-top:var(--e2)}
+.ok{border:3px solid var(--jaune);border-radius:var(--rayon);padding:var(--e3);display:flex;gap:var(--e3);align-items:center;justify-content:space-between;background:var(--surface)}
+.ok strong{font-size:22px;overflow-wrap:anywhere;min-width:0}
+.ok button{padding:0 var(--e3);flex:none}
+.vide{background:var(--surface);padding:var(--e3);border-radius:var(--rayon)}
+.vide h2{font-size:24px;margin-bottom:var(--e3);overflow-wrap:anywhere}
+.primaire{background:var(--jaune);color:var(--encre);font-weight:800;font-size:20px;padding:var(--e2) var(--e4);min-height:52px;overflow-wrap:anywhere}
+
+/* le plan */
+.plan{display:grid;gap:var(--e2)}
+.etagere{display:grid;grid-template-columns:26px repeat(4,minmax(0,1fr));gap:var(--e1);border-bottom:5px solid var(--bord);padding-bottom:0}
+.lettre{font-size:30px;font-weight:800;align-self:center;color:var(--doux)}
+.case{position:relative;text-align:left;padding:var(--e1) 6px;min-height:54px;border-radius:var(--rayon) var(--rayon) 0 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.case .haut{display:flex;justify-content:space-between;align-items:baseline;gap:var(--e1)}
+.case .code{font-size:22px}
+.case .nb{font-size:17px;color:var(--doux);font-weight:700}
+.case.retard{box-shadow:inset 0 4px 0 var(--retard)}
+.case ul{display:none}
+.case.eteinte{background:transparent;border-color:var(--trait)}
+.case.eteinte *{color:var(--doux)}
+.case.allumee{background:var(--jaune);color:var(--encre);box-shadow:0 0 0 2px var(--jaune)}
+.case.allumee *{color:var(--encre)}
+.case.allumee .code{font-size:28px}
+.case.vue{border-color:var(--jaune);border-width:3px}
+.legende{font-size:14px;color:var(--doux);margin-top:var(--e2)}
+
+/* arrivée */
+#arrivee{display:grid;gap:var(--e3)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e1);margin-top:var(--e1)}
+.puces button{padding:0 var(--e3)}
+button[aria-pressed=true].choix{background:var(--jaune);color:var(--encre);font-weight:800}
+#choixPlan .etagere{border-bottom-width:3px}
+#choixPlan .case{min-height:46px;flex-direction:row;align-items:center;justify-content:space-between}
+#choixPlan .case[aria-pressed=true]{background:var(--jaune);color:var(--encre)}
+#choixPlan .case[aria-pressed=true] *{color:var(--encre)}
+#choixPlan .plan{gap:var(--e1)}
+.barre{position:sticky;bottom:0;background:var(--fond);padding:var(--e2) 0}
+.barre button{width:100%;min-height:58px;font-size:26px;text-transform:uppercase}
+.erreur{color:var(--retard);font-weight:800;margin-bottom:var(--e1)}
+
+@media (min-width:900px){
+  header{padding:var(--e4) var(--e5) 0}
+  h1{font-size:36px}
+  nav{width:auto;order:3;flex-basis:100%}
+  nav button{flex:0 0 220px}
+  main{padding:var(--e5)}
+  #retrouver{display:grid;grid-template-columns:380px minmax(0,1fr);gap:var(--e5);align-items:start}
+  .etagere{grid-template-columns:40px repeat(4,minmax(0,1fr));gap:var(--e2)}
+  .lettre{font-size:44px}
+  #plan .case{min-height:118px;justify-content:flex-start;gap:var(--e1);padding:var(--e2) var(--e3)}
+  #plan .case ul{display:block;list-style:none;font-size:15px;color:var(--doux)}
+  #plan .case li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #plan .case .code{font-size:28px}
+  #plan .case.allumee ul{color:var(--encre);font-size:17px;font-weight:700}
+  #plan .case.allumee .code{font-size:38px}
+  .fiche .gros{font-size:120px}
+  .fiche{grid-template-columns:1fr}
+  #arrivee{grid-template-columns:420px minmax(0,1fr);column-gap:var(--e5);align-items:start;grid-template-rows:auto auto auto 1fr}
+  #arrivee&gt;*{grid-column:1}
+  #arrivee&gt;#choixPlan{grid-column:2;grid-row:1/span 4}
+  #choixPlan .case{min-height:84px}
+  .barre{position:static}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;h1&gt;La réserve&lt;/h1&gt;
+  &lt;span class=&quot;meta&quot;&gt;&lt;span id=&quot;total&quot;&gt;&lt;/span&gt; · Exemples&lt;/span&gt;
+  &lt;button id=&quot;retards&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;
+  &lt;nav&gt;
+    &lt;button id=&quot;ongletR&quot; aria-current=&quot;page&quot;&gt;Retrouver&lt;/button&gt;
+    &lt;button id=&quot;ongletA&quot;&gt;Noter une arrivée&lt;/button&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id=&quot;retrouver&quot;&gt;
+    &lt;div&gt;
+      &lt;label for=&quot;q&quot;&gt;Quel colis cherchez-vous ?&lt;/label&gt;
+      &lt;input id=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;Nom du destinataire&quot; autocomplete=&quot;off&quot; data-geste=&quot;1&quot; data-saisie=&quot;Martin&quot;&gt;
+      &lt;div id=&quot;zone&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div id=&quot;plan&quot; class=&quot;plan&quot;&gt;&lt;/div&gt;
+      &lt;p class=&quot;legende&quot;&gt;Le chiffre : colis dans la case. &lt;span class=&quot;tard&quot;&gt;Trait orange&lt;/span&gt; : un colis attend depuis plus de 14 jours.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;arrivee&quot; hidden&gt;
+    &lt;div id=&quot;retourArrivee&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;label for=&quot;nom&quot;&gt;Destinataire&lt;/label&gt;
+      &lt;input id=&quot;nom&quot; autocomplete=&quot;off&quot; placeholder=&quot;Prénom et nom&quot;&gt;
+      &lt;div id=&quot;suggestions&quot; class=&quot;puces&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;choixPlan&quot;&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;span class=&quot;titre&quot;&gt;Transporteur (facultatif)&lt;/span&gt;
+      &lt;div id=&quot;transporteurs&quot; class=&quot;puces&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;barre&quot;&gt;
+      &lt;p id=&quot;erreur&quot; class=&quot;erreur&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+      &lt;button id=&quot;enregistrer&quot; class=&quot;primaire&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;script&gt;
+const colis=[
+ {nom:&quot;Julie Martin&quot;, place:&quot;B3&quot;, transporteur:&quot;Colissimo&quot;, jours:2, suivi:&quot;4821&quot;},
+ {nom:&quot;Paul Martin&quot;, place:&quot;D1&quot;, transporteur:&quot;Chronopost&quot;, jours:0, suivi:&quot;0937&quot;},
+ {nom:&quot;Marie-Charlotte de La Rochefoucauld-Delaunay&quot;, place:&quot;A2&quot;, transporteur:&quot;UPS&quot;, jours:1, suivi:&quot;7714&quot;},
+ {nom:&quot;Karim Benali&quot;, place:&quot;C4&quot;, transporteur:&quot;DHL&quot;, jours:23, suivi:&quot;1150&quot;},
+ {nom:&quot;Sophie Nguyen&quot;, place:&quot;A1&quot;, transporteur:&quot;Colissimo&quot;, jours:0, suivi:&quot;6602&quot;},
+ {nom:&quot;Lucas Bernard&quot;, place:&quot;E2&quot;, transporteur:&quot;Mondial Relay&quot;, jours:4, suivi:&quot;3389&quot;},
+ {nom:&quot;Fatou Diallo&quot;, place:&quot;B1&quot;, transporteur:&quot;Amazon&quot;, jours:0, suivi:&quot;5246&quot;},
+ {nom:&quot;Émile Roux&quot;, place:&quot;C2&quot;, transporteur:&quot;GLS&quot;, jours:16, suivi:&quot;9013&quot;}
+];
+const P=[&quot;Alice&quot;,&quot;Hugo&quot;,&quot;Nora&quot;,&quot;Théo&quot;,&quot;Inès&quot;,&quot;Marc&quot;,&quot;Léa&quot;,&quot;Yanis&quot;],N=[&quot;Petit&quot;,&quot;Moreau&quot;,&quot;Garcia&quot;,&quot;Leroy&quot;,&quot;Faure&quot;,&quot;Mercier&quot;,&quot;Blanc&quot;,&quot;Girard&quot;,&quot;Chevalier&quot;,&quot;Robin&quot;,&quot;Morel&quot;,&quot;Fontaine&quot;,&quot;Henry&quot;,&quot;Perrin&quot;];
+for(let i=0;i&lt;112;i++) colis.push({nom:P[i%8]+&quot; &quot;+N[i%14], place:&quot;ABCDE&quot;[i%5]+(1+i%4), transporteur:[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;][i%5], jours:i%7, suivi:String(1000+(i*73)%9000)});
+
+const TRANSPORTEURS=[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;,&quot;GLS&quot;,&quot;Mondial Relay&quot;];
+const etat={ecran:&quot;retrouver&quot;,q:&quot;&quot;,choisi:null,caseVue:null,retards:false,remis:null,place:null,transporteur:&quot;&quot;,dernier:null};
+const $=id=&gt;document.getElementById(id);
+const esc=s=&gt;s.replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;}[c]));
+const norme=s=&gt;s.normalize(&quot;NFD&quot;).replace(/[\u0300-\u036f]/g,&quot;&quot;).toLowerCase().trim();
+const enRetard=c=&gt;c.jours&gt;14;
+const attente=c=&gt;c.jours===0?&quot;arrivé aujourd&#x27;hui&quot;:c.jours===1?&quot;depuis 1 jour&quot;:&quot;depuis &quot;+c.jours+&quot; jours&quot;;
+const pluriel=n=&gt;n+&quot; colis&quot;;
+
+function trouves(){
+  if(etat.retards) return colis.filter(enRetard);
+  const q=norme(etat.q);
+  if(!q) return [];
+  return colis.filter(c=&gt;q.split(/\s+/).every(m=&gt;norme(c.nom).includes(m)));
+}
+function ligne(c){
+  const g=c.nom===&quot;Julie Martin&quot;?&#x27; data-geste=&quot;2&quot;&#x27;:&quot;&quot;;
+  return `&lt;button class=&quot;res&quot; data-i=&quot;${colis.indexOf(c)}&quot;${g}&gt;&lt;span class=&quot;code&quot;&gt;${c.place}&lt;/span&gt;&lt;span&gt;&lt;b&gt;${esc(c.nom)}&lt;/b&gt;&lt;small class=&quot;${enRetard(c)?&quot;tard&quot;:&quot;&quot;}&quot;&gt;${enRetard(c)?&quot;En retard, &quot;:&quot;&quot;}${attente(c)}${c.transporteur?&quot; · &quot;+c.transporteur:&quot;&quot;}${c.suivi?&quot; · n° &quot;+c.suivi:&quot;&quot;}&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;`;
+}
+function zone(){
+  const r=trouves(), c=etat.choisi;
+  if(c){
+    const g=c.nom===&quot;Julie Martin&quot;?&#x27; data-geste=&quot;3&quot;&#x27;:&quot;&quot;;
+    return `&lt;div class=&quot;fiche&quot;&gt;&lt;div class=&quot;gros&quot; aria-label=&quot;Case ${c.place}&quot;&gt;${c.place}&lt;/div&gt;&lt;div&gt;&lt;h2&gt;${esc(c.nom)}&lt;/h2&gt;&lt;p&gt;Étagère ${c.place[0]}, case ${c.place[1]}&lt;br&gt;${[c.transporteur,c.suivi&amp;&amp;&quot;n° &quot;+c.suivi,attente(c)].filter(Boolean).join(&quot; · &quot;)}&lt;/p&gt;${enRetard(c)?&#x27;&lt;p class=&quot;alerte&quot;&gt;En retard&lt;/p&gt;&#x27;:&quot;&quot;}&lt;/div&gt;&lt;button data-action=&quot;remis&quot;${g}&gt;Remis&lt;/button&gt;&lt;/div&gt;&lt;button class=&quot;retour&quot; data-action=&quot;retour&quot;&gt;Ce n&#x27;est pas ce colis&lt;/button&gt;`;
+  }
+  if(etat.retards) return `&lt;p class=&quot;titre&quot;&gt;En retard, plus de 14 jours&lt;/p&gt;&lt;div class=&quot;liste&quot;&gt;${r.map(ligne).join(&quot;&quot;)}&lt;/div&gt;`;
+  if(etat.q.trim()){
+    if(!r.length) return `&lt;div class=&quot;vide&quot;&gt;&lt;h2&gt;Aucun colis pour « ${esc(etat.q.trim())} »&lt;/h2&gt;&lt;button class=&quot;primaire&quot; data-action=&quot;noter&quot;&gt;Noter une arrivée à ce nom&lt;/button&gt;&lt;/div&gt;`;
+    return `&lt;p class=&quot;titre&quot;&gt;${pluriel(r.length)}${r.length&gt;1?&quot;, touchez le bon&quot;:&quot;&quot;}&lt;/p&gt;&lt;div class=&quot;liste&quot;&gt;${r.slice(0,5).map(ligne).join(&quot;&quot;)}&lt;/div&gt;${r.length&gt;5?`&lt;p class=&quot;note&quot;&gt;Et ${r.length-5} autres : continuez à taper le nom.&lt;/p&gt;`:&quot;&quot;}`;
+  }
+  if(etat.remis) return `&lt;div class=&quot;ok&quot; data-geste=&quot;fin&quot;&gt;&lt;strong&gt;Remis à ${esc(etat.remis.c.nom)}&lt;br&gt;&lt;small&gt;Case ${etat.remis.c.place}&lt;/small&gt;&lt;/strong&gt;&lt;button data-action=&quot;annuler&quot;&gt;Annuler&lt;/button&gt;&lt;/div&gt;`;
+  if(etat.caseVue){
+    const l=colis.filter(x=&gt;x.place===etat.caseVue);
+    return `&lt;p class=&quot;titre&quot;&gt;Case ${etat.caseVue} : ${pluriel(l.length)}&lt;/p&gt;&lt;div class=&quot;liste&quot;&gt;${l.map(ligne).join(&quot;&quot;)||&#x27;&lt;p class=&quot;note&quot;&gt;Case vide.&lt;/p&gt;&#x27;}&lt;/div&gt;&lt;button class=&quot;retour&quot; data-action=&quot;retour&quot;&gt;Fermer la case&lt;/button&gt;`;
+  }
+  return &#x27;&lt;p class=&quot;note&quot;&gt;Tapez un nom, ou touchez une case pour voir ce qu\&#x27;elle contient.&lt;/p&gt;&#x27;;
+}
+function plan(choix){
+  const r=trouves(), filtre=!choix&amp;&amp;(etat.choisi||etat.q.trim()||etat.retards);
+  return [...&quot;ABCDE&quot;].map(e=&gt;`&lt;div class=&quot;etagere&quot;&gt;&lt;span class=&quot;lettre&quot; aria-hidden=&quot;true&quot;&gt;${e}&lt;/span&gt;${[1,2,3,4].map(n=&gt;{
+    const p=e+n, l=colis.filter(c=&gt;c.place===p), tard=l.filter(enRetard);
+    const ici=etat.choisi?(etat.choisi.place===p?[etat.choisi]:[]):r.filter(c=&gt;c.place===p);
+    let cls=&quot;case&quot;+(tard.length?&quot; retard&quot;:&quot;&quot;);
+    if(filtre) cls+=ici.length?&quot; allumee&quot;:&quot; eteinte&quot;;
+    else if(!choix&amp;&amp;etat.caseVue===p) cls+=&quot; vue&quot;;
+    const ordre=[...ici,...l.filter(c=&gt;!ici.includes(c)).sort((a,b)=&gt;b.jours-a.jours)];
+    const noms=filtre&amp;&amp;ici.length?ici.slice(0,3):ordre.slice(0,3);
+    const reste=l.length-noms.length;
+    return `&lt;button class=&quot;${cls}&quot; data-case=&quot;${p}&quot; aria-label=&quot;Case ${p}, ${pluriel(l.length)}${tard.length?&quot;, un en retard&quot;:&quot;&quot;}&quot;${choix?` aria-pressed=&quot;${etat.place===p}&quot;`:&quot;&quot;}&gt;&lt;span class=&quot;haut&quot;&gt;&lt;span class=&quot;code&quot;&gt;${p}&lt;/span&gt;&lt;span class=&quot;nb&quot;&gt;${l.length}&lt;/span&gt;&lt;/span&gt;${choix?&quot;&quot;:`&lt;ul&gt;${noms.map(c=&gt;`&lt;li${enRetard(c)&amp;&amp;!filtre?&#x27; class=&quot;tard&quot;&#x27;:&quot;&quot;}&gt;${esc(c.nom)}&lt;/li&gt;`).join(&quot;&quot;)}${reste&gt;0?`&lt;li&gt;+ ${reste}&lt;/li&gt;`:&quot;&quot;}&lt;/ul&gt;`}&lt;/button&gt;`;
+  }).join(&quot;&quot;)}&lt;/div&gt;`).join(&quot;&quot;);
+}
+function suggestions(){
+  const q=norme($(&quot;nom&quot;).value);
+  if(!q) return &quot;&quot;;
+  const noms=[...new Set(colis.map(c=&gt;c.nom))].filter(n=&gt;norme(n).split(/[\s-]+/).some(m=&gt;m.startsWith(q))||norme(n).startsWith(q));
+  return noms.filter(n=&gt;norme(n)!==q).slice(0,3).map(n=&gt;`&lt;button data-nom=&quot;${esc(n)}&quot;&gt;${esc(n)}&lt;/button&gt;`).join(&quot;&quot;);
+}
+function afficher(){
+  const arrivee=etat.ecran===&quot;arrivee&quot;;
+  $(&quot;retrouver&quot;).hidden=arrivee; $(&quot;arrivee&quot;).hidden=!arrivee;
+  $(arrivee?&quot;ongletA&quot;:&quot;ongletR&quot;).setAttribute(&quot;aria-current&quot;,&quot;page&quot;);
+  $(arrivee?&quot;ongletR&quot;:&quot;ongletA&quot;).removeAttribute(&quot;aria-current&quot;);
+  $(&quot;total&quot;).textContent=colis.length+&quot; colis en attente&quot;;
+  $(&quot;retards&quot;).textContent=colis.filter(enRetard).length+&quot; en retard&quot;;
+  $(&quot;retards&quot;).setAttribute(&quot;aria-pressed&quot;,etat.retards);
+  $(&quot;zone&quot;).innerHTML=zone();
+  $(&quot;plan&quot;).innerHTML=plan(false);
+  $(&quot;choixPlan&quot;).innerHTML=`&lt;span class=&quot;titre&quot;&gt;Dans quelle case ? (le chiffre : colis déjà dedans)&lt;/span&gt;&lt;div class=&quot;plan&quot;&gt;${plan(true)}&lt;/div&gt;`;
+  $(&quot;suggestions&quot;).innerHTML=suggestions();
+  $(&quot;transporteurs&quot;).innerHTML=TRANSPORTEURS.map(t=&gt;`&lt;button class=&quot;choix&quot; data-t=&quot;${t}&quot; aria-pressed=&quot;${etat.transporteur===t}&quot;&gt;${t}&lt;/button&gt;`).join(&quot;&quot;);
+  $(&quot;enregistrer&quot;).textContent=etat.place?&quot;Enregistrer en &quot;+etat.place:&quot;Enregistrer&quot;;
+  $(&quot;retourArrivee&quot;).innerHTML=etat.dernier?`&lt;div class=&quot;ok&quot;&gt;&lt;strong&gt;${esc(etat.dernier.nom)} noté en ${etat.dernier.place}&lt;br&gt;&lt;small&gt;Au colis suivant&lt;/small&gt;&lt;/strong&gt;&lt;button data-action=&quot;defaire&quot;&gt;Annuler&lt;/button&gt;&lt;/div&gt;`:&quot;&quot;;
+}
+function aller(ecran){
+  Object.assign(etat,{ecran,remis:null,dernier:null,retards:false});
+  $(&quot;erreur&quot;).textContent=&quot;&quot;;
+  afficher(); scrollTo(0,0);
+  if(ecran===&quot;arrivee&quot;) $(&quot;nom&quot;).focus();
+}
+$(&quot;ongletR&quot;).onclick=()=&gt;aller(&quot;retrouver&quot;);
+$(&quot;ongletA&quot;).onclick=()=&gt;aller(&quot;arrivee&quot;);
+$(&quot;retards&quot;).onclick=()=&gt;{
+  const actif=!etat.retards;
+  aller(&quot;retrouver&quot;);
+  Object.assign(etat,{retards:actif,q:&quot;&quot;,choisi:null,caseVue:null}); $(&quot;q&quot;).value=&quot;&quot;; afficher();
+};
+$(&quot;q&quot;).oninput=e=&gt;{Object.assign(etat,{q:e.target.value,choisi:null,caseVue:null,retards:false,remis:null});afficher()};
+$(&quot;q&quot;).onkeydown=e=&gt;{const r=trouves();if(e.key===&quot;Enter&quot;&amp;&amp;r.length===1){etat.choisi=r[0];e.target.blur();afficher()}};
+$(&quot;nom&quot;).oninput=()=&gt;{etat.dernier=null;$(&quot;erreur&quot;).textContent=&quot;&quot;;$(&quot;retourArrivee&quot;).innerHTML=&quot;&quot;;$(&quot;suggestions&quot;).innerHTML=suggestions()};
+$(&quot;enregistrer&quot;).onclick=()=&gt;{
+  const nom=$(&quot;nom&quot;).value.trim();
+  if(!nom||!etat.place){
+    $(&quot;erreur&quot;).textContent=!nom?&quot;Écrivez le nom du destinataire.&quot;:&quot;Touchez la case où vous posez le colis.&quot;;
+    if(!nom) $(&quot;nom&quot;).focus();
+    return;
+  }
+  const c={nom,place:etat.place,transporteur:etat.transporteur,jours:0,suivi:&quot;&quot;};
+  colis.push(c);
+  Object.assign(etat,{dernier:c,place:null,transporteur:&quot;&quot;});
+  $(&quot;nom&quot;).value=&quot;&quot;; $(&quot;erreur&quot;).textContent=&quot;&quot;;
+  afficher(); scrollTo(0,0); $(&quot;nom&quot;).focus({preventScroll:true});
+};
+document.querySelector(&quot;main&quot;).onclick=e=&gt;{
+  const b=e.target.closest(&quot;button&quot;);
+  if(!b) return;
+  const d=b.dataset;
+  if(d.i){etat.choisi=colis[d.i];etat.remis=null;$(&quot;q&quot;).blur();afficher();scrollTo(0,0)}
+  else if(d.case&amp;&amp;etat.ecran===&quot;arrivee&quot;){etat.place=d.case;$(&quot;erreur&quot;).textContent=&quot;&quot;;afficher()}
+  else if(d.case){
+    Object.assign(etat,{caseVue:d.case,choisi:null,q:&quot;&quot;,retards:false,remis:null});$(&quot;q&quot;).value=&quot;&quot;;afficher();
+    $(&quot;zone&quot;).scrollIntoView({block:&quot;nearest&quot;});
+  }
+  else if(d.nom){
+    $(&quot;nom&quot;).value=d.nom;
+    const deja=colis.find(c=&gt;c.nom===d.nom);
+    if(deja&amp;&amp;!etat.place) etat.place=deja.place;
+    afficher();
+  }
+  else if(d.t){etat.transporteur=etat.transporteur===d.t?&quot;&quot;:d.t;afficher()}
+  else if(d.action===&quot;remis&quot;){
+    const i=colis.indexOf(etat.choisi);
+    etat.remis={c:etat.choisi,i};colis.splice(i,1);
+    Object.assign(etat,{choisi:null,q:&quot;&quot;,caseVue:null,retards:false});$(&quot;q&quot;).value=&quot;&quot;;afficher();scrollTo(0,0);
+  }
+  else if(d.action===&quot;annuler&quot;){
+    colis.splice(etat.remis.i,0,etat.remis.c);etat.choisi=etat.remis.c;etat.remis=null;afficher();
+  }
+  else if(d.action===&quot;retour&quot;){etat.choisi=null;etat.caseVue=null;afficher()}
+  else if(d.action===&quot;noter&quot;){const n=etat.q.trim();aller(&quot;arrivee&quot;);$(&quot;nom&quot;).value=n;afficher()}
+  else if(d.action===&quot;defaire&quot;){colis.splice(colis.indexOf(etat.dernier),1);$(&quot;nom&quot;).value=etat.dernier.nom;etat.place=etat.dernier.place;etat.transporteur=etat.dernier.transporteur;etat.dernier=null;afficher()}
+};
+afficher();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div></section>
+<section><div class="texte"><h2><b>C</b><span>Le numéro</span></h2><p>Chaque carton porte un gros numéro au feutre : on cherche le nom, on va au numéro. On perd le rangement par étagère, et il faut un feutre sous la main.</p><button type="button" data-seul="2" aria-label="Ouvrir seul : Le numéro">Ouvrir seul</button></div><div class="ecran"><iframe title="Maquette du style C : Le numéro" sandbox="allow-scripts allow-forms" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Le numéro&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Chaque carton porte un gros numéro au feutre : on cherche le nom, on va au numéro. On perd le rangement par étagère, et il faut un feutre sous la main.&quot;&gt;
+&lt;style&gt;
+:root{
+ --kraft:#bd8f57; --kraft-fonce:#a67a45; --etiquette:#fffdf6; --encre:#1c140c; --encre-douce:#55452f;
+ --tampon:#a5170d; --vert:#175c35; --focus:#0a2472;
+ --titre:Rockwell,&quot;Roboto Slab&quot;,&quot;Zilla Slab&quot;,&quot;DejaVu Serif&quot;,Georgia,serif;
+ --texte:&quot;American Typewriter&quot;,&quot;Courier Prime&quot;,&quot;Nimbus Mono PS&quot;,&quot;Courier New&quot;,monospace;
+ --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--kraft) repeating-linear-gradient(90deg,transparent 0 5px,rgba(70,40,10,.07) 5px 6px);color:var(--encre);font:700 16px/1.4 var(--texte);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+header{background:var(--encre);color:var(--etiquette)}
+.barre{max-width:1200px;margin:auto;display:flex;align-items:center;gap:var(--e2);padding:var(--e2) var(--e3)}
+.barre b{font:900 18px var(--titre);margin-right:auto}
+.barre b small{display:block;font:400 12px var(--texte)}
+nav{display:flex;gap:var(--e1)}
+nav button{background:none;color:var(--etiquette);border:2px solid var(--etiquette);border-radius:4px;padding:0 var(--e3);font:900 15px var(--titre)}
+nav button[aria-current=page]{background:var(--etiquette);color:var(--encre)}
+header :focus-visible{outline-color:#ffd45c}
+main{max-width:1200px;margin:auto;padding:var(--e4) var(--e3) var(--e6)}
+h1{font:900 30px/1.1 var(--titre);margin:0 0 var(--e3)}
+h2{font:900 24px/1.15 var(--titre);margin:0}
+label{display:block;font:900 16px var(--titre);margin-bottom:var(--e1)}
+input{width:100%;min-height:60px;background:var(--etiquette);border:3px solid var(--encre);border-radius:4px;padding:var(--e2) var(--e3);font-size:22px}
+input::placeholder{color:var(--encre-douce);font-size:18px}
+.num{display:inline-flex;gap:.04em;height:1em;line-height:1;vertical-align:top}
+.num svg{height:1em;width:.6em;overflow:visible;fill:none;stroke:var(--encre);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:var(--e2);margin:var(--e3) 0;flex-wrap:wrap}
+.filtre{background:var(--etiquette);color:var(--tampon);border:3px solid var(--tampon);border-radius:4px;padding:0 var(--e3);font:900 15px var(--titre)}
+.filtre[aria-pressed=true]{background:var(--tampon);color:var(--etiquette)}
+.mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:var(--e2)}
+.carton{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--e2);background:var(--etiquette);border:0;border-bottom:5px solid var(--kraft-fonce);border-radius:3px;padding:var(--e3) var(--e1) var(--e2);min-width:0;text-align:center}
+.carton .num{font-size:52px}
+.carton span.nom{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.carton.retard{box-shadow:inset 0 0 0 4px var(--tampon)}
+.marque{color:var(--tampon);font:900 13px var(--titre);text-transform:uppercase}
+.choix{display:grid;gap:var(--e3)}
+.choix .carton{flex-direction:row;text-align:left;gap:var(--e4);padding:var(--e4);min-height:132px}
+.choix .carton&gt;.num{font-size:92px;min-width:64px;justify-content:center}
+.choix .carton span.nom{display:block;font:900 22px/1.2 var(--titre)}
+.choix .carton&gt;span:not(.num){min-width:0}
+.choix small{display:block;font-size:15px;color:var(--encre-douce)}
+.choix .carton[aria-current=true]{outline:5px solid var(--encre)}
+.fiche,.vide{position:relative;background:var(--etiquette);border-radius:6px;padding:var(--e5) var(--e4) var(--e4);text-align:center;box-shadow:0 6px 0 var(--kraft-fonce)}
+.fiche::before{content:&quot;&quot;;position:absolute;top:10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--kraft);border:3px solid var(--encre)}
+.fiche .geant{font-size:190px;margin:var(--e5) 0 var(--e4);justify-content:center}
+.fiche .geant.long{font-size:150px}
+.fiche h2{overflow-wrap:anywhere}
+.fiche p{margin:var(--e2) 0}
+.principal{display:block;width:100%;min-height:64px;background:var(--encre);color:var(--etiquette);border:0;border-radius:4px;margin-top:var(--e4);padding:var(--e2);font:900 22px var(--titre)}
+.second{background:none;border:2px solid var(--encre);border-radius:4px;padding:0 var(--e4);margin-top:var(--e3)}
+.tampon{display:inline-block;color:var(--vert);border:6px double var(--vert);border-radius:8px;padding:var(--e1) var(--e5);font:900 44px var(--titre);text-transform:uppercase;transform:rotate(-8deg);animation:frappe .22s ease-out}
+.fait .geant{opacity:.35}
+@keyframes frappe{from{transform:rotate(-8deg) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tampon{animation:none}}
+.vide{border:3px dashed var(--encre);box-shadow:none;padding:var(--e5) var(--e4)}
+.retour{background:var(--etiquette);border:2px solid var(--encre);border-radius:4px;padding:0 var(--e4);margin-bottom:var(--e3)}
+.arrivee{display:grid;gap:var(--e4)}
+.arrivee .fiche{padding:var(--e6) var(--e3) var(--e3)}
+.arrivee .geant{font-size:128px;margin:var(--e3) 0 var(--e1)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e2)}
+.puces button{background:var(--etiquette);border:2px solid var(--encre);border-radius:22px;padding:0 var(--e3);font-size:14px}
+.puces button[aria-pressed=true]{background:var(--encre);color:var(--etiquette)}
+fieldset{border:0;padding:0;margin:var(--e4) 0 0;min-width:0}
+legend{font:900 16px var(--titre);padding:0}
+.principal:disabled{background:var(--encre-douce);cursor:not-allowed}
+.note{background:var(--vert);color:var(--etiquette);border-radius:4px;padding:var(--e2) var(--e3);display:flex;align-items:center;gap:var(--e3);justify-content:space-between;margin-bottom:var(--e3)}
+.note button{background:none;color:inherit;border:2px solid;border-radius:4px}
+@media (max-width:419px){.barre b{font-size:15px}.barre b small{font-size:11px}nav button{padding:0 var(--e2);font-size:14px}}
+@media (min-width:900px){
+ h1{font-size:40px}
+ main{padding:var(--e6) var(--e5)}
+ .trouver{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:var(--e6);align-items:start}
+ #cote{position:sticky;top:var(--e5)}
+ .retour{display:none}
+ .arrivee{grid-template-columns:420px minmax(0,560px);gap:var(--e6);justify-content:center;align-items:start}
+ .arrivee .geant{font-size:200px;margin:var(--e6) 0}
+}
+@media (max-width:899px){
+ #cote .attente{display:none}
+ .trouver.ouvert #recherche{display:none}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;div class=&quot;barre&quot;&gt;
+ &lt;b&gt;Les colis&lt;small&gt;Exemples&lt;/small&gt;&lt;/b&gt;
+ &lt;nav aria-label=&quot;Écrans&quot;&gt;
+  &lt;button id=&quot;n-trouver&quot; aria-current=&quot;page&quot;&gt;Retrouver&lt;/button&gt;
+  &lt;button id=&quot;n-arrivee&quot;&gt;Noter une arrivée&lt;/button&gt;
+ &lt;/nav&gt;
+&lt;/div&gt;&lt;/header&gt;
+&lt;main&gt;
+ &lt;section id=&quot;e-trouver&quot; class=&quot;trouver&quot;&gt;
+  &lt;div id=&quot;recherche&quot;&gt;
+   &lt;h1&gt;Quel carton ?&lt;/h1&gt;
+   &lt;label for=&quot;q&quot;&gt;Numéro ou nom&lt;/label&gt;
+   &lt;input id=&quot;q&quot; type=&quot;search&quot; autocomplete=&quot;off&quot; placeholder=&quot;47 ou Martin&quot; data-geste=&quot;1&quot; data-saisie=&quot;Martin&quot;&gt;
+   &lt;div class=&quot;ligne&quot;&gt;&lt;span id=&quot;compte&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;button class=&quot;filtre&quot; id=&quot;f-retard&quot; aria-pressed=&quot;false&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+   &lt;div id=&quot;resultats&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id=&quot;cote&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+ &lt;/section&gt;
+ &lt;section id=&quot;e-arrivee&quot; hidden&gt;
+  &lt;h1&gt;Un colis arrive&lt;/h1&gt;
+  &lt;div id=&quot;note&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;form class=&quot;arrivee&quot; id=&quot;form&quot; autocomplete=&quot;off&quot;&gt;
+   &lt;div class=&quot;fiche&quot;&gt;&lt;h2&gt;Écrivez au feutre&lt;/h2&gt;&lt;div id=&quot;prochain&quot;&gt;&lt;/div&gt;&lt;p&gt;puis posez le carton à la suite.&lt;/p&gt;&lt;/div&gt;
+   &lt;div&gt;
+    &lt;label for=&quot;nom&quot;&gt;Nom du destinataire&lt;/label&gt;
+    &lt;input id=&quot;nom&quot; autocapitalize=&quot;words&quot;&gt;
+    &lt;div class=&quot;puces&quot; id=&quot;suggestions&quot;&gt;&lt;/div&gt;
+    &lt;fieldset&gt;&lt;legend&gt;Transporteur (facultatif)&lt;/legend&gt;&lt;div class=&quot;puces&quot; id=&quot;transporteurs&quot;&gt;&lt;/div&gt;&lt;/fieldset&gt;
+    &lt;button class=&quot;principal&quot; id=&quot;enregistrer&quot;&gt;&lt;/button&gt;
+   &lt;/div&gt;
+  &lt;/form&gt;
+ &lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const colis=[
+ {nom:&quot;Julie Martin&quot;,place:&quot;B3&quot;,transporteur:&quot;Colissimo&quot;,jours:2,suivi:&quot;4821&quot;},
+ {nom:&quot;Paul Martin&quot;,place:&quot;D1&quot;,transporteur:&quot;Chronopost&quot;,jours:0,suivi:&quot;0937&quot;},
+ {nom:&quot;Marie-Charlotte de La Rochefoucauld-Delaunay&quot;,place:&quot;A2&quot;,transporteur:&quot;UPS&quot;,jours:1,suivi:&quot;7714&quot;},
+ {nom:&quot;Karim Benali&quot;,place:&quot;C4&quot;,transporteur:&quot;DHL&quot;,jours:23,suivi:&quot;1150&quot;},
+ {nom:&quot;Sophie Nguyen&quot;,place:&quot;A1&quot;,transporteur:&quot;Colissimo&quot;,jours:0,suivi:&quot;6602&quot;},
+ {nom:&quot;Lucas Bernard&quot;,place:&quot;E2&quot;,transporteur:&quot;Mondial Relay&quot;,jours:4,suivi:&quot;3389&quot;},
+ {nom:&quot;Fatou Diallo&quot;,place:&quot;B1&quot;,transporteur:&quot;Amazon&quot;,jours:0,suivi:&quot;5246&quot;},
+ {nom:&quot;Émile Roux&quot;,place:&quot;C2&quot;,transporteur:&quot;GLS&quot;,jours:16,suivi:&quot;9013&quot;}
+];
+const P=[&quot;Alice&quot;,&quot;Hugo&quot;,&quot;Nora&quot;,&quot;Théo&quot;,&quot;Inès&quot;,&quot;Marc&quot;,&quot;Léa&quot;,&quot;Yanis&quot;],N=[&quot;Petit&quot;,&quot;Moreau&quot;,&quot;Garcia&quot;,&quot;Leroy&quot;,&quot;Faure&quot;,&quot;Mercier&quot;,&quot;Blanc&quot;,&quot;Girard&quot;,&quot;Chevalier&quot;,&quot;Robin&quot;,&quot;Morel&quot;,&quot;Fontaine&quot;,&quot;Henry&quot;,&quot;Perrin&quot;];
+for(let i=0;i&lt;112;i++) colis.push({nom:P[i%8]+&quot; &quot;+N[i%14],place:&quot;ABCDE&quot;[i%5]+(1+i%4),transporteur:[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;][i%5],jours:i%7,suivi:String(1000+(i*73)%9000)});
+colis.forEach((c,i)=&gt;c.num=i+1);
+
+// chiffres tracés « au feutre », identiques sur tous les appareils
+const TRACES=[&quot;M31 8C14 7 9 28 9 52s7 41 22 40 21-20 21-43S45 9 27 10&quot;,&quot;M14 27C23 22 30 15 35 8C34 35 33 64 33 92&quot;,&quot;M11 27C15 4 50 3 50 27C50 47 24 68 10 90c14-3 28-2 43-1&quot;,&quot;M12 15C28 2 50 8 48 27C46 42 34 47 24 49c17-2 29 8 28 22-2 22-27 27-43 16&quot;,&quot;M39 9C29 30 18 48 7 66c16 1 32 0 48-3M41 36c-1 18-1 37-2 56&quot;,&quot;M49 10c-11 2-22 1-32 1L13 47c18-12 41-4 39 19-2 26-29 32-43 21&quot;,&quot;M45 9C24 20 10 45 10 66c0 18 10 27 23 26s20-11 19-24-11-21-23-19-17 10-18 17&quot;,&quot;M9 13c15-2 29-1 43-3C39 35 28 62 23 92&quot;,&quot;M31 48C17 43 13 34 14 25C16 4 47 4 47 26c0 13-14 19-25 26C7 61 6 90 30 91s30-27 13-37c-4-3-8-4-12-6&quot;,&quot;M49 28C46 4 13 5 11 30s28 32 38 4M50 18c-1 24-3 49-7 74&quot;];
+const num=(n,cl=&quot;&quot;)=&gt;`&lt;span class=&quot;num ${cl}&quot; role=&quot;img&quot; aria-label=&quot;numéro ${n}&quot;&gt;${[...String(n)].map(d=&gt;`&lt;svg viewBox=&quot;0 0 60 100&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;${TRACES[d]}&quot;/&gt;&lt;/svg&gt;`).join(&quot;&quot;)}&lt;/span&gt;`;
+
+const $=id=&gt;document.getElementById(id);
+const html=s=&gt;s.replace(/[&amp;&lt;&gt;&quot;]/g,c=&gt;({&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;}[c]));
+const plat=s=&gt;s.normalize(&quot;NFD&quot;).replace(/[\u0300-\u036f]/g,&quot;&quot;).toLowerCase().trim();
+const retard=c=&gt;c.jours&gt;14;
+const attente=c=&gt;c.jours===0?&quot;arrivé aujourd&#x27;hui&quot;:`attend depuis ${c.jours} jour${c.jours&gt;1?&quot;s&quot;:&quot;&quot;}`;
+const s=n=&gt;n&gt;1?&quot;s&quot;:&quot;&quot;;
+let choisi=null, seulRetard=false, transporteur=&quot;&quot;, dernier=null;
+
+function carton(c,grand){
+ const julie=c.num===1?&#x27; data-geste=&quot;2&quot;&#x27;:&quot;&quot;;
+ const infos=grand
+  ?`&lt;span&gt;&lt;span class=&quot;nom&quot;&gt;${html(c.nom)}&lt;/span&gt;&lt;small&gt;${[c.transporteur,c.suivi&amp;&amp;&quot;suivi …&quot;+c.suivi].filter(Boolean).join(&quot;, &quot;)}&lt;/small&gt;&lt;small&gt;${attente(c)}&lt;/small&gt;${retard(c)?&#x27;&lt;span class=&quot;marque&quot;&gt;En retard&lt;/span&gt;&#x27;:&quot;&quot;}&lt;/span&gt;`
+  :`&lt;span class=&quot;nom&quot;&gt;${html(c.nom)}&lt;/span&gt;${retard(c)?`&lt;span class=&quot;marque&quot;&gt;Retard ${c.jours} j&lt;/span&gt;`:&quot;&quot;}`;
+ return `&lt;button class=&quot;carton${retard(c)?&quot; retard&quot;:&quot;&quot;}&quot; data-num=&quot;${c.num}&quot; aria-current=&quot;${choisi===c}&quot;${julie}&gt;${num(c.num)}${infos}&lt;/button&gt;`;
+}
+
+function afficher(){
+ const q=$(&quot;q&quot;).value.trim(), stock=colis.filter(c=&gt;!c.remis);
+ let liste=stock;
+ if(/^\d+$/.test(q)) liste=stock.filter(c=&gt;c.num===+q);
+ else if(q) liste=stock.filter(c=&gt;plat(c.nom).includes(plat(q)));
+ if(seulRetard) liste=liste.filter(retard);
+ const grand=(q||seulRetard)&amp;&amp;liste.length&lt;=6;
+ const nbRetard=stock.filter(retard).length;
+ $(&quot;compte&quot;).textContent=q||seulRetard?`${liste.length} carton${s(liste.length)} trouvé${s(liste.length)}`:`${stock.length} cartons en attente, rangés par numéro`;
+ $(&quot;f-retard&quot;).textContent=seulRetard?&quot;Voir tout&quot;:`${nbRetard} en retard`;
+ $(&quot;f-retard&quot;).setAttribute(&quot;aria-pressed&quot;,seulRetard);
+ $(&quot;f-retard&quot;).hidden=!nbRetard&amp;&amp;!seulRetard;
+
+ if(liste.length) $(&quot;resultats&quot;).innerHTML=`&lt;div class=&quot;${grand?&quot;choix&quot;:&quot;mur&quot;}&quot;&gt;${liste.map(c=&gt;carton(c,grand)).join(&quot;&quot;)}&lt;/div&gt;`;
+ else if(/^\d+$/.test(q)) $(&quot;resultats&quot;).innerHTML=`&lt;div class=&quot;vide&quot;&gt;&lt;h2&gt;Pas de carton n° ${q} en attente.&lt;/h2&gt;&lt;p&gt;Vérifiez le numéro ou cherchez le nom.&lt;/p&gt;&lt;/div&gt;`;
+ else $(&quot;resultats&quot;).innerHTML=`&lt;div class=&quot;vide&quot;&gt;&lt;h2&gt;Aucun carton pour « ${html(q)} »${seulRetard?&quot; en retard&quot;:&quot;&quot;}.&lt;/h2&gt;${q&amp;&amp;!seulRetard?`&lt;button class=&quot;principal&quot; id=&quot;creer&quot;&gt;Noter une arrivée à ce nom&lt;/button&gt;`:&quot;&quot;}&lt;/div&gt;`;
+
+ const c=choisi;
+ $(&quot;e-trouver&quot;).classList.toggle(&quot;ouvert&quot;,!!c);
+ $(&quot;cote&quot;).innerHTML=!c
+  ?`&lt;div class=&quot;vide attente&quot;&gt;&lt;h2&gt;Le numéro s&#x27;affiche ici.&lt;/h2&gt;&lt;p&gt;Tapez-le, ou cherchez un nom puis touchez le bon carton.&lt;/p&gt;&lt;/div&gt;`
+  :`&lt;button class=&quot;retour&quot; data-action=&quot;fermer&quot;&gt;Retour aux cartons&lt;/button&gt;
+   &lt;div class=&quot;fiche${c.remis?&quot; fait&quot;:&quot;&quot;}&quot;&gt;
+    ${c.remis?&quot;&quot;:&quot;&lt;p&gt;Allez au carton&lt;/p&gt;&quot;}
+    ${num(c.num,&quot;geant&quot;+(c.num&gt;99?&quot; long&quot;:&quot;&quot;))}
+    &lt;h2&gt;${html(c.nom)}&lt;/h2&gt;
+    &lt;p&gt;${[c.transporteur,c.suivi&amp;&amp;&quot;suivi …&quot;+c.suivi].filter(Boolean).join(&quot;, &quot;)}&lt;/p&gt;
+    ${c.remis
+     ?`&lt;div data-geste=&quot;fin&quot; role=&quot;status&quot;&gt;&lt;div class=&quot;tampon&quot;&gt;Remis&lt;/div&gt;&lt;p&gt;Carton n° ${c.num} remis à ${html(c.nom)}.&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;second&quot; data-action=&quot;annuler&quot;&gt;Annuler la remise&lt;/button&gt;`
+     :`&lt;p&gt;${attente(c)}&lt;/p&gt;${retard(c)?&#x27;&lt;p class=&quot;marque&quot;&gt;En retard : plus de 14 jours&lt;/p&gt;&#x27;:&quot;&quot;}&lt;button class=&quot;principal&quot; data-action=&quot;remettre&quot; data-geste=&quot;3&quot;&gt;Remis&lt;/button&gt;`}
+   &lt;/div&gt;`;
+ arrivee();
+}
+
+function arrivee(){
+ const n=colis.length+1, saisi=$(&quot;nom&quot;).value.trim();
+ $(&quot;prochain&quot;).innerHTML=num(n,&quot;geant&quot;);
+ const noms=saisi?[...new Set(colis.map(c=&gt;c.nom))].filter(x=&gt;x!==saisi&amp;&amp;plat(x).includes(plat(saisi))).slice(0,3):[];
+ $(&quot;suggestions&quot;).innerHTML=noms.map(x=&gt;`&lt;button type=&quot;button&quot; data-nom=&quot;${html(x)}&quot;&gt;${html(x)}&lt;/button&gt;`).join(&quot;&quot;);
+ $(&quot;transporteurs&quot;).innerHTML=[&quot;Colissimo&quot;,&quot;Chronopost&quot;,&quot;UPS&quot;,&quot;DHL&quot;,&quot;Amazon&quot;,&quot;GLS&quot;,&quot;Mondial Relay&quot;].map(t=&gt;`&lt;button type=&quot;button&quot; data-t=&quot;${t}&quot; aria-pressed=&quot;${t===transporteur}&quot;&gt;${t}&lt;/button&gt;`).join(&quot;&quot;);
+ $(&quot;enregistrer&quot;).disabled=!saisi;
+ $(&quot;enregistrer&quot;).textContent=saisi?`C&#x27;est écrit : enregistrer le n° ${n}`:&quot;Saisissez un nom&quot;;
+ $(&quot;note&quot;).innerHTML=dernier?`&lt;div class=&quot;note&quot;&gt;&lt;span&gt;N° ${dernier.num} noté pour ${html(dernier.nom)}. Au suivant.&lt;/span&gt;&lt;button type=&quot;button&quot; data-action=&quot;defaire&quot;&gt;Annuler&lt;/button&gt;&lt;/div&gt;`:&quot;&quot;;
+}
+
+function ecran(nom){
+ for(const e of [&quot;trouver&quot;,&quot;arrivee&quot;]){
+  $(&quot;e-&quot;+e).hidden=e!==nom;
+  e===nom?$(&quot;n-&quot;+e).setAttribute(&quot;aria-current&quot;,&quot;page&quot;):$(&quot;n-&quot;+e).removeAttribute(&quot;aria-current&quot;);
+ }
+ if(nom===&quot;arrivee&quot;) $(&quot;nom&quot;).focus(); else {dernier=null;afficher();}
+ scrollTo(0,0);
+}
+
+$(&quot;n-trouver&quot;).onclick=()=&gt;ecran(&quot;trouver&quot;);
+$(&quot;n-arrivee&quot;).onclick=()=&gt;ecran(&quot;arrivee&quot;);
+$(&quot;q&quot;).oninput=()=&gt;{choisi=null;afficher();};
+$(&quot;f-retard&quot;).onclick=()=&gt;{seulRetard=!seulRetard;choisi=null;afficher();};
+$(&quot;nom&quot;).oninput=arrivee;
+$(&quot;form&quot;).onsubmit=e=&gt;{
+ e.preventDefault();
+ const nom=$(&quot;nom&quot;).value.trim();
+ if(!nom) return;
+ dernier={nom,transporteur,jours:0,suivi:&quot;&quot;,num:colis.length+1};
+ colis.push(dernier);
+ $(&quot;nom&quot;).value=&quot;&quot;;transporteur=&quot;&quot;;
+ afficher();$(&quot;nom&quot;).focus();
+};
+document.querySelector(&quot;main&quot;).onclick=e=&gt;{
+ const b=e.target.closest(&quot;button&quot;);
+ if(!b) return;
+ const d=b.dataset;
+ if(d.num){choisi=colis[d.num-1];afficher();if(innerWidth&lt;900)scrollTo(0,0);}
+ else if(d.action===&quot;remettre&quot;){choisi.remis=true;afficher();}
+ else if(d.action===&quot;annuler&quot;){choisi.remis=false;afficher();}
+ else if(d.action===&quot;fermer&quot;){if(choisi.remis)$(&quot;q&quot;).value=&quot;&quot;;choisi=null;afficher();}
+ else if(d.action===&quot;defaire&quot;){colis.pop();$(&quot;nom&quot;).value=dernier.nom;transporteur=dernier.transporteur;dernier=null;afficher();}
+ else if(d.nom){$(&quot;nom&quot;).value=d.nom;arrivee();$(&quot;nom&quot;).focus();}
+ else if(&quot;t&quot; in d){transporteur=transporteur===d.t?&quot;&quot;:d.t;arrivee();}
+ else if(b.id===&quot;creer&quot;){$(&quot;nom&quot;).value=$(&quot;q&quot;).value.trim();$(&quot;q&quot;).value=&quot;&quot;;arrivee();ecran(&quot;arrivee&quot;);}
+};
+afficher();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div></section>
+</main>
+<script>
+const corps = document.body, cadres = [...document.querySelectorAll("iframe")], blocs = [...document.querySelectorAll("section")];
+let vue = [390,844], style = 0;
+function placer() {
+  corps.classList.toggle("un", vue[0] > 500 || innerWidth < 300 * blocs.length);
+  blocs.forEach((b, i) => b.classList.toggle("vu", i === style));
+  document.querySelectorAll("[data-vue]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vue === vue.join(",")));
+  document.querySelectorAll("[data-style]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.style === style));
+  cadres.forEach(c => {
+    const place = c.closest("section").clientWidth; if (!place) return;
+    const e = Math.min(1, place / vue[0], Math.max(.7, (innerHeight - 110) / vue[1]));
+    c.style.width = vue[0] + "px"; c.style.height = vue[1] + "px"; c.style.transform = "scale(" + e + ")";
+    c.parentNode.style.width = Math.floor(vue[0] * e) + "px"; c.parentNode.style.height = Math.floor(vue[1] * e) + "px"; c.parentNode.style.borderRadius = (vue[0] < 500 ? 36 * e : 10) + "px";
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.seul) { const page = URL.createObjectURL(new Blob([cadres[+b.dataset.seul].srcdoc], { type: "text/html" })); return void open(page, "_blank"); }
+  if (b.dataset.vue) vue = b.dataset.vue.split(",").map(Number); else style = +b.dataset.style;
+  placer();
+});
+addEventListener("resize", placer); placer();
+</script>
+</body>
+</html>

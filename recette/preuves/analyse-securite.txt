@@ -1,29 +1,32 @@
-Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc  fondateur-1.1.1.zip
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98  fondateur-1.2.0.zip
 Outil : NVIDIA SkillSpector 2.14.0, règles statiques seulement, sans modèle ni réseau
 Note de risque : 45 sur 100, niveau MEDIUM, avis CAUTION (à installer en connaissance de cause)
 
-AST4 (MEDIUM), 1 alerte(s), scripts/projet.py, ligne 155
-    Le seul endroit du programme qui en lance un autre : git en lecture, sans rien de ce que le dépôt lui a réglé, et les contrôles que le projet déclare lui-même (ses tests, son style). Aucun texte n'est confié à un shell. Avec « --inconnu », rien n'est lancé.
-AST6 (MEDIUM), 1 alerte(s), scripts/projet.py, ligne 679
+AST4 (MEDIUM), 1 alerte, scripts/comparer.py, ligne 194
+    Lance maquettes.mjs, un autre programme du paquet, pour ouvrir les dessins dans un navigateur. La commande est une liste fixe, sans shell.
+AST4 (MEDIUM), 1 alerte, scripts/projet.py, ligne 155
+    Le seul endroit de ce programme qui en lance un autre : git en lecture, sans rien de ce que le dépôt lui a réglé, et les contrôles que le projet déclare lui-même (ses tests, son style). Aucun texte n'est confié à un shell. Avec « --inconnu », rien n'est lancé.
+AST4 (MEDIUM), 1 alerte, scripts/retoucher.py, ligne 2364
+    Lance relais.py, un autre programme du paquet, pour noter une demande écrite dans la fenêtre. Le texte de la personne passe par l'entrée du programme, jamais dans la commande.
+AST6 (MEDIUM), 1 alerte, scripts/projet.py, ligne 683
     compile() sert à trouver les fautes de syntaxe d'un fichier Python. Le résultat n'est jamais exécuté.
-LP3 (MEDIUM), 1 alerte(s), SKILL.md, ligne 1
+LP3 (MEDIUM), 1 alerte, SKILL.md, ligne 1
     SKILL.md ne déclare pas « allowed-tools ». C'est voulu : ce champ accorderait des outils sans demander. Fondateur laisse les permissions de la session décider.
-RA2 (MEDIUM), 1 alerte(s), README.md, ligne 49
+RA2 (MEDIUM), 1 alerte, README.md, ligne 75
     La commande d'installation, que l'utilisateur lance lui-même : elle crée le dossier des skills de Claude s'il n'existe pas. Rien n'est lancé au démarrage, aucune tâche n'est programmée.
-RP1 (MEDIUM), 1 alerte(s), references/distribution.md, ligne 43
-    Fausse alerte. La phrase met en garde contre « npx --no tsc », une commande qui ne télécharge rien et finit sans rien contrôler.
-E2 (LOW), 1 alerte(s), scripts/projet.py, ligne 154
+E2 (LOW), 1 alerte, scripts/projet.py, ligne 154
     Les tests du projet reçoivent l'environnement de la session, comme dans un terminal. Rien n'est lu, noté ni envoyé.
-EA3 (LOW), 1 alerte(s), THIRD_PARTY_NOTICES.md, ligne 344
+EA3 (LOW), 1 alerte, THIRD_PARTY_NOTICES.md, ligne 368
     Clause juridique (« not limited to ») d'une licence reproduite, pas une consigne.
-EA3 (LOW), 4 alerte(s), licences/Apache-2.0.txt, lignes 28, 33, 56, 161
+EA3 (LOW), 4 alertes, licences/Apache-2.0.txt, lignes 28, 33, 56, 161
     Même clause, dans le texte de la licence Apache 2.0.
-SC2 (LOW), 1 alerte(s), modules/demarrer-un-projet.md, ligne 48
+SC2 (LOW), 1 alerte, modules/demarrer-un-projet.md, ligne 48
     La commande lit la liste des versions d'un paquet sur pypi.org. Le programme qui la lit est écrit dans la commande : rien de téléchargé n'est exécuté.
 
-124 fichiers lus en entier par l'outil. 6 l'ont été en partie, donc cette analyse ne les couvre pas complètement : modules/ai-regression-testing.md, modules/api-contract-validator.md, modules/click-path-audit.md, modules/diagnosing-bugs.md, modules/writing-error-messages.md, scripts/controle_web.mjs.
+134 fichiers lus en entier par l'outil. 11 l'ont été en partie, donc cette analyse ne les couvre pas complètement : modules/ai-regression-testing.md, modules/api-contract-validator.md, modules/click-path-audit.md, modules/diagnosing-bugs.md, modules/lire-des-codes.md, modules/writing-error-messages.md, scripts/controle_web.mjs, scripts/maquettes.mjs, scripts/retouche/couche.js, scripts/retouche/fenetre.html, scripts/retouche/memoire.js.
 
-Avant correction, le premier paquet 1.1.0 (52c8af0c…) était noté 82 sur 100, avis « ne pas installer », pour deux vraies raisons :
-- 44 commandes téléchargeaient la dernière version parue d'un outil, donc aussi une version piégée une heure plus tôt. Chaque commande fixe maintenant une version, essayée ici et parue depuis une semaine au moins, et la construction du paquet refuse une commande sans version.
-- projet.py contenait des caractères qui empêchaient l'outil de le lire en entier. Il est maintenant lu en entier, et ne lance plus un programme que depuis une seule fonction.
-La 1.0.1, sans outils de code, était notée 19 sur 100, niveau LOW.
+Un premier paquet 1.2.0 (46b23a74…) était noté 100 sur 100, avis « ne pas installer ». Ce qui a été changé depuis :
+- la page à emporter contenait les programmes du projet sous une forme codée, illisible à l'œil. Ils y sont maintenant en clair ;
+- retoucher.py chargeait relais.py par un moyen détourné. C'est devenu un import ordinaire ;
+- deux phrases de la documentation ressemblaient à des consignes dangereuses : une commande citée comme piège, et le nom du fichier où une idée avait été lue.
+Le paquet 1.1.1 était noté 45 sur 100, niveau MEDIUM, avec le même outil.

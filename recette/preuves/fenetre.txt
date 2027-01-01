@@ -1,0 +1,191 @@
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98
+La fenêtre de retouche dans un vrai navigateur, avec des clics et des frappes faits par un programme : recette/fenetre/parcours.mjs
+
+— page qui se redessine deux fois par seconde
+juste | le titre est choisi
+juste | le titre est dans le code
+juste | le panneau est resté sur le titre
+juste | le texte suivant est choisi
+juste | le texte est dans le code
+juste | le troisième est choisi
+juste | un clic dans le vide rend la liste
+juste | la phrase calculée montre ce qui se change
+juste | elle est dans le code
+juste | l’écran la montre, même redessiné
+juste | la page relue la calcule
+juste | la clé reste invisible à la page
+juste | aucun refus, aucune erreur
+— clic suivi aussitôt de la frappe, quand la page se redessine et que l’ordinateur est lent
+juste | 1 : dans le code, chaque texte est à sa place
+juste | 2 : dans le code, chaque texte est à sa place
+juste | 3 : dans le code, chaque texte est à sa place
+juste | 4 : dans le code, chaque texte est à sa place
+juste | 5 : dans le code, chaque texte est à sa place
+juste | 6 : dans le code, chaque texte est à sa place
+juste | 7 : dans le code, chaque texte est à sa place
+juste | 8 : dans le code, chaque texte est à sa place
+juste | l’écran dit la même chose
+juste | aucune erreur
+— mot présent à plusieurs endroits
+juste | changé partout, sauf là où le mot était différent
+juste | le menu est choisi
+juste | index.html : seul le bon lien du menu a changé
+juste | contact.html : seul le bon lien du menu a changé
+juste | aucune erreur
+— bouton redessiné sous le doigt
+juste | le geste compte quand même
+juste | même en quittant un champ
+juste | et le texte tapé est gardé
+juste | aucune erreur
+— logo, menu et lien d’un site de trois pages
+juste | fenêtre : la case est là, cochée
+juste | fenêtre : le logo change à l’écran
+juste | fenêtre : le menu est choisi
+juste | fenêtre : l’adresse est là
+juste | fenêtre : les trois pages ont changé, en-tête seulement
+juste | fenêtre : aucune erreur
+juste | page à emporter : la case est là, cochée
+juste | page à emporter : le logo change à l’écran
+juste | page à emporter : le menu est choisi
+juste | page à emporter : l’adresse est là
+juste | page à emporter : l’autre page montre déjà les trois changements
+juste | page à emporter : là aussi, le mot du menu se change
+juste | page à emporter : le message est prêt
+juste | page à emporter : les trois pages ont changé, en-tête seulement
+juste | page à emporter : aucune erreur
+— textes à côté d’une image, site en deux langues, retour sur les retouches d’hier
+juste | « Pain de seigle » se change
+juste | « Acheter du lait » se change
+juste | « Camille Durand » se change
+juste | « Nos recettes » se change
+juste | « Facture 12 » se change
+juste | « Étape une » se change
+juste | il est dans le code
+juste | le titre est choisi
+juste | le titre change dans la page et dans son dictionnaire, en français
+juste | la page passe en anglais
+juste | le titre anglais est choisi
+juste | seul l’anglais change
+juste | aucune erreur
+juste | rouverte, la fenêtre dit où sont les retouches d’hier
+juste | aucune erreur à la réouverture
+— données gardées par l’application dans le navigateur
+juste | localStorage : le prix est choisi
+juste | localStorage : rien à signaler avant
+juste | localStorage : le prix est dans le code
+juste | localStorage : la page montre encore l’ancien, et la fenêtre le dit
+juste | localStorage : repartie du code, elle montre le nouveau
+juste | localStorage : l’avis disparaît
+juste | localStorage : aucune erreur
+juste | IndexedDB : le prix est choisi
+juste | IndexedDB : rien à signaler avant
+juste | IndexedDB : le prix est dans le code
+juste | IndexedDB : la page montre encore l’ancien, et la fenêtre le dit
+juste | IndexedDB : repartie du code, elle montre le nouveau
+juste | IndexedDB : l’avis disparaît
+juste | IndexedDB : aucune erreur
+— numéro de téléphone changé partout
+juste | fenêtre : le numéro est choisi
+juste | fenêtre : la case est cochée d’office
+juste | fenêtre : incomplet, il ne touche ni les liens, ni les pieds de page, ni WhatsApp
+juste | fenêtre : à l’écran, en-tête et pied de page, texte et lien
+juste | fenêtre : plus aucun ancien numéro dans le code
+juste | fenêtre : un seul « Annuler » rend tout
+juste | fenêtre : aucune erreur
+juste | page à emporter : le numéro est choisi
+juste | page à emporter : la case est cochée d’office
+juste | page à emporter : à l’écran, en-tête et pied de page, texte et lien
+juste | page à emporter : l’autre page le montre déjà
+juste | page à emporter : le message est prêt
+juste | page à emporter : plus aucun ancien numéro dans le code
+juste | page à emporter : aucune erreur
+— deux onglets, et Claude dans la même phrase
+juste | la phrase est choisie
+juste | la phrase est choisie
+juste | le premier onglet écrit
+juste | le second montre la nouvelle phrase, curseur dedans
+juste | le second continue la phrase, rien n’est perdu
+juste | le premier suit
+juste | Claude change un mot : le champ le montre
+juste | le mot de Claude et la suite tapée sont dans le code
+juste | aucune erreur
+— deux boutons au même texte, et un bloc remonté
+juste | le second bouton est choisi
+juste | Claude le change : le panneau reste sur lui
+juste | la suite va au bon bouton
+juste | le titre est choisi
+juste | le bloc est passé devant
+juste | il est toujours choisi
+juste | aucune erreur
+— image et lien écrits par un programme
+juste | l’image change dans le programme, à côté de l’ancienne
+juste | elle se voit à l’écran
+juste | l’adresse du lien est proposée
+juste | ce lien change, l’autre garde la sienne
+juste | annuler rend le programme de départ
+juste | aucune erreur
+— bandeau qui change de texte tout seul
+juste | un de ses textes est choisi
+juste | le champ garde le texte choisi, pendant que le bandeau tourne
+juste | lui seul change dans le code
+juste | aucune erreur
+— page à emporter rouverte : photos, nom en deux morceaux, photo collée
+juste | le titre est choisi
+juste | la photo change à l’écran
+juste | rouverte, elle a gardé le texte et la photo
+juste | le nom actuel est proposé
+juste | le nom change dans le titre
+juste | le logo en deux morceaux est signalé
+juste | le titre est repris
+juste | une photo collée dans un champ n’y laisse pas son nom de fichier
+juste | aucune erreur
+— le nom du site, changé en cliquant dessus
+juste | un autre texte est écrit
+juste | il ne propose rien
+juste | le titre est choisi
+juste | la fenêtre dit combien il en reste, et propose
+juste | rien d’autre n’a changé avant son accord
+juste | tout le site porte le nouveau nom
+juste | la page le montre
+juste | le titre est resté choisi
+juste | la proposition a disparu
+juste | un seul geste l’annule
+juste | aucune erreur
+juste | page à emporter : le nom est choisi
+juste | elle propose aussi
+juste | le titre suit
+juste | son message change tout le site
+juste | aucune erreur dans la page
+— un « à compléter » rempli une fois
+juste | la phrase est choisie
+juste | elle est écrite
+juste | « [à compléter] » seul : rien n’est proposé
+juste | le numéro est choisi
+juste | elle dit où il manque encore
+juste | le numéro est partout
+juste | l’historique le dit
+juste | aucune erreur
+— fenêtre affichée dans la page d’un autre programme
+juste | la page s’affiche sans cookie
+juste | elle avait d’abord été refusée
+juste | le changement est dans le code
+— page à emporter d’une application qui garde des données
+juste | l’application s’ouvre, vide
+juste | elle marche
+juste | le titre est choisi
+juste | l’écran le montre
+juste | le message est prêt
+juste | le message s’écrit dans le code
+juste | aucune erreur
+— page à emporter d’un programme découpé en modules
+juste | les modules se chargent
+juste | celui d’un sous-dossier aussi
+juste | aucun caractère n’est perdu
+juste | un module demandé plus tard arrive
+juste | le titre est choisi
+juste | l’écran le montre
+juste | le message est prêt
+juste | le message s’écrit dans le bon module
+juste | aucune erreur
+TOUT EST JUSTE
+168 relevés justes, 0 faux

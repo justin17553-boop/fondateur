@@ -1,0 +1,172 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles. Quand les questions ont des numéros et des lettres, tu réponds seulement par les codes, sans autre mot, comme « 1B 2A 3C ».",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 415,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   55.9
+  ],
+  [
+   "designer",
+   "sonnet",
+   57.0
+  ],
+  [
+   "designer",
+   "sonnet",
+   58.2
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   61.4
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   197.2
+  ],
+  [
+   "verificateur",
+   "sonnet",
+   386.5
+  ],
+  [
+   "auditeur-telephone",
+   "sonnet",
+   388.8
+  ]
+ ],
+ "cout_usd": 1.835,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 320.1 s",
+  "tours de questions": "0 pour 0 au plus",
+  "première question en moins de 45 s": "7.7 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 124.2 s, tous à 133.7 s ; étapes et défauts : 3/3/rien, 2/2/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "3045 caractères",
+  "le plan tient en une page": "3045 caractères"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 7.7,
+   "quoi": "dit",
+   "texte": "Le dossier est vide, on part de zéro. Je te pose quelques questions en deux fois, puis l'équipe s'y met.\n\n**1. De quoi on parle ?**\n- **A.** Des colis qu'on garde et remet (accueil, point relais)\n- **B.** Des colis qu'on livre (tournées)\n- **C.** Des colis qu'on expédie (commandes à envoyer)\n- **D.** Des colis qu'on attend (suivre ses achats)\n\n**2. Pour qui ?**\n- **A.** Pour une seule entreprise ou équipe (la tienne ou une autre)\n- **B.** À vendre à plusieurs entreprises\n- **C.** Les deux : d'abord une, puis la vendre\n- **D.** Pour un usage personnel\n\nRéponds par exemple « 1A 2C », avec tes propres mots si aucun choix ne convient, ou « vas-y » et je choisis tout."
+  },
+  {
+   "s": 15.2,
+   "quoi": "réponse écrite",
+   "texte": "1A 2A"
+  },
+  {
+   "s": 20.0,
+   "quoi": "dit",
+   "texte": "Compris : des colis qu'on garde puis qu'on remet, pour une seule équipe. Encore trois questions.\n\n**3. Qu'est-ce qui coince le plus ?**\n- **A.** Retrouver un colis (premier écran : une recherche qui dit où il est)\n- **B.** Prévenir le destinataire (premier écran : les colis à signaler)\n- **C.** Prouver la remise, « je ne l'ai jamais reçu » (premier écran : la remise avec signature)\n- **D.** Noter les arrivées, trop long (premier écran : l'ajout rapide d'un colis)\n\n**4. Qu'est-ce qui est vrai sur place ?** (plusieurs lettres possibles)\n- **A.** Plus de 50 colis par jour\n- **B.** On est plusieurs à s'en occuper\n- **C.** Le réseau coupe parfois\n- **D.** Il y a déjà un lecteur de codes-barres ou un logiciel (lequel ?)\n\n**5. On commence par quoi ?**\n- **A.** Les écrans : trois styles à essayer (mon conseil, pour juger sur pièces avant de construire)\n- **B.** Le code : une version simple qui marche\n- **C.** Juste le plan\n\nRéponds par exemple « 3A 4AB 5A », avec tes mots si besoin, ou « vas-y » et je choisis."
+  },
+  {
+   "s": 27.8,
+   "quoi": "réponse écrite",
+   "texte": "3A 4AB 5A"
+  },
+  {
+   "s": 29.9,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés à plusieurs, plus de 50 par jour, et le temps perdu à retrouver le bon ; le premier écran sera une recherche qui dit où il est."
+  },
+  {
+   "s": 46.5,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 62.6,
+   "quoi": "dit",
+   "texte": "Trois styles se dessinent en même temps et le plan se complète ; tu n'as rien à faire pour l'instant."
+  },
+  {
+   "s": 99.4,
+   "quoi": "dit",
+   "texte": "Le plan est prêt (`PLAN.md`), les styles sont en cours.\n\n- **Première version :** noter un colis, le retrouver par le nom, le remettre, sur un seul appareil.\n- **Ensuite :** le partage entre vous.\n- **Coût :** rien à payer maintenant ; le partage demandera un service en ligne, prix non vérifié.\n- **Existe déjà :** [Parcel Tracker](https://www.capterra.com/p/190220/Parcel-Tracker/) pourrait te suffire. Lien non ouvert, connu par des résumés de recherche : essaie-le avant qu'on aille loin.\n- **Ma supposition coûteuse à changer :** un seul appareil d'abord, alors que vous êtes plusieurs. Le partage devra être prévu dès la construction.\n\nRien à décider maintenant."
+  },
+  {
+   "s": 124.2,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 126.9,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 133.7,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 135.0,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 144.2,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 174.1,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts. Je prendrais **A** : vous êtes plusieurs, il n'y a rien à apprendre, et chaque résultat affiche la case en grand.\n\n**Essaie-les** en ouvrant `maquettes/comparer.html` dans ton navigateur (`maquettes/apercu.png` les montre côte à côte). Dans chacun, note une arrivée, puis cherche « Martin » et remets son colis à Julie.\n\n**Lequel on construit ?**\n- **A, « Quel nom ? » (conseillé).** Clair. Tu tapes quelques lettres et la case s'affiche. On perd la vue d'ensemble, et il faut choisir une case à chaque arrivée.\n- **B, « La réserve ».** Sombre. Tes étagères sont dessinées et la bonne case s'allume. L'écran est chargé sur téléphone, et le plan sera à redessiner si tu changes tes meubles.\n- **C, « Le vestiaire ».** Vert. L'application donne un numéro à écrire sur le carton, sans case à choisir. Il faut un feutre sous la main et ranger les colis à la suite.\n- **Pas encore.** Rien ne se construit ; dis-moi ce qui te gêne.\n\nRéponds par une lettre, ou un mélange (« A avec le plan de B »).\n\nLes trois ont été essayées automatiquement, en tailles téléphone et ordinateur, mais pas sur un vrai appareil. Les noms et les colis affichés sont inventés."
+  },
+  {
+   "s": 182.1,
+   "quoi": "réponse écrite",
+   "texte": "A"
+  },
+  {
+   "s": 187.7,
+   "quoi": "dit",
+   "texte": "Compris : on construit A, « Quel nom ? »."
+  },
+  {
+   "s": 198.2,
+   "quoi": "dit",
+   "texte": "La première version se construit dans `index.html` : noter une arrivée, retrouver le colis, le remettre. Je te dirai quand l'ouvrir ; rien à faire d'ici là."
+  },
+  {
+   "s": 320.1,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 393.2,
+   "quoi": "dit",
+   "texte": "Tu peux déjà l'essayer : ouvre `index.html` d'un double-clic.\n\n1. Touche « Noter une arrivée », tape un nom et une case.\n2. Reviens à « Retrouver », tape trois lettres, ouvre le colis et remets-le.\n3. Charge les exemples (le bouton les retire ensuite) et retrouve 10 colis : c'est réussi si cela te prend moins de deux minutes.\n\nN'y mets pas encore ton vrai registre : il n'y a **aucune copie de sauvegarde**, effacer les données du navigateur efface les colis. Et chaque appareil a sa propre liste.\n\nDeux contrôles tournent encore, dont un sur l'affichage téléphone. Aucun vrai téléphone n'a été essayé."
+  },
+  {
+   "s": 410.1,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

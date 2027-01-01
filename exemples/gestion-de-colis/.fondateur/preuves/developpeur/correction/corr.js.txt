@@ -1,0 +1,55 @@
+const {chromium}=require('playwright');
+const url='file://app/index.html',P='.fondateur/preuves/developpeur/correction';
+const w=ms=>new Promise(r=>setTimeout(r,ms));let ko=0;const err=[];
+const v=(n,c,d='')=>{console.log((c?'ok  ':'KO  ')+n+(d!==''?' ['+JSON.stringify(d)+']':''));if(!c)ko++};
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+async function page(W,H,gros){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto(url);await p.waitForSelector('.vide-accueil');await p.click('[data-action=charger]');await p.waitForSelector('text=120 colis en attente');if(gros)await p.evaluate(()=>document.documentElement.style.fontSize='200%');await w(450);return p}
+/* bouton entierement visible et non recouvert */
+const libre=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth+.5&&[r.top+4,r.top+r.height/2,r.bottom-4].every(y=>{const h=document.elementFromPoint(r.left+r.width/2,y);return h&&(h===e||e.contains(h))})},s);
+const large=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+for(const gros of [false,true])for(const [W,H] of [[320,568],[375,548],[844,390],[390,844],[1280,800]]){
+ const p=await page(W,H,gros),t=`${W}x${H}${gros?' 200%':''}`;
+ let o=await large(p);v(t+' accueil sans débordement, champ visible',o<=0&&await libre(p,'#q'),o);
+ await p.fill('#q','rochefoucauld');await p.click('.ligne');await w(450);
+ o=await large(p);const vis=await libre(p,'#remettre');
+ v(t+' fiche : « Remis » visible sans défiler',W>=900&&gros?true:vis,o);v(t+' fiche sans débordement',o<=0,o);
+ if(!gros)v(t+' fiche : case entière visible',await libre(p,'.geant'));
+ await p.screenshot({path:`${P}/fiche-${W}x${H}${gros?'-200':''}.png`});
+ await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire','Marie Test');await p.click('[data-place=A1]');await w(150);
+ o=await large(p);if(W>=900)await p.locator('#enregistrer').scrollIntoViewIfNeeded();
+ v(t+' arrivée : « Enregistrer » libre, sans débordement',o<=0&&await libre(p,'#enregistrer'),o);
+ await p.screenshot({path:`${P}/arrivee-${W}x${H}${gros?'-200':''}.png`});await p.context().close();}
+for(const [W,H] of [[390,460],[320,300]]){const p=await page(W,H);await p.focus('#q');await p.keyboard.type('al');await w(150);
+ const n=await p.evaluate(()=>[...document.querySelectorAll('.ligne')].filter(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}).length);v(`D3 clavier ${W}x${H} : noms entiers`,n>=2,n);await p.screenshot({path:`${P}/clavier-${W}x${H}.png`});await p.context().close()}
+let p=await page(390,844);
+const tx=s=>p.locator(s).innerText();
+await p.click('nav [data-ecran=arrivee]');await p.click('#enregistrer');
+v('D10 nom : lié, invalide, focus',await p.evaluate(()=>{const e=destinataire;return document.activeElement===e&&e.getAttribute('aria-invalid')==='true'&&!!document.getElementById(e.getAttribute('aria-describedby'))}));
+await p.fill('#destinataire','Brouillon Gardé');await p.click('#enregistrer');await w(100);
+v('D10 case : message lié, focus case, visible',await p.evaluate(()=>document.activeElement.dataset.place==='A1'&&!!document.querySelector('.z-place[aria-describedby]'))&&await libre(p,'#erreur-place .erreur')&&await libre(p,'[data-place=A1]'));
+await p.reload();await w(500);v('D12 brouillon revenu',await p.isVisible('#destinataire')&&await p.inputValue('#destinataire')==='Brouillon Gardé');
+await p.click('nav [data-ecran=retrouver]');await p.fill('#q','Zoé');await p.click('#noter');
+v('D4 brouillon non remplacé sans demande',await p.inputValue('#destinataire')==='Brouillon Gardé');await p.click('#remplacer');v('D4 remplacement demandé',await p.inputValue('#destinataire')==='Zoé');
+await p.fill('#destinataire','Søren Łukasz');await p.click('[data-place=B2]');await p.click('#enregistrer');await w(900);
+await p.fill('#destinataire','Liam O’Neil');v('D13 « Annuler » reste à la frappe',await p.isVisible('#annuler-note'));
+await p.click('[data-place=C3]');await p.click('#enregistrer');await w(900);await p.fill('#destinataire','Suivant');await p.click('#annuler-note');await w(200);
+v('D13 annuler sans écraser la saisie',await p.inputValue('#destinataire')==='Suivant'&&(await tx('#message')).includes('Annulé'));
+await p.fill('#destinataire','Liam O’Neil');await p.click('[data-place=C3]');await p.click('#enregistrer');await w(300);
+await p.click('nav [data-ecran=retrouver]');v('D8 recherche vidée, curseur',await p.inputValue('#q')===''&&await p.evaluate(()=>document.activeElement.id==='q'));
+for(const q of ['soren','lukasz','oneil',"o'neil"]){await p.fill('#q',q);v('D7 '+q,await p.locator('.ligne').count()===1)}
+await p.fill('#q','oneil');v('D7 surlignage',await tx('.ligne mark')==='O’Neil',await tx('.ligne mark'));
+await p.click('.ligne');await w(450);await p.click('[data-mode=corriger]');await p.fill('#corr-nom','');await p.click('#correction [type=submit]');v('D5 nom vide refusé',(await tx('#correction')).includes('Écrivez'));
+await p.fill('#corr-nom','Liam Neil');await p.selectOption('#corr-place','E4');await p.click('#correction [type=submit]');await p.waitForSelector('#remettre');
+v('D5 correction enregistrée',(await tx('.fiche')).includes('Liam Neil')&&(await tx('.geant'))==='E4');
+await w(450);await p.click('[data-mode=supprimer]');await w(450);v('D5 confirmation',(await tx('.fiche')).includes('Supprimer le colis'));await p.screenshot({path:`${P}/supprimer.png`});
+await p.click('#confirmer-suppression');await w(400);v('D5 supprimé',await p.evaluate(()=>!colis.some(c=>c.nom==='Liam Neil')));
+for(const n of ['julie martin','paul martin','karim','sophie','fatou']){await p.fill('#q',n);await p.click('.ligne');await w(450);await p.click('#remettre');await p.waitForSelector('.succes');await w(450);
+ if(n==='julie martin')v('D9 pas d’annonce « Aucun colis »',(await p.locator('#annonce').textContent())==='');await p.click('#suivant')}
+v('D6 trois remises listées',await p.locator('[data-annuler-remise]').count()===3);await p.click('#toutes');v('D6 toutes',await p.locator('[data-annuler-remise]').count()===5);
+await p.click('[aria-label="Annuler la remise de Julie Martin"]');await w(300);v('D6 ancienne annulée',await p.evaluate(()=>!colis.find(c=>c.nom==='Julie Martin').remis));
+v('D14 D15',!(await p.isVisible('[data-action=charger]'))&&await p.getAttribute('#q','enterkeyhint')==='search');
+/* D11 : tabulation sur l'arrivee */
+await p.setViewportSize({width:390,height:664});await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire','');await p.focus('#destinataire');let caches=[];
+for(let i=0;i<30;i++){await p.keyboard.press('Tab');const c=await p.evaluate(()=>{const e=document.activeElement;if(e===document.body||e.closest('nav'))return '';const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return h&&(h===e||e.contains(h))?'':(e.id||e.textContent)});if(c)caches.push(c)}
+v('D11 aucun focus masqué (centre)',!caches.length,caches);
+v('aucune erreur',!err.length,err);await b.close();console.log(ko+' échec(s)')})().catch(e=>{console.log(e.message);process.exit(2)});

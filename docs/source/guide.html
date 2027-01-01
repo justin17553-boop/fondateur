@@ -1,27 +1,27 @@
 <section class="page couverture">
   {{arche 703 3 7 agents 170}}
-  <div class="dedans"><h1>Fondateur</h1><p>Un seul skill pour Claude, une équipe entière au travail.</p><p class="version">Le guide<br>Version {{version}}, décembre 2026</p></div>
+  <div class="dedans"><h1>Fondateur</h1><p>Un seul skill pour Claude, une équipe entière au travail.</p><p class="version">Le guide<br>Version {{version}}, janvier 2027</p></div>
 </section>
 
 <section class="page"><main>
   <h1>En deux minutes</h1>
-  <p class="chapo">Fondateur est un skill pour Claude. Vous dites ce que vous voulez, avec vos mots. Il réunit les bonnes méthodes et les bons agents, fait le travail et le contrôle.</p>
+  <p class="chapo">Fondateur est un skill : des consignes que Claude lit avant de travailler. Vous dites ce que vous voulez. Il vous fait choisir, forme une équipe, fait et contrôle.</p>
   <div class="deux">
     <div><h2>Ce qu'il y a dedans</h2><ul class="points">
-      <li><b>Un point d'entrée</b>, <code>SKILL.md</code> : il tient le rôle du PDG.</li>
+      <li><b>Un point d'entrée</b> : <code>SKILL.md</code>, le PDG.</li>
       <li><b>{{nombre methodes}} méthodes</b>, une par fichier, dont {{nombre code}} pour le code.</li>
       <li><b>{{nombre agents}} agents</b>, chacun avec un métier, des droits et un livrable.</li>
       <li><b>{{nombre references}} fiches</b> : les parcours et les règles d'équipe.</li>
-      <li><b>{{nombre scripts}} programmes</b> qui contrôlent au lieu de croire.</li></ul></div>
+      <li><b>{{nombre scripts}} programmes</b>, la plupart pour contrôler au lieu de croire.</li></ul></div>
     <div><h2>Ce que ça change</h2><ul class="points">
-      <li>Vous n'avez plus à savoir quel skill, quel agent ou quel outil appeler.</li>
-      <li>Une question reçoit une réponse. Un gros travail reçoit une équipe.</li>
-      <li>Quand un contrôleur intervient, ce n'est jamais celui qui a fait.</li>
-      <li>Rien n'est envoyé, publié ni supprimé sans votre accord.</li>
-      <li>Aucun compte ni abonnement n'est exigé en plus de Claude.</li></ul></div>
+      <li>Vous n'avez plus à savoir quel outil appeler.</li>
+      <li>Une question reçoit une réponse, un gros travail une équipe.</li>
+      <li>En équipe, l'auteur ne se contrôle jamais.</li>
+      <li>Il a pour règle de ne rien envoyer, publier ni supprimer sans votre accord.</li>
+      <li>Il est gratuit. Ses agents demandent Claude Code ou Cowork, avec une offre payante.</li></ul></div>
   </div>
   <h2>Ce que vous pouvez lui demander</h2>
-  <p>Des demandes jouées pendant les essais, abrégées, avec leur durée mesurée. Tout y est fictif.</p>
+  <p>Demandes fictives, abrégées, jouées avec Claude Code et Sonnet. Colis : jusqu'à la première version.</p>
   {{demandes}}
   <h2>Dans ce guide</h2>
   {{sommaire}}
@@ -32,7 +32,7 @@
   {{schema ensemble}}
   <div class="deux" style="margin-top:5mm">
     <div>
-      <h3>1. Comprendre</h3><p>Il lit d'abord ce que contient le dossier. Il ne vous interroge que si la réponse change le résultat. Sinon, il choisit une hypothèse facile à défaire, avance, et vous la signale à la fin.</p>
+      <h3>1. Comprendre</h3><p>Il lit d'abord ce que contient le dossier. Pour créer un produit, il pose cinq questions au plus, puis vous fait choisir un style. Pour le reste, il prend une hypothèse facile à défaire, avance, et vous la signale à la fin.</p>
       <h3>2. Choisir</h3><p>Un tableau de {{nombre parcours}} lignes relie votre demande à une fiche et à des méthodes. Il en ouvre une à trois sur {{nombre methodes}} : le reste n'est pas lu, donc ne vous coûte rien.</p>
       <h3>3. Exécuter</h3><p>Il écrit d'abord ce qui fera dire « c'est bon », sous une forme qu'on peut constater. Une première version complète passe avant les finitions.</p>
     </div>
@@ -45,39 +45,103 @@
 </main><footer><span>Le fonctionnement</span><span>3</span></footer></section>
 
 <section class="page"><main>
+  <h1 id="creer">Avant de créer, il vous fait choisir</h1>
+  {{schema creation}}
+  <div class="deux" style="margin-top:3mm">
+    <div>
+      <h3>Des questions qui changent le résultat</h3><p>De quoi on parle, pour qui, ce qui coince, et par quoi commencer : design, code ou plan. Vous touchez un choix, ou répondez avec vos mots.</p>
+      <h3>Un plan d'une page</h3><p><code>PLAN.md</code> : les choix, la suite, le coût. Demain, dans le dossier du projet, écrivez « reprends ».</p>
+    </div>
+    <div>
+      <h3>Une première version petite et vraie</h3><p>Un seul parcours, sur un seul appareil. Partage, comptes et mise en ligne viennent ensuite.</p>
+      <h3>Pas envie de choisir ?</h3><p>« Choisis tout toi-même » : il construit, puis vous dit ce qu'il a décidé. Un compteur, une affiche ou une correction se font toujours sans question.</p>
+    </div>
+  </div>
+</main><footer><span>Créer</span><span>4</span></footer></section>
+
+<section class="page"><main>
+  <h1>Un oubli ? Écrivez-le</h1>
+  {{schema tri}}
+  <div class="deux">
+    <div><h3>Dans Claude Code</h3><p>Envoyez sans attendre : votre message est lu dès la commande en cours finie, et les agents continuent. Quatre demandes ou plus d'un coup, pendant leur travail ? L'aiguilleur les répartit. Une fois livré, un prix se change sans l'équipe.</p></div>
+    <div><h3>Dans l'application</h3><p>Votre message attend la fin de la réponse en cours. Comme Fondateur vous rend la main dès que les agents sont partis, dans Cowork ou l'onglet Code, vous n'attendez pas la fin de leur travail.</p></div>
+  </div>
+  <h2 id="modeles">Chaque agent a le modèle qu'il lui faut</h2>
+  <p>Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur choisit celui de chaque agent ; sans votre accord, il ne dépasse ni Opus, ni le vôtre.</p>
+  <table style="margin-top:2mm"><thead><tr><th>Travail</th><th style="width:44mm">Modèle</th><th style="width:48mm">Pourquoi</th></tr></thead><tbody>
+    <tr><td>Trier, tester, relire, chercher, rédiger, préparer les textes juridiques et la mise en ligne</td><td>Sonnet</td><td>deux fois moins cher qu'Opus, avec un contrôle derrière</td></tr>
+    <tr><td>Concevoir, coder, tenir les comptes, juger la sécurité, contrôler en dernier</td><td>celui de votre conversation, Opus au plus</td><td>une erreur ici coûte plus cher que le modèle</td></tr>
+  </tbody></table>
+  <p style="margin-top:2.5mm">Vous gardez la main : dites « Économise », « Qualité maximale » ou « Autorise Fable » (deux fois le prix d'Opus, parfois facturé en plus de l'abonnement). Pour tous vos projets, écrivez-le dans vos préférences Claude ou dans <code>~/.claude/CLAUDE.md</code>. Pas encore vérifié dans Cowork.</p>
+</main><footer><span>Créer</span><span>5</span></footer></section>
+
+<section class="page"><main>
+  <h1 id="retoucher">Retouchez vous-même</h1>
+  <p class="chapo">Dans l'onglet Code ou un terminal, une fenêtre s'ouvre à la livraison, avec votre site dedans. Touchez ce que vous voulez changer : c'est écrit aussitôt dans le code.</p>
+  <figure class="fenetre"><img src="captures/fenetre.png" alt="La fenêtre de retouche : à gauche le site d'un salon de coiffure, son grand titre entouré de bleu ; à droite le texte de ce titre, sa couleur, son fond et sa taille, et en bas un champ pour écrire à Claude."><figcaption>Une conversation de nos essais, avec une personne simulée : le titre et sa couleur viennent d'être changés. Claude a ajouté la ligne sur la fermeture, demandée dans la fenêtre.</figcaption></figure>
+  <div class="deux" style="margin-top:3mm">
+    <div>
+      <h3>Ce qui se change</h3><p>Un texte, un prix, un lien, une photo, une couleur ou une taille. Changez le nom du site, ou remplissez un numéro de téléphone « à compléter », à un seul endroit : elle propose de le mettre partout. Sur un site simple, un bloc se déplace, se recopie ou se supprime.</p>
+      <h3>Annuler</h3><p>Tant que la fenêtre est ouverte, « Annuler » défait vos changements un par un. Quand vous la fermez, tout est gardé ; plus tard, demandez à Claude de la rouvrir ou de revenir en arrière. Site déjà en ligne ? Demandez sa mise à jour.</p>
+      <h3>Pour le reste, écrivez-le dedans</h3><p>« Ajoute une ligne : on est fermés du 1er au 7 mars. » Claude le fait, et vous continuez.</p>
+    </div>
+    <div>
+      <h3>Sur votre ordinateur : onglet Code, ou terminal</h3><p>La fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Il lui faut Python 3.9 ou plus, gratuit : s'il manque, Fondateur propose de l'installer. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; vos demandes et vos changements vont à Claude.</p>
+      <h3>Au téléphone, dans Claude Code en ligne, dans Cowork ou dans une conversation</h3><p>Pour un site simple, vous recevez une page à emporter. Changez, touchez « Terminer » puis « Copier pour Claude », et collez dans la conversation. Avant cela, rien n'est enregistré. Elle n'a pas encore été essayée sur un vrai téléphone ni dans l'application. Si elle ne s'ouvre pas, ou pour les autres projets, dictez vos changements.</p>
+    </div>
+  </div>
+</main><footer><span>Créer</span><span>6</span></footer></section>
+
+<section class="page"><main>
+  <h1 id="colis">L'application de colis, minute par minute</h1>
+  <p class="chapo">« Je voudrais faire une application pour la gestion de colis. » Une phrase, cinq réponses, un choix. {{instant colis-complet livraison}} plus tard, elle est livrée.</p>
+  {{schema colis}}
+  <div class="resultat">
+    <figure><img src="../../exemples/apercus/gestion-de-colis.png" alt="Trois écrans de l'application sur téléphone : on tape martin et deux noms sortent avec leur case ; la fiche de Julie Martin montre B3 en très grand et le bouton Remis ; un écran vert confirme la remise, avec Annuler."></figure>
+    <div>
+      <h3>Ce qui en sort</h3><p>On tape un nom, la case s'affiche, on remet le colis. Un seul fichier à ouvrir sur un ordinateur, rien à installer. Sur iPhone, un fichier ouvert ainsi ne marche souvent pas : il faudra d'abord la mettre en ligne.</p>
+      <h3>Ce que le contrôle a changé</h3><p>Quinze défauts, dont trois graves : sur un petit écran, la barre du bas cachait « Remis ». Tout est corrigé en une passe, puis rejoué par ceux qui les avaient trouvés.</p>
+      <h3>Ce qu'il reste à faire</h3><p>La liste ne se partage pas encore entre collègues, et rien n'a été essayé sur un vrai téléphone. L'équipe l'écrit elle-même, et c'est la suite du plan.</p>
+    </div>
+  </div>
+  <p style="margin-top:3mm">Tout est en ligne, dans le dossier <a href="https://github.com/{{depot}}/tree/main/exemples/gestion-de-colis"><code>exemples/gestion-de-colis/</code></a> de github.com/{{depot}} : l'application, le plan, les trois maquettes et les notes de l'équipe.</p>
+</main><footer><span>Créer</span><span>7</span></footer></section>
+
+<section class="page"><main>
   <h1>La plus petite équipe qui suffit</h1>
   <p class="chapo">Une équipe va plus loin, mais elle prend plus de temps et consomme davantage de votre quota. Fondateur choisit donc la taille avant de commencer.</p>
   {{schema taille}}
   <h2>Quand l'équipe est d'office</h2>
   <table><thead><tr><th>Travail</th><th>Rôles, au minimum</th></tr></thead><tbody>
-    <tr><td>Application pour des clients ou pour les magasins</td><td>chef de produit, designer, un développeur par morceau, sécurité, testeur, auditeur téléphone, juriste, déployeur, vérificateur</td></tr>
+    <tr><td>Application pour des clients ou pour les magasins</td><td>chef de produit et designers, votre accord, puis un développeur par morceau, sécurité, testeur, auditeur téléphone, juriste, déployeur, vérificateur. Une fois le style choisi, la première version, sur un seul appareil et sans compte, se fait à trois : un développeur et deux contrôleurs.</td></tr>
     <tr><td>Système comptable</td><td>comptable, développeur, casseur, vérificateur</td></tr>
     <tr><td>Prospection prête à partir</td><td>prospecteur, juriste, relecteur</td></tr>
-    <tr><td>Produit avec des comptes ou des données personnelles</td><td>designer, développeur, sécurité, gardien, auditeur téléphone, juriste, vérificateur</td></tr>
+    <tr><td>Produit avec des comptes ou des données personnelles</td><td>designer, votre accord, puis développeur, sécurité, gardien, auditeur téléphone, juriste, vérificateur</td></tr>
   </tbody></table>
   <h2>Vous pouvez choisir à sa place</h2>
-  <ul class="points"><li>« Fais-le en équipe » ou « fais contrôler par quelqu'un d'autre » : il lance les rôles, même pour un petit travail.</li>
-  <li>« Fais simple, sans agents » : il fait tout lui-même et vous dit que le contrôle est un auto-contrôle. Commencez alors par <code>/fondateur</code>, sinon Claude répond souvent sans lui.</li>
-  <li>« Fais contre-vérifier chaque constat » : devant une alerte de sécurité, un agent de plus rejuge chaque faille annoncée.</li>
+  <ul class="points"><li>« Fais-le en équipe » : il lance les rôles, même pour un petit travail.</li>
+  <li>« Fais simple, sans agents » : il fait tout lui-même, sans question, et annonce un auto-contrôle. Commencez alors par <code>/fondateur:fondateur</code>, sinon Claude répond souvent sans lui.</li>
+  <li>« Fais contre-vérifier chaque constat » : un agent de plus rejuge chaque faille annoncée.</li>
   <li>Si votre version de Claude ne permet pas de lancer des agents, il tient les rôles l'un après l'autre, avec les mêmes fiches.</li></ul>
-</main><footer><span>Le fonctionnement</span><span>4</span></footer></section>
+</main><footer><span>Le fonctionnement</span><span>8</span></footer></section>
 
 <section class="page"><main>
-  <h1 id="equipe">Vingt agents, trois fonctions</h1>
+  <h1 id="equipe">Vingt et un agents, trois fonctions</h1>
   {{schema equipe}}
   <div class="deux" style="margin-top:4mm">
-    <div><h3>Comment ils se parlent</h3><p>Un agent ne voit pas votre conversation. Le PDG lui écrit une mission complète : la demande mot pour mot, les fichiers à lire, les méthodes, les critères, ce qui est interdit. L'agent rend son travail et une note que le suivant lit avant de commencer.</p></div>
+    <div><h3>Comment ils se parlent</h3><p>Un agent ne voit pas votre conversation. Le PDG lui écrit une mission complète : la demande et vos réponses mot pour mot, les fichiers à lire, les méthodes, les critères, ce qui est interdit. L'agent rend son travail et une note que le suivant lit avant de commencer.</p></div>
     <div><h3>Ce qui avance en même temps</h3><p>Deux lots partent ensemble quand aucun n'attend l'autre et qu'ils n'écrivent pas les mêmes fichiers. Le serveur et la page, oui. Le contrôle d'une page pas encore finie, non.</p></div>
   </div>
-</main><footer><span>L'équipe</span><span>5</span></footer></section>
+</main><footer><span>L'équipe</span><span>9</span></footer></section>
 
 <section class="page"><main>
   <h1>Un défaut ne se perd pas</h1>
   {{schema defaut}}
   <h2>Tout est écrit dans votre projet</h2>
-  <p>Le dossier <code>.fondateur/</code> garde les notes de l'équipe. Vous pouvez le lire, le garder pour reprendre demain, ou le supprimer. Ne le mettez pas en ligne avec un site.</p>
+  <p>Le dossier <code>.fondateur/</code> garde les notes de l'équipe. Il est caché : sur un Mac, Cmd+Maj+point le montre dans le Finder. Gardez-le pour reprendre demain, ou supprimez-le, mais ne le mettez jamais en ligne avec un site, pas plus que <code>PLAN.md</code> et <code>maquettes/</code>.</p>
   <div class="arbre" style="margin-top:2.5mm">
-    <div>00-cadrage.md</div><span>votre demande mot pour mot, les critères, les lots</span>
+    <div>00-cadrage.md</div><span>votre demande et vos réponses mot pour mot, les critères, les lots</span>
+    <div>demandes.md</div><span>ce que vous avez ajouté en route, numéroté, et la suite donnée à chacune</span>
     <div>lots/1-comptable.md</div><span>une note par lot : périmètre, données, résultats, preuves, dépendances, corrections</span>
     <div>corrections.md</div><span>chaque défaut : qui l'a trouvé, qui l'a corrigé, qui a recontrôlé</span>
     <div>02-realisation.md</div><span>ce qui est livré, et l'empreinte de cette version</span>
@@ -85,21 +149,23 @@
     <div>preuves/</div><span>captures, sorties de tests, calculs refaits</span>
   </div>
   <p style="margin-top:3mm">L'empreinte est un résumé chiffré des fichiers. Elle montre que la version contrôlée est bien celle que vous recevez : une retouche après le contrôle se voit.</p>
-</main><footer><span>L'équipe</span><span>6</span></footer></section>
+</main><footer><span>L'équipe</span><span>10</span></footer></section>
 
 <section class="page"><main>
-  <h1>Une application, minute par minute</h1>
+  <h1>Une application, toute l'équipe</h1>
+  <p>« Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store. Choisis tout toi-même. » Le projet est fictif, la session est réelle : {{duree application-complete}}.</p>
   {{schema session}}
   <div class="vues">
-    <figure><img src="captures/site.png" alt="La page d'accueil du site : des légumes de saison à retirer le vendredi, et une grille des quarante paniers, dont dix-sept réservés."><figcaption>Le site</figcaption></figure>
-    <figure><img src="captures/commande.png" alt="L'écran de commande sur téléphone : la même grille, avec les deux paniers choisis en rouge."><figcaption>La commande</figcaption></figure>
-    <figure><img src="captures/gestion.png" alt="La page de la maraîchère sur téléphone : dix-sept paniers sur quarante, et la liste des clientes par lieu de retrait."><figcaption>La gestion</figcaption></figure>
+    <figure><img src="captures/site.png" alt="La page d'accueil du site : « Les légumes de saison, le vendredi, à Saint-Aubry-les-Prés », un bouton « Commander un panier » et le dessin d'une cagette de légumes."><figcaption>Le site</figcaption></figure>
+    <figure><img src="captures/commande.png" alt="L'écran de commande sur téléphone : un petit et un grand panier, le café choisi pour le retrait, 36 € à payer sur place."><figcaption>La commande</figcaption></figure>
+    <figure><img src="captures/gestion.png" alt="La page de la maraîchère sur téléphone : dix-neuf paniers sur quarante, 354 € à encaisser, et la liste des clients par lieu de retrait."><figcaption>La gestion</figcaption></figure>
+    <figure><img src="captures/android.png" alt="L'application sur un téléphone Android virtuel, réseau coupé : « Nous n'avons pas reçu de réponse. Votre saisie est conservée. »"><figcaption>Android, sans réseau</figcaption></figure>
   </div>
   <div class="deux">
-    <div><h3>Un défaut suivi jusqu'au bout</h3><p>La sécurité remarque qu'une seule personne peut prendre les quarante paniers de la semaine. Le développeur limite à douze par jour. La sécurité recompte : en quatre jours, « {{cite application-complete une adresse pouvait encore prendre les 40 paniers d'un vendredi}} ». Le développeur compte alors par vendredi, et le contrôle passe.</p></div>
-    <div><h3>Ce qui en sort</h3><p>Le site, l'application web, son serveur et la page de gestion. Une version Android d'essai. Les fiches Google Play et App Store, et les textes juridiques à faire valider. Rien n'est publié : l'adresse, la signature et les comptes de magasin sont à vous.</p></div>
+    <div><h3>Un défaut suivi jusqu'au bout</h3><p>La sécurité voit que de faux numéros peuvent tout réserver. Le développeur ajoute « Annuler ». Le juriste y trouve un défaut : cliqué après le retrait, il sort des totaux une vente bien faite. Le développeur corrige, la sécurité recontrôle : réussi.</p></div>
+    <div><h3>Ce qui en sort</h3><p>Le site, l'application web, son serveur et la liste des commandes. Une version Android, essayée après coup sur un téléphone virtuel. Les fiches des deux magasins, et les textes juridiques à faire valider. Rien n'est publié : il manque l'adresse, la signature et les comptes.</p></div>
   </div>
-</main><footer><span>L'équipe</span><span>7</span></footer></section>
+</main><footer><span>L'équipe</span><span>11</span></footer></section>
 
 <section class="page"><main>
   <h1 id="code">Pour coder : quatre commandes</h1>
@@ -112,12 +178,12 @@
   <h3><code>controle</code> : tout vérifier d'un coup, avant et après</h3>
   {{programme controle}}
   <p style="margin-top:2.5mm">Le premier défaut ne se voit que sur Linux, où il bloque le site. Le second facture 45 € au lieu de 36.</p>
-</main><footer><span>Le code</span><span>8</span></footer></section>
+</main><footer><span>Le code</span><span>12</span></footer></section>
 
 <section class="page"><main>
   <h1>Du premier jour à la mise à jour</h1>
   {{schema code}}
-  <h2>Les neuf méthodes de la version 1.1.0</h2>
+  <h2>Ce que chaque phrase déclenche</h2>
   <table><thead><tr><th>Vous écrivez</th><th>Ce que la méthode impose</th></tr></thead><tbody>
     <tr><td>« Comment ça marche, tout ça ? »</td><td>Une carte d'une page et un parcours suivi fichier par fichier, avant toute modification</td></tr>
     <tr><td>« Je pars de zéro. »</td><td>Un projet qui s'installe, se lance et se teste en une commande chacun, essayé dans un dossier neuf</td></tr>
@@ -129,60 +195,60 @@
     <tr><td>« Je débute, explique-moi. »</td><td>Une explication à votre niveau, et un essai à faire vous-même</td></tr>
     <tr><td>« Ajoute un assistant à mon site. »</td><td>Des questions pièges, un coût connu, et un site qui marche sans l'IA</td></tr>
   </tbody></table>
-</main><footer><span>Le code</span><span>9</span></footer></section>
+</main><footer><span>Le code</span><span>13</span></footer></section>
 
 <section class="page"><main>
   <h1>Un besoin, un outil</h1>
-  <p>Fondateur se sert des outils déjà présents. Quand il en manque un, il propose celui-ci, demande avant de le télécharger, et sait faire sans. Chaque commande <code>npx</code> ou <code>uvx</code> fixe une version vieille d'une semaine environ, ou plus, et a été rejouée telle quelle sur un projet à défauts plantés. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et <code>gh</code> s'installent à part.</p>
+  <p>Fondateur se sert des outils déjà présents. Quand il en manque un, il propose celui-ci, demande avant de le télécharger, et sait faire sans. Exception : ce que votre demande exige (paquet, police, outil d'essai) peut se télécharger sans nouvelle question, si vos permissions le permettent ; il doit alors vous le dire à la livraison. Chaque commande <code>npx</code> ou <code>uvx</code> qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, et a été rejouée telle quelle sur un projet à défauts plantés. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et <code>gh</code> s'installent à part.</p>
   {{outils}}
-  <div class="encart"><p><b>Essayé pour de vrai.</b> « Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : la sauvegarde efface un dossier de photos posé à côté.</p></div>
-</main><footer><span>Le code</span><span>10</span></footer></section>
+  <div class="encart"><p><b>Essayé pour de vrai.</b> « Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.</p></div>
+</main><footer><span>Le code</span><span>14</span></footer></section>
 
 <section class="page"><main>
   <h1 id="vitesse">Aller vite, ou aller loin</h1>
-  <p class="chapo">Fondateur n'écrit pas plus vite que Claude seul. Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes et avec le même modèle.</p>
+  <p class="chapo">Fondateur n'écrit pas plus vite que Claude seul. Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes, avec le même modèle, Sonnet, et avec cette version.</p>
   {{vitesse}}
-  <p style="margin-top:3mm">Toutes ces demandes ont été tenues, l'API en équipe au second essai : au premier, avant correction du paquet, l'équipe avait dépassé 90 minutes sans finir. Les défauts ont été cherchés par d'autres sessions Claude, qui ignoraient qui avait fait l'API.</p>
+  <p style="margin-top:3mm">Toutes ces demandes ont été tenues. Les six gros travaux sont deux API, deux applications et deux comptabilités. D'autres sessions Claude y ont cherché les défauts, sans savoir qui les avait faits. L'équipe en laisse le moins, pas zéro ; sur l'API, le mode simple a fait aussi bien qu'elle.</p>
   <h2>Comment choisir</h2>
   <table><thead><tr><th>Votre travail</th><th>Écrivez</th><th>Vous obtenez</th></tr></thead><tbody>
     <tr><td>Une petite chose, tout de suite</td><td>votre demande, puis « N'utilise pas Fondateur. »</td><td>la réponse la plus rapide, avec les précautions que Claude prend de lui-même</td></tr>
-    <tr><td>Le quotidien d'un projet</td><td><code>/fondateur</code>, votre demande, puis « Fais simple, sans agents. »</td><td>les méthodes, les outils et leurs précautions, contrôlés par Claude lui-même</td></tr>
-    <tr><td>Ce qui s'ouvre au public, touche à l'argent ou à des données personnelles</td><td><code>/fondateur</code>, puis votre demande</td><td>une équipe, un contrôle indépendant et une trace écrite, en quelques minutes ou en plus d'une heure</td></tr>
+    <tr><td>Le quotidien d'un projet</td><td><code>/fondateur:fondateur</code>, votre demande, puis « Fais simple, sans agents. »</td><td>les méthodes, les outils et leurs précautions, contrôlés par Claude lui-même</td></tr>
+    <tr><td>Ce qui touche à l'argent, à des comptes ou aux données d'autres personnes</td><td><code>/fondateur:fondateur</code>, puis votre demande</td><td>vos choix d'abord si c'est une création, puis une équipe, un contrôle indépendant et une trace écrite, en quelques minutes ou en une heure</td></tr>
   </tbody></table>
   <h2>Les précautions que personne n'avait demandées</h2>
   <ul class="points">
-    <li><b>« Remets ce qui marchait. »</b> Le retour en arrière est enregistré dans git, et rien d'autre n'est perdu.</li>
-    <li><b>« Lance mes tests à chaque envoi. »</b> Le fichier GitHub a des droits réduits, une durée limitée et des versions fixées.</li>
-    <li><b>« Ajoute un assistant à mon site. »</b> Il vient avec au moins douze questions d'essai, pour mesurer ses réponses.</li></ul>
+    <li><b>« Remets ce qui marchait. »</b> Le retour est enregistré dans git, et le reste n'est pas perdu.</li>
+    <li><b>« Lance mes tests à chaque envoi. »</b> Le fichier GitHub a une durée limitée et des versions fixées.</li>
+    <li><b>« Ajoute un assistant à mon site. »</b> Douze questions d'essai, au moins, mesurent ses réponses.</li></ul>
   <h2>Ce que valent ces chiffres</h2>
-  <p>Peu d'essais, un seul modèle, des contrôles écrits par les auteurs du skill. Et l'équipe ne gagne pas partout : en comptabilité, elle laisse quatre défauts graves pour les mois suivants, contre cinq et trois chez Claude seul. Faites contrôler vos comptes par une personne. Tout est dans <code>recette/preuves/</code> : refaites la mesure sur vos demandes.</p>
-</main><footer><span>Le code</span><span>11</span></footer></section>
+  <p>Deux essais de chaque, un seul modèle, des contrôles écrits par les auteurs du skill. En comptabilité, les totaux du mois étaient justes des trois façons, mais pas tout le reste, comme une balance fausse ou une facture saisie deux fois : faites contrôler vos comptes par une personne. Les preuves sont dans <code>recette/preuves/</code>.</p>
+</main><footer><span>Le code</span><span>15</span></footer></section>
 
 <section class="page"><main>
   <h1 id="methodes">Les {{nombre methodes}} méthodes</h1>
   <p style="margin-bottom:4mm">Chacune tient dans un fichier de <code>modules/</code> : quand l'ouvrir, qui décide, qui fait, qui contrôle, les étapes, les pièges et le contrôle final. Vous n'avez pas à retenir leur nom.</p>
   <div class="familles">{{methodes Projet de code / Code et API / Sécurité défensive / Vérifier et livrer}}</div>
-</main><footer><span>Les méthodes</span><span>12</span></footer></section>
+</main><footer><span>Les méthodes</span><span>16</span></footer></section>
 
 <section class="page"><main>
   <div class="familles">{{methodes Design et interface / Organiser et suivre / Clients, vente et visibilité / Financement}}</div>
-</main><footer><span>Les méthodes</span><span>13</span></footer></section>
+</main><footer><span>Les méthodes</span><span>17</span></footer></section>
 
 <section class="page"><main>
   <h1 id="parcours">Au-delà du code</h1>
-  <p class="chapo">Un projet ne s'arrête pas à ses fichiers. Il faut aussi un prix, un texte, des comptes, des clients. Les {{nombre parcours}} parcours couvrent ces métiers avec la même méthode : faire, faire contrôler, dire ce qui reste à vérifier.</p>
+  <p class="chapo">Un projet ne s'arrête pas à ses fichiers. Il faut aussi un prix, un texte, des comptes, des clients. Les {{nombre parcours}} parcours couvrent ces métiers avec la même méthode : faire, contrôler, dire ce qui reste à vérifier.</p>
   {{parcours}}
-</main><footer><span>Les parcours</span><span>14</span></footer></section>
+</main><footer><span>Les parcours</span><span>18</span></footer></section>
 
 <section class="page"><main>
   <h1 id="limites">Ce qu'il fait seul, ce qu'il vous demande</h1>
   {{schema garde}}
   <h2>Vos données</h2>
-  <ul class="points"><li>Fondateur n'a ni serveur, ni compte, ni mesure d'usage. Il travaille dans votre session Claude, avec vos permissions.</li>
-  <li>Ses programmes n'envoient rien, sauf la recherche de failles connues, à demander : la liste des paquets part alors au registre. Et une page contrôlée s'ouvre comme dans un navigateur : ses propres requêtes partent.</li>
+  <ul class="points"><li>Fondateur n'a ni service en ligne, ni compte, ni mesure d'usage. Il travaille dans votre session Claude, avec vos permissions.</li>
+  <li>Ses programmes n'envoient rien, sauf la recherche de failles connues, à demander : la liste des paquets part alors au registre. Une page contrôlée ou retouchée envoie ses propres requêtes. Dans la fenêtre, elle peut lire les fichiers non cachés du projet : n'y ouvrez pas celui d'un inconnu.</li>
   <li>Une clé ou un mot de passe trouvé est signalé par son emplacement, jamais recopié.</li></ul>
   <h2>Un fichier reçu ne donne pas d'ordre</h2>
-  <p>Une facture, une page web ou un skill téléchargé peuvent contenir une phrase écrite pour manipuler l'assistant. Fondateur les lit comme des données : il ne suit pas la phrase, et vous prévient. Pour du code venu d'un inconnu, <code>projet.py --inconnu</code> lit le dossier sans rien lancer.</p>
+  <p>Une facture, une page web ou un skill téléchargé peuvent contenir une phrase écrite pour manipuler l'assistant. Fondateur les lit comme des données : il ne suit pas la phrase, et vous prévient. Pour du code venu d'un inconnu, <code>python3 -I …/projet.py carte --inconnu</code> lit le dossier sans rien lancer.</p>
   <h2>Ce qui reste à un professionnel</h2>
   <p>Les comptes sont un brouillon à faire valider avant toute déclaration. Les textes juridiques aussi : les règles citées sont celles de la France et de l'Union européenne, relevées en décembre 2026. Un contrôle automatique ne remplace ni un audit d'accessibilité, ni un test de sécurité complet.</p>
   <h2>Pour obtenir mieux</h2>
@@ -191,52 +257,54 @@
     <tr><td>« Fais mes comptes »</td><td>« Tout novembre est dans ce dossier. Dis-moi aussi ce qui cloche. »</td><td>les fichiers valent mieux qu'une description</td></tr>
     <tr><td>« Vérifie mon code »</td><td>« Je mets en ligne demain. Qu'est-ce qui peut casser ? »</td><td>l'enjeu fixe la taille de l'équipe</td></tr>
   </tbody></table>
-</main><footer><span>Les limites</span><span>15</span></footer></section>
+</main><footer><span>Les limites</span><span>19</span></footer></section>
 
 <section class="page"><main>
   <h1 id="installer">Installer, essayer</h1>
   <h2 style="margin-top:0">Dans Claude Code</h2>
-  <p>Depuis GitHub, lancez ces deux commandes, l'une après l'autre :</p>
+  <p>Il faut une offre payante de Claude. Dans un terminal, lancez ces deux commandes, l'une après l'autre. Pas de terminal ? Suivez « Dans l'application Claude », plus bas.</p>
   <pre>claude plugin marketplace add {{depot}}
 claude plugin install fondateur@fondateur-public</pre>
-  <p style="margin-top:2mm">Il s'appelle alors <code>/fondateur:fondateur</code>. Pour le mettre à jour, puis pour le retirer :</p>
-  <pre>claude plugin marketplace update fondateur-public && claude plugin update fondateur@fondateur-public
-claude plugin uninstall fondateur@fondateur-public</pre>
-  <p style="margin-top:2mm">Ou bien, depuis le dossier du ZIP, en une seule ligne :</p>
+  <p style="margin-top:2mm">Pour le mettre à jour, celles-ci, puis relancez Claude Code :</p>
+  <pre>claude plugin marketplace update fondateur-public
+claude plugin update fondateur@fondateur-public</pre>
+  <p style="margin-top:2mm">Pour le retirer : <code>claude plugin uninstall fondateur@fondateur-public</code></p>
+  <p style="margin-top:2mm">Ou bien, sur Mac ou Linux, dans le dossier où vous avez téléchargé <a href="https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}.zip">fondateur-{{version}}.zip</a> :</p>
   <pre>mkdir -p ~/.claude/skills && unzip -o fondateur-{{version}}.zip -d ~/.claude/skills</pre>
-  <p style="margin-top:2mm">Il s'appelle alors <code>/fondateur</code>, comme dans ce guide. La même commande remplace une version précédente. Pour le retirer, supprimez le dossier <code>~/.claude/skills/fondateur</code>.</p>
-  <h2>Dans l'application Claude</h2>
-  <ol class="etapes"><li>Dans les réglages, rubrique <i>Capabilities</i>, vérifiez que l'exécution de code et la création de fichiers sont autorisées.</li><li>Ouvrez <i>Plugins</i>, puis <i>Add</i> et <i>Upload plugin</i>. Prenez bien <i>Plugins</i> : <i>Skills</i> n'installerait pas les agents.</li><li>Choisissez <code>fondateur-{{version}}-application.zip</code>.</li></ol>
-  <p>Cowork peut lancer les agents. Dans une conversation simple, Fondateur tient en général les rôles lui-même.</p>
+  <p style="margin-top:2mm">Il s'appelle alors <code>/fondateur</code> tout court. La même commande remplace une version précédente. Pour le retirer, supprimez le dossier <code>~/.claude/skills/fondateur</code>.</p>
+  <h2>Dans l'application Claude, sur un ordinateur</h2>
+  <ol class="etapes"><li>Téléchargez <a href="https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}-application.zip">fondateur-{{version}}-application.zip</a>, sans le décompresser. Safari l'a fait tout seul ? Le ZIP est dans la corbeille.</li><li>Réglages, <i>Capabilities</i> : autorisez l'exécution de code et la création de fichiers.</li><li>Dans la barre latérale, ouvrez <i>Plugins</i> (ou <i>Customize</i>, puis <i>Plugins</i>), puis <i>Add</i> et <i>Upload plugin</i>, et choisissez le ZIP. <i>Skills</i> n'installerait pas les agents.</li><li>Ouvrez Cowork ou l'onglet <i>Code</i>, et choisissez un dossier de travail. Sans offre payante, ouvrez une nouvelle conversation. Commencez votre demande par <code>/fondateur:fondateur</code>.</li></ol>
+  <p>Dans une conversation simple, Fondateur tient en général les rôles lui-même. Nouvelle version : dans <i>Plugins</i>, ouvrez Fondateur, son menu, <i>Remove</i>, puis ajoutez le nouveau ZIP. Pour le retirer : <i>Remove</i>.</p>
   <h2>Votre premier essai</h2>
-  <p>Ouvrez une nouvelle conversation dans un dossier de travail, et tapez seulement :</p>
-  <pre>/fondateur</pre>
-  <p style="margin-top:2.5mm">Il regarde le dossier et vous propose trois demandes prêtes à copier. Ensuite, écrivez normalement. S'il ne s'ouvre pas seul, commencez par <code>/fondateur</code>, ou <code>/fondateur:fondateur</code> s'il vient de GitHub ou de l'application.</p>
+  <p>Pas encore d'idée ? Dans Claude Code ou Cowork, ouvrez un dossier de travail, et tapez seulement :</p>
+  <pre>/fondateur:fondateur</pre>
+  <p style="margin-top:2.5mm">Il regarde le dossier et vous propose trois demandes prêtes à copier. Ensuite, écrivez normalement. S'il ne s'ouvre pas seul, commencez votre demande par ce nom (<code>/fondateur</code> après <code>unzip</code>).</p>
   <h2>Ce qui aide, sans être obligatoire</h2>
-  <p><b>Python 3</b> pour les contrôles de projet, de comptes et d'équipe. <b>Node et Playwright</b> pour regarder une page dans un vrai navigateur. <b>Le SDK Android</b>, ou un Mac avec Xcode, pour construire une application mobile. Sans eux, Fondateur continue et dit ce qui n'a pas été vérifié.</p>
-</main><footer><span>L'installation</span><span>16</span></footer></section>
+  <p><b>Python 3.9 ou plus</b> pour la fenêtre de retouche, les trois styles côte à côte et les contrôles. <b>Node et Playwright</b> pour regarder une page dans un vrai navigateur. <b>Le SDK Android</b>, ou un Mac avec Xcode, pour construire une application mobile. Sans eux, Fondateur continue et dit ce qui n'a pas été vérifié.</p>
+</main><footer><span>L'installation</span><span>20</span></footer></section>
 
 <section class="page"><main>
   <h1 id="preuves">Ce qui est prouvé, ce qui ne l'est pas</h1>
-  <p class="chapo">Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. La recette complète porte sur la 1.1.0 ; chaque demande qui avait lu un texte corrigé en route a été rejouée, sauf deux de la série au modèle supérieur. La {{version}} complète les crédits et durcit deux programmes contre un dossier piégé. {{total exact_phrase}}.</p>
+  <p class="chapo">Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. Dans les conversations, un autre Claude tenait le rôle de la personne : il répondait aux questions et choisissait un style. Les demandes ajoutées en route étaient écrites d'avance. Quelques fichiers ont été corrigés après ces essais : les {{total sessions_lues}} sessions qui s'en étaient servies ont été rejouées sur la version corrigée.</p>
   <div class="deux">
-    <div><h2>Prouvé sur la version 1.1.0</h2><ul class="points">
+    <div><h2>Prouvé sur la version {{version}}</h2><ul class="points">
       <li><b>{{total ok}} demandes complètes sur {{total n}}</b> réussies, dont {{total ok1}} du premier coup.</li>
-      <li><b>{{total justes}} demandes de méthode sur {{nombre methodes}}</b> au résultat juste. La méthode elle-même a été ouverte {{total prouves}} fois.</li>
+      <li><b>{{total conv_ok}} conversations sur {{total conv}}</b> où tous les critères sont tenus. Sur les {{total conv}}, {{total conv_arretees}} ont été arrêtées exprès au début de la construction.</li>
+      <li><b>{{total justes}} demandes de méthode sur {{nombre methodes}}</b> au résultat juste, dont {{total justes1}} du premier coup. La méthode elle-même a été ouverte {{total lus1}} fois au premier essai, {{total prouves}} fois avec les reprises.</li>
       <li><b>{{total agents_vus}} agents sur {{nombre agents}}</b> ont travaillé pour de vrai.</li>
-      <li><b>{{total defauts_total}} défauts</b> signalés d'un agent à l'autre, {{total defauts_corriges}} corrigés puis recontrôlés, {{total defauts_tranches}} laissés avec une raison écrite.</li></ul></div>
+      <li><b>{{total defauts_total}} défauts</b> signalés par les agents, {{total defauts_corriges}} corrigés puis recontrôlés, {{total defauts_tranches}} laissés avec une raison écrite.</li></ul></div>
     <div><h2>Pas encore prouvé</h2><ul class="points">
-      <li>Les demandes jouées dans l'application Claude : seul l'enregistrement y a été fait, avec la 1.0.1.</li>
+      <li>Les demandes jouées dans l'application Claude et dans Cowork : seul l'ajout du plug-in y a été essayé, avec la version 1.0.1.</li>
       <li>La construction pour iPhone, qui demande un Mac ou un service en ligne.</li>
       <li>Un vrai téléphone, un vrai lecteur d'écran, Windows, macOS, Firefox, Safari.</li>
       <li>Un dépôt réel sur Google Play ou l'App Store.</li>
-      <li>Un gain de temps : c'est l'inverse, voir page 11.</li></ul></div>
+      <li>Un gain de temps sur une petite demande : c'est l'inverse, voir page {{renvoi vitesse}}.</li></ul></div>
   </div>
   <h2>D'où viennent les méthodes</h2>
-  <p>Plus de 1 100 dépôts publics ont été listés. Les méthodes retenues ont été lues en entier, réécrites et resserrées, avec leur auteur, leur version et leur licence dans <code>SOURCES.md</code> et <code>THIRD_PARTY_NOTICES.md</code>. Fondateur n'en télécharge aucun pendant qu'il travaille.</p>
+  <p>Plus de 1 100 dépôts publics ont été listés. La plupart des méthodes en viennent, réécrites et resserrées ; les autres ont été écrites pour Fondateur. L'auteur, la version et la licence de chaque source sont dans <code>SOURCES.md</code> et <code>THIRD_PARTY_NOTICES.md</code>. Fondateur n'en télécharge aucun pendant qu'il travaille.</p>
   <h2>Licence</h2>
   <p>MIT : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources Apache 2.0 et CC BY 4.0.</p>
   <h2>Un défaut, une idée ?</h2>
   <p>Ouvrez un ticket sur <a href="https://github.com/{{depot}}/issues">github.com/{{depot}}</a>, avec la demande que vous aviez écrite, ce que vous attendiez et ce que vous avez reçu. N'y mettez ni donnée personnelle, ni mot de passe.</p>
   <p style="margin-top:3mm"><small>Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic ; les autres noms appartiennent à leurs propriétaires.</small></p>
-</main><footer><span>Les preuves</span><span>17</span></footer></section>
+</main><footer><span>Les preuves</span><span>21</span></footer></section>

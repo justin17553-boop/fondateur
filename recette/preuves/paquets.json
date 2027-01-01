@@ -1,25 +1,14 @@
 {
  "complete": {
-  "fondateur-1.1.0.zip": "52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182",
-  "fondateur-1.1.0-application.zip": "11cae5072cd50bd2174b8a3967d70fa79dd15fbd494a9117c8399691f39423cf"
+  "fondateur-1.2.0.zip": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+  "fondateur-1.2.0-application.zip": "cd0018c463852287191de84e610a2b4b7420e1fe888fdfb3313a751763c5bf08"
  },
  "rejoue": {
-  "fondateur-1.1.0.zip": "d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8",
-  "fondateur-1.1.0-application.zip": "ad3d82291fd5e3a6b0085e20d476f6345565524cffb3fc1565ea504a0c683376"
- },
- "precedent": {
-  "fondateur-1.1.0.zip": "365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f",
-  "fondateur-1.1.0-application.zip": "3241ae59f54360de3d7eaffb28992a8db5f17cf63e267e51dcd4501f1235c8dd",
-  "fondateur.plugin": "1504f9ec39e3dc23fc5ab003f3c648f0e53e1dcef397b4108db0a076e8f9b8da"
- },
- "dernier": {
-  "fondateur-1.1.0.zip": "865e92f03fdfc67353fdff88cd8a951f134c063dffc2e57f00ee3d24bd57caf2",
-  "fondateur-1.1.0-application.zip": "eb71e973e34e06dff9ac55c9019b5704b3eb3d84df65095431b4729feef47b60",
-  "fondateur.plugin": "62f788c19412e3351f0173ca34065b9e63883f06a94fe57dad06f3b20addad3b"
+  "fondateur-1.2.0.zip": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+  "fondateur-1.2.0-application.zip": "9dc51959ff6d7a4e13e976f429aeacde606e5610e06f05c29646b94bfde01470"
  },
  "livre": {
-  "fondateur-1.1.1.zip": "97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc",
-  "fondateur-1.1.1-application.zip": "f1fd6cc9a88fe4ac649abcb05bede1392d3835b9ac22b09ebd3dac75747d14bf",
-  "fondateur.plugin": "08fc0a79da098fb45ec934704b1787f9ba7d1adef6e47db98e57061d8fc8e66b"
+  "fondateur-1.2.0.zip": "0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98",
+  "fondateur-1.2.0-application.zip": "e1b011caf5ca3253e57ce28aa2933ea8d264a79026036bd7976c8fe490e532b8"
  }
 }

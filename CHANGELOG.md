@@ -2,6 +2,66 @@
 
 Les deux ZIP et `fondateur.plugin` de la version en cours sont dans [`dist/`](dist/), avec leurs empreintes. Le numéro est écrit dans `fondateur/.claude-plugin/plugin.json` et dans `fondateur/SKILL.md`.
 
+## 1.2.0, 1er janvier 2027
+
+Fondateur prépare maintenant un produit avec la personne avant de le construire, et suit une conversation où les demandes s'ajoutent.
+
+**Avant de créer**
+
+- Une demande de création qui ne dit pas tout, par exemple « je voudrais une application pour la gestion de colis », reçoit d'abord cinq questions au plus, en deux petites séries de choix : de quoi on parle, pour qui, ce qui coince, ce qui est vrai sur place, par quoi commencer.
+- Trois designers dessinent chacun un style, sur les mêmes écrans et les mêmes données. `scripts/comparer.py` les réunit dans une page qui s'ouvre aussi sur un téléphone, et `scripts/maquettes.mjs` joue le geste principal dans chacun avant de les montrer.
+- Un plan d'une page, `PLAN.md`, écrit pour la personne : ce qui est décidé et par qui, la première version, les étapes, ce que ça coûtera, ce qui manque.
+- Une seule question ensuite, « Lequel on construit ? », avec une autre seulement si le plan révèle un choix coûteux, et la réponse vaut accord. La première version est petite et vraie : un seul parcours, sur un seul appareil. La personne l'essaie pendant que deux contrôleurs la vérifient. Le développeur continue dans la maquette choisie, sans la réécrire. Une seule passe de correction, sur ce qui compte ; les détails attendent l'étape suivante. Puis elle choisit la suite.
+- « Choisis tout toi-même » ou « vas-y » suppriment les questions. À écrire aussi quand personne ne pourra répondre (`claude -p`, tâche programmée).
+
+**Après la livraison**
+
+- **Une fenêtre de retouche** s'ouvre sur le site ou l'application : la personne clique sur un nom, un texte, une image ou une couleur, le change, et c'est écrit aussitôt dans le code. Taille et police aussi, et les espacements quand le code leur a donné un nom ; sur un site simple, un bloc se déplace, se recopie ou se supprime. Un numéro de téléphone ou une adresse e-mail changés une fois changent partout : autres pages, lien d'appel, données lues par Google. Pour le nom du site, ou un `[à compléter : téléphone]` qu'elle remplit, la fenêtre le propose d'un bouton. Tant que la fenêtre est ouverte, chaque changement s'annule ; quand elle se ferme, tout est gardé. Ce qu'elle ne sait pas faire s'y demande, et part au registre des demandes. `scripts/retoucher.py` et la méthode `fenetre-de-retouche`.
+- Dans le cloud, Cowork ou une conversation simple, la fenêtre ne peut pas s'ouvrir. Pour un site simple, une page à emporter la remplace, et son message se colle dans la conversation. Pour un projet à construire (React, Vue, Svelte, Astro, Next), la personne dicte ses changements.
+- Les choix de la personne sont gardés : Claude relit chaque fichier avant de le modifier, contrôle les pages changées à la fermeture, et ne revient pas sur une décision.
+
+**Pendant le travail**
+
+- Un message ajouté en route est lu tout de suite, découpé, enregistré mot pour mot et envoyé à l'agent concerné, sans arrêter les autres. `relais.py demande` et `suite` tiennent le registre, et rien ne se conclut tant qu'une demande n'a pas de suite.
+- Quatre demandes ou plus d'un coup, pendant que l'équipe travaille : l'agent `aiguilleur` les note et les envoie à chaque agent concerné, et la conversation reste libre.
+- Les agents travaillent en arrière-plan : la personne garde la main.
+- Sur les 58 demandes communes, la 1.2.0 met environ un tiers de temps en moins que la 1.1.0, surtout sur les plus longues : [la comparaison](RAPPORT-RECETTE.md#avec-et-sans-fondateur).
+
+**Modèles**
+
+- Chaque agent porte son modèle : celui de la session pour décider, construire et juger, Sonnet pour trier, tester et écrire. Opus au plus. Fable demande l'accord de la personne. « Économise » et « qualité maximale » changent ce réglage : `references/modeles.md`.
+
+**Sept méthodes de plus**
+
+- `questions-reponses`, `styles-a-comparer`, `aiguiller`, `fenetre-de-retouche`.
+- `plusieurs-entreprises`, `travailler-sans-reseau`, `lire-des-codes` : leur code est joué tel quel par `recette/terrain/essais.mjs`.
+
+**Corrigé**
+
+- `mobile-native` prévient cinq défauts que nos contrôleurs trouvaient dans chaque application : le bouton « retour » qui quitte tout, la ligne cachée sous la barre du bas, le texte qui ne suit pas le réglage de l'appareil, la touche Entrée qui agit deux fois, le focus perdu.
+- `mobile-native` donne aussi le code qui garde les données d'une page sans serveur. Ouverte d'un double-clic, une page relit parfois une mémoire vide avec `localStorage` : nos équipes y perdaient plusieurs minutes. Et il dit ce qu'une page ouverte par le Wi-Fi n'a plus : caméra, identifiants, installation.
+- Un contrôleur signale un défaut dès qu'il sait le reproduire, sans en chercher la cause : l'un d'eux y passait plus de dix minutes.
+- Après la livraison, une petite réponse (vraies informations, prix, couleur, « choisis pour moi ») se traite en direct, avec un auto-contrôle annoncé. Avant, chaque ajout repassait par un contrôleur.
+- Un second contrôle rejoue les défauts sans en chercher d'autres, et un critère d'affichage nomme ses tailles d'écran.
+- En équipe, le vérificateur juge d'abord le résultat avec les seuls mots de la personne, avant de lire les critères.
+- Couper la sortie de `relais.py`, avec `head` par exemple, n'ajoute plus de message en anglais.
+- `controle_web.mjs` signale un bouton ou un lien dont le nom lu à voix haute ne dit pas le texte affiché.
+- Un système comptable est essayé sur le mois suivant avant d'être rendu : prélèvement qui revient, facture payée en deux fois ou en retard, vente en espèces, crédit de TVA reporté. Une relecture à l'aveugle de la 1.1.0 y avait trouvé quatre défauts graves.
+- `projet.py carte` donne le même ordre à chaque lancement, même entre fichiers à égalité.
+- Une réponse s'arrêtait parfois sur « je rédige le bilan », sans donner le bilan : la règle le défend maintenant par des exemples.
+- Une demande écrite en anglais, dans un projet en français, recevait une fois sur trois une réponse en français. La langue du message décide désormais.
+- La personne essaie son site ou son application dès que la page s'ouvre, pendant que le contrôle tourne. Elle attendait jusque-là de deux à six minutes une page déjà prête.
+- La première version reçoit ses vraies données, et un long message dicté a sa réponse point par point.
+- Les trois maquettes se contrôlent une seule fois, au retour du dernier designer, et `maquettes.mjs` signale un « undefined » affiché à l'écran.
+- La réponse finale parle avec les mots de la personne. Chaque information qui manque est nommée, chaque réglage a sa valeur, et ce que personne n'a regardé est dit. « Relu » ne s'écrit que si un outil a rouvert le fichier.
+- Un défaut mineur qui tient en quelques lignes se corrige même quand le premier contrôle est bon. Avant, il était parfois livré sans un mot.
+- Sans git, l'original est gardé avant toute modification.
+- Un plan de projet ne fait plus signer de devis avant l'autorisation rendue et l'aide demandée.
+- `projet.py` joue les tests d'un projet Node sans `package.json`, trouve sa commande de lancement, et dit ce qu'il n'a pas pu chercher.
+- `relais.py controle` ne prend plus un texte cité de l'écran pour une réserve, et voit les défauts hors registre et les notes de lots nommés A et B.
+- Une construction Android refusée par la limite de téléchargement de Maven Central (réponse 429) passe par son miroir au lieu d'attendre en boucle. Une équipe y avait perdu plus d'une demi-heure.
+- `controle_web.mjs` accepte une adresse `file://`, photographie le thème sombre en taille téléphone et ordinateur, et ne compte qu'une fois une page d'erreur voulue.
+
 ## 1.1.1, 31 décembre 2026
 
 Première version publiée. Des agents ont relu tout le dépôt juste avant sa mise en ligne, et ce qu'ils ont trouvé est corrigé ici.

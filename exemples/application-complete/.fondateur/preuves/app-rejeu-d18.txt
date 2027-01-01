@@ -1,7 +1,0 @@
-[
-  '! Un envoi précédent avait bien été enregistré : 1 grand panier, vendredi 8 janvier, à la ferme de 16 h à 19 h. Il est dans « Ma commande ». Ce que vous venez de saisir n’est pas commandé.'
-]
-[
-  'Complet pour vendredi 8 janvier. Les commandes pour le 15 ouvrent mercredi 6 à 20 h.',
-  'Complet'
-]

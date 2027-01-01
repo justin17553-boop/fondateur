@@ -1,7 +1,7 @@
 # verifier-le-livrable : est-ce bien ce qui était demandé ?
 
 **Ouvre ce module quand** un travail est annoncé fini et va être remis, quel que soit son genre : site, dossier, tableau, logiciel, brouillons, plan.
-**Entrées** : la demande **d'origine, mot pour mot**, les critères, le livrable, son empreinte. **Livrable** : le rapport `03-verification.md`, critère par critère, plus l'écart entre la demande et le résultat.
+**Entrées** : la demande **d'origine, mot pour mot**, les réponses et le plan accepté, les critères, le livrable, son empreinte. **Livrable** : le rapport `03-verification.md`, critère par critère, plus l'écart entre la demande et le résultat.
 **Équipe** : `verificateur` contrôle et ne corrige pas ; les défauts partent au rôle responsable ; le PDG conclut.
 
 Les critères ont été écrits par l'équipe. La demande vient de l'utilisateur. On vérifie les deux : un travail peut remplir tous ses critères et rater la demande.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Les Paniers de Lysande">
+  <rect width="64" height="64" rx="14" fill="#1F5C3A"/>
+  <path d="M31 25C24 21 19 13 22 8c7 1 11 8 11 17Z" fill="#DCE9CF"/>
+  <path d="M33 25c0-9 5-16 13-15 1 7-5 13-13 15Z" fill="#A9CB8B"/>
+  <path d="M32 23c10 0 16 6 16 13 0 9-9 15-14 17l-2 6-2-6c-5-2-14-8-14-17 0-7 6-13 16-13Z" fill="#B8326F"/>
+  <path d="M10 39h44v5H10zM12 48h40v5H12z" fill="#F4F7F1"/>
+</svg>

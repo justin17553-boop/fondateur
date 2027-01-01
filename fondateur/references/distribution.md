@@ -40,7 +40,7 @@ Le site qui présente l'activité et l'application sont **deux livrables** : le 
 | AAB signé | `./gradlew bundleRelease` avec la clé d'importation | non | oui, Google Play |
 | Archive iOS | Xcode sur un Mac, ou service de construction en ligne | par TestFlight ou profil d'essai | oui, App Store |
 
-Lance `expo` par `npx --no -- expo …` : il prend le paquet du projet et n'installe rien. Garde les deux tirets : sans eux, une option placée juste après la commande est lue par `npx`, et `npx --no tsc -b` finit avec le code 0 sans rien contrôler.
+Lance `expo` par `npx --no -- expo …` : il prend le paquet du projet et n'installe rien. Garde les deux tirets : sans eux, une option placée juste après la commande est lue par `npx`, et `npx --no` suivi directement de `tsc -b` finit avec le code 0 sans rien contrôler.
 
 Pièges relevés dans la documentation et en construisant :
 
@@ -53,8 +53,21 @@ Pièges relevés dans la documentation et en construisant :
   ```
   Installe la version prévue pour chaque ligne affichée (`npm install --save-exact`), puis rejoue les tests. Rien d'affiché : les versions vont ensemble.
 - Une première construction Android dure dix minutes ou plus et prend plusieurs gigaoctets. Lance-la en arrière-plan avec un journal, attends sa fin par des appels courts (`timeout 110 sh -c 'until grep -q "^BUILD " journal; do sleep 2; done'`), une seule architecture pour essayer (`-PreactNativeArchitectures=arm64-v8a`, ou `x86_64` pour un téléphone virtuel), toutes pour livrer. **Construis à la fin, une seule fois** : écrans et tests contrôlés d'abord sur la version web, corrections recontrôlées, puis l'APK et l'AAB, essayés à leur tour. Une construction d'avant une retouche est à refaire. Une seule copie de travail à la fois : range l'APK, l'AAB et le journal, puis efface la copie que tu as créée avant d'en faire une autre.
+- **« 429 Too Many Requests » pendant la construction** : le dépôt public des paquets, Maven Central, limite cette machine ; c'est fréquent dans le cloud. Pas de boucle d'attente : deux essais, puis son [miroir hébergé par Google](https://storage-download.googleapis.com/maven-central/index.html), dans un fichier à toi hors du projet, donné à la commande : `./gradlew --init-script <dossier>/miroir.gradle assembleRelease`.
+  ```groovy
+  def M = "https://maven-central.storage-download.googleapis.com/maven2/"
+  def central = { r -> r.all { d -> if (d instanceof MavenArtifactRepository && d.url.toString() ==~ /https:\/\/repo1?\.maven(\.apache)?\.org\/maven2\/?/) { d.setUrl(M) } } }
+  beforeSettings { s ->
+    def r = s.pluginManagement.repositories
+    central(r); r.maven { d -> d.setUrl(M) }; r.gradlePluginPortal()
+  }
+  settingsEvaluated { s -> central(s.dependencyResolutionManagement.repositories) }
+  allprojects { p -> central(p.buildscript.repositories); central(p.repositories) }
+  ```
+  Toujours refusé : livre le reste, et range l'APK et l'AAB dans « à construire », avec la commande et la raison.
 - L'adresse du serveur se fixe à la construction : une application construite avec l'adresse d'essai ne joindra jamais le vrai serveur. Si elle **seule** a changé, Gradle garde l'ancien paquet JavaScript sans rien dire : repars d'une copie neuve, ou relance sa tâche avec `--rerun`. Puis lis l'adresse dans le fichier : `unzip -p <app.apk> assets/index.android.bundle | grep -aoE "https?://<ton domaine>"`.
 - **Les bibliothèques ajoutent leurs propres autorisations.** Un module de notifications en a fait passer une application d'essai de 4 à 24. Seul le fichier construit dit la vérité : lis-les dedans (§ Contrôle), explique chacune dans la fiche, ou retire celles qui ne servent pas (`android.blockedPermissions` avec Expo), puis reconstruis.
+- **`expo-camera`** demande aussi le micro sur Android : `microphonePermission: false` et `recordAudioAndroid: false` si on ne filme pas. Sa lecture de codes ne marche dans la version finale réduite (R8) qu'à partir de la 58.0.13 : essaie la lecture sur le fichier final, pas sur la version de développement.
 - fastlane envoie sur Google Play en **production** si rien n'est précisé : écris toujours `track: internal` et `release_status: draft`.
 - Pour vérifier qu'un AAB se construit, crée une clé **jetable**, hors du projet, et dis-le. La vraie clé d'importation est créée et gardée par l'utilisateur, valable au-delà du 22/10/2033. Perdue ou publiée, elle se remplace par une demande dans la Play Console ; d'ici là, plus aucune mise à jour ne part.
 
@@ -149,7 +162,7 @@ Donne-lui cette liste avec les coûts et les délais, dans l'ordre : choisir per
 
 ## Équipe
 
-`chef-produit` cadre → `designer` → `developpeur` → `securite`, `testeur` et `auditeur-telephone`, plus `gardien` s'il y a des comptes ou des données personnelles → `juriste` (textes, carte des données) → `redacteur` (fiches) → `deployeur` (builds, dossier, `etat.md`) → `verificateur`. Le deployeur lit la note du juriste avant de remplir une déclaration ; un écart entre le code et un texte revient à celui des deux qui a tort.
+`chef-produit` cadre → `designer` → accord de la personne sur le style et le plan → `developpeur` → `securite`, `testeur` et `auditeur-telephone`, plus `gardien` s'il y a des comptes ou des données personnelles → `juriste` (textes, carte des données) → `redacteur` (fiches) → `deployeur` (builds, dossier, `etat.md`) → `verificateur`. Le deployeur lit la note du juriste avant de remplir une déclaration ; un écart entre le code et un texte revient à celui des deux qui a tort.
 
 ## Contrôle
 

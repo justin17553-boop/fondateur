@@ -1,7 +1,7 @@
 # supply-chain-risk-auditor : les composants des autres dans ton projet
 
 **Ouvre ce module quand** on demande « mes dépendances sont-elles à jour et sûres ? », « ce paquet est-il abandonné ? », « j'ai reçu une alerte sur une bibliothèque », ou avant une livraison ou l'ajout d'un paquet.
-**Entrées** : le projet avec sa liste de dépendances et son fichier de verrouillage, l'accord pour interroger les registres. **Livrable** : les constats par paquet et par version, un tableau de couverture qui dit ce qui n'a pas pu être évalué, et une liste d'actions ordonnée. Rien n'est mis à jour.
+**Entrées** : le projet avec sa liste de dépendances et son fichier de verrouillage, l'accord pour interroger les registres si un paquet est interne. **Livrable** : les constats par paquet et par version, un tableau de couverture qui dit ce qui n'a pas pu être évalué, et une liste d'actions ordonnée. Rien n'est mis à jour.
 **Équipe** : `securite` lit les fichiers et juge, `developpeur` applique les mises à jour acceptées, `contre-verificateur` rejuge les constats sur les sorties brutes. Aucun des deux juges ne lance de commande : le PDG le fait pour eux, ou `gardien` si sa mission l'autorise à joindre le registre.
 
 Une **dépendance** est un morceau de code écrit par d'autres que ton projet télécharge. Le **fichier de verrouillage** (`package-lock.json`, `uv.lock`…) fixe la version exacte de chacune, y compris celles amenées par les autres, dites indirectes.
@@ -26,7 +26,7 @@ Dans `package-lock.json`, cherche : `"hasInstallScript": true` (un script tourne
 
 ## 3. Commandes lancées pour `securite`
 
-Elles lisent le verrou, sauf `npm outdated`, et n'installent rien. Mais elles **envoient les noms et versions des paquets**, noms internes compris, à un registre ou à une base publique : annonce-le et attends l'accord. Range la sortie brute, la date et le code de retour dans `.fondateur/preuves/`.
+Elles lisent le verrou, sauf `npm outdated`, et n'installent rien. Mais elles **envoient les noms et versions des paquets**, noms internes compris, à un registre ou à une base publique : annonce-le. Paquets publics seulement : la question posée vaut accord. Un nom interne ou un registre privé : attends le sien. Range la sortie brute, la date et le code de retour dans `.fondateur/preuves/`.
 
 | Commande | Donne |
 |---|---|

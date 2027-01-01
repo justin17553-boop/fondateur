@@ -1,0 +1,368 @@
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:33001
+2027-01-01T04:09:05.696Z POST /api/commandes 201 5ms
+2027-01-01T04:09:05.698Z POST /api/commandes 201 2ms
+2027-01-01T04:09:05.700Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.701Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.703Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.704Z POST /api/commandes 422 1ms
+2027-01-01T04:09:05.704Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.705Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.706Z POST /api/commandes 422 1ms
+2027-01-01T04:09:05.707Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.707Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.708Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.708Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.709Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.709Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.710Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.711Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.711Z POST /api/commandes 422 1ms
+2027-01-01T04:09:05.712Z POST /api/commandes 422 1ms
+2027-01-01T04:09:05.713Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.716Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.717Z POST /api/commandes 200 1ms
+2027-01-01T04:09:05.717Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.717Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.717Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.718Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.718Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.718Z POST /api/commandes 200 0ms
+2027-01-01T04:09:05.721Z POST /api/commandes 201 2ms
+2027-01-01T04:09:05.723Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.724Z POST /api/commandes 429 0ms
+2027-01-01T04:09:05.726Z POST /api/commandes 429 0ms
+2027-01-01T04:09:05.727Z GET /api/semaine 200 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:33135
+2027-01-01T04:08:54.284Z GET /api/semaine 200 4ms
+2027-01-01T04:08:54.289Z POST /api/commandes 201 4ms
+2027-01-01T04:08:54.292Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.295Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.297Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.301Z POST /api/commandes 201 3ms
+2027-01-01T04:08:54.303Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.305Z POST /api/commandes 201 1ms
+2027-01-01T04:08:54.306Z GET /api/semaine 200 1ms
+2027-01-01T04:08:54.315Z POST /api/commandes 201 4ms
+2027-01-01T04:08:54.317Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.318Z POST /api/commandes 201 1ms
+2027-01-01T04:08:54.320Z POST /api/commandes 201 1ms
+2027-01-01T04:08:54.321Z POST /api/commandes 201 1ms
+2027-01-01T04:08:54.322Z POST /api/commandes 409 1ms
+2027-01-01T04:08:54.322Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.323Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.323Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.324Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.324Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.325Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.327Z POST /api/commandes 409 1ms
+2027-01-01T04:08:54.329Z POST /api/commandes 409 1ms
+2027-01-01T04:08:54.329Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.330Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.330Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.331Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.331Z POST /api/commandes 409 0ms
+2027-01-01T04:08:54.332Z POST /api/commandes 409 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:34851
+2027-01-01T04:08:54.539Z POST /api/commandes 201 12ms
+2027-01-01T04:08:54.543Z POST /api/commandes 201 4ms
+2027-01-01T04:08:54.545Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.548Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.550Z POST /api/commandes 201 2ms
+2027-01-01T04:08:54.551Z POST /api/commandes 422 1ms
+2027-01-01T04:08:54.552Z POST /api/commandes 422 1ms
+2027-01-01T04:08:54.553Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.554Z POST /api/commandes 422 1ms
+2027-01-01T04:08:54.555Z POST /api/commandes 422 1ms
+2027-01-01T04:08:54.556Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.557Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.557Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.558Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.558Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.559Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.559Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.560Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.560Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.561Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.567Z POST /api/commandes 201 4ms
+2027-01-01T04:08:54.567Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.567Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.568Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.568Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.568Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.569Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.569Z POST /api/commandes 200 0ms
+2027-01-01T04:08:54.576Z POST /api/commandes 201 4ms
+2027-01-01T04:08:54.580Z POST /api/commandes 201 3ms
+2027-01-01T04:08:54.583Z POST /api/commandes 429 0ms
+2027-01-01T04:08:54.585Z POST /api/commandes 429 0ms
+2027-01-01T04:08:54.587Z GET /api/semaine 200 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:35587
+2027-01-01T04:09:05.890Z POST /api/gestion/session 401 3ms
+2027-01-01T04:09:05.891Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.892Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.892Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.893Z POST /api/gestion/session 401 1ms
+2027-01-01T04:09:05.893Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.893Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.894Z POST /api/gestion/session 401 0ms
+2027-01-01T04:09:05.895Z POST /api/gestion/session 429 1ms
+2027-01-01T04:09:05.895Z POST /api/gestion/session 429 0ms
+2027-01-01T04:09:05.895Z POST /api/gestion/session 429 0ms
+2027-01-01T04:09:05.896Z POST /api/gestion/session 429 0ms
+2027-01-01T04:09:05.900Z POST /api/gestion/session 429 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:36217
+2027-01-01T04:08:55.124Z GET /api/semaine 200 2ms
+2027-01-01T04:08:55.133Z POST /api/commandes 201 7ms
+2027-01-01T04:08:55.137Z DELETE /api/ma-commande 200 3ms
+2027-01-01T04:08:55.138Z DELETE /api/ma-commande 200 0ms
+2027-01-01T04:08:55.142Z POST /api/commandes 201 2ms
+erreur interne /api/commandes ERR_SQLITE_ERROR
+    at transaction (file://<dossier temporaire>:69:6)
+    at Object.commander [as POST] (file://<dossier temporaire>:89:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Server.traiter (file://<dossier temporaire>:218:17)
+2027-01-01T04:09:00.154Z POST /api/commandes 500 5010ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:38179
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:38675
+2027-01-01T04:09:06.061Z GET /api/semaine 200 2ms
+2027-01-01T04:09:06.066Z POST /api/commandes 201 4ms
+2027-01-01T04:09:06.069Z DELETE /api/ma-commande 200 2ms
+2027-01-01T04:09:06.071Z DELETE /api/ma-commande 200 0ms
+2027-01-01T04:09:06.074Z POST /api/commandes 201 3ms
+erreur interne /api/commandes ERR_SQLITE_ERROR
+    at transaction (file://<dossier temporaire>:69:6)
+    at Object.commander [as POST] (file://<dossier temporaire>:89:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Server.traiter (file://<dossier temporaire>:218:17)
+2027-01-01T04:09:11.084Z POST /api/commandes 500 5009ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:40585
+2027-01-01T04:08:53.925Z GET /api/semaine 200 2ms
+2027-01-01T04:08:53.949Z POST /api/commandes 201 12ms
+2027-01-01T04:08:53.958Z POST /api/commandes 201 6ms
+2027-01-01T04:08:53.960Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:08:53.966Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:08:53.967Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:08:53.974Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:08:53.976Z GET /api/ma-commande 200 0ms
+2027-01-01T04:08:53.981Z GET /api/ma-commande 404 0ms
+2027-01-01T04:08:53.985Z GET /api/ma-commande 404 0ms
+2027-01-01T04:08:53.988Z GET /api/ma-commande 404 0ms
+2027-01-01T04:08:54.001Z POST /api/gestion/session 201 1ms
+2027-01-01T04:08:54.002Z GET /api/gestion/commandes 200 1ms
+2027-01-01T04:08:54.003Z GET /api/ma-commande 404 0ms
+2027-01-01T04:08:54.006Z GET /api/gestion/commandes 422 0ms
+2027-01-01T04:08:54.007Z DELETE /api/gestion/session 401 0ms
+2027-01-01T04:08:54.013Z DELETE /api/gestion/session 204 1ms
+2027-01-01T04:08:54.013Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:08:54.014Z AUTRE /api/commandes 405 0ms
+2027-01-01T04:08:54.016Z POST /api/commandes 415 1ms
+2027-01-01T04:08:54.016Z POST /api/commandes 415 0ms
+2027-01-01T04:08:54.019Z POST /api/commandes 201 1ms
+2027-01-01T04:08:54.021Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.022Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.023Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.025Z POST /api/commandes 422 1ms
+2027-01-01T04:08:54.027Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.028Z POST /api/commandes 422 0ms
+2027-01-01T04:08:54.032Z POST /api/commandes 413 2ms
+2027-01-01T04:08:54.036Z POST /api/commandes 413 2ms
+2027-01-01T04:08:54.038Z POST /api/commandes 400 1ms
+2027-01-01T04:08:54.047Z GET (fichier) 200 8ms
+2027-01-01T04:08:54.048Z GET (fichier) 200 3ms
+2027-01-01T04:08:54.049Z GET (fichier) 200 6ms
+2027-01-01T04:08:54.049Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.050Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.051Z GET (fichier) 200 4ms
+2027-01-01T04:08:54.051Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.052Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.054Z GET (fichier) 404 1ms
+2027-01-01T04:08:54.055Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.055Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.056Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.057Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.058Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.059Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.061Z GET (fichier) 404 1ms
+2027-01-01T04:08:54.061Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.062Z GET (fichier) 404 4ms
+2027-01-01T04:08:54.062Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.063Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.064Z GET (fichier) 404 1ms
+2027-01-01T04:08:54.065Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.066Z GET (fichier) 404 0ms
+2027-01-01T04:08:54.068Z GET (fichier) 404 1ms
+2027-01-01T04:08:54.069Z GET (fichier) 200 1ms
+2027-01-01T04:08:54.073Z GET (fichier) 200 3ms
+2027-01-01T04:08:54.075Z GET (fichier) 200 0ms
+2027-01-01T04:08:54.077Z GET (fichier) 200 1ms
+2027-01-01T04:08:54.077Z GET /api/semaine 200 0ms
+2027-01-01T04:08:54.078Z GET (fichier) 404 1ms
+2027-01-01T04:08:54.079Z AUTRE /api/commandes 405 0ms
+2027-01-01T04:08:54.080Z DELETE (fichier) 405 0ms
+2027-01-01T04:08:54.082Z GET /api/(inconnue) 404 0ms
+2027-01-01T04:08:54.084Z GET /api/(inconnue) 404 1ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:41279
+2027-01-01T04:08:54.820Z POST /api/gestion/session 401 8ms
+2027-01-01T04:08:54.821Z POST /api/gestion/session 401 1ms
+2027-01-01T04:08:54.821Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.822Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.823Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.823Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.823Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.824Z POST /api/gestion/session 401 0ms
+2027-01-01T04:08:54.825Z POST /api/gestion/session 429 1ms
+2027-01-01T04:08:54.825Z POST /api/gestion/session 429 0ms
+2027-01-01T04:08:54.826Z POST /api/gestion/session 429 0ms
+2027-01-01T04:08:54.826Z POST /api/gestion/session 429 0ms
+2027-01-01T04:08:54.833Z POST /api/gestion/session 429 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:41281
+2027-01-01T04:09:05.250Z GET /api/semaine 200 2ms
+2027-01-01T04:09:05.261Z POST /api/commandes 201 4ms
+2027-01-01T04:09:05.265Z POST /api/commandes 201 2ms
+2027-01-01T04:09:05.267Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:09:05.268Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:09:05.270Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:09:05.271Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:09:05.272Z GET /api/ma-commande 200 0ms
+2027-01-01T04:09:05.275Z GET /api/ma-commande 404 0ms
+2027-01-01T04:09:05.276Z GET /api/ma-commande 404 0ms
+2027-01-01T04:09:05.277Z GET /api/ma-commande 404 0ms
+2027-01-01T04:09:05.279Z POST /api/gestion/session 201 1ms
+2027-01-01T04:09:05.280Z GET /api/gestion/commandes 200 1ms
+2027-01-01T04:09:05.281Z GET /api/ma-commande 404 0ms
+2027-01-01T04:09:05.283Z GET /api/gestion/commandes 422 0ms
+2027-01-01T04:09:05.283Z DELETE /api/gestion/session 401 0ms
+2027-01-01T04:09:05.284Z DELETE /api/gestion/session 204 0ms
+2027-01-01T04:09:05.285Z GET /api/gestion/commandes 401 0ms
+2027-01-01T04:09:05.285Z AUTRE /api/commandes 405 0ms
+2027-01-01T04:09:05.286Z POST /api/commandes 415 0ms
+2027-01-01T04:09:05.287Z POST /api/commandes 415 0ms
+2027-01-01T04:09:05.289Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.290Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.291Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.293Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.294Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.296Z POST /api/commandes 422 2ms
+2027-01-01T04:09:05.296Z POST /api/commandes 422 0ms
+2027-01-01T04:09:05.297Z POST /api/commandes 413 0ms
+2027-01-01T04:09:05.302Z POST /api/commandes 413 2ms
+2027-01-01T04:09:05.303Z POST /api/commandes 400 0ms
+2027-01-01T04:09:05.305Z GET (fichier) 200 2ms
+2027-01-01T04:09:05.308Z GET (fichier) 200 1ms
+2027-01-01T04:09:05.309Z GET (fichier) 200 1ms
+2027-01-01T04:09:05.311Z GET (fichier) 200 1ms
+2027-01-01T04:09:05.312Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.312Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.313Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.314Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.315Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.316Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.316Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.317Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.317Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.318Z GET (fichier) 404 1ms
+2027-01-01T04:09:05.319Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.319Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.320Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.320Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.320Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.321Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.321Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.322Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.322Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.323Z GET (fichier) 404 0ms
+2027-01-01T04:09:05.324Z GET (fichier) 200 0ms
+2027-01-01T04:09:05.325Z GET (fichier) 200 1ms
+2027-01-01T04:09:05.326Z GET (fichier) 200 0ms
+2027-01-01T04:09:05.327Z GET (fichier) 200 0ms
+2027-01-01T04:09:05.328Z GET /api/semaine 200 0ms
+2027-01-01T04:09:05.329Z GET (fichier) 404 1ms
+2027-01-01T04:09:05.330Z AUTRE /api/commandes 405 0ms
+2027-01-01T04:09:05.331Z DELETE (fichier) 405 0ms
+2027-01-01T04:09:05.331Z GET /api/(inconnue) 404 0ms
+2027-01-01T04:09:05.332Z GET /api/(inconnue) 404 0ms
+
+> paniers-de-lysande@1.0.0 start
+> node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.js
+
+.env not found. Continuing without it.
+Les Paniers de Lysande : http://localhost:45349
+2027-01-01T04:09:05.492Z GET /api/semaine 200 2ms
+2027-01-01T04:09:05.497Z POST /api/commandes 201 3ms
+2027-01-01T04:09:05.499Z POST /api/commandes 201 2ms
+2027-01-01T04:09:05.501Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.504Z POST /api/commandes 201 2ms
+2027-01-01T04:09:05.506Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.508Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.511Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.512Z GET /api/semaine 200 0ms
+2027-01-01T04:09:05.517Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.519Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.520Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.522Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.523Z POST /api/commandes 201 1ms
+2027-01-01T04:09:05.523Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.523Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.524Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.524Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.525Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.525Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.526Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.526Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.527Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.527Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.528Z POST /api/commandes 409 1ms
+2027-01-01T04:09:05.529Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.529Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.529Z POST /api/commandes 409 0ms
+2027-01-01T04:09:05.530Z POST /api/commandes 409 0ms

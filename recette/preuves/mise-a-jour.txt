@@ -1,0 +1,7 @@
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98, à la place de la version publiée avant lui, configuration vierge
+OK     version 1.1.1 installée
+OK     claude plugin marketplace update fondateur-public
+OK     claude plugin update fondateur@fondateur-public
+OK     version 1.2.0 à la place de la 1.1.1
+OK     claude plugin uninstall fondateur@fondateur-public : retiré
+0 échec(s)

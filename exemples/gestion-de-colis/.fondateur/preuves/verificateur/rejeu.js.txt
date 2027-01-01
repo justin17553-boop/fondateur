@@ -1,0 +1,86 @@
+const {chromium}=require('playwright');
+const fs=require('fs');
+const T=process.argv[2], OUT='.fondateur/preuves/verificateur/rejeu';
+fs.mkdirSync(OUT,{recursive:true});
+const URL='file://app/index.html';
+const log=(...a)=>console.log(...a);
+const W=p=>p.waitForTimeout(420);
+let errs=[];
+async function open(dir,vp={width:390,height:844},time){
+ const c=await chromium.launchPersistentContext(T+'/'+dir,{viewport:vp,hasTouch:vp.width<900,acceptDownloads:true});
+ const p=c.pages()[0]||await c.newPage();
+ p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
+ p.on('request',r=>{if(!/^(file|blob|data):/.test(r.url()))errs.push('RESEAU '+r.url())});
+ if(time) await p.clock.setFixedTime(time);
+ await p.goto(URL);await p.waitForFunction(()=>etat.charge);
+ return [c,p];
+}
+const tx=(p,s)=>p.locator(s).innerText().then(t=>t.replace(/\s+/g,' '));
+const all=p=>p.evaluate(()=>transaction("readonly",(s,f)=>{s.getAll().onsuccess=e=>f(e.target.result)}));
+const ovf=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+const seen=(p,s)=>p.locator(s).first().evaluate(e=>{const r=e.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.top>=0&&r.bottom<=innerHeight&&(e===h||e.contains(h))});
+async function noter(p,nom,place,tr){await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire',nom);if(place)await p.click(`[data-place="${place}"]`);if(tr)await p.click(`[data-transporteur="${tr}"]`);await p.click('#enregistrer');await W(p);}
+async function search(p,q){await p.click('nav [data-ecran=retrouver]');await p.fill('#q',q);return tx(p,'#resultats');}
+async function remettre(p,q){await search(p,q);await p.click('#resultats [data-colis]');await W(p);await p.click('#remettre');await p.waitForSelector('#suivant');await W(p);await p.click('#suivant');}
+(async()=>{
+ let [c,p]=await open('ra');
+ await p.click('nav [data-ecran=arrivee]');await p.click('#enregistrer');log('C1',await tx(p,'#message'),await seen(p,'#texte-erreur'));
+ await p.fill('#destinataire','Julie Martin');await p.click('#enregistrer');await W(p);log('C1 sans case',await tx(p,'#erreur-place'),await seen(p,'#texte-erreur'),(await all(p)).length);
+ await p.click('[data-place=B3]');await p.fill('#destinataire','  ');await p.click('#enregistrer');log('C1 espaces',await tx(p,'#message'),(await all(p)).length);
+ await p.fill('#destinataire','Julie Martin');await p.click('#enregistrer');await W(p);log('C1',await tx(p,'#message'),await p.isVisible('#ecran-arrivee'),await p.evaluate(()=>document.activeElement.id));
+ await noter(p,'Paul Martin','D1');await noter(p,'Émile Roux','C2','GLS');
+ log('C2',await search(p,'emile'));log('C2',await search(p,'MARTIN'));log('C2',await search(p,'émi'));
+ log('C7',await search(p,'Zoé'));await p.click('#noter');log('C7 prefill',await p.inputValue('#destinataire'));await p.fill('#destinataire','');
+ await c.close();[c,p]=await open('ra');
+ log('C6 reouv',(await all(p)).map(x=>x.nom+' '+x.place),await tx(p,'#resultats'));
+ log('boutons exemples avec saisies',await p.isVisible('#bouton-exemples'),await p.locator('[data-action=charger]').count());
+ // D4 (ancien D1)
+ await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire','Nom pas encore enregistré');await search(p,'Zoé');await p.click('#noter');
+ log('D4 champ',await p.inputValue('#destinataire'),'|',await tx(p,'#message'),await seen(p,'#remplacer'));await p.screenshot({path:OUT+'/d4.png'});
+ await p.click('#remplacer');log('D4 apres remplacer',await p.inputValue('#destinataire'));
+ await p.fill('#destinataire','Brouillon Garde');p.on('dialog',d=>{log('dialogue',d.type());d.accept()});await p.reload();await p.waitForFunction(()=>etat.charge);log('C6 brouillon',await p.inputValue('#destinataire'),await p.isVisible('#ecran-arrivee'));await p.fill('#destinataire','');
+ // D7 (ancien D4)
+ await noter(p,'Søren Łukasz','A2');await noter(p,"Anne O’Neil",'A3');
+ for(const q of ['soren','lukasz','oneil',"o'neil",'neil','søren']){await search(p,q);log('D7',q,'=>',await p.locator('.liste .nom').evaluateAll(l=>l.map(e=>e.innerHTML)))}
+ // D5 (ancien D2)
+ const av=(await all(p)).find(x=>x.nom==='Paul Martin');
+ await search(p,'paul');await p.click('[data-colis]');await p.click('[data-mode=corriger]');await p.fill('#corr-nom','  ');await p.click('#correction [type=submit]');log('D5 nom vide',await tx(p,'#correction'));
+ await p.fill('#corr-nom','Paule Martin');await p.selectOption('#corr-place','E3');await p.screenshot({path:OUT+'/d5-corriger.png'});await W(p);await p.click('#correction [type=submit]');await W(p);
+ const ap=(await all(p)).find(x=>x.id===av.id);log('D5 corrige',ap.nom,ap.place,'arrive inchangé',ap.arrive===av.arrive,ap.remis,'|',await tx(p,'#detail'));
+ const n=(await all(p)).length;await p.click('[data-mode=supprimer]');await W(p);await p.click('#detail [data-mode=""]');log('D5 garder',(await all(p)).length===n);
+ await W(p);await p.click('[data-mode=supprimer]');await p.screenshot({path:OUT+'/d5-supprimer.png'});await W(p);await p.click('#confirmer-suppression');await p.waitForTimeout(600);log('D5 supprime',n,'->',(await all(p)).length,(await all(p)).some(x=>x.id===av.id));
+ const [dl]=await Promise.all([p.waitForEvent('download'),p.click('#copie')]);await dl.saveAs(T+'/c2.csv');log(fs.readFileSync(T+'/c2.csv','utf8'));
+ await c.close();
+ // C5
+ [c,p]=await open('rc');await p.click('#bouton-exemples');await p.waitForFunction(()=>colis.length===120);
+ await noter(p,'Reel Un','A1');await noter(p,'Reel Deux','A2');await noter(p,'Julie Martin','A3');await search(p,'');
+ log('C5',await tx(p,'#resultats p.note'));await W(p);await p.click('#bouton-exemples');await p.waitForFunction(()=>colis.length===3);log('C5 retrait',(await all(p)).map(x=>x.nom+' '+x.place));await c.close();
+ // C3, D6, C9
+ [c,p]=await open('rb2');await p.click('[data-action=charger]');await p.waitForFunction(()=>colis.length===120);await W(p);
+ await search(p,'julie martin');await p.click('[data-colis]');await W(p);await p.click('#remettre');await p.waitForSelector('#suivant');
+ log('C3',await tx(p,'.succes'),(await all(p)).filter(x=>!x.remis).length,'| paul',await search(p,'paul martin'));
+ await search(p,'');await W(p);await p.click('[data-annuler-remise]');await p.waitForTimeout(600);log('C3 annule',(await all(p)).filter(x=>!x.remis).length);
+ const noms=(await all(p)).slice(0,10).map(x=>x.nom);let t0=Date.now();const premier=noms[0];
+ for(const x of noms){await W(p);await remettre(p,x)}
+ log('C9',(Date.now()-t0)/1000,'s',(await all(p)).filter(x=>!x.remis).length);
+ await search(p,'');log('D6 visibles',await p.locator('[data-annuler-remise]').count(),await tx(p,'#toutes'));await p.click('#toutes');log('D6 toutes',await p.locator('[data-annuler-remise]').count());await p.screenshot({path:OUT+'/d6.png',fullPage:true});
+ const prem=(await all(p)).filter(x=>x.remis).sort((a,b)=>a.remis-b.remis)[0];await W(p);await p.click(`[data-annuler-remise="${prem.id}"]`);await p.waitForTimeout(600);log('D6 annule la plus ancienne',prem.nom,(await all(p)).find(x=>x.id===prem.id).remis);
+ await c.close();
+ // C4
+ const base=new Date(2027,0,1,23,30).getTime();
+ [c,p]=await open('rd',undefined,base);await noter(p,'Seuil Test','A1');await c.close();
+ for(const [j,h] of [[14,23],[15,0]]){[c,p]=await open('rd',undefined,new Date(2027,0,1+j,h,5).getTime());log('C4 j+'+j,await tx(p,'#resultats'),'|',await search(p,'seuil'));await c.close();}
+ // C8
+ for(const [w,h] of [[320,640],[390,844],[1280,800],[1440,900],[720,450]]){
+  [c,p]=await open('rw'+w,{width:w,height:h});const o=[];
+  const box=async()=>{const b=await p.locator('#q').boundingBox();return b&&Math.round(b.y+b.height)};
+  o.push('vide',await ovf(p),'q bas',await box());
+  await p.click('#bouton-exemples');await p.waitForFunction(()=>colis.length===120);await W(p);o.push('ex',await ovf(p),await box());
+  await search(p,'marie');o.push('res',await ovf(p),await box());await p.click('[data-colis]');await W(p);o.push('fiche',await ovf(p),'Remis visible',await seen(p,'#remettre'));await p.screenshot({path:`${OUT}/f-${w}.png`});
+  await p.click('#remettre');await p.waitForSelector('#suivant');o.push('succes',await ovf(p));
+  await p.click('nav [data-ecran=arrivee]');await p.fill('#destinataire','Marie-Charlotte de La Rochefoucauld-Delaunay');await p.click('[data-place=E4]');o.push('arr',await ovf(p));await p.screenshot({path:`${OUT}/arr-${w}.png`});
+  await p.click('#enregistrer');await W(p);o.push('note',await ovf(p));
+  log(w+'x'+h,o.join(' '));await c.close();
+ }
+ log('erreurs',errs);
+})();

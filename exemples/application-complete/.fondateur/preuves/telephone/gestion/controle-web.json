@@ -1,0 +1,16 @@
+{
+  "cible": "http://localhost:46457/gestion",
+  "date": "2027-01-01T04:08:45.109Z",
+  "largeurs": [
+    320,
+    390,
+    768
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "contenu fermé ou masqué à 320, 390, 768 px, non contrôlé, à ouvrir et à juger : <section#liste> Commandes de la semaine Ce vendredi Vend ; <div#panne.alerte> Réessayer",
+    "clavier à 768 px : 3 arrêt(s) de tabulation pour 3 contrôle(s) visible(s)"
+  ]
+}

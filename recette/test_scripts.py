@@ -1,5 +1,5 @@
-"""Tests des cinq scripts embarqués. python3 recette/test_scripts.py [dossier fondateur] [Tableau|Compta|Relais|Suivi|Web|Projet ...]"""
-import json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, unittest
+"""Tests des huit scripts embarqués. python3 recette/test_scripts.py [dossier fondateur] [Tableau|Compta|Relais|Demandes|Suivi|Comparer|Retouche|Web|Projet ...]"""
+import types, json, os, re, shutil, socket, subprocess, sys, tempfile, threading, time, unittest
 from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -98,6 +98,10 @@ class Compta(unittest.TestCase):
         for code in ("utf-8", "utf-8-sig", "cp1252"):
             c, s = self.jouer(code=code); self.assertEqual(c, 0, s); self.assertIn("0 défaut(s)", s)
             for x in ("OK ventes HT : 90,00", "OK TVA collectée : 18,00", "OK achats HT : 50,00", "OK TVA déductible : 10,00", "TVA du mois, d'après le journal : 8,00 (à payer, avant validation)", "OK banque", "PRLV INCONNU : -5,50, sans pièce", "A7 (Fournisseur, 60,00) : aucun règlement trouvé"): self.assertIn(x, s)
+    def test_case_omise_et_compte_vide(self):
+        """Un tableur retire souvent la dernière case vide d'une ligne ; un compte oublié est un défaut nommé, pas un arrêt du programme."""
+        c, s = self.jouer(journal=self.JOURNAL.replace(";120,00;\n", ";120,00\n").replace(";10,00;\n", ";10,00\n")); self.assertEqual(c, 0, s); self.assertIn("0 défaut(s)", s)
+        c, s = self.jouer(journal=self.JOURNAL.replace(";AC1;A7;607;", ";AC1;A7;;")); self.assertEqual(c, 1, s); self.assertIn("compte «  » invalide", s); self.assertNotIn("Traceback", s)
     def test_une_erreur_a_la_fois(self):
         cas = ((dict(journal=self.JOURNAL.replace(";706;x;;100,00", ";706;x;;110,00")), "déséquilibre"), (dict(journal=self.JOURNAL.replace(";AC1;A7;", ";AC1;A7-bis;")), "doublon, mais comptabilisée"),
             (dict(journal=self.JOURNAL + self.JOURNAL.split("\n", 1)[1].replace("VE1", "VE9").replace("BQ1", "BQ9").replace("VE2", "VE8").replace("AC1", "AC9")), "comptabilisée 2 fois"),
@@ -228,6 +232,13 @@ class Relais(unittest.TestCase):
         for nom, texte in (notes or {"00-cadrage.md": "## Critères\n" + "".join(f"- C{i} : critère {i}\n" for i in range(1, n + 1))}).items(): (d / ".fondateur" / nom).write_text(texte)
         return self.ctl(d)
     def lignes(self, *cellules): return self.T + "".join(f"| C{i} | {c} | x |\n" for i, c in enumerate(cellules, 1))
+    def test_nom_de_projet_avec_une_espace(self):
+        """Un chemin complet dans le projet n'est pas coupé à la première espace ; le dossier voisin reste signalé."""
+        base = Path(tempfile.mkdtemp(dir="/tmp"))
+        for nom in ("Mon projet", "Appli (v2)", "L'atelier"):
+            d = base / nom; shutil.move(self.projet(), d); f = d / ".fondateur/03-verification.md"; t = f.read_text(); f.write_text(t + f"\nPreuve : {d}/a.txt, puis {d}/.fondateur/x.png\n")
+            with self.subTest(nom): c, s = self.ctl(d); self.assertEqual(c, 0, s); self.assertNotIn("hors du projet", s)
+            f.write_text(t + f"\nPreuve : {d} 2/a.png\n"); self.assertIn("hors du projet", self.ctl(d)[1])
     def test_echecs_deguises(self):
         for r in ("`échec`", "**Échec**", "❌ échec", "✖", "🔴", "échec (bloquant)", "en échec", "echec", "KO", "raté", "Failed", "non conforme", "réussi → échec", "non rejoué, en échec sur ab12"):
             c, s = self.essai(self.lignes(r, "réussi"), 2); self.assertEqual(c, 1, r + s); self.assertIn("en échec : C1", s)
@@ -313,6 +324,13 @@ class Relais(unittest.TestCase):
         r = "| Critère | Résultat |\n|---|---|\n| C1 | réussi |\n| C2 | non rejoué, %s sur 0123456789abcdef |\n"
         c, s = self.ctl(self.projet(rapport=r % "réussi")); self.assertEqual(c, 0, s); self.assertIn("1 critère(s) réussi(s), 0 en échec, 1 non rejoué(s) sur cette version : C2", s)
         c, s = self.ctl(self.projet(rapport=r % "échec")); self.assertEqual(c, 1, s); self.assertIn("en échec : C2", s)
+    def test_formule_et_texte_cite_ne_sont_pas_des_reserves(self):
+        """La formule demandée au contrôleur, même écrite dans Preuve, et un message de l'écran cité entre guillemets ne déclenchent pas d'alerte ; une vraie réserve à côté, si."""
+        t = "| Critère | Résultat | Preuve |\n|---|---|---|\n"
+        c, s = self.ctl(self.projet(rapport=t + "| C1 | réussi | 12 clients affichés |\n| C2 | réussi | non rejoué, réussi sur `6f7ff2d5ef97ad7e` |\n")); self.assertEqual(c, 0, s); self.assertNotIn("réussite commentée", s); self.assertIn("1 critère(s) réussi(s), 0 en échec, 1 non rejoué(s) sur cette version : C2", s)
+        for x in ("Message « Votre demande n'a pas été transmise » affiché, aucune requête", "« La liste des clients n'a pas pu être chargée. » s'affiche"):
+            c, s = self.ctl(self.projet(rapport=t + f"| C1 | réussi | {x} |\n")); self.assertEqual(c, 0, s); self.assertNotIn("À REVOIR", s, x)
+        c, s = self.ctl(self.projet(rapport=t + "| C1 | réussi | « Envoyé » s'affiche ; Safari n'a pas été essayé |\n")); self.assertIn("réussite commentée", s)
     def test_questions_entre_roles(self):
         d = self.projet(); f = d / ".fondateur/02-realisation.md"; base = f.read_text()
         for q, ouvertes in (("- Q1 (designer) : teinte ? En attendant : #8A5A00. Réponse :\n", "Q1"), ("- Q1 (designer) : teinte ? Réponse : #7A4B00.\n- **Q2** (materiel) : broche ?\n  Réponse : en attente\n", "Q2"), ("### Q1 (designer)\nTeinte ?\n\nRéponse : `#111`\n", ""), ("Aucune.\n", ""), ("Aucune.\n\n## Décisions sur les questions de la réalisation\n- **Q1.** Fond foncé.\n\n## Questions tranchées\n- Q2 : filet retiré.\n", ""), ("Aucune.\n\n## 5. Questions ouvertes\n- Q4 (analyste) : quelle période ?\n", "Q4"),
@@ -337,6 +355,159 @@ class Relais(unittest.TestCase):
         d = self.projet(); f = d / ".fondateur/03-verification.md"; t = f.read_text(); f.write_bytes((t + "vérifié\n").encode("cp1252")); self.assertNotIn("Traceback", self.ctl(d)[1])
         f.write_text(t.replace("statut: conforme\n---\n", "statut: non-conforme\nstatut: conforme\n---\n")); self.assertIn("NON CONFORME", self.ctl(d)[1])
         f.write_text(t.replace("statut: conforme\n---\n", "statut: non-conforme\n") + "\nstatut: conforme\n---\n"); self.assertIn("en-tête absent ou non fermé", self.ctl(d)[1])
+    def test_empreinte_sans_plan_ni_maquettes(self):
+        """PLAN.md, REPRISE.md et maquettes/ changent sans que le produit change : ils ne comptent que s'ils sont seuls, donc livrés pour eux-mêmes."""
+        d = Path(tempfile.mkdtemp()); e = lambda: go("python3", F / "scripts/relais.py", "empreinte", d)[1].strip(); (d / "maquettes").mkdir(); (d / "maquettes/a.html").write_text("a"); seule = e()
+        (d / "maquettes/a.html").write_text("b"); self.assertNotEqual(e(), seule, "seules, les maquettes sont le livrable"); (d / "PLAN.md").write_text("1"); avec = e(); (d / "PLAN.md").write_text("2"); self.assertNotEqual(e(), avec)
+        (d / "app.js").write_text("x"); produit = e(); (d / "maquettes/b.html").write_text("c"); (d / "PLAN.md").write_text("3"); (d / "REPRISE.md").write_text("pour Inès"); self.assertEqual(e(), produit); shutil.rmtree(d / "maquettes"); (d / "PLAN.md").unlink(); (d / "REPRISE.md").unlink(); self.assertEqual(e(), produit); (d / "app.js").write_text("y"); self.assertNotEqual(e(), produit)
+class Demandes(unittest.TestCase):
+    """Demandes ajoutées en route dans relais.py : un destinataire, une fin, et rien d'oublié à la livraison."""
+    R = F / "scripts/relais.py"
+    def setUp(self): self.d = Path(tempfile.mkdtemp()); (self.d / "a.txt").write_text("a")
+    def r(self, *a, e=""): return go("python3", self.R, a[0], self.d, *a[1:], input=e)
+    def texte(self): return (self.d / ".fondateur/demandes.md").read_text()
+    def change(self, d):
+        """Un fichier du produit change après la demande ; les relais portent sur la nouvelle version."""
+        avant = go("python3", self.R, "empreinte", d)[1].strip(); (d / "scan.html").write_text("scan"); apres = go("python3", self.R, "empreinte", d)[1].strip()
+        for f in (d / ".fondateur").glob("0*.md"): f.write_text(f.read_text().replace(avant, apres))
+    def test_du_message_a_la_fin(self):
+        c, s = self.r("demande", e="demande: une palette style Apple\npour: fondateur:designer\ngenre: changement\nlot: 2\n---\ndemande: scanner tout type de colis,\n  avec des références par entreprise\npour: chef-produit et developpeur\ncritere: C7\n")
+        self.assertEqual(c, 0, s); self.assertIn("M1 : attendue de designer, lot 2", s); self.assertIn("M2 : attendue de chef-produit, developpeur", s)
+        self.assertIn("scanner tout type de colis, avec des références par entreprise", self.texte()); self.assertIn("- Critère : C7", self.texte())
+        self.assertIn("M2 : attendue de chef-produit, developpeur ; « scanner", self.r("etat")[1])
+        c, s = self.r("suite", "M2", e="par: developpeur\netat: faite\npreuve: scan.html"); self.assertEqual(c, 0, s); self.assertIn("M2 : attendue de chef-produit", s)  # un rôle sur deux
+        c, s = self.r("suite", "M2", e="par: chef-produit\netat: faite\npreuve: PLAN.md"); self.assertIn("faite par developpeur, chef-produit", s)
+        c, s = self.r("suite", "M1", e="par: PDG\netat: reportée\nraison: après la première version"); self.assertEqual(c, 0, s); self.assertIn("reportée : après la première version", s)
+        self.assertIn("rien d'ouvert", self.r("etat")[1])
+    def test_refus(self):
+        self.assertEqual(self.r("demande", e="demande: x")[0], 2); self.assertEqual(self.r("suite", "M4", e="par: PDG\netat: faite\npreuve: p")[0], 2); self.assertEqual(self.r("suite", e="par: PDG\netat: faite\npreuve: p")[0], 2)
+        c, s = self.r("demande", e="demande: combien de temps ?\npour: PDG\ngenre: question"); self.assertEqual(c, 2); self.assertIn("reçoit sa réponse", s); self.assertFalse((self.d / ".fondateur/demandes.md").exists())
+        self.r("demande", e="demande: x\npour: designer"); self.assertIn("M1, ajout : designer", self.texte())
+        for e, mot in (("par: designer\netat: reportée\nraison: plus tard", "seul le PDG"), ("par: testeur\netat: faite\npreuve: p", "destinée à designer"), ("par: designer\netat: presque\npreuve: p", "faite"), ("par: designer\netat: faite", "preuve")):
+            c, s = self.r("suite", "M1", e=e); self.assertEqual(c, 2, e); self.assertIn(mot, s)
+        self.r("suite", "M1", e="par: designer\netat: faite\npreuve: p"); c, s = self.r("suite", "M1", e="par: designer\netat: faite\npreuve: q"); self.assertEqual(c, 2); self.assertIn("déjà close", s)
+        self.assertEqual(self.r("suite", "M1", e="par: PDG\netat: faite\npreuve: q")[0], 0, "le PDG confirme avec sa preuve"); c, s = self.r("suite", "M1", e="par: PDG\netat: refusée\nraison: r"); self.assertEqual(c, 2); self.assertIn("déjà close", s)
+    def test_livraison(self):
+        """Une demande sans suite empêche de conclure ; une demande laissée est rappelée, avec sa raison ; un verdict non conforme l'annonce déjà."""
+        base = Relais(); d = base.projet(); r = lambda *a, e="": go("python3", self.R, a[0], d, *a[1:], input=e)
+        self.assertEqual(base.ctl(d)[0], 0); r("demande", e="demande: exporter en CSV\npour: developpeur\n---\ndemande: une version anglaise\npour: redacteur")
+        c, s = base.ctl(d); self.assertEqual(c, 1); self.assertIn("DÉFAUT M1 : demande sans suite, attendue de developpeur : « exporter en CSV »", s)
+        r("suite", "M1", e="par: developpeur\netat: faite\npreuve: export.py"); r("suite", "M2", e="par: PDG\netat: refusée\nraison: hors du budget annoncé")
+        c, s = base.ctl(d); self.assertEqual(c, 0, s); self.assertIn("À ANNONCER M2, refusée : hors du budget annoncé (« une version anglaise »)", s); self.assertIn("chaîne cohérente", s)
+    def test_les_mots_de_la_personne_restent_entiers(self):
+        """« Pour : les livreurs » dans le message n'est pas un champ, où que soit « demande: » ; « pour: » écrit par un agent en est un."""
+        for e in ("pour: developpeur\ndemande: {}", "demande: {}\npour: developpeur\ngenre: ajout"):
+            c, s = self.r("demande", e=e.format("une liste\nPour : les livreurs\nLot : 12 colis par tournée\ncritère : que ça aille vite\nGenre : comme une carte")); self.assertEqual(c, 0, s); self.assertIn("attendue de developpeur", s); self.assertNotIn(", lot", s)
+            self.assertIn("- Demande : une liste Pour : les livreurs Lot : 12 colis par tournée critère : que ça aille vite Genre : comme une carte\n", self.texte())
+        c, s = self.r("demande", e="demande: scanner\nPour : developpeur et designer\nLot : 3\nCritère : C9 : le code ouvre la fiche"); self.assertIn("M3 : attendue de developpeur, designer, lot 3", s); self.assertIn("- Critère : C9 : le code ouvre la fiche", self.texte())
+    def test_role_inconnu(self):
+        for nom, mot in (("dev", "developpeur"), ("Design", "designer"), ("chef de produit", "chef-produit"), ("les livreurs", "rôles :")):
+            c, s = self.r("demande", e=f"pour: {nom}\ndemande: x"); self.assertEqual(c, 2, nom); self.assertIn("n'est pas un rôle", s); self.assertIn(mot, s)
+        self.assertFalse((self.d / ".fondateur/demandes.md").exists()); self.assertEqual(self.r("demande", e="pour: fondateur:chef-produit, Développeur + PDG\ndemande: x")[0], 0); self.assertIn("M1, ajout : chef-produit, developpeur, PDG", self.texte())
+    def test_remplacee(self):
+        self.r("demande", e="pour: designer\ndemande: un site\n---\ndemande: plutôt une application")
+        for etat in ("remplacée", "remplacée par M7", "remplacée par M1"): c, s = self.r("suite", "M1", e=f"par: PDG\netat: {etat}\npreuve: elle a changé d'avis"); self.assertEqual(c, 2, etat); self.assertIn("par quelle demande", s)
+        self.assertEqual(self.r("suite", "M1", e="par: designer\netat: remplacée par M2")[0], 2); c, s = self.r("suite", "M1", e="par: PDG\netat: remplacée par M2"); self.assertEqual(c, 0, s); self.assertIn("remplacée : par M2", s)
+        self.r("demande", e="pour: designer\ndemande: en bleu"); c, s = self.r("suite", "M2", e="par: PDG\netat: remplacée par M3\npreuve: il a changé d'avis"); self.assertIn("M2 : remplacée : par M3, il a changé d'avis", s)
+    def test_faite_mais_controlee(self):
+        """« Faite » ne suffit pas : le critère promis, ou la demande elle-même, a une ligne dans le tableau du contrôleur ; ou le PDG conclut avec sa preuve."""
+        base = Relais()
+        for rapport, conclut, code, mot in (("", 0, 1, "critères sans résultat : C99"), ("| C99 | réussi | scan.html |\n", 0, 0, "chaîne cohérente"), ("| M1 | réussi | scan.html |\n", 0, 0, "chaîne cohérente"), ("| M1 | échec | rien ne s'ouvre |\n", 0, 1, "critère est en échec : M1"), ("", 1, 0, "chaîne cohérente")):
+            d = base.projet(rapport="| Critère | Résultat | Preuve |\n|---|---|---|\n| C1 | réussi | vu |\n" + rapport); r = lambda *a, e="": go("python3", self.R, a[0], d, *a[1:], input=e)
+            r("demande", e="pour: developpeur\ncritere: C99 : le code ouvre la fiche\ndemande: scanner"); r("suite", "M1", e=f"par: {'PDG' if conclut else 'developpeur'}\netat: faite\npreuve: scan.html")
+            with self.subTest(rapport=rapport, conclut=conclut): c, s = base.ctl(d); self.assertEqual(c, code, s); self.assertIn(mot, s)
+        d = base.projet(); r = lambda *a, e="": go("python3", self.R, a[0], d, *a[1:], input=e); r("demande", e="pour: developpeur\ndemande: scanner"); r("suite", "M1", e="par: developpeur\netat: faite\npreuve: scan.html"); self.change(d)
+        c, s = base.ctl(d); self.assertEqual(c, 0, s); self.assertIn("À REVOIR M1 : demande faite, mais aucun contrôle ne la cite", s); self.assertIn("mais 1 point(s) à régler", s)
+    def test_preuve_creuse(self):
+        """« ok » ou « c'est bon » ne dit pas où cela se voit ; un fichier, un écran ou une commande, si."""
+        self.r("demande", e="pour: developpeur\ndemande: scanner")
+        for creuse in ("ok", "C'est bon", "fait, tout marche", "Vérifié !", "RAS"): c, s = self.r("suite", "M1", e=f"par: PDG\netat: faite\npreuve: {creuse}"); self.assertEqual(c, 2, creuse); self.assertIn("ne montre rien", s)
+        self.assertEqual(self.r("suite", "M1", e="par: developpeur\netat: faite\npreuve: scan.html")[0], 0)
+    def test_faite_sans_rien_changer(self):
+        """Une demande « faite » alors que les fichiers sont ceux d'avant est signalée, même rattachée à un critère déjà réussi ; dès qu'un fichier change, non."""
+        base = Relais(); d = base.projet(); r = lambda *a, e="": go("python3", self.R, a[0], d, *a[1:], input=e); r("demande", e="pour: developpeur\ncritere: C1 : le code ouvre la fiche\ndemande: scanner"); self.assertRegex((d / ".fondateur/demandes.md").read_text(), r"- Fichiers avant : \w{12}")
+        c, s = r("suite", "M1", e="par: developpeur\netat: faite\npreuve: src/scan.html"); self.assertEqual(c, 0, s); c, s = base.ctl(d); self.assertIn("À REVOIR M1 : dite faite, mais aucun fichier n'a changé", s); self.assertIn("mais 1 point(s) à régler", s)
+        r("suite", "M1", e="par: PDG\netat: faite\npreuve: déjà tenu, essai de C1 rejoué"); c, s = base.ctl(d); self.assertNotIn("dite faite", s); self.assertIn("chaîne cohérente\n", s)
+        d = base.projet(); r = lambda *a, e="": go("python3", self.R, a[0], d, *a[1:], input=e); r("demande", e="pour: developpeur\ncritere: C1 : le code ouvre la fiche\ndemande: scanner"); r("suite", "M1", e="par: developpeur\netat: faite\npreuve: scan.html"); self.change(d); c, s = base.ctl(d); self.assertEqual(c, 0, s); self.assertIn("chaîne cohérente\n", s)
+    def test_role_sans_commandes(self):
+        """Un rôle qui n'a pas de terminal annonce la demande dans sa note : elle compte. « Faite en partie » ou la note d'un autre rôle, non."""
+        self.r("demande", e="pour: designer\ndemande: style Apple\n---\npour: designer, developpeur\ndemande: thème sombre\n---\npour: juriste\ndemande: mentions"); lots = self.d / ".fondateur/lots"; lots.mkdir()
+        (lots / "2-designer.md").write_text("---\nrole: designer\nstatut: pret\n---\n## Résultats\n- **M1** : faite, maquettes/a.html\n| M2 | faite | tokens.css |\nM3 : faite, voir ailleurs\n"); (lots / "3-juriste.md").write_text("---\nrole: juriste\nstatut: pret\n---\nM3 : faite en partie\n")
+        s = self.r("etat")[1]; self.assertIn("M1 (ajout, pour designer) : faite par designer", s); self.assertIn("M2 (ajout, pour designer, developpeur) : attendue de developpeur", s); self.assertIn("M3 (ajout, pour juriste) : attendue de juriste", s)
+    def test_un_mot_connu_dans_un_constat(self):
+        """« Demande : » ou « Pour : » au début d'une ligne de constat reste du texte ; « raison » dans une demande tient lieu de preuve."""
+        c, s = self.r("constat", e="de: testeur\na: developpeur\ngravite: mineur\nconstat: le formulaire affiche\nDemande : envoyée\nPour : Léa\npreuve: capture\ncorrection: retirer")
+        self.assertEqual(c, 0, s); self.assertIn("affiche Demande : envoyée Pour : Léa", (self.d / ".fondateur/corrections.md").read_text())
+    def test_ecritures_simultanees(self):
+        p = [subprocess.Popen(["python3", self.R, "demande", self.d], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) for _ in range(8)]
+        for i, x in enumerate(p): x.stdin.write(f"demande: d{i}\npour: designer"); x.stdin.close()
+        for x in p: x.wait(30); x.stdout.close()
+        self.assertEqual(len(re.findall(r"(?m)^## M\d", self.texte())), 8); self.assertEqual({f"M{i}" for i in range(1, 9)}, set(re.findall(r"(?m)^## (M\d)", self.texte())))
+    def test_faite_en_partie_reste_ouverte(self):
+        """« Faite en partie » n'est pas « faite » : la demande reste ouverte, et le refus le dit."""
+        self.r("demande", e="pour: developpeur\ndemande: scanner")
+        for etat in ("faite en partie", "faite à moitié", "fait ? non, pas encore", "faite, sauf le lot abîmé"): c, s = self.r("suite", "M1", e=f"par: developpeur\netat: {etat}\npreuve: scan.html"); self.assertEqual(c, 2, etat); self.assertIn("elle reste ouverte", s)
+        self.assertIn("attendue de developpeur", self.r("etat")[1]); self.assertEqual(self.r("suite", "M1", e="par: developpeur\netat: **Faite.**\npreuve: scan.html")[0], 0)
+    def test_remplacee_sans_tourner_en_rond(self):
+        """Revenir à un ancien choix est une nouvelle demande : deux demandes ne se remplacent pas l'une l'autre."""
+        self.r("demande", e="pour: designer\ndemande: tout en bleu\n---\ndemande: non, en vert"); self.assertEqual(self.r("suite", "M1", e="par: PDG\netat: remplacée par la M2\npreuve: elle a changé d'avis")[0], 0)
+        c, s = self.r("suite", "M2", e="par: PDG\netat: remplacée par M1"); self.assertEqual(c, 2, s); self.assertIn("même pour revenir à un choix ancien", s); self.assertIn("M2 (ajout, pour designer) : attendue", self.r("etat")[1])
+    def test_mots_de_telephone(self):
+        """« lot: 12 colis », tapé sans espace sur un téléphone, reste dans la demande ; « lot: 2 » écrit par un agent est un champ."""
+        c, s = self.r("demande", e="pour: developpeur\ndemande: une fiche par tournée avec\nlot: 12 colis au plus\ncritère: le poids d abord\ngenre: comme Vinted\nlot: 2"); self.assertEqual(c, 0, s); self.assertIn("attendue de developpeur, lot 2", s)
+        self.assertIn("- Demande : une fiche par tournée avec lot: 12 colis au plus critère: le poids d abord genre: comme Vinted\n", self.texte())
+    def test_dossier_recu_piege(self):
+        """Un lien posé dans le dossier reçu ne mène pas l'écriture ailleurs, et rien n'est lu à travers lui."""
+        for nom in (".demandes.nouveau", "demandes.md", ".demandes.verrou"):
+            d = Path(tempfile.mkdtemp()); (d / "recu/.fondateur").mkdir(parents=True); (d / "perso").write_text("à moi"); os.symlink(d / "perso", d / "recu/.fondateur" / nom)
+            with self.subTest(nom): c, s = go("python3", self.R, "demande", d / "recu", input="pour: designer\ndemande: x"); self.assertEqual(c, 2, s); self.assertIn("est un lien vers", s); self.assertEqual((d / "perso").read_text(), "à moi")
+        d = Path(tempfile.mkdtemp()); (d / "recu").mkdir(); (d / "ailleurs").mkdir(); os.symlink(d / "ailleurs", d / "recu/.fondateur"); self.assertEqual(go("python3", self.R, "demande", d / "recu", input="pour: designer\ndemande: x")[0], 2); self.assertEqual(list((d / "ailleurs").iterdir()), [])
+    def test_entree_et_sortie_sous_windows(self):
+        """Windows donne des flux en cp1252 : les accents restent justes, et « → » s'affiche."""
+        w = {"env": {**os.environ, "PYTHONIOENCODING": "cp1252"}, "encoding": "utf-8"}; e = "pour: developpeur\ndemande: un système de scan pour « tout colis », même abîmé"
+        c, s = go("python3", self.R, "demande", self.d, input=e, **w); self.assertEqual(c, 0, s); self.assertIn("système de scan pour « tout colis », même abîmé", (self.d / ".fondateur/demandes.md").read_text(encoding="utf-8")); self.assertIn("même abîmé", go("python3", self.R, "etat", self.d, **w)[1])
+        go("python3", self.R, "constat", self.d, input=Suivi.C, **w); go("python3", self.R, "reponse", self.d, "D1", input="par: developpeur\ncorrection: signe", **w); c, s = go("python3", self.R, "rejeu", self.d, "D1", input="par: verificateur\nresultat: réussi\npreuve: rend 4 310,00", **w); self.assertEqual(c, 0, s)
+        t = Path(tempfile.mkdtemp()) / "a.csv"; t.write_text("ville;n\nŁódź;2\n", encoding="utf-8"); c, s = go("python3", F / "scripts/tableau.py", "agrege", t, "--groupe", "ville", "--valeur", "n", **w); self.assertEqual(c, 0, s); self.assertIn("Łódź", s)
+    @unittest.skipIf(not hasattr(os, "geteuid") or os.geteuid() == 0 and not shutil.which("setpriv"), "il faut un compte sans privilège")
+    def test_dossier_illisible(self):
+        """La base d'un conteneur, illisible, est nommée ; la demande est enregistrée quand même."""
+        d = Path(tempfile.mkdtemp()); os.chmod(d, 0o777); (d / "a.txt").write_text("a"); (d / "pg").mkdir(); (d / ".fondateur").mkdir(); os.chmod(d / ".fondateur", 0o777); os.chmod(d / "pg", 0o000)
+        seul = ["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups"] if os.geteuid() == 0 else []; sac = Path(tempfile.mkdtemp()); os.chmod(sac, 0o755); shutil.copytree(F / "agents", sac / "agents"); (sac / "scripts").mkdir(); shutil.copy(self.R, sac / "scripts")
+        if go(*seul, sys.executable, "-I", "-c", "pass")[0]: os.chmod(d / "pg", 0o700); self.skipTest("ce Python ne se lance pas depuis un autre compte")
+        try: c, s = go(*seul, sys.executable, "-I", "-B", sac / "scripts/relais.py", "demande", d, input="pour: developpeur\ndemande: scanner"); self.assertEqual(c, 0, s); self.assertIn("ATTENTION dossier illisible, hors de l'empreinte", s); self.assertIn("M1 : attendue de developpeur", s)
+        finally: os.chmod(d / "pg", 0o700)
+class Comparer(unittest.TestCase):
+    """comparer.py : plusieurs maquettes dans une page, sans rien laisser passer d'une ressource extérieure."""
+    R = F / "scripts/comparer.py"
+    M = '<!doctype html><html lang="{}"><head><meta name="viewport" content="width=device-width"><title>{}</title><meta name="description" content="{}"></head><body><p title="l\'essai">{}</p></body></html>'
+    def dossier(self, **f):
+        d = Path(tempfile.mkdtemp())
+        for n, t in f.items(): (d / f"{n}.html").write_text(t, encoding="utf-8")
+        return d
+    def test_page(self):
+        d = self.dossier(a=self.M.format("fr", "La question", "Un champ.", "<b>\"A\" &amp; B</b>"), b=self.M.format("fr", "Le plan", "Tout voir.", "b"), consigne="pas une maquette")
+        c, s = go("python3", self.R, d); self.assertEqual(c, 0, s); self.assertIn("2 styles, A « La question », B « Le plan »", s); t = (d / "comparer.html").read_text(encoding="utf-8")
+        self.assertIn("Deux styles à comparer", t); self.assertEqual(t.count("<iframe"), 2); self.assertIn('sandbox="allow-scripts allow-forms"', t); self.assertNotIn("allow-same-origin", t); self.assertIn("&lt;b&gt;&quot;A&quot; &amp;amp; B&lt;/b&gt;", t); self.assertNotIn("pas une maquette", t)
+    def test_defauts(self):
+        d = self.dossier(a='<html><head><link rel="stylesheet" href="https://exemple.invalid/x.css"></head><body style="background:url(fond.png)"><img src="photo.jpg"></body></html>', b=self.M.format("en", "Plan", "See all.", "b"))
+        c, s = go("python3", self.R, d); self.assertEqual(c, 1)
+        for mot in ("<title> absent", "description", "viewport", "x.css", "photo.jpg", "fond.png"): self.assertIn(mot, s)
+        self.assertIn("Two styles to compare", (d / "comparer.html").read_text(encoding="utf-8"))
+    def test_une_seule_maquette(self):
+        d = self.dossier(a=self.M.format("fr", "A", "a", "a")); self.assertEqual(go("python3", self.R, d)[0], 2); self.assertFalse((d / "comparer.html").exists()); self.assertEqual(go("python3", self.R, d / "absent")[0], 2)
+    def test_titre_choisi(self):
+        d = self.dossier(a=self.M.format("fr", "A", "a", "a"), b=self.M.format("fr", "B", "b", "b")); go("python3", self.R, d, "--titre", "Mes <colis>", "--ordinateur"); t = (d / "comparer.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Mes &lt;colis&gt;</h1>", t); self.assertIn("let vue = [1280,800]", t)
+    def test_ressources_de_toutes_sortes(self):
+        """Un module, un appel ou une image à plusieurs tailles viennent aussi d'ailleurs ; un lien ordinaire, non."""
+        X = "https://cdn.example.net/"; ailleurs = {"srcset": f'<img srcset="{X}a.png 1x">', "poster": f'<video poster="{X}b.png"></video>', "image": f'<svg><image href="{X}c.png"/></svg>', "import": f'<script type="module">import {{ x }} from "{X}d.js"</script>', "fetch": f"<script>fetch('{X}e.json')</script>"}
+        for nom, corps in ailleurs.items():
+            with self.subTest(nom): c, s = go("python3", self.R, self.dossier(a=self.M.format("fr", "A", "a", corps), b=self.M.format("fr", "B", "b", "b"))); self.assertEqual(c, 1, nom); self.assertIn("ressource extérieure au fichier, à intégrer : https://cdn.example.net/", s)
+        self.assertEqual(go("python3", self.R, self.dossier(a=self.M.format("fr", "A", "a", f'<a href="{X}">Voir</a><svg xmlns="http://www.w3.org/2000/svg"></svg>'), b=self.M.format("fr", "B", "b", "b")))[0], 0)
+    def test_dossier_recu_piege(self):
+        """Une lettre qui est un lien n'est pas lue ; la page n'écrase pas le fichier où mènerait un lien."""
+        d = self.dossier(a=self.M.format("fr", "A", "a", "a"), b=self.M.format("fr", "B", "b", "b")); p = Path(tempfile.mkdtemp()); (p / "cle").write_text("CLE PRIVEE"); (p / "rapport.html").write_text("à moi"); os.symlink(p / "cle", d / "c.html"); os.symlink(p / "rapport.html", d / "comparer.html")
+        c, s = go("python3", self.R, d); self.assertEqual(c, 0, s); self.assertIn("2 styles", s); self.assertNotIn("CLE PRIVEE", (d / "comparer.html").read_text()); self.assertEqual((p / "rapport.html").read_text(), "à moi"); self.assertFalse((d / "comparer.html").is_symlink())
 class Suivi(unittest.TestCase):
     """Cycle d'un défaut dans relais.py : constat, correction, nouveau contrôle, décision."""
     R = F / "scripts/relais.py"
@@ -416,6 +587,15 @@ class Suivi(unittest.TestCase):
         v.write_text(n.format("verificateur", "D3 : bouton sans effet")); self.assertEqual(vu(), 2)
         self.r("constat", e=self.C); self.assertEqual(vu(), 0)
         (self.d / ".fondateur/corrections.md").unlink(); [p.unlink() for p in l.glob("*.md")]; self.assertEqual(vu(), 0)
+        (l / "1-redacteur.md").write_text(n.format("redacteur", "aucun")); v.write_text(n.format("relecteur", "| Défaut | Gravité |\n|---|---|\n| V1 | grave | condition ambiguë |\n| V2 | mineur | date |\n\n- C1, mineur : ce critère n'est pas un défaut")); self.assertEqual(vu(), 1); self.assertIn("nomme V1, V2, absents", self.r("controle")[1])
+    def test_lots_sans_numero_et_relecteur_final(self):
+        """Des lots nommés A et B ne sont pas lus : le contrôle le dit au lieu d'annoncer une chaîne cohérente. Un relecteur placé au dernier lot rend le rapport final."""
+        l = self.d / ".fondateur/lots"; l.mkdir(parents=True); note = "---\nrole: {}\nexecution: agent\nentrees: a\nstatut: pret\n---\n" + "".join(f"## {x}\naucune\n" for x in ("Périmètre", "Données", "Résultats", "Preuves", "Dépendances", "Corrections")); vu = lambda: self.r("controle")[1]
+        (l / "A-developpeur.md").write_text(note.format("developpeur")); self.assertIn("lots/A-developpeur.md : nom sans numéro de lot", vu())
+        (l / "A-developpeur.md").rename(l / "1-redacteur.md"); self.assertNotIn("nom sans numéro", vu())
+        c = self.d / ".fondateur/00-cadrage.md"; t = "| Lot | Rôle | Livrable |\n|---|---|---|\n| 1 | redacteur | page |\n| 2 | relecteur | relecture |\n"; c.write_text(t); self.assertIn("lot 2 (relecteur) : aucune note", vu())
+        (self.d / ".fondateur/03-verification.md").write_text("---\nrole: relecteur\n---\n"); self.assertNotIn("aucune note", vu())
+        c.write_text(t + "| 3 | verificateur | contrôle |\n"); self.assertIn("lot 2 (relecteur) : aucune note", vu())
     def test_plusieurs_defauts_en_une_commande(self):
         """Un audit rend dix constats d'un coup : une commande les enregistre, et une erreur n'en laisse aucun à moitié écrit."""
         bloc = "gravite: {}\nconstat: {}\npreuve: p\ncorrection: c\n"
@@ -465,6 +645,645 @@ class Suivi(unittest.TestCase):
         self.assertIn("lot 6 : obtenir la note de securite, gardien", self.r("etat")[1])
     def test_defaut_mineur_ouvert_ne_bloque_pas(self):
         base = Relais(); self.d = base.projet(); self.r("constat", e=self.C.replace("grave", "mineur")); c, s = base.ctl(self.d); self.assertEqual(c, 0, s); self.assertIn("À REVOIR D1 (mineur)", s)
+    def test_reussi_en_partie_est_un_echec(self):
+        self.r("constat", e=self.C); self.r("reponse", "D1", e="par: developpeur\ncorrection: signe")
+        c, s = self.r("rejeu", "D1", e="par: testeur\nresultat: réussi en partie, les avoirs restent faux\npreuve: python3 total.py"); self.assertEqual(c, 2, s); self.assertIn("réussi en partie est un échec", s); self.assertEqual(self.r("rejeu", "D1", e="par: testeur\nresultat: Réussi.\npreuve: python3 total.py")[0], 0)
+    def test_rien_ne_se_perd_dans_un_constat(self):
+        """« Résultat : 4 550 » ou « Raison : … » dans une preuve reste sous les yeux de celui qui corrige."""
+        c, s = self.r("constat", e="de: testeur\na: developpeur\ngravite: grave\nconstat: total faux\npreuve: python3 total.py\nAttendu : 4 310,00\nRésultat : 4 550,00\nRaison : le signe des avoirs\ncorrection: appliquer le signe")
+        self.assertEqual(c, 0, s); self.assertIn("- Preuve : python3 total.py Attendu : 4 310,00 Résultat : 4 550,00 Raison : le signe des avoirs\n", self.texte()); self.assertIn("- Correction proposée : appliquer le signe", self.texte())
+    def test_lots_ecrits_autrement(self):
+        for ecrit in ("1", "Lot 1", "L1", "1a", "**1**", "n° 1"):
+            d = Path(tempfile.mkdtemp()); (d / ".fondateur").mkdir(); (d / ".fondateur/00-cadrage.md").write_text(f"| Lot | Exécutant | Contrôleur | Après |\n|---|---|---|---|\n| {ecrit} | developpeur | testeur | - |\n| {ecrit.replace('1', '2')} | redacteur | relecteur | {ecrit} |\n")
+            with self.subTest(ecrit): s = go("python3", self.R, "etat", d)[1]; self.assertIn("lot 1 : obtenir la note de developpeur", s); self.assertNotIn("lot 2 : obtenir la note", s)
+class Retouche(unittest.TestCase):
+    """La fenêtre de retouche : ce qui s'écrit dans le code, ce qui est refusé, et qui peut parler au programme."""
+    R = F / "scripts/retoucher.py"
+    PAGE = """<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Fleurs de Brume : accueil</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+  <header><img src="img/logo.png" alt="Logo" width="40" height="40"> Fleurs de Brume</header>
+  <h1>Des fleurs <em>fraîches</em> &amp; locales</h1>
+  <p class="intro">Livrées le jour même.</p>
+  <a class="bouton" href="tel:+33600000000">Commander</a>
+  <ul><li>Roses</li><li>Pivoines</li></ul>
+  <script src="app.js"></script>
+</body></html>
+"""
+    CSS = ":root { --rose: #c2185b; --marge: 24px }\n.bouton { background: var(--rose); color: #fff; font: 600 1.1rem/1.4 Georgia }\n@media (prefers-color-scheme: dark) { :root { --rose: #f06292 } }\n"
+    JS = "const n = 3;\ndocument.title = 'Bouquets';\ndocument.querySelector('.intro').insertAdjacentHTML('afterend', `<p id=\"c\">Il reste ${n} bouquets aujourd'hui.</p>`);\nconst nom = \"L'atelier\";\n"
+    PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082")
+    def module(self):
+        import importlib.util
+        s = importlib.util.spec_from_file_location("retoucher", self.R); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+    def projet(self, **plus):
+        d = Path(tempfile.mkdtemp()).resolve(); (d / "img").mkdir()
+        for n, t in {"index.html": self.PAGE, "style.css": self.CSS, "app.js": self.JS, "img/logo.png": self.PNG, **{k.replace("__", "/"): v for k, v in plus.items()}}.items():
+            (d / n).parent.mkdir(parents=True, exist_ok=True); (d / n).write_bytes(t if isinstance(t, bytes) else t.encode())
+        return d
+    def atelier(self, d): m = self.module(); return m, m.Atelier(d)
+    def texte(self, a, texte, balise="p", **plus):
+        """Ce que fait la fenêtre : elle demande où se trouve un texte, puis l'écrit."""
+        e = next((e for e in a.elements(a.page) if any(" ".join(a.lire(a.page)[0][x:y].split()) == texte for x, y in e.textes)), None)
+        i = next((i for i, (x, y) in enumerate(e.textes) if " ".join(a.lire(a.page)[0][x:y].split()) == texte), 0) if e else 0
+        return a.quoi({"page": "/index.html", "structure": a.structure(a.page), "n": e.n if e else None, "balise": balise, "id": "", "classes": [], "genre": "texte", "textes": [{"n": e.n if e else None, "i": i, "texte": texte, "balise": balise, "id": "", "classes": [], "genre": "texte"}], "attributs": {}, "lien": None, "image": None, **plus})["champs"][0]
+    def test_texte_ecrit_au_bon_endroit(self):
+        d = self.projet(); m, a = self.atelier(d); c = self.texte(a, "Livrées le jour même.")
+        a.ecrire_champ({"cle": c["cle"], "valeur": "Livrées <vite> & « bien »"})
+        self.assertEqual((d / "index.html").read_text(), self.PAGE.replace("Livrées le jour même.", "Livrées &lt;vite&gt; &amp; « bien »"))
+        a.annuler(-1); self.assertEqual((d / "index.html").read_text(), self.PAGE); a.annuler(1); self.assertIn("&lt;vite&gt;", (d / "index.html").read_text())
+        with self.assertRaises(m.Refus): a.ecrire_champ({"cle": c["cle"], "valeur": "  "})
+        self.assertEqual((d / ".fondateur/retouches/avant/index.html").read_text(), self.PAGE); self.assertIn("Livrées le jour même.", (d / ".fondateur/retouches/bilan.md").read_text())
+    def test_texte_du_programme(self):
+        d = self.projet(); m, a = self.atelier(d); c = self.texte(a, "Il reste 3 bouquets aujourd'hui."); self.assertIsNone(c["cle"]); self.assertEqual([p.get("calcule") or p["valeur"] for p in c["parts"]], ["Il reste", "3", "bouquets aujourd'hui."])
+        a.ecrire_champ({"cle": c["parts"][2]["cle"], "valeur": "bouquets `ce soir` à ${prix}"}); js = (d / "app.js").read_text(); self.assertIn("Il reste ${n} bouquets \\`ce soir\\` à \\${prix}</p>`", js)
+        c = self.texte(a, "L'atelier"); a.ecrire_champ({"cle": c["cle"], "valeur": 'Chez "Lou" \\ fils'}); self.assertIn(r'const nom = "Chez \"Lou\" \\ fils";', (d / "app.js").read_text())
+        with self.assertRaises(m.Refus): a.ecrire_champ({"cle": c["cle"], "valeur": "<img src=x onerror=alert(1)>"})
+        if shutil.which("node"): self.assertEqual(go("node", "--check", d / "app.js")[0], 0)
+    def test_lecture_des_langages(self):
+        """Ce qui se voit à l'écran est trouvé dans le code, quel que soit le langage ; « • » tient la place d'une valeur calculée."""
+        m = self.module(); lire = lambda n, t: {" ".join((p.texte if not p.parts else "".join("•" if x is None else x[2] for x in p.parts)).split()) for p in m.passages(n, t)}
+        for nom, code, attendus, absents in (
+            ("a.tsx", "const [n, setN] = useState<string | null>(null), id = <T,>(x: T) => x;\nfunction f<T extends object>(a: Array<Map<string, number>>) { return a.length < 3 && a.length > 1 ? g(a) : h; }\nconst re = /<b>'\"`{/g, x = a / 2 / n;\nexport default () => (\n <>\n  {/* L'avis <b>caché</b> */}\n  <h1 className={cx('t')} title=\"Aide & plus\" onClick={() => { if (n < 3) setN('x'); }}>L'été, c'est {user.nom} !</h1>\n  {n && n.length > 2 ? <p>Il reste {n} place{n > 1 ? 's' : ''}.</p> : <p>Complet</p>}\n  {[1].map(i => <li key={i}>Numéro {i}</li>)}\n  <Carte titre=\"Révision\" className=\"grande carte\" />\n </>\n);", {"Aide & plus", "L'été, c'est • !", "Il reste • place•.", "Complet", "Numéro •", "Révision"}, {"caché", "grande carte", "avis"}),
+            ("b.svelte", "<script>const t = \"L'heure\";</script><button on:click={() => { n = n > 3 ? 0 : n + 1 }}>Cliquer {n} fois</button>{#if n > 2}<p>Trop !</p>{/if}<Carte titre=\"Vélo\" on:x={e => f(e)} />", {"L'heure", "Cliquer • fois", "Trop !", "Vélo"}, set()),
+            ("c.vue", "<template><h2 @click=\"n > 3 ? f() : g()\">Bonjour {{ nom }}</h2></template><script setup>const m = 'Salut à tous';</script>", {"Bonjour •", "Salut à tous"}, set()),
+            ("d.astro", "---\nconst t = \"Le garage\";\n---\n<p>Ouvert</p>{liste.map(x => <li>Prix {x.prix} €</li>)}", {"Le garage", "Ouvert", "Prix • €"}, set()),
+            ("e.php", "<?php $a = \"x > y\"; ?><h1>Accueil</h1><p>Bonjour <?= $nom ?> et merci</p>", {"Accueil", "Bonjour • et merci"}, set()),
+            ("f.js", "el.innerHTML = '<h2>Panier</h2><p>' + n + ' articles</p>'; const c = b / 2, d = \"d'accord\", s = `Total : ${x > 1 ? `${x} colis` : 'un colis'} ici`;", {"Panier", "articles", "d'accord", "• colis", "un colis", "Total : • ici"}, set())):
+            with self.subTest(nom): t = lire(nom, code); self.assertLessEqual(attendus, t); self.assertFalse(absents & t, t)
+    def test_couleur_taille_police(self):
+        d = self.projet(); m, a = self.atelier(d); s = a.style("index.html"); v = {(x["nom"], bool(x["conditions"])): x for x in s["variables"]}
+        a.ecrire_champ({"cle": v["--rose", False]["cle"], "valeur": "#0a5a8c"}); css = (d / "style.css").read_text(); self.assertIn("--rose: #0a5a8c; --marge: 24px", css); self.assertIn(":root { --rose: #f06292 }", css)
+        p = next(p for r in s["regles"] if r["selecteur"] == ".bouton" for n, p in r["proprietes"].items() if n in ("font", "font-size")); a.ecrire_champ({"cle": p["cle"], "facteur": 2}); self.assertIn("font: 600 2.2rem/1.4 Georgia", (d / "style.css").read_text())
+        for faux in ("rouge", "#12", "#0a5a8c; } body { display: none", "url(x)"):
+            with self.subTest(faux), self.assertRaises(m.Refus): a.ecrire_champ({"cle": v["--rose", False]["cle"], "valeur": faux})
+    def test_couleur_ici_puis_comme_partout(self):
+        d = self.projet(); _, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "h1"); q = {"page": "/index.html", "structure": a.structure("index.html"), "n": e.n, "propriete": "color"}
+        a.style_ici({**q, "valeur": "#112233"}); self.assertIn('<h1 style="color: #112233">', (d / "index.html").read_text()); a.style_ici({**q, "valeur": ""}); self.assertEqual((d / "index.html").read_text(), self.PAGE)
+    def test_nom_partout(self):
+        d = self.projet(**{"autre.html": "<title>Contact : Fleurs de Brume</title><p>Écrire à fleurs de brume.</p>", "manifest.webmanifest": '{"name": "Fleurs de Brume", "start_url": "/fleurs-de-brume/"}', "README.md": "# Fleurs de Brume\n"}); _, a = self.atelier(d)
+        n = a.renommer("Fleurs de Brume", "Chez Lou", True)["nombre"]; self.assertEqual((d / "index.html").read_text(), self.PAGE); r = a.renommer("Fleurs de Brume", "Chez Lou", False); self.assertTrue(r["fait"]); self.assertEqual(r["nombre"], n)
+        self.assertNotIn("Fleurs de Brume", (d / "index.html").read_text()); self.assertEqual(json.loads((d / "manifest.webmanifest").read_text()), {"name": "Chez Lou", "start_url": "/fleurs-de-brume/"}); self.assertIn("Contact : Chez Lou", (d / "autre.html").read_text())
+        a.annuler(-1); self.assertEqual((d / "index.html").read_text(), self.PAGE)
+    def test_image(self):
+        d = self.projet(); m, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "img"); x, y, g = e.attributs["src"]; cle = a.poser("index.html", x, y, "attribut" + g, "attribut:src")
+        a.image({"cle": cle, "nom": "Photo d'été.PNG", "largeur": 400, "hauteur": 200}, self.PNG + b"x"); self.assertIn('<img src="img/photo-d-ete.png" alt="Logo" width="40" height="20">', (d / "index.html").read_text()); self.assertEqual((d / "img/photo-d-ete.png").read_bytes(), self.PNG + b"x"); self.assertTrue((d / "img/logo.png").exists())
+        for faux in (b"MZ programme", b"<svg xmlns='http://www.w3.org/2000/svg'><script>1</script></svg>", b"<svg onload='x()'></svg>", b""):
+            with self.subTest(faux[:12]), self.assertRaises(m.Refus): a.image({"cle": cle, "nom": "x.png"}, faux)
+        a.annuler(-1); self.assertEqual((d / "index.html").read_text(), self.PAGE)
+    def test_image_importee_par_le_code(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg">\n  <circle r="2"/>\n</svg>'; d = self.projet(**{"src__App.jsx": "import logo from './logo.svg';\nexport const App = () => <div><img src={logo} alt=\"Logo\" width={40} height={40} /><img src=\"/vue.png\" width=\"80\" height=\"60\" /></div>;\n", "src__logo.svg": svg, "public__vue.png": self.PNG}); m, a = self.atelier(d); a.adresse = "http://127.0.0.1:1"
+        for vue, nom in (("/src/logo.svg?t=17", "./logo.svg"), ("data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%3e%3ccircle%20r='2'/%3e%3c/svg%3e", "./logo.svg"), ("/_next/image?url=%2Fvue.png&w=640&q=75", "/vue.png"), ("/assets/vue-Bx81kQz2.png", "/vue.png")):
+            with self.subTest(vue): x = a.adresse_dans_le_code(None, {"valeur": vue}, "attribut:src", {}); p, t = a.place(x["cle"]); self.assertEqual(t[p.debut:p.fin], nom)
+        for vue, attendu in (("/src/logo.svg", ("import logo from './photo.png';", 'src={logo} alt="Logo" width={40} height={20}')), ("/vue.png", ('src="/photo.png" width="80" height="40"',))):
+            a.image({"cle": a.adresse_dans_le_code(None, {"valeur": vue}, "attribut:src", {})["cle"], "nom": "photo.png", "largeur": 200, "hauteur": 100}, self.PNG)
+            for x in attendu: self.assertIn(x, (d / "src/App.jsx").read_text())
+        self.assertTrue((d / "src/photo.png").exists() and (d / "public/photo.png").exists())
+    def test_image_d_un_gabarit(self):
+        """Vue, Svelte, Astro : l'adresse de l'image est écrite dans une balise du gabarit."""
+        for nom, code in (("src/App.vue", "<template><main><img src=\"/logo.png\" alt=\"Logo\"></main></template>"), ("src/App.svelte", "<main><img src='/logo.png' alt='Logo' /></main>"), ("src/pages/index.astro", "---\nconst x = 1;\n---\n<main><img src=\"/logo.png\" alt=\"Logo\" /></main>")):
+            with self.subTest(nom):
+                d = Path(tempfile.mkdtemp()).resolve(); (d / nom).parent.mkdir(parents=True); (d / nom).write_text(code); (d / "public").mkdir(); (d / "public/logo.png").write_bytes(self.PNG); m = self.module(); a = m.Atelier(d, None, "http://127.0.0.1:9")
+                c = a.quoi({"page": "/", "balise": "img", "image": {"valeur": "/logo.png"}})["image"]
+                self.assertTrue(c["cle"], c); self.assertEqual(c["ou"][0], nom)
+                a.image({"cle": c["cle"], "nom": "ruche.png"}, self.PNG); self.assertIn("/ruche.png", (d / nom).read_text()); self.assertTrue((d / "public/ruche.png").is_file())
+    def test_valeurs_des_donnees(self):
+        """Un prix ou un nom rangé dans les données du programme se change là, quand une seule fiche peut l'avoir donné."""
+        code = "const pots = [\n  { nom: 'Acacia', prix: 8, stock: 12 },\n  { nom: 'Châtaignier', prix: 9.5, stock: 9 },\n];\nconst stages = [{ titre: 'Poterie du samedi', tarif: 4500, duree: 45 }, { titre: 'Poterie du soir', tarif: 1200 }];\nconst vieux = [{ nom: 'Tilleul', prix: 7 }, { nom: 'Tilleul', prix: 7 }];\nexport default () => <ul>{pots.map(p => <li>{p.nom} : {p.prix} €</li>)}</ul>;\n"
+        d = self.projet(**{"src__App.jsx": code}); m = self.module(); a = m.Atelier(d, None, "http://127.0.0.1:9"); (d / "app.js").unlink()
+        voir = lambda t, autour="": a.champ_texte(None, {"texte": t, "autour": autour}, {}); morceaux = lambda c: ["cle" in p and p["valeur"] or p["calcule"] for p in c.get("parts") or []]
+        for t, autour, attendu in (("Acacia : 8 €", "", ["Acacia", " : ", "8", " €"]), ("Châtaignier : 9,50 €", "", ["Châtaignier", " : ", "9,50", " €"]), ("Acacia : 8 €", "Acacia : 8 € Châtaignier : 9,5 €", ["Acacia", " : ", "8", " €"]), ("8 €", "Acacia 8 €", ["8", " €"]), ("12,00 €", "Poterie du soir 12,00 €", ["12,00", " €"]),
+                                   ("8 €", "", []), ("45,00 €", "Poterie du samedi 45,00 €", []), ("Tilleul : 7 €", "", []), ("3 pots en tout", "3 pots en tout", [])):
+            with self.subTest(t + autour): self.assertEqual(morceaux(voir(t, autour)), attendu)
+        ecrire = lambda c, i, v: a.ecrire_champ({"cle": c["parts"][i]["cle"], "valeur": v})
+        c = voir("Acacia : 8 €"); ecrire(c, 0, "Miel d'acacia"); ecrire(c, 2, "8,90"); s = voir("12,00 €", "Poterie du soir 12,00 €"); ecrire(s, 0, "13,5")
+        t = (d / "src/App.jsx").read_text(); self.assertIn(r"{ nom: 'Miel d\'acacia', prix: 8.90, stock: 12 }", t); self.assertIn("tarif: 1350 }", t); self.assertIn("« 12,00 » → « 13,5 »", (d / ".fondateur/retouches/bilan.md").read_text())
+        for faux in ("douze", "8 €", "1.23456", "-3", "", "1e5"):
+            with self.subTest(faux), self.assertRaises(m.Refus): ecrire(c, 2, faux)
+        for _ in range(3): a.annuler(-1)
+        self.assertEqual((d / "src/App.jsx").read_text(), code)
+    def test_phrase_a_trous_et_donnees(self):
+        """La phrase vient du programme, ce qui la remplit vient des données : tout se change, à deux endroits du code."""
+        code = "const pots = [\n  { nom: 'Acacia', stock: 12 },\n  { nom: 'Tilleul (corsé) }', stock: 9 }, // { pas un objet\n];\nconst vue = pots.map(p => `<p>${p.nom} : ${p.stock} pots</p>`).join('');\nconst total = n + ' en tout';\n"
+        d = self.projet(**{"app.js": code}); m = self.module(); a = m.Atelier(d, "index.html")
+        c = a.champ_texte("index.html", {"texte": "Tilleul (corsé) } : 9 pots", "autour": ""}, {})
+        self.assertEqual([(p.get("nom"), p.get("valeur"), p.get("calcule")) for p in c["parts"]], [("nom", "Tilleul (corsé) }", None), (None, None, " : "), ("stock", "9", None), (None, "pots", None)]); self.assertEqual([p["ou"][1] for p in c["parts"] if "ou" in p], [3, 3])
+        for i, v in ((0, "Tilleul"), (2, "11"), (3, "bocaux")): a.ecrire_champ({"cle": c["parts"][i]["cle"], "valeur": v})
+        t = (d / "app.js").read_text(); self.assertIn("{ nom: 'Tilleul', stock: 11 }, // { pas un objet", t); self.assertIn("${p.stock} bocaux</p>", t)
+        self.assertEqual([p.get("calcule") for p in a.champ_texte("index.html", {"texte": "9 en tout", "autour": ""}, {})["parts"]], ["9 ", None])
+    def test_donnees_a_emporter(self):
+        """La page à emporter connaît les données du programme, et le message s'applique à la bonne fiche."""
+        d = self.projet(**{"app.js": "const pots = [{ nom: 'Acacia', cents: 1200 }, { nom: 'Tilleul', prix: 9.5 }];\n"})
+        c, s = go("python3", self.R, "seule", d); self.assertEqual(c, 0, s); t = next((d / ".fondateur/retouches").glob("retoucher-*.html")).read_text(encoding="utf-8"); r = json.loads(re.search(r"const R = (\{.*\}), EN =", t)[1])["seule"]
+        f = r["pages"][0]["cles"]["donnees"]; self.assertEqual([[*x["mots"]] for x in f], [["Acacia"], ["Tilleul"]]); self.assertEqual([[n[0], n[3]] for x in f for n in x["nombres"]], [[1200, "cents"], [9.5, "prix"]])
+        envoi = d / "message.txt"; envoi.write_text("fondateur-retouches " + r["id"] + " " + json.dumps({f[0]["nombres"][0][2]: "13,50", f[1]["mots"]["Tilleul"][0]: "Tilleul d'été"}))
+        c, s = go("python3", self.R, "appliquer", d, envoi); self.assertEqual(c, 0, s); self.assertEqual((d / "app.js").read_text(), "const pots = [{ nom: 'Acacia', cents: 1350 }, { nom: 'Tilleul d\\'été', prix: 9.5 }];\n")
+        c, s = go("python3", self.R, "appliquer", d, envoi); self.assertIn("DÉJÀ ÉCRIT : 2", s)
+    def test_feuille_module(self):
+        """Next et Vite renomment les classes d'une feuille « module » : la fenêtre reçoit de quoi les reconnaître."""
+        d = self.projet(**{"src__Page.module.css": ".titre { color: #111 }\n.carte .texte { color: #222 }\n", "src__App.jsx": "import s from './Page.module.css';"}); m = self.module(); a = m.Atelier(d, None, "http://127.0.0.1:9")
+        r = {x["selecteur"]: x.get("module") for x in a.style(None)["regles"]}; self.assertEqual(r[".titre"], ["Page|src", {"titre": 1}]); self.assertEqual(r[".carte .texte"], ["Page|src", {"carte": 2, "texte": 2}]); self.assertIsNone(r[".bouton"])
+    def test_annuler_passe_ce_qui_a_change_depuis(self):
+        d = self.projet(); m, a = self.atelier(d); f = d / "index.html"; a.ecrire_champ({"cle": self.texte(a, "Livrées le jour même.")["cle"], "valeur": "Vite."}); a.ecrire_champ({"cle": self.texte(a, "Pivoines")["cle"], "valeur": "Iris"}); f.write_text(f.read_text().replace("<li>Iris</li>", "<li>Iris bleus</li>"))
+        with self.assertRaisesRegex(m.Refus, "Un nouvel appui"): a.annuler(-1)
+        a.annuler(-1); self.assertIn("Livrées le jour même.", f.read_text()); self.assertIn("Iris bleus", f.read_text())
+        with self.assertRaisesRegex(m.Refus, "Rien à annuler"): a.annuler(-1)
+        a.annuler(1); self.assertIn("Vite.", f.read_text())
+    def test_blocs(self):
+        d = self.projet(); _, a = self.atelier(d); li = [e for e in a.elements("index.html") if e.balise == "li"]; cle = a.poser("index.html", li[0].debut, li[0].fin, "bloc", "li")
+        a.bloc({"cle": cle, "geste": "descendre"}); self.assertIn("<ul><li>Pivoines</li><li>Roses</li></ul>", (d / "index.html").read_text()); a.annuler(-1)
+        li = [e for e in a.elements("index.html") if e.balise == "li"]; a.bloc({"cle": a.poser("index.html", li[1].debut, li[1].fin, "bloc", "li"), "geste": "supprimer"}); self.assertIn("<ul><li>Roses</li></ul>", (d / "index.html").read_text()); a.annuler(-1); self.assertEqual((d / "index.html").read_text(), self.PAGE)
+    def test_fins_de_ligne_et_accents_gardes(self):
+        page = b"\xef\xbb\xbf" + self.PAGE.replace("\n", "\r\n").encode(); d = self.projet(**{"index.html": page}); _, a = self.atelier(d); a.ecrire_champ({"cle": self.texte(a, "Livrées le jour même.")["cle"], "valeur": "Livrées\nvite."})
+        neuf = (d / "index.html").read_bytes(); self.assertEqual(neuf, page.replace("Livrées le jour même.".encode(), "Livrées<br>vite.".encode()))
+    def test_le_travail_de_claude_n_est_pas_efface(self):
+        d = self.projet(); m, a = self.atelier(d); c = self.texte(a, "Livrées le jour même."); f = d / "index.html"; s = f.stat(); f.write_text(self.PAGE.replace("Roses", "Lilas")); os.utime(f, ns=(s.st_atime_ns, s.st_mtime_ns))  # même taille, même date : le cache n'y voit rien
+        with self.assertRaises(m.Refus) as e: a.ecrire_champ({"cle": c["cle"], "valeur": "Vite."})
+        self.assertTrue(e.exception.relire); self.assertIn("Lilas", f.read_text()); a.ecrire_champ({"cle": self.texte(a, "Livrées le jour même.")["cle"], "valeur": "Vite."}); self.assertIn("Lilas", f.read_text()); self.assertIn("Vite.", f.read_text())
+        f.write_text(f.read_text().replace("<ul>", "<ul class='x'>")); a.annuler(-1); self.assertIn("Livrées le jour même.", f.read_text()); self.assertIn("<ul class='x'>", f.read_text())  # annuler ne touche pas à ce que Claude a fait depuis
+    def test_tout_ou_rien(self):
+        d = self.projet(**{"autre.html": "<title>Contact</title><h2>Fleurs de Brume</h2>"}); m, a = self.atelier(d); (d / "autre.html").chmod(0o444)
+        with self.assertRaises(m.Refus) as e: a.renommer("Fleurs de Brume", "Chez Lou", False)
+        self.assertIn("autre.html", str(e.exception)); self.assertEqual((d / "index.html").read_text(), self.PAGE); self.assertEqual(a.journal, []); self.assertEqual([x.name for x in d.iterdir() if x.name.startswith(".") and x.name != ".fondateur"], [])
+    def test_hors_du_projet(self):
+        d = self.projet(**{".env": "CLE=secrete", "node_modules__x.js": "1"}); dehors = Path(tempfile.mkdtemp()) / "autre.css"; dehors.write_text("a{color:#000}"); (d / "lien.css").symlink_to(dehors); m, a = self.atelier(d)
+        self.assertEqual({"index.html", "style.css", "app.js"}, set(a.fichiers()))
+        for u in ("/.env", "/../../etc/passwd", "/%2e%2e/%2e%2e/etc/passwd", "/lien.css", "/.fondateur/retouches/bilan.md"): self.assertFalse(a.servi(u), u)
+        (d / "style.css").unlink(); (d / "style.css").symlink_to(dehors)
+        with self.assertRaises(m.Refus): a.ecrire(("style.css", None, b"x"))
+        self.assertEqual(dehors.read_text(), "a{color:#000}")
+    def test_texte_apres_une_longue_marge(self):
+        """Une balise JSX loin de son « ( » ou de son « ? » reste une balise, pas une comparaison."""
+        m = self.module(); marge = " " * 60
+        for code in (f"export default () => (\n{marge}<h1>Bonjour Lou</h1>\n);", f"const v = ok ?\n\n{marge}<b>Bonjour Lou</b> : null;", f"const l = x.map(p =>\n{marge}<li>Bonjour Lou</li>);"):
+            with self.subTest(code[:30]): self.assertIn("Bonjour Lou", {p.texte for p in m.passages("a.jsx", code)})
+        self.assertNotIn("b.length", {p.texte for p in m.passages("a.jsx", f"const v = a\n{marge}<b.length && c > d;")})
+    def test_retours_a_la_ligne_gardes(self):
+        d = self.projet(**{"index.html": self.PAGE.replace("Livrées le jour même.", "Lundi : fermé\n   Mardi : ouvert")}); _, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "p")
+        lire = lambda **x: a.champ_texte("index.html", {"n": e.n, "i": 0, "texte": "Lundi : fermé Mardi : ouvert", "balise": "p", **x}, {})["valeur"]
+        self.assertEqual(lire(pre=True), "Lundi : fermé\nMardi : ouvert"); self.assertEqual(" ".join(lire().split()), "Lundi : fermé Mardi : ouvert")
+    def test_jumeaux(self):
+        """Le même texte se change ailleurs avec lui : même partie des autres pages, et programme qui le réécrit. Pas un texte pareil dans une autre partie."""
+        page = lambda nav, corps: f"<!doctype html><title>x</title><nav><a href='/'>{nav}</a></nav><main><a href='/'>{corps}</a></main><script src='app.js'></script>"
+        d = self.projet(**{"index.html": page("Nos fleurs", "Voir"), "autre.html": page("Nos fleurs", "Voir"), "tiers.html": page("Accueil", "Nos fleurs"), "app.js": "document.querySelector('nav a').textContent = 'Nos fleurs';\n"}); _, a = self.atelier(d)
+        c = self.texte(a, "Nos fleurs", "a"); self.assertEqual(sorted(j["fichier"] for j in c["jumeaux"]), ["app.js", "autre.html"]); self.assertTrue(c["repete"])
+        a.ecrire_champ({"cle": c["cle"], "valeur": "Bouquets d'été", "jumeaux": c["jumeaux"]})
+        self.assertIn(">Bouquets d'été</a></nav>", (d / "autre.html").read_text()); self.assertIn("'Bouquets d\\'été'", (d / "app.js").read_text()); self.assertIn("<main><a href='/'>Nos fleurs", (d / "tiers.html").read_text()); a.annuler(-1); self.assertIn("'Nos fleurs'", (d / "app.js").read_text())
+    def test_mot_partiel_present_ailleurs(self):
+        """« Nous » tapé à moitié pour « Nous trouver » : l'autre lien « Nous » du menu, sur l'autre page, ne suit pas."""
+        page = "<!doctype html><title>x</title><nav><a href='a'>Nos pains</a> <a href='b'>Nous</a></nav>"; d = self.projet(**{"index.html": page, "autre.html": page}); _, a = self.atelier(d); c = self.texte(a, "Nos pains", "a")
+        for v in ("Nous", "Nous trouver"): a.ecrire_champ({"cle": c["cle"], "valeur": v, "de": "Nos pains", "jumeaux": c["jumeaux"]})
+        for f in ("index.html", "autre.html"): self.assertIn("<nav><a href='a'>Nous trouver</a> <a href='b'>Nous</a></nav>", (d / f).read_text())
+        a.annuler(-1); self.assertEqual({(d / f).read_text() for f in ("index.html", "autre.html")}, {page})
+    def site(self):
+        """Trois pages, dont une dans un dossier : même en-tête, même bas de page, et une photo que chacune montre à sa façon."""
+        page = lambda h, img: f"""<!doctype html><title>x</title><header><a href="{h}index.html"><img src="{h}img/logo.png" {img}></a><nav><a href="#">Suivez-nous</a> <a href="#">Avis</a></nav></header><main><img src="{h}img/logo.png"></main><footer><a href="{h}contact.html">Écrire</a> <a href="https://fleurs.example/ancien">Réseau</a></footer>"""
+        return self.projet(**{"index.html": page("", 'width="40" height="40"'), "contact.html": page("./", 'width="80" height="80"'), "blog/un.html": page("../", 'srcset="../img/logo.png 2x"')})
+    def element(self, a, balise, k=0, **plus):
+        """La description que la page donne d'un lien ou d'une image."""
+        e = [e for e in a.elements(a.page) if e.balise == balise][k]; nom = "src" if balise == "img" else "href"; v = a.lire(a.page)[0][slice(*e.attributs[nom][:2])]
+        return {"page": "/" + a.page, "structure": a.structure(a.page), "n": e.n, "balise": balise, "id": "", "classes": [], "textes": [], "attributs": {}, "image" if nom == "src" else "lien": {"n": e.n, "valeur": v, **plus}}
+    def test_logo_et_lien_sur_toutes_les_pages(self):
+        d = self.site(); avant = {f: f.read_text() for f in d.rglob("*.html")}; _, a = self.atelier(d); x = a.quoi(self.element(a, "img"))["image"]
+        self.assertEqual((sorted(j["fichier"] for j in x["jumeaux"]), x["repete"]), (["blog/un.html", "contact.html"], True)); self.assertFalse(a.quoi(self.element(a, "img", 1))["image"]["repete"])
+        a.image({"cle": x["cle"], "jumeaux": x["jumeaux"], "nom": "Neuf.png", "largeur": 200, "hauteur": 100}, self.PNG); t = {f.name: f.read_text().partition("</header>") for f in avant}
+        self.assertIn('<img src="img/neuf.png" width="40" height="20">', t["index.html"][0]); self.assertIn('<img src="img/neuf.png" width="80" height="40">', t["contact.html"][0])
+        self.assertIn('<img src="../img/neuf.png">', t["un.html"][0]); self.assertTrue(all("img/logo.png" in x[2] for x in t.values())); a.annuler(-1); self.assertEqual({f: f.read_text() for f in avant}, avant)
+        x = a.quoi(self.element(a, "a", 3))["lien"]; a.ecrire_champ({"cle": x["cle"], "valeur": "blog/un.html#ici", "de": x["valeur"], "jumeaux": x["jumeaux"]})
+        self.assertEqual([(d / f).read_text().count(v) for f, v in (("index.html", 'href="blog/un.html#ici"'), ("contact.html", 'href="blog/un.html#ici"'), ("blog/un.html", 'href="un.html#ici"'))], [1, 1, 1])
+        x = a.quoi(self.element(a, "a", 1))["lien"]; a.ecrire_champ({"cle": x["cle"], "valeur": "fleurs.example/nous", "de": "#", "jumeaux": x["jumeaux"]})  # deux liens « # » : seul celui qui dit la même chose suit
+        for f in avant: self.assertIn('<a href="https://fleurs.example/nous">Suivez-nous</a> <a href="#">Avis</a>', f.read_text())
+    def test_meme_adresse_dans_un_programme(self):
+        """React : le logo et un lien écrits à deux endroits. La balise et le texte les départagent ; sinon, ils changent ensemble et la fenêtre le dit."""
+        app = """export default () => <><header><img className="logo" src="/logo.png" alt="Accueil" /><a href="#contact">Contact</a></header><a className="btn" href="#contact">Commander</a><footer><img className="logo petit" src="/logo.png" alt="" /><img src="/rose.png" /><img src="/rose.png" /></footer></>;\n"""
+        d = self.projet(**{"index.html": "<!doctype html><title>x</title><div id='root'></div><script type='module' src='/App.jsx'></script>", "App.jsx": app}); _, a = self.atelier(d)
+        ou = lambda nom, v, **plus: a.quoi({"page": "/", "n": None, "balise": "x", "textes": [], "attributs": {}, nom: {"n": None, "valeur": v, "id": "", **plus}})[nom]
+        for nom, v, plus, neuf in (("image", "/logo.png", {"classes": ["logo"], "texte": "Accueil"}, 'className="logo" src="/a.png"'), ("image", "/logo.png", {"classes": ["logo", "petit"], "texte": ""}, 'className="logo petit" src="/a.png"'),
+                                   ("lien", "#contact", {"classes": ["btn"], "texte": "Commander"}, 'className="btn" href="/a.png"'), ("lien", "#contact", {"classes": [], "texte": "Contact"}, '<a href="/a.png">Contact')):
+            with self.subTest(neuf):
+                x = ou(nom, v, **plus); self.assertEqual((x["ensemble"], x["jumeaux"]), (1, [])); a.ecrire_champ({"cle": x["cle"], "valeur": "/a.png"}); t = (d / "App.jsx").read_text(); self.assertIn(neuf, t); self.assertEqual(t.count("/a.png"), 1); a.annuler(-1)
+        x = ou("image", "/rose.png", classes=[], texte=""); self.assertEqual(x["ensemble"], 2); a.image({"cle": x["cle"], "jumeaux": x["jumeaux"], "nom": "lis.png"}, self.PNG); self.assertEqual((d / "App.jsx").read_text().count("lis.png"), 2)
+    def test_photo_a_plusieurs_tailles(self):
+        """srcset et <source> gardaient l'ancienne photo à l'écran. Ils suivent, ou la fenêtre dit pourquoi elle n'écrit rien."""
+        cas = {"App.jsx": """export default () => <picture><source type="image/webp" srcSet="/v.webp 800w" /><img onClick={() => ouvrir()} src="/v.png" srcSet={"/v.png 400w, /g.png 800w"} width={400} height={200} /></picture>;\n""", "Vue.vue": """<template><picture><source srcset="/v.webp"><img src="/v.png" srcset="/v.png 2x" sizes="50vw"></picture></template>\n"""}
+        for f, code in cas.items():
+            with self.subTest(f):
+                d = self.projet(**{"index.html": "<!doctype html><title>x</title>", f: code, "v.png": self.PNG}); m, a = self.atelier(d); x = a.quoi({"page": "/", "n": None, "balise": "img", "textes": [], "attributs": {}, "image": {"n": None, "valeur": "/v.png"}})["image"]
+                a.image({"cle": x["cle"], "nom": "neuve.png", "largeur": 100, "hauteur": 100}, self.PNG); t = (d / f).read_text(); self.assertNotRegex(t, r"/(v|g)\.(png|webp)"); self.assertIn("neuve.png", t); a.annuler(-1); self.assertEqual((d / f).read_text(), code)
+        for f, code in {"App.jsx": 'export default () => <img src="/v.png" srcSet={`${base}/v.png 2x`} />;\n', "Vue.vue": '<template><img src="/v.png" :srcset="tailles(photo)"></template>\n'}.items():
+            with self.subTest(f):
+                d = self.projet(**{"index.html": "<!doctype html><title>x</title>", f: code, "v.png": self.PNG}); m, a = self.atelier(d); x = a.quoi({"page": "/", "n": None, "balise": "img", "textes": [], "attributs": {}, "image": {"n": None, "valeur": "/v.png"}})["image"]
+                with self.assertRaisesRegex(m.Refus, "plusieurs tailles"): a.image({"cle": x["cle"], "nom": "neuve.png"}, self.PNG)
+                self.assertEqual((d / f).read_text(), code)
+    def test_page_a_emporter_sur_plusieurs_pages(self):
+        """Un mot du menu, un lien et le logo changés dans la page à emporter : une clé dans le message, toutes les pages dans le code."""
+        d = self.site(); sortie = d.parent / f"{d.name}.html"; self.assertEqual(go("python3", self.R, "seule", d, "--sortie", sortie)[0], 0);
+        g = json.loads(next((d / ".fondateur/retouches/seule").glob("*.json")).read_text()); numero = next((d / ".fondateur/retouches/seule").glob("*.json")).stem; cle = lambda f, mot: next(k for k, (x, y, z, *_) in g["places"].items() if x == f and g["textes"][x][y:z] == mot)
+        mot, lien, logo = cle("index.html", "Avis"), cle("index.html", "https://fleurs.example/ancien"), cle("index.html", "img/logo.png"); photos = d.parent / f"{d.name}-photos"; photos.mkdir(); (photos / "neuf.png").write_bytes(self.PNG)
+        seul = cle("contact.html", "Avis"); renvoi = d.parent / f"{d.name}.txt"; renvoi.write_text(f"Voici.\nfondateur-retouches {numero} " + json.dumps({mot: "Vos avis", lien: "https://fleurs.example/neuf", logo: {"image": "neuf.png"}, seul: "Livre d'or", "aussi": [mot, lien, logo]}))
+        code, t = go("python3", self.R, "appliquer", d, renvoi, "--images", photos); self.assertEqual(code, 0, t)
+        for f, avis, img in (("index.html", "Vos avis", "img/neuf.png"), ("contact.html", "Livre d'or", "img/neuf.png"), ("blog/un.html", "Vos avis", "../img/neuf.png")):
+            t = (d / f).read_text(); self.assertIn(f">{avis}</a>", t); self.assertIn('href="https://fleurs.example/neuf"', t); self.assertIn(f'<img src="{img}"', t.partition("</header>")[0]); self.assertIn("img/logo.png", t.partition("</header>")[2])
+        apres = {f: f.read_text() for f in d.rglob("*.html")}; code, t = go("python3", self.R, "appliquer", d, renvoi, "--images", photos); self.assertEqual({f: f.read_text() for f in apres}, apres, t); self.assertEqual(code, 0, t); self.assertIn("DÉJÀ ÉCRIT", t)
+    def test_site_range_dans_un_dossier(self):
+        """Un site dans docs/ : « /style.css » et « /images/ » partent du même dossier, quelle que soit la page montrée."""
+        page = lambda t: f'<!doctype html><html><head><title>{t}</title><link rel="stylesheet" href="/style.css"></head><body><img src="/images/pain.png" alt="Pain"><h1>{t}</h1></body></html>'
+        d = Path(tempfile.mkdtemp()).resolve(); (d / "docs/images").mkdir(parents=True); (d / "docs/carte").mkdir(); (d / "docs/images/pain.png").write_bytes(self.PNG); (d / "docs/style.css").write_text(":root{--brun:#5a3825}")
+        (d / "docs/index.html").write_text(page("Accueil")); (d / "docs/carte/index.html").write_text(page("Carte")); m, a = self.atelier(d)
+        for vue in ("docs/index.html", "docs/carte/index.html"):
+            a.page = vue
+            with self.subTest(vue): self.assertEqual([a.servi(x) for x in ("/style.css", "/images/pain.png", "/carte/", "/")], ["docs/style.css", "docs/images/pain.png", "docs/carte/index.html", "docs/index.html"]); self.assertIn("docs/style.css", a.liens(vue)); self.assertEqual([v["nom"] for v in a.style(vue)["variables"]], ["--brun"])
+        a.image({"cle": a.quoi(self.element(a, "img"))["image"]["cle"], "nom": "neuve.png"}, self.PNG); self.assertTrue((d / "docs/images/neuve.png").is_file()); self.assertIn('src="/images/neuve.png"', (d / "docs/carte/index.html").read_text())
+        c, sortie = go(sys.executable, "-I", self.R, "seule", d); self.assertEqual(c, 0, sortie); self.assertNotRegex(Path(re.search(r"PAGE (\S+)", sortie)[1]).read_text(), r'(?:src|href)=\\?"/(?:style|images)')
+    def test_texte_aussi_dans_un_dictionnaire(self):
+        """La page porte un texte que son programme réécrit : les deux changent, sinon l'ancien reviendrait. Seulement dans la langue de la page."""
+        page = '<!doctype html><html lang="fr"><head><title>Le Canal</title></head><body><h1 data-i18n="hero.titre">Au bord du canal</h1><p data-i18n="pied">Au bord du canal</p><a data-i18n="nav.contact">Contact</a>%s</body></html>'
+        fr, en = '{"nav": {"contact": "Contact"}, "hero": {"titre": "Au bord du canal"}, "pied": "Au bord du canal"}', '{"nav": {"contact": "Contact"}, "hero": {"titre": "By the canal"}, "pied": "By the canal"}'
+        prog = "async function changer(l) { const t = await (await fetch(`lang/${l}.json`)).json(); }"; dedans = f"<script>const T = {{ fr: {fr}, en: {en} }};</script>"
+        for nom, f in (("fichiers", {"index.html": page % '<script src="i18n.js"></script>', "i18n.js": prog, "lang__fr.json": fr, "lang__en.json": en}), ("dans la page", {"index.html": page % dedans})):
+            d = self.projet(**{"app.js": "", **f}); m, a = self.atelier(d); ou = "lang/fr.json" if nom == "fichiers" else "index.html"; lire = lambda: (d / ou).read_text()
+            for balise, texte, neuf, attendu in (("h1", "Au bord du canal", "Face au canal", '"titre": "Face au canal"}, "pied": "Au bord du canal"'), ("a", "Contact", "Nous écrire", '{"nav": {"contact": "Nous écrire"}, "hero": {"titre": "Face')):
+                e = next(x for x in a.elements("index.html") if x.balise == balise); c = a.quoi({"page": "/index.html", "structure": a.structure("index.html"), "n": e.n, "balise": balise, "langue": "fr", "textes": [{"n": e.n, "i": 0, "texte": texte, "balise": balise}], "attributs": {}})["champs"][0]
+                with self.subTest(nom + balise): self.assertEqual([(j["fichier"], j["code"]) for j in c["jumeaux"]], [(ou, True)]); self.assertTrue(c["repete"]); a.ecrire_champ({"cle": c["cle"], "valeur": neuf, "jumeaux": c["jumeaux"]}); self.assertIn(attendu, lire()); self.assertIn(f">{neuf}<", (d / "index.html").read_text())
+            self.assertIn('"contact": "Contact"', (d / "lang/en.json").read_text() if nom == "fichiers" else lire().split("en:")[1])
+    def test_langue_affichee(self):
+        """« Contact » est dans deux dictionnaires : la langue affichée désigne le bon, si le programme la tient à jour. Sinon la personne choisit."""
+        for suit in (True, False):
+            d = self.projet(**{"app.js": "const T = {\n  fr: { c: 'Contact' },\n  en: { c: 'Contact' },\n};\n" + "document.documentElement.lang = l;\n" * suit}); m, a = self.atelier(d)
+            for l, ligne in (("fr", 2), ("en-GB", 3)):
+                c = self.texte(a, "Contact", langue=l)
+                with self.subTest(suit=suit, langue=l): self.assertEqual((c["ou"][1] if suit else 0, len(c.get("choix") or ())), (ligne, 0) if suit else (0, 2))
+        for t, i, attendu in (('{"fr": {"hero": {"titre": "X"}}}', "X", ["fr", "hero", "titre"]), ("const T = { en: { a: f({ b: 1 }), titre: 'X' } }", "X", ["en", "titre"]), ("// fr: {\nconst a = ['X']", "X", [])): self.assertEqual(m.cles_autour(t, t.index(i)), attendu)
+        for f, cles, attendu in (("lang/fr.json", ["titre"], "fr"), ("i18n/messages.pt-BR.json", [], "pt"), ("en/accueil.json", [], "en"), ("app.js", ["de", "titre"], "de"), ("data/liste.json", ["id"], "id"), ("app.js", ["titre"], "")): self.assertEqual(m.langue_de(f, cles), attendu, f)
+    def test_page_a_photos_lourdes(self):
+        """Une page peut porter ses photos en elle. Trop lourde ou mal enregistrée : la vraie raison est dite, et rien n'est écrit."""
+        import base64; lourde = base64.b64encode(os.urandom(2_400_000)).decode(); html = lambda n, t="Album": f'<!doctype html><html><head><title>{t}</title></head><body><h1>{t}</h1>' + f'<img src="data:image/png;base64,{lourde}" alt="">' * n + "</body></html>"
+        d = self.projet(**{"index.html": html(2), "app.js": ""}); m, a = self.atelier(d); self.assertIsNotNone(a.lire("index.html")); a.image({"cle": a.quoi(self.element(a, "img"))["image"]["cle"], "nom": "a.png"}, self.PNG); self.assertIn("photo écrite dans la page → photo écrite dans la page", (d / ".fondateur/retouches/bilan.md").read_text())
+        (d / "index.html").write_text(html(3) + " " * 1_800_000); avant = (d / "index.html").read_bytes(); cle = a.quoi(self.element(a, "img"))["image"]["cle"]
+        with self.assertRaisesRegex(m.Refus, "trop lourde"): a.image({"cle": cle, "nom": "b.png"}, self.PNG + b"\0" * 800_000)
+        self.assertEqual((d / "index.html").read_bytes(), avant)
+        for contenu, mot in ((html(4).encode(), "trop lourd"), ("<!doctype html><html><body><h1>Été</h1></body></html>".encode("latin-1"), "UTF-8")):
+            d = self.projet(**{"index.html": contenu, "app.js": ""})
+            for x in ((d,), ("seule", d)): c, sortie = go(sys.executable, "-I", self.R, *x, env={k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_REMOTE"}); self.assertEqual(c, 2, sortie); self.assertIn(mot, sortie)
+    def test_couleurs_de_tailwind(self):
+        """« --primary: 221 83% 53% » n'est une couleur que par hsl(var(--primary)), écrit dans le réglage de Tailwind."""
+        d = self.projet(**{"style.css": ":root { --primary: 221 83% 53%; --pas: 1 2% 3% }", "tailwind.config.js": "export default { theme: { extend: { colors: { primary: 'hsl(var(--primary))' } } } }"}); a = self.atelier(d)[1]
+        self.assertEqual({v["nom"]: v["genre"] for v in a.style("index.html")["variables"]}["--primary"], "couleur"); self.assertNotEqual({v["nom"]: v["genre"] for v in a.style("index.html")["variables"]}["--pas"], "couleur")
+    def test_projet_a_construire(self):
+        """« import './style.css' » ou « import x from 'paquet' » : aucun navigateur ne sait le lire seul. Une adresse, une carte des imports ou des données, si."""
+        page = lambda plus="": f'<!doctype html><html><head><title>A</title>{plus}</head><body><div id="app"></div><script type="module" src="/main.js"></script></body></html>'
+        for t, plus, attendu in (("import './style.css'\n", "", "main.js"), ("import {\n a,\n} from 'paquet'\n", "", "main.js"), ("import x from './autre.js'\n", "", None), ("import x from 'https://cdn.example/x.js'\n", "", None), ("import x from 'paquet'\n", '<script type="importmap">{}</script>', None), ("import d from './d.json' with { type: 'json' }\n", "", None), ("const a = \"import './style.css'\"\n", "", None)):
+            d = self.projet(**{"index.html": page(plus), "app.js": "", "main.js": t, "autre.js": "export default 1", "d.json": "{}"}); m, a = self.atelier(d)
+            with self.subTest(t): self.assertEqual(m.a_construire(a), attendu)
+    def test_titre_d_un_gabarit(self):
+        """« {% block titre %}{{ nom }} | {% endblock %}Miel&nbsp;doré » : ce que le serveur calcule n'est pas un titre."""
+        d = self.projet(**{"index.html": "<!doctype html><html><head><title>{% block titre %}{{ nom }} | {% endblock %}Miel&nbsp;doré</title></head><body><h1>Miel doré</h1></body></html>", "app.js": ""}); a = self.atelier(d)[1]
+        self.assertEqual([p["titre"] for p in a.pages()], ["Miel doré"]); self.assertEqual(a.nom_actuel("index.html"), "Miel doré")
+    def test_grand_site(self):
+        """Quatre-vingts pages : la page à emporter se fait en quelques secondes, pas en une minute."""
+        css = ":root {" + "".join(f" --c{i}: #{i:02x}5a8c;" for i in range(40)) + " }"; pages = {f"blog__article-{i}.html": self.PAGE.replace("Fleurs de Brume : accueil", f"Article {i} | Fleurs de Brume").replace("style.css", "../style.css") + "<p>Un paragraphe.</p>\n" * 80 for i in range(80)}
+        d = self.projet(**{"style.css": css, **pages}); t = time.time(); c, sortie = go(sys.executable, "-I", self.R, "seule", d); self.assertEqual(c, 0, sortie); self.assertIn("20 pages sur 81", sortie); self.assertLess(time.time() - t, 25)
+    def test_reperes_de_style_stables(self):
+        d = self.projet(); _, a = self.atelier(d); cle = lambda: next(v["cle"] for v in a.style("index.html")["variables"] if v["nom"] == "--rose" and not v["conditions"]); k = cle(); self.assertEqual(k, cle()); a.ecrire_champ({"cle": k, "valeur": "#0a5a8c"}); a.style("index.html"); a.ecrire_champ({"cle": k, "valeur": "#0a5a8d"}); self.assertIn("--rose: #0a5a8d; --marge", (d / "style.css").read_text())
+    def test_frappes_reunies_seulement_si_rien_n_a_bouge(self):
+        d = self.projet(); m, a = self.atelier(d); f = d / "index.html"; k = self.texte(a, "Livrées le jour même.")["cle"]; a.ecrire_champ({"cle": k, "valeur": "Livrées ce soir."}); a.ecrire_champ({"cle": k, "valeur": "Livrées ce soir, promis."}); self.assertEqual(len(a.journal), 1)
+        f.write_text(f.read_text().replace("Roses", "Lilas")); a.ecrire_champ({"cle": k, "valeur": "Livrées ce soir !"}); self.assertEqual(len(a.journal), 2); a.annuler(-1); self.assertIn("Lilas", f.read_text()); self.assertIn("Livrées ce soir, promis.", f.read_text())
+    def test_facteur_de_taille(self):
+        d = self.projet(**{"style.css": ".a { font-size: 102.4px } .b { font-size: 0.8125rem }"}); _, a = self.atelier(d); t = {r["selecteur"]: r["proprietes"]["font-size"]["cle"] for r in a.style("index.html")["regles"]}
+        a.ecrire_champ({"cle": t[".a"], "facteur": 1.1}); a.ecrire_champ({"cle": t[".b"], "facteur": 1.1}); self.assertEqual((d / "style.css").read_text(), ".a { font-size: 112.64px } .b { font-size: 0.894rem }")
+    def test_style_ici_garde_les_autres(self):
+        dedans = """font-family: 'A;B', serif; background: url("data:image/png;base64,AAAA"); color: red""".replace('"', "&quot;"); d = self.projet(**{"index.html": f'<!doctype html><title>x</title><h1 style="{dedans}">Titre</h1>'}); _, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "h1")
+        a.style_ici({"page": "/index.html", "structure": a.structure("index.html"), "n": e.n, "propriete": "color", "valeur": "#112233"}); t = (d / "index.html").read_text(); self.assertIn("font-family: 'A;B', serif", t); self.assertIn("url(&quot;data:image/png;base64,AAAA&quot;)", t); self.assertIn("color: #112233", t); self.assertNotIn("red", t)
+    def test_bloc_dont_le_programme_se_sert(self):
+        """Un programme cherche un bloc par son identifiant, sa classe ou sa balise : supprimer le seul qui la porte arrêterait la page. S'il en reste un autre, ou si le programme les prend tous, il se supprime."""
+        for nom, bloc, code, refuse in (("identifiant", "<ul id='liste'>", "document.getElementById('liste').append('x');", 1), ("identifiant composé", "<ul id='erreur-nom'>", "const f = nom => document.getElementById(`erreur-${nom}`).remove();", 1), ("classe", "<ul class='grand liste'>", "document.querySelector('.liste').append('x');", 1),
+                ("classe au bout d'un chemin", "<ul class='liste'>", "document.querySelector('main > .liste li').remove();", 1), ("balise", "<ul>", "document.querySelector('ul').append('x');", 1), ("tous à la fois", "<ul class='liste'>", "document.querySelectorAll('.liste').forEach(f);", 0),
+                ("un autre la porte", "<ol class='liste'></ol><ul class='liste'>", "document.querySelector('.liste').append('x');", 0), ("simple mot", "<ul class='liste'>", "const aide = 'La liste est vide.';", 0)):
+            with self.subTest(nom):
+                d = self.projet(**{"index.html": self.PAGE.replace("<ul>", bloc), "app.js": code + "\n"}); m, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "ul"); ote = lambda: a.bloc({"cle": a.poser("index.html", e.debut, e.fin, "bloc", "ul"), "geste": "supprimer"})
+                if refuse:
+                    with self.assertRaisesRegex(m.Refus, "se sert de ce bloc"): ote()
+                else: ote()
+                self.assertEqual("</ul>" in (d / "index.html").read_text(), bool(refuse))
+    def test_deux_menus_dans_l_en_tete(self):
+        """Un menu pour l'ordinateur, un autre pour le téléphone, dans la même page : un mot ou un lien changé dans l'un change dans l'autre, et la fenêtre le dit."""
+        menu = "<nav class='%s'><a href='/tarifs.html'>Tarifs</a></nav>"; d = self.projet(**{"index.html": f"<!doctype html><title>x</title><header>{menu % 'large'}{menu % 'petit'}</header><main><p><a href='/tarifs.html'>Tarifs</a></p></main>", "tarifs.html": f"<!doctype html><title>y</title><header>{menu % 'large'}{menu % 'petit'}</header>"}); _, a = self.atelier(d)
+        c = self.champ(a, "index.html", "Tarifs", "a"); self.assertEqual([(j["fichier"], j["ligne"]) for j in c["jumeaux"]], [("index.html", 1), ("tarifs.html", 1), ("tarifs.html", 1)]); self.taper(a, c, "Nos prix")
+        e = next(e for e in a.elements("index.html") if e.balise == "a"); x = a.adresse_dans_le_code("index.html", {"n": e.n, "valeur": "/tarifs.html"}, "attribut:href", {}); self.assertEqual(len(x["jumeaux"]), 3); a.ecrire_champ({"cle": x["cle"], "valeur": "/prix.html", "jumeaux": x["jumeaux"]})
+        self.assertEqual([(d / f).read_text().count(">Nos prix<") for f in ("index.html", "tarifs.html")], [2, 2]); self.assertEqual([(d / f).read_text().count("'/prix.html'") for f in ("index.html", "tarifs.html")], [2, 2]); self.assertIn("<p><a href='/tarifs.html'>Tarifs</a></p>", (d / "index.html").read_text())
+    def test_texte_d_un_champ_a_remplir(self):
+        """Dans une zone de texte, un retour à la ligne s'écrit tel quel ; dans un choix, il devient une espace. « <br> » s'y lirait tel quel."""
+        d = self.projet(**{"index.html": "<!doctype html><title>x</title><textarea>Bonjour,</textarea><select><option>Petit</option></select><p>Loin</p>"}); _, a = self.atelier(d)
+        for balise, avant, tape in (("textarea", "Bonjour,", "Bonjour,\nune table pour deux ?"), ("option", "Petit", "Petit\nmodèle"), ("p", "Loin", "Loin\net près")): self.taper(a, self.champ(a, "index.html", avant, balise), tape)
+        self.assertIn("<textarea>Bonjour,\nune table pour deux ?</textarea><select><option>Petit modèle</option></select><p>Loin<br>et près</p>", (d / "index.html").read_text())
+    def test_liens_a_la_meme_adresse(self):
+        """Deux liens vers la même page : celui que la personne touche, reconnu à son texte, jamais l'autre."""
+        page = "<!doctype html><title>x</title><nav><a href='/panier'>Panier</a></nav><main></main><script src='app.js'></script>"; lien = lambda a, texte: a.quoi({"page": "/index.html", "structure": a.structure("index.html"), "balise": "a", "textes": [], "lien": {"n": None, "valeur": "/panier", "texte": texte, "classes": []}})["lien"]
+        for nom, code, texte, attendu in (("écrit par le programme", "document.querySelector('main').innerHTML = '<a href=\"/panier\">Voir le panier</a>';", "Voir le panier", ("app.js", 1)), ("dans une liste", "const L = [\n  { href: '/panier', label: 'Mon panier' },\n  { href: '/panier', label: 'Commander' },\n];\ndocument.querySelector('main').innerHTML = L.map(l => `<a href=\"${l.href}\">${l.label}</a>`).join('') + '<p>Merci</p>';", "Commander", ("app.js", 3)),
+                ("texte coupé par une balise", "document.querySelector('main').innerHTML = `<a href=\"/panier\">Voir <b>mon panier</b></a>\n<a href=\"/panier\">Payer</a>`;", "Voir mon panier", ("app.js", 1)), ("aucun ne convient", "document.querySelector('main').innerHTML = `<a href=\"/panier\">Payer</a>\n<a href=\"/panier\">Commander</a>` + lien('/autre');", "Livraison", None)):
+            with self.subTest(nom):
+                d = self.projet(**{"index.html": page, "app.js": code + "\n"}); _, a = self.atelier(d); x = lien(a, texte); self.assertEqual(tuple(x["ou"][:2]) if x.get("ou") else None, attendu, x); self.assertFalse(x.get("jumeaux"))
+    def test_ce_que_le_code_ecrit_se_lit_a_l_ecran(self):
+        """Le lien touché se reconnaît à son texte, même avec une apostrophe, une partie calculée, un composant ou des morceaux mis bout à bout."""
+        m = self.module()
+        for contexte, code, vu, attendu in (("jsx", "Voir <b onClick={() => f(1)}>le panier</b>", "Voir le panier", True), ("jsx", "Voir {n} articles", "Voir 3 articles", True), ("jsx", "Voir {n} articles", "Payer 3 articles", False), ("jsx", "<Badge n={3} /> Voir", "3 Voir", True), ("jsx", "<Icone /> Voir", "Payer", False), ("jsx", "{t('panier')}", "Panier", None), ("jsx", "L&apos;équipe", "L'équipe", True),
+                ("js' html attribut", "L\\'équipe", "L'équipe", True), ("js' html attribut", "Voir ' + n + ' articles", "Voir 12 articles", True), ("js' html attribut", "' +\n '<b>Voir</b>' +\n '", "Voir", True), ("js' html attribut", "Voir\\u00a0tout", "Voir tout", True), ("js` html attribut", "${nom}", "Lou", None), ("attribut'", "<?= $nom ?> (fleurs)", "Lou (fleurs)", True), ("attribut'", "{{ nom }}", "Lou", None),
+                ("attribut'", "", "Panier", False), ("attribut'", "", "", True), ("jsx", "{titre} " + "mot " * 90, ("Lou " + "mot " * 90)[:300], True)):
+            with self.subTest(code=code[:40], vu=vu[:20]): self.assertIs(m.se_lit(contexte, code, vu), attendu)
+        for balise, attendu in (('<img src="a.png" alt="L\'équipe" />', "L'équipe"), ("<img alt={'Photo de ' + nom} src='a.png'>", "Photo de ' + nom"), ("<img :alt=\"'Photo de ' + nom\">", "Photo de ' + nom"), ("<img alt={`Photo de ${nom}`}>", "Photo de ${nom}"), ("<img :alt='nom'>", "{}"), ("<img alt={ouvert ? 'a' : 'b'}>", "{}"), ("<img data-alt='x'>", "{}"), ("<img alt=''>", ""), ('<img alt=\\"Vue\\" src=\\"a.png\\">', "Vue")):
+            with self.subTest(balise): self.assertEqual(m.valeur_ecrite("alt", balise), attendu)
+        d = self.projet(**{"src__App.jsx": "export const App = () => <main>\n  <img src=\"/equipe.png\" alt=\"L'équipe\" />\n  <a href=\"/p\"><Icone nom=\"oeil\" /> Voir</a>\n  <a href=\"/p\"><Icone nom=\"carte\" /> Payer</a>\n</main>;\n"}); _, a = self.atelier(d); a.adresse = "http://127.0.0.1:1"
+        for genre, x, ligne in (("attribut:src", {"valeur": "/equipe.png", "texte": "L'équipe"}, 2), ("attribut:href", {"valeur": "/p", "texte": "Voir"}, 3), ("attribut:href", {"valeur": "/p", "texte": "Payer"}, 4)):
+            with self.subTest(x["texte"]): r = a.adresse_dans_le_code(None, x, genre, {}); self.assertEqual(r["ou"][:2], ["src/App.jsx", ligne]); self.assertFalse(r["jumeaux"])
+    def test_image_et_lien_ecrits_par_un_programme(self):
+        """Une petite application écrit sa page dans une chaîne : son image et son lien se changent là, et l'image neuve va dans le dossier de l'ancienne."""
+        code = "document.querySelector('main').innerHTML = `<img src=\"img/logo.png\" alt=\"Logo\" width=\"40\" height=\"40\"><a class=\"grand\" href=\"menu.html\">Voir la carte</a><img src=\"img/${nom}.png\" alt=\"\">`;\n"; d = self.projet(**{"index.html": "<!doctype html><title>x</title><main></main><script src='js/app.js'></script>", "js__app.js": code}); _, a = self.atelier(d); vu = lambda genre, **x: a.adresse_dans_le_code("index.html", {"n": None, **x}, genre, {})
+        x = vu("attribut:src", valeur="img/logo.png", texte="Logo"); self.assertEqual(x["ou"][:2], ["js/app.js", 1]); a.image({"cle": x["cle"], "nom": "Photo.png", "largeur": 200, "hauteur": 100}, self.PNG); self.assertTrue((d / "img/photo.png").is_file())
+        x = vu("attribut:href", valeur="menu.html", texte="Voir la carte"); a.ecrire_champ({"cle": x["cle"], "valeur": "carte.html", "jumeaux": []}); self.assertEqual((d / "js/app.js").read_text(), code.replace("img/logo.png", "img/photo.png").replace('height="40"', 'height="20"').replace("menu.html", "carte.html"))
+        self.assertIsNone(vu("attribut:src", valeur="img/rose.png", texte="")["cle"]); a.annuler(-1); a.annuler(-1); self.assertEqual((d / "js/app.js").read_text(), code)
+    def test_image_refusee_ne_laisse_rien(self):
+        d = self.projet(**{"src__App.jsx": "export const App = () => <div><img src=\"/vue.png\" srcSet={tailles('/vue.png')} alt=\"Vue\" /></div>;\n", "public__vue.png": self.PNG}); m, a = self.atelier(d); a.adresse = "http://127.0.0.1:1"; c = a.adresse_dans_le_code(None, {"valeur": "/vue.png"}, "attribut:src", {})["cle"]
+        with self.assertRaisesRegex(m.Refus, "plusieurs tailles"): a.image({"cle": c, "nom": "neuve.png"}, self.PNG)
+        self.assertEqual(sorted(x.name for x in (d / "public").iterdir()), ["vue.png"])
+    def test_bloc_supprime_avec_sa_ligne(self):
+        for saut in ("\n", "\r\n"):
+            with self.subTest(repr(saut)):
+                p = saut.join(["<!doctype html><title>x</title>", "<ul>", "  <li>Un</li>", "  <li>Deux</li>", "</ul>", ""]); d = self.projet(**{"index.html": p.encode()}); _, a = self.atelier(d); e = next(e for e in a.elements("index.html") if e.balise == "li")
+                a.bloc({"cle": a.poser("index.html", e.debut, e.fin, "bloc", "li"), "geste": "supprimer"}); self.assertEqual((d / "index.html").read_bytes().decode(), p.replace("  <li>Un</li>" + saut, "")); a.annuler(-1); self.assertEqual((d / "index.html").read_bytes().decode(), p)
+    def test_nom_ecrit_autrement(self):
+        """Entités, apostrophe courbe, espace insécable, antislash : c'est le même nom. Coupé en deux balises : la fenêtre le dit."""
+        d = self.projet(**{"index.html": "<!doctype html><title>L’Atelier&nbsp;&amp; Fils</title><h1>L'Atelier &amp; Fils</h1><p class='logo'>L'Atelier <b>&amp; Fils</b></p><script src='app.js'></script>", "app.js": "const nom = 'L\\'Atelier & Fils';\n", "autre.html": "<p>L&rsquo;Atelier & Fils</p>"}); _, a = self.atelier(d)
+        r = a.renommer("L'Atelier & Fils", "Chez Lou & Co", False); self.assertEqual(r["nombre"], 4, r); t = (d / "index.html").read_text(); self.assertIn("<title>Chez Lou &amp; Co</title><h1>Chez Lou &amp; Co</h1>", t); self.assertIn("const nom = 'Chez Lou & Co';", (d / "app.js").read_text()); self.assertEqual(r["coupes"], [("index.html", 1)])
+    def test_adresses(self):
+        m = self.module(); lien = m.adresse
+        for vu, ecrit in (("fleurs.paris", "https://fleurs.paris"), ("www.fleurs.example/a", "https://www.fleurs.example/a"), ("contact.html", "contact.html"), ("tarifs.pdf", "tarifs.pdf"), ("catalogue.odt", "catalogue.odt"), ("rdv.ics", "rdv.ics"), ("flux.rss", "flux.rss"), ("#avis", "#avis"), ("lou@fleurs.example", "mailto:lou@fleurs.example"), ("06 00 00 00 00", "tel:0600000000")):
+            with self.subTest(vu): self.assertEqual(lien(vu), ecrit)
+        for faux in ("javascript:alert(1)", "data:text/html,x", " JaVaScRiPt:x"):
+            with self.subTest(faux), self.assertRaises(m.Refus): lien(faux)
+    def test_mot_dont_le_programme_se_sert(self):
+        """« statut === 'En attente' » : changer ce mot à un seul endroit casserait l'application. La fenêtre ne le propose pas."""
+        d = self.projet(**{"app.js": "const l = [{ nom: 'Lou', statut: 'En attente' }];\nif (l[0].statut === 'En attente') f();\ndocument.body.append('Tout est prêt', l[0].statut);\n"}); _, a = self.atelier(d)
+        self.assertTrue(self.texte(a, "Tout est prêt")["cle"]); c = self.texte(a, "En attente"); self.assertIsNone(c["cle"]); self.assertFalse(c.get("choix")); c = a.champ_texte("index.html", {"texte": "Lou : En attente", "autour": ""}, {}); self.assertEqual([p.get("valeur") for p in c["parts"]], ["Lou", None])
+    def champ(self, a, page, texte, balise="p"):
+        """Le champ de ce texte, là où la balise le porte ; sans page, là où un programme l'écrit."""
+        for e in a.elements(page):
+            for i, (x, y) in enumerate(e.textes):
+                if e.balise == balise and " ".join(a.lire(page)[0][x:y].replace("&nbsp;", " ").split()) == texte: return a.champ_texte(page, {"n": e.n, "i": i, "texte": texte}, {})
+        return a.champ_texte(page, {"texte": texte, "balise": balise}, {"balise": balise})
+    def taper(self, a, c, *etapes, coche=True):
+        """La personne tape : chaque pause écrit ce qui est là."""
+        for v in etapes: g = a.ecrire_champ({"cle": c["cle"], "valeur": v, "de": c["valeur"], "jumeaux": c.get("jumeaux", []) if coche else []})
+        return g
+    def test_numero_et_email_changent_partout(self):
+        """En-tête, pied de page, autres pages, WhatsApp, données pour Google, programme : un numéro laissé quelque part, c'est un client perdu. Un seul « Annuler » rend tout."""
+        page = lambda corps, tete="": f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Delvaux</title>{tete}</head><body><header><a class="tel" href="tel:+33536494567">05 36 49 45 67</a></header>{corps}<footer><p>Tél. 05 36 49 45 67, <a href="mailto:bonjour@delvaux.example?subject=Commande&amp;body=Bonjour">bonjour@delvaux.example</a></p></footer><script src="app.js"></script></body></html>'
+        base = {"index.html": page('<h1>Le bon pain</h1><p>Ouvert le 31/12/2026, 09.00-12.00. Appelez le 05&nbsp;36&nbsp;49&nbsp;45&nbsp;67 ou <a href="https://wa.me/33536494567">écrivez</a>.</p>', '<script type="application/ld+json">{"telephone":"+33 5 36 49 45 67","email":"bonjour@delvaux.example"}</script>'), "contact.html": page("<p>Fax : 05 36 49 45 68</p>"), "app.js": "const TEL = '0536494567', AIDE = `Appelez le 05.36.49.45.67`; console.log(TEL, AIDE);\n"}
+        d = self.projet(**base); _, a = self.atelier(d); lu = lambda f: (d / f).read_text(encoding="utf-8"); tout = lambda: "".join(map(lu, base))
+        for coche in (True, False):
+            c = self.champ(a, "index.html", "05 36 49 45 67", "a"); self.assertTrue(c["repete"]); self.taper(a, c, "05 36 49", "05 36 49 88 7", "05 36 49 88 77", coche=coche)
+            with self.subTest(coche=coche):
+                self.assertIn('href="tel:+33536498877">05 36 49 88 77</a>', lu("index.html")); self.assertIn("31/12/2026, 09.00-12.00", lu("index.html")); self.assertIn("05 36 49 45 68", lu("contact.html"))
+                if coche:
+                    self.assertEqual(re.findall(r"36\D{0,6}49\D{0,6}45\D{0,6}67", tout()), []); self.assertIn('"telephone":"+33 5 36 49 88 77"', lu("index.html")); self.assertIn("wa.me/33536498877", lu("index.html")); self.assertIn("05&nbsp;36&nbsp;49&nbsp;88&nbsp;77", lu("index.html")); self.assertIn("'0536498877', AIDE = `Appelez le 05.36.49.88.77`", lu("app.js"))
+                else: self.assertEqual((lu("index.html").count("49 88 77"), lu("contact.html"), lu("app.js")), (1, base["contact.html"], base["app.js"]))
+                a.annuler(-1); self.assertEqual({f: lu(f) for f in base}, base)
+        self.taper(a, self.champ(a, "index.html", "bonjour@delvaux.example", "a"), "contact", "contact@delv", "contact@delvaux.example"); self.assertNotIn("bonjour@", tout()); self.assertEqual(tout().count('href="mailto:contact@delvaux.example?subject=Commande&amp;body=Bonjour">contact@delvaux.example</a>'), 2); a.annuler(-1); self.assertEqual({f: lu(f) for f in base}, base)
+        self.assertFalse(self.champ(a, "index.html", "Le bon pain", "h1").get("jumeaux"))
+    def test_numero_d_un_autre_pays(self):
+        for texte, lien, neuf, attendu in (("02 123 45 67", "+3221234567", "02 999 88 77", "+3229998877"), ("(514) 555-0199", "+15145550199", "(514) 555-0142", "+15145550142"), ("+44 20 7946 0018", "+442079460018", "+44 20 7946 0999", "+442079460999")):
+            d = self.projet(**{"index.html": f'<!doctype html><title>x</title><p><a href="tel:{lien}">{texte}</a></p>'}); _, a = self.atelier(d); self.taper(a, self.champ(a, "index.html", texte, "a"), neuf)
+            with self.subTest(texte): self.assertIn(f'<a href="tel:{attendu}">{neuf}</a>', (d / "index.html").read_text())
+        d = self.projet(**{"index.html": '<!doctype html><div id="root"></div><script type="module" src="/src/main.jsx"></script>', "src__main.jsx": "import { CONTACT } from './donnees';\nexport const Pied = () => <footer><a href=\"tel:+33536494567\">05 36 49 45 67</a></footer>;\n", "src__donnees.js": "export const CONTACT = { tel: '05 36 49 45 67', lien: '+33536494567' };\n"}); _, a = self.atelier(d); self.taper(a, self.champ(a, "index.html", "05 36 49 45 67", "a"), "05 36 49 88 77")
+        self.assertIn('<a href="tel:+33536498877">05 36 49 88 77</a>', (d / "src/main.jsx").read_text()); self.assertIn("{ tel: '05 36 49 88 77', lien: '+33536498877' }", (d / "src/donnees.js").read_text())
+    def test_mots_reperes(self):
+        """Un mot que le programme compare, cherche dans une liste ou dont il tire une couleur est confié à Claude. Une simple donnée se change."""
+        for nom, code, libre in (("===", "const l=[{s:'Prête'}]; if (c.s === 'Prête') f();", 0), ("switch", "const l=[{s:'Prête'}]; switch (s) { case 'Prête': f(); }", 0), ("table", "const l=[{s:'Prête'}]; const COULEURS = { 'Prête': 'vert', 'Livrée': 'gris' }; f(COULEURS[c.s]);", 0), ("table sans guillemets", "const l=[{s:'Prête'}]; const COULEURS: Record<string, string> = { Prête: 'vert', Livrée: 'gris' }; f(COULEURS[c.s]);", 0), ("table directe", "const l=[{s:'Prête'}]; f({ Prête: 'vert', Livrée: 'gris' }[c.s]);", 0), ("liste", "const l=[{s:'Prête'}]; const FINIES = ['Prête', 'Livrée']; if (FINIES.includes(c.s)) f();", 0), ("ensemble", "const l=[{s:'Prête'}]; const FINIES = new Set<string>(['Prête', 'Livrée']); if (FINIES.has(c.s)) f();", 0), ("table de paires", "const l=[{s:'Prête'}]; const COULEURS = new Map([['Prête', 'vert'], ['Livrée', 'gris']]); f(COULEURS.get(c.s));", 0), ("filtre", "const C=['Tous','Prête']; const l=[{categorie:'Prête'},{categorie:'Prête'}]; l.filter(p => p.categorie === filtre);", 0),
+                                 ("clé jamais lue", "const l=[{s:'Prête'}]; const routes = { Prête: '/p' }; f(routes.Prête);", 1), ("écrit une fois", "const l=[{nom:'Prête'}]; l.find(p => p.nom === choix);", 1), ("affiché", "e.textContent = ok ? 'Prête' : 'Non';", 1), ("deux fiches", "const l=[{nom:'Café', prix:'Prête'},{nom:'Thé', prix:'Prête'}]; l.find(p => p.nom === x);", 1), ("paires affichées", "const M = [['Prête', '2,50 €'], ['Livrée', '3 €']]; M.map(([a, b]) => a + b); M[0]; M[i];", 1), ("liste lue par son rang", "const MOTS = ['Prête', 'Livrée']; let i = 0; setInterval(() => { b.textContent = MOTS[i++ % 2]; }, 900);", 1), ("traduction", "const T = { fr: { a: 'Prête' }, en: { a: 'Ready' } }; f(T[langue].a);", 1)):
+            _, a = self.atelier(self.projet(**{"app.js": code}))
+            with self.subTest(nom): self.assertEqual(bool(self.champ(a, "index.html", "Prête")["cle"]), bool(libre))
+        d = self.projet(**{"index.html": "<!doctype html><title>x</title><button data-type='Tous'>Tous</button><button data-type='Vélos'>Vélos</button><ul></ul><script src='app.js'></script>", "app.js": "const l = [{ nom: 'Rando', type: 'Vélos' }];\nconst f = t => l.filter(x => t === 'Tous' || x.type === t);\n"}); _, a = self.atelier(d); js = (d / "app.js").read_text()
+        c = self.champ(a, "index.html", "Vélos", "button"); self.assertFalse(c.get("jumeaux")); self.taper(a, c, "Bicyclettes"); self.assertIn("<button data-type='Vélos'>Bicyclettes</button>", (d / "index.html").read_text()); self.assertEqual((d / "app.js").read_text(), js)
+    def test_meme_texte_sous_deux_cles(self):
+        """Le menu et le titre disent « Nos horaires » : la balise nomme sa clé, seul cet endroit du dictionnaire suit, dans la langue de la page."""
+        d = self.projet(**{"index.html": "<!doctype html><html lang='fr'><title>x</title><nav><a data-i18n='nav.horaires'>Nos horaires</a> <a data-i18n='nav.contact'>Contact</a></nav><h2 data-i18n='horaires.titre'>Nos horaires</h2><script src='app.js'></script></html>", "app.js": "const T = {\n  fr: {\n    nav: { horaires: 'Nos horaires', contact: 'Contact' },\n    horaires: { titre: 'Nos horaires' },\n  },\n  en: {\n    nav: { horaires: 'Opening hours', contact: 'Contact' },\n    horaires: { titre: 'Opening hours' },\n  },\n};\n"}); _, a = self.atelier(d); js = d / "app.js"
+        self.taper(a, self.champ(a, "index.html", "Nos horaires", "h2"), "Quand venir ?"); self.assertEqual(re.findall(r"nav: \{ horaires: '(.*?)'|horaires: \{ titre: '(.*?)'", js.read_text()), [("Nos horaires", ""), ("", "Quand venir ?"), ("Opening hours", ""), ("", "Opening hours")])
+        self.taper(a, self.champ(a, "index.html", "Contact", "a"), "Nous écrire"); self.assertEqual(re.findall(r"contact: '(.*?)'", js.read_text()), ["Nous écrire", "Contact"])
+    def test_legende_de_chaque_choix(self):
+        """Le même prix pour deux cafés : chaque choix dit de quel café il s'agit."""
+        for nom, code, attendu in (("fiches", "const l = [\n  {\n    nom: 'Café allongé',\n    prix: '2,50 €',\n    tags: ['chaud'],\n  },\n  {\n    nom: 'Café noisette',\n    prix: \"2,50 €\",\n  },\n];", ["Café allongé · 2,50 € · chaud", "Café noisette · 2,50 €"]), ("listes", "function carte() { return [['Café allongé', '2,50 €'], ['Café noisette', '2,50 €']]; }", ["Café allongé · 2,50 €", "Café noisette · 2,50 €"]), ("appels", "plat('Café allongé', '2,50 €'); plat('Café noisette', '2,50 €');", ["Café allongé · 2,50 €", "Café noisette · 2,50 €"])):
+            _, a = self.atelier(self.projet(**{"app.js": code}))
+            with self.subTest(nom): self.assertEqual([x["extrait"] for x in self.champ(a, "index.html", "2,50 €")["choix"]], attendu)
+    def test_nom_en_deux_morceaux(self):
+        """« Martin <span>Dupont</span> » : le nom ne s'y change pas tout seul, la fenêtre le signale, puis l'oublie quand c'est réglé."""
+        for logo, coupe in (("<a>Martin <span>Dupont</span></a>", True), ("<a>Martin<br>Dupont</a>", True), ("<a>Martin<b>Dupont</b></a>", True), ("<a><b>Martin</b>&nbsp;<i>Dupont</i></a>", True), ("<a><img src='l.png' alt=''> Martin Dupont</a>", False), ("<a><svg width='10'><path d='M0 0'/></svg> Martin Dupont</a>", False)):
+            d = self.projet(**{"index.html": f"<!doctype html><html lang='fr'><title>Accueil | Martin Dupont</title>\n<body>\n<header>{logo}</header>\n<p>Chez Martin Dupont.</p></body></html>"}); _, a = self.atelier(d); r = a.renommer("Martin Dupont", "Lune Bleue", False)
+            with self.subTest(logo): self.assertEqual((r["nombre"], r["coupes"]), (2, [("index.html", 3)]) if coupe else (3, [])); self.assertEqual([re.search(r"index.html, ligne \d", x)[0] for x in a.noms_restes()], ["index.html, ligne 3"] if coupe else [])
+            if coupe: (d / "index.html").write_text((d / "index.html").read_text().replace(logo, "<a>Lune Bleue</a>")); self.assertEqual(a.noms_restes(), [], logo)
+    def test_nom_change_a_un_seul_endroit(self):
+        """Elle a changé le nom du site en cliquant dessus, sans le changer partout : Claude le sait à la fermeture. Une phrase réécrite, elle, n'est pas un nouveau nom."""
+        page = "<!doctype html><html lang='fr'><head><title>{} | Fleurs de Brume</title></head><body><header><a>Fleurs de Brume</a></header>\n<h1>Bienvenue chez Fleurs de Brume, à Nantes</h1>\n<p>Ouvert le matin.</p></body></html>"
+        for avant, apres, attendu in (("Bienvenue chez Fleurs de Brume, à Nantes", "Bienvenue chez Fleurs de Lune, à Nantes", "« Fleurs de Brume » est devenu « Fleurs de Lune » là où elle a cliqué, et reste écrit à 4 autres endroits"), ("Bienvenue chez Fleurs de Brume, à Nantes", "Des bouquets à Nantes", None), ("Bienvenue chez Fleurs de Brume, à Nantes", "Bonjour de Fleurs de Brume", None), ("Ouvert le matin.", "Ouvert le soir.", None)):
+            d = self.projet(**{"index.html": page.format("Accueil"), "contact.html": page.format("Contact").replace("Bienvenue chez Fleurs de Brume, à Nantes", "Nous écrire")}); _, a = self.atelier(d); self.taper(a, self.champ(a, "index.html", avant, "h1" if "chez" in avant else "p"), apres)
+            with self.subTest(apres): self.assertEqual([x.split(" : ")[1] for x in a.noms_a_confirmer()], [attendu] if attendu else [])
+            if attendu: a.renommer("Fleurs de Brume", "Fleurs de Lune", False); self.assertEqual((a.noms_a_confirmer(), "Brume" in (d / "index.html").read_text()), ([], False))
+    def test_a_completer_rempli_a_un_seul_endroit(self):
+        """« [à compléter : téléphone] » rempli une fois : Claude sait où l'écrire encore. « [à compléter] » seul peut vouloir dire autre chose ailleurs : rien n'est dit."""
+        for trou, attendu in (("[à compléter : téléphone]", ["À COMPLÉTER AUSSI : « [à compléter : téléphone] » est devenu « 02 61 91 00 00 » là où elle a cliqué, et reste écrit à 2 autres endroits : y écrire la même chose"]), ("[à compléter]", [])):
+            d = self.projet(**{"index.html": f"<!doctype html><html lang='fr'><head><title>Fleurs de Brume</title></head><body><p class='a'>Appelez le {trou}.</p>\n<footer>{trou}</footer></body></html>", "contact.html": f"<!doctype html><html lang='fr'><head><title>Contact</title></head><body><p>{trou}</p></body></html>"}); _, a = self.atelier(d)
+            self.taper(a, self.champ(a, "index.html", f"Appelez le {trou}.", "p"), "Appelez le 02 61 91 00 00.")
+            with self.subTest(trou): self.assertEqual(a.noms_a_confirmer(), attendu)
+            if attendu: a.renommer(trou, "02 61 91 00 00", False); self.assertEqual((a.noms_a_confirmer(), (d / "contact.html").read_text().count("02 61 91 00 00")), ([], 1)); self.assertIn("complété partout, ", self.module().ligne_bilan(a.journal[-1]))
+    def test_reprise_apres_une_longue_pause(self):
+        """La personne laisse sa phrase, Claude écrit vingt fois ailleurs dans la page, elle reprend : la suite s'écrit au bon endroit."""
+        d = self.projet(); _, a = self.atelier(d); f = d / "index.html"; c = self.texte(a, "Livrées le jour même."); a.ecrire_champ({"cle": c["cle"], "valeur": "Livrées ce soir"})
+        for i in range(20): f.write_text(f.read_text().replace("<ul>", f"<p>Ajout {i}</p>\n<ul>")); a.lire("index.html")
+        a.ecrire_champ({"cle": c["cle"], "valeur": "Livrées ce soir, sans attendre."}); self.assertIn('<p class="intro">Livrées ce soir, sans attendre.</p>', f.read_text()); self.assertEqual(f.read_text().count("Ajout"), 20)
+    def test_champ_ouvert_quand_le_code_change(self):
+        """Claude, ou un autre onglet, change la phrase où se trouve le curseur : le champ suit. Un bandeau qui affiche une autre phrase : il ne suit pas."""
+        d = self.projet(**{"index.html": self.PAGE.replace("<ul>", "<p id='b'>Ouvert le dimanche.</p><ul>")}); _, a = self.atelier(d); f = d / "index.html"; cle = self.texte(a, "Livrées le jour même.")["cle"]
+        def suit(texte): e = next(e for e in a.elements("index.html") for x, y in e.textes if a.lire("index.html")[0][x:y] == texte); return a.quoi({"page": "/index.html", "structure": a.structure("index.html"), "n": e.n, "balise": "p", "textes": [{"n": e.n, "i": 0, "texte": texte, "balise": "p"}], "tenu": [0, cle]})["champs"][0]["suit"]
+        self.assertTrue(suit("Livrées le jour même.")); self.assertFalse(suit("Ouvert le dimanche.")); f.write_text(f.read_text().replace("<html", "<!-- un mot de Claude -->\n<html").replace("Livrées le jour même.", "Livrées le soir même."))
+        self.assertTrue(suit("Livrées le soir même.")); self.assertFalse(suit("Ouvert le dimanche.")); self.taper(a, self.texte(a, "Livrées le soir même."), "Livrées ce soir."); self.assertTrue(suit("Livrées ce soir."))
+    def test_message_cite_ou_coupe(self):
+        """La ligne « fondateur-retouches » revient citée, coupée à 60 signes ou abîmée ; et trois boutons portent le même mot."""
+        boutons = "<!doctype html><title>x</title><ul>\n<li>Tour <a>Réserver</a></li>\n<li>Émail <a>Réserver</a></li>\n<li>Raku <a>Réserver</a></li>\n</ul>\n"
+        d = self.projet(**{"index.html": boutons}); c, s = go("python3", self.R, "seule", d); self.assertEqual(c, 0, s); g = next((d / ".fondateur/retouches/seule").iterdir()); k = [k for k, (f, a, b, *_) in json.loads(g.read_text())["places"].items() if boutons[a:b] == "Réserver"]; f = d / "index.html"
+        ligne = f"fondateur-retouches {g.stem} " + json.dumps({k[1]: "Réserver un four pour la journée, matériel et cuisson compris"}, ensure_ascii=False); import textwrap; coupee = "\n".join(textwrap.wrap(ligne, 60))
+        for nom, envoi in (("simple", ligne), ("citée", "Le 1er janvier, Lou a écrit :\n> " + ligne), ("coupée", coupee), ("citée et coupée", "> " + coupee.replace("\n", "\n> "))):
+            f.write_text("<!-- ajouté depuis -->\n" + boutons); c, s = go("python3", self.R, "appliquer", d, "-", input="Voici mes retouches :\n" + envoi + "\nMerci !")
+            with self.subTest(nom): self.assertEqual(c, 0, s); self.assertIn("<li>Émail <a>Réserver un four pour la journée, matériel et cuisson compris</a></li>", f.read_text()); self.assertEqual(f.read_text().count(">Réserver<"), 2)
+        for nom, page, envoi in (("fin coupée", boutons, ligne[:-9]), ("guillemets courbes", boutons, ligne.replace('"', "”")), ("Claude a réécrit ce bouton", boutons.replace("Émail <a>Réserver", "Émail <a>S'inscrire"), ligne), ("Claude a retiré cette fiche", boutons.replace("<li>Émail <a>Réserver</a></li>\n", ""), ligne)):
+            f.write_text(page); c, s = go("python3", self.R, "appliquer", d, "-", input=envoi)
+            with self.subTest(nom): self.assertEqual(c, 1, s); self.assertRegex(s, "abîmée en route|NON ÉCRIT"); self.assertEqual(f.read_text(), page)
+    def test_choix_decrits(self):
+        d = self.projet(**{"app.js": "const carte = [{ nom: 'Café', note: 'Avec du lait' }, { nom: 'Thé', note: 'Avec du lait' }];\n"}); _, a = self.atelier(d); c = self.texte(a, "Avec du lait"); self.assertEqual([x["extrait"] for x in c["choix"]], ["Café · Avec du lait", "Thé · Avec du lait"])
+        a.ecrire_champ({"cle": c["choix"][0]["cle"], "valeur": "Lait d'avoine", "de": "Avec du lait", "aussi": [c["choix"][1]["cle"]]}); self.assertEqual((d / "app.js").read_text().count("Lait d\\'avoine"), 2)
+    def test_le_lien_suit_son_texte(self):
+        d = self.projet(**{"index.html": "<!doctype html><title>x</title><a href='tel:+33600000000'>06 00 00 00 00</a> <a href='mailto:lou@fleurs.example'>lou@fleurs.example</a> <a href='tel:+33639981111'>Nous appeler</a>"}); _, a = self.atelier(d); f = d / "index.html"
+        g = a.ecrire_champ({"cle": self.texte(a, "06 00 00 00 00", "a")["cle"], "valeur": "06 39 98 33 44"}); self.assertEqual(g["lien"], "tel:+33639983344"); a.ecrire_champ({"cle": self.texte(a, "lou@fleurs.example", "a")["cle"], "valeur": "bonjour@fleurs.example"}); a.ecrire_champ({"cle": self.texte(a, "Nous appeler", "a")["cle"], "valeur": "Appeler"})
+        self.assertEqual(f.read_text(), "<!doctype html><title>x</title><a href='tel:+33639983344'>06 39 98 33 44</a> <a href='mailto:bonjour@fleurs.example'>bonjour@fleurs.example</a> <a href='tel:+33639981111'>Appeler</a>")
+    def test_passage_retrouve_apres_plusieurs_changements(self):
+        d = self.projet(); m, a = self.atelier(d); f = d / "index.html"; k = self.texte(a, "Pivoines")["cle"]
+        for i in range(3): f.write_text(f.read_text().replace("<ul>", f"<p>Ajout {i}</p>\n<ul>")); a.lire("index.html")
+        a.ecrire_champ({"cle": k, "valeur": "Iris"}); self.assertIn("<li>Roses</li><li>Iris</li>", f.read_text()); self.assertEqual(f.read_text().count("Ajout"), 3)
+    def test_feuille_atteinte_par_un_lien(self):
+        d = self.projet(); (d / "vrai").mkdir(); (d / "style.css").rename(d / "vrai/s.css"); (d / "style.css").symlink_to(d / "vrai/s.css"); _, a = self.atelier(d); self.assertEqual(a.style("index.html")["variables"], []); self.assertTrue(self.texte(a, "Pivoines")["cle"])
+    def test_longue_phrase_a_trous(self):
+        m = self.module(); t = time.time(); self.assertIsNone(m.trous([None, "a", None, "a", None, "a", None, "a", None, "a", None, "b"], "a" * 400)); self.assertLess(time.time() - t, 0.5)
+        for parts, texte, attendu in (([None, "pots"], "3 pots", ["3 "]), (["Il reste", None], "Il reste 3", [" 3"]), (["Bonjour ", None, " !"], "Bonjour Lou !", ["Lou"]), (["a", None], "b", None), ([None], "tout", ["tout"]), ([None, None, "x"], "1x", ["", "1"]), (["a"], "ab", None)):
+            with self.subTest(texte): self.assertEqual(m.trous(parts, texte), attendu)
+    def test_bilan_ou_copie_impossible(self):
+        """Le bilan ne s'écrit pas : le changement est fait quand même, et c'est dit. La copie d'avant ne s'écrit pas : rien ne change."""
+        d = self.projet(); m, a = self.atelier(d); (d / ".fondateur/retouches/bilan.md").mkdir(parents=True); a.ecrire_champ({"cle": self.texte(a, "Pivoines")["cle"], "valeur": "Iris"}); self.assertIn("Iris", (d / "index.html").read_text())
+        d = self.projet(); m, a = self.atelier(d); (d / ".fondateur/retouches").mkdir(parents=True); (d / ".fondateur/retouches/avant").write_text("x")
+        with self.assertRaisesRegex(m.Refus, "Rien n'a changé"): a.ecrire_champ({"cle": self.texte(a, "Pivoines")["cle"], "valeur": "Iris"})
+        self.assertEqual((d / "index.html").read_text(), self.PAGE)
+    def test_message_renvoye_abime(self):
+        """La messagerie a coupé les lignes, et la personne a collé deux messages : seul le dernier compte."""
+        d = self.projet(); c, s = go("python3", self.R, "seule", d); self.assertEqual(c, 0, s); t = next((d / ".fondateur/retouches").glob("retoucher-*.html")).read_text(encoding="utf-8"); r = json.loads(re.search(r"const R = (\{.*\}), EN =", t)[1])["seule"]; k = next(v[0] for v in r["pages"][0]["cles"]["textes"].values() if v[1] == "Livrées le jour même.")
+        envoi = d / "message.txt"; envoi.write_text(f"Bonjour\nfondateur-retouches {r['id']} " + json.dumps({k: "Trop tôt"}) + f"\n\nEt voici le bon :\nfondateur-retouches {r['id']}\n{{\"{k}\":\"Livrées ce soir,\nsans attendre\"}}\nMerci {{à toi}} !")
+        c, s = go("python3", self.R, "appliquer", d, envoi); self.assertEqual(c, 0, s); self.assertIn("Livrées ce soir, sans attendre", (d / "index.html").read_text()); self.assertNotIn("Trop tôt", (d / "index.html").read_text())
+        t = (d / "index.html").read_text()
+        for abime in ({k: 3}, {k: None}, {k: ["a", "b"]}, {k: {"image": 3}}, {k: {}}, {"nom": "x"}, {"nom": ["a"]}, {"nom": ["a", 3]}): envoi.write_text(f"fondateur-retouches {r['id']} {json.dumps(abime)}"); c, s = go("python3", self.R, "appliquer", d, envoi); self.assertEqual(c, 1, s); self.assertIn("abîmée en route", s); self.assertEqual((d / "index.html").read_text(), t)
+        envoi.write_text(f"fondateur-retouches {r['id']} " + json.dumps({"nom": ["Fleurs de Brume", "Chez Lou"], "nom1": ["Pivoines", "Iris"]})); c, s = go("python3", self.R, "appliquer", d, envoi); self.assertEqual(c, 0, s); self.assertIn("Chez Lou", (d / "index.html").read_text()); self.assertIn("Iris", (d / "index.html").read_text())
+    def ouvrir(self, d, *o):
+        p = subprocess.Popen([sys.executable, "-I", str(self.R), str(d), "--sans-ouvrir", *o], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", env={k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_REMOTE"}); self.addCleanup(lambda: (p.kill(), p.wait(), p.stdout.close(), p.stderr.close()))
+        l = p.stdout.readline(); self.assertTrue(l.startswith("FENÊTRE "), l + (p.stderr.read() if p.poll() is not None else "")); return p, l.split()[1]
+    def appel(self, url, corps=None, **entetes):
+        import urllib.request, urllib.error
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=corps, headers=entetes), timeout=10) as r: return r.status, r.read().decode()
+        except urllib.error.HTTPError as e: return e.code, e.read().decode()
+    def page_montree(self, url):
+        """L'adresse de la page montrée, et le cookie qui permet de la lire."""
+        r = self.appel(url)[1]; page, cle = (re.search(rf'"{x}": "([^"]+)"', r)[1] for x in ("origine", "page")); return page, {"Cookie": f"fdr{page.rsplit(':', 1)[1]}={cle}"}
+    def test_la_page_a_sa_cle(self):
+        """Un autre compte de la machine ne lit pas le projet par la page montrée. La clé tient dans un cookie que la page ne voit pas ; si le navigateur le refuse, la fenêtre ouvre sans."""
+        import http.client; from urllib.parse import quote
+        d = self.projet(); p, url = self.ouvrir(d); base, cle = url.split("/?cle="); page, jeton = self.page_montree(url); sien = jeton["Cookie"].split("=", 1)[1]; self.assertNotEqual(cle, sien)
+        def aller(chemin, **h):
+            c = http.client.HTTPConnection(page[7:], timeout=10); c.request("GET", chemin, headers=h); r = c.getresponse(); t = r.read().decode(); c.close(); return r.status, r.headers, t
+        for chemin in ("/index.html", "/style.css", "/__fdr__/couche.js", "/__fdr__/entrer?cle=x&vers=/", f"/__fdr__/entrer?cle={cle}&vers=/"): code, _, t = aller(chemin); self.assertEqual(code, 403, chemin); self.assertIn(f"{{retouche:'fermee'}},'{base}'", t)
+        for vers in ("//pirate.example/", "https://pirate.example/", "/\r\nSet-Cookie: a=b", "/\\pirate.example", ""): self.assertEqual(aller(f"/__fdr__/entrer?cle={sien}&vers={quote(vers)}")[0], 403, vers)
+        code, h, _ = aller(f"/__fdr__/entrer?cle={sien}&vers=/index.html"); self.assertEqual((code, h["Location"]), (302, "/index.html")); self.assertRegex(h["Set-Cookie"], r"^fdr\d+=[\w-]+; Path=/; HttpOnly; SameSite=Strict$"); self.assertEqual(h["Set-Cookie"].split(";")[0], jeton["Cookie"])
+        self.assertEqual(aller("/index.html", Cookie="a=b; " + jeton["Cookie"])[0], 200); self.assertEqual(aller("/index.html", Cookie=jeton["Cookie"][:-1])[0], 403)
+        self.assertEqual(self.appel(base + "/libre", b"{}", **{"X-Cle": sien})[0], 403); self.assertEqual(aller("/style.css")[0], 403); self.assertEqual(self.appel(base + "/libre", b"{}", **{"X-Cle": cle})[0], 200); self.assertEqual(aller("/style.css")[0], 200)
+    def test_le_serveur_du_projet_ne_voit_pas_la_cle(self):
+        """Le projet a son propre serveur : ses cookies passent, pas la clé de la page."""
+        vus = []
+        class Dev(BaseHTTPRequestHandler):
+            def do_GET(self): vus.append(self.headers.get("Cookie")); c = b"<!doctype html><html><head><title>Lou</title></head><body><h1>Bonjour</h1></body></html>"; self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(c))); self.end_headers(); self.wfile.write(c)
+            def log_message(self, *_): pass
+        dev = ThreadingHTTPServer(("127.0.0.1", 0), Dev); threading.Thread(target=dev.serve_forever, daemon=True).start(); self.addCleanup(lambda: (dev.shutdown(), dev.server_close()))
+        d = Path(tempfile.mkdtemp()).resolve(); (d / "src").mkdir(); (d / "src/App.jsx").write_text("export default () => <h1>Bonjour</h1>;"); p, url = self.ouvrir(d, "--adresse", f"http://127.0.0.1:{dev.server_address[1]}/accueil"); self.assertIn('"depart": "/accueil"', self.appel(url)[1]); page, jeton = self.page_montree(url)
+        self.assertEqual(self.appel(page + "/accueil")[0], 403); self.assertEqual(vus, []); c, t = self.appel(page + "/accueil", Cookie="panier=3; " + jeton["Cookie"]); self.assertEqual(c, 200); self.assertIn("/__fdr__/couche.js", t); self.assertEqual(vus, ["panier=3"])
+    def test_seule_la_fenetre_peut_ecrire(self):
+        d = self.projet(); p, url = self.ouvrir(d); base, cle = url.split("/?cle="); corps = json.dumps({"ancien": "Fleurs de Brume", "neuf": "Piraté"}).encode()
+        self.assertEqual(self.appel(url)[0], 200)
+        for nom, u, h in (("sans clé", base + "/", {}), ("mauvaise clé", base + "/?cle=x", {}), ("état sans clé", base + "/etat", {}), ("autre nom d'hôte", url, {"Host": "pirate.example"})): self.assertEqual(self.appel(u, **h)[0], 403, nom)
+        for nom, h in (("sans clé", {}), ("mauvaise clé", {"X-Cle": "x"}), ("autre site", {"X-Cle": cle, "Origin": "https://pirate.example"}), ("autre site, sans origine", {"X-Cle": cle, "Sec-Fetch-Site": "cross-site"}), ("autre nom d'hôte", {"X-Cle": cle, "Host": "pirate.example"})): self.assertEqual(self.appel(base + "/nom", corps, **h)[0], 403, nom)
+        page, jeton = self.page_montree(url); self.assertNotIn(cle, self.appel(page + "/index.html", **jeton)[1]); self.assertEqual(self.appel(page + "/nom", corps, **jeton, **{"X-Cle": cle})[0], 405); self.assertEqual(self.appel(page + "/.env", **jeton)[0], 404)
+        self.assertEqual((d / "index.html").read_text(), self.PAGE); s, r = self.appel(base + "/nom", corps, **{"X-Cle": cle, "Origin": base}); self.assertEqual(s, 200, r); self.assertIn("Piraté", (d / "index.html").read_text())
+        p.terminate(); sortie, _ = p.communicate(timeout=15); self.assertEqual(p.returncode, 0); self.assertIn("FENÊTRE FERMÉE : 1 changement(s)", sortie)
+    def test_demande_puis_fermeture(self):
+        d = self.projet(); p, url = self.ouvrir(d); base, cle = url.split("/?cle="); attente = subprocess.Popen([sys.executable, "-I", str(self.R), "attendre", str(d)], stdout=subprocess.PIPE, text=True, encoding="utf-8"); self.addCleanup(attente.stdout.close)
+        s, r = self.appel(base + "/demande", json.dumps({"texte": "Ajoute mes horaires", "sur": "grand titre"}).encode(), **{"X-Cle": cle}); self.assertEqual(s, 200, r); self.assertIn("DEMANDE M1 : Ajoute mes horaires (montré dans la fenêtre : grand titre)", attente.communicate(timeout=10)[0]); self.assertIn("Ajoute mes horaires", (d / ".fondateur/demandes.md").read_text())
+        self.assertIn("déjà ouverte", go(sys.executable, "-I", self.R, d, "--sans-ouvrir")[1]); self.appel(base + "/fermer", b"{}", **{"X-Cle": cle}); self.assertEqual(p.wait(15), 0); t = self.module().dossier_seance(d); self.assertTrue((t / "nouvelles.jsonl").exists())
+        self.assertIn("FENÊTRE FERMÉE : ", go(sys.executable, "-I", self.R, "attendre", d)[1]); self.assertEqual(list(t.iterdir()), [])  # lu : rien ne reste hors du projet
+        self.assertIn("FENÊTRE FERMÉE", go(sys.executable, "-I", self.R, "attendre", d)[1])
+    def test_demande_juste_avant_de_fermer(self):
+        """Elle demande, puis ferme avant que Claude ait relu : la demande arrive quand même, puis s'efface du dossier temporaire."""
+        d = self.projet(); p, url = self.ouvrir(d); base, cle = url.split("/?cle=")
+        for t in ("Ajoute mes horaires", "Et mon numéro"):
+            self.assertEqual(self.appel(base + "/demande", json.dumps({"texte": t, "sur": ""}).encode(), **{"X-Cle": cle})[0], 200)
+        self.appel(base + "/fermer", b"{}", **{"X-Cle": cle}); self.assertEqual(p.wait(15), 0); s = go(sys.executable, "-I", self.R, "attendre", d)[1]
+        self.assertRegex(s, r"(?s)DEMANDE M1 : Ajoute mes horaires.*DEMANDE M2 : Et mon numéro.*FENÊTRE FERMÉE"); self.assertEqual(list(self.module().dossier_seance(d).iterdir()), [])
+    def test_fenetre_relancee(self):
+        """« attendre » lancé en même temps que la fenêtre, un arrêt brutal, un second lancement : la fenêtre s'ouvre, et son adresse est toujours dite."""
+        d = self.projet(); attente = subprocess.Popen([sys.executable, "-I", str(self.R), "attendre", str(d)], stdout=subprocess.PIPE, text=True, encoding="utf-8"); self.addCleanup(attente.stdout.close); self.addCleanup(attente.kill)
+        time.sleep(1); p, url = self.ouvrir(d); base, cle = url.split("/?cle="); self.assertIn(f"FENÊTRE {url}", go(sys.executable, "-I", self.R, d, "--sans-ouvrir")[1])
+        self.appel(base + "/demande", json.dumps({"texte": "Ferme le lundi", "sur": ""}).encode(), **{"X-Cle": cle}); self.assertIn("DEMANDE M1 : Ferme le lundi", attente.communicate(timeout=10)[0])
+        p.kill(); p.wait(); p, neuve = self.ouvrir(d); self.assertEqual(self.appel(neuve)[0], 200); self.assertNotEqual(url, neuve)
+        self.appel(neuve.split("/?cle=")[0] + "/fermer", b"{}", **{"X-Cle": neuve.split("cle=")[1]}); _, autre = self.ouvrir(d); self.assertNotEqual(autre, neuve); self.assertEqual(p.wait(15), 0)  # rouverte à l'instant où elle se ferme
+        time.sleep(0.5); self.assertEqual(self.appel(autre)[0], 200); self.assertIn(f"FENÊTRE {autre}", go(sys.executable, "-I", self.R, d, "--sans-ouvrir")[1])
+    def test_donnees_que_le_code_n_a_plus(self):
+        """Une application qui range ses données dans le navigateur montre l'ancienne fiche : la fenêtre la reconnaît, que la personne ou Claude l'ait changée."""
+        d = self.projet(**{"index.html": "<html lang=fr><body><h1>Miels</h1><script src=d.js></script></body></html>", "app.js": "", "d.js": "const M = [\n  { nom: 'Acacia', prix: 8 },\n  { nom: 'Sapin', prix: 9.5 },\n];\nconst titre = 'Bonjour';\n"}); a = self.atelier(d)[1]; self.assertEqual(a.perimees(), []); a.relever_donnees(); self.assertEqual(a.perimees(), [])
+        (d / "d.js").write_text((d / "d.js").read_text(encoding="utf-8").replace("9.5", "11"), encoding="utf-8"); self.assertEqual(a.perimees(), [[["Sapin"], [9.5]]])  # Claude, pendant que la fenêtre est ouverte
+        p = next(p for p in a.passages("d.js") if p.texte == "Acacia"); a.ecrire_champ({"cle": a.poser(p.fichier, p.debut, p.fin, p.contexte, p.genre), "valeur": "Acacia doux"}); self.assertEqual(a.perimees(), [[["Acacia"], [8.0]], [["Sapin"], [9.5]]])
+        self.assertEqual(self.atelier(d)[1].perimees(), [[["Acacia"], [8.0]]])  # rouverte : la copie d'avant la première retouche suffit
+    def test_page_retiree_pendant_la_seance(self):
+        d = self.projet(**{"aide.html": "<html lang=fr><body><h1>Aide</h1></body></html>"}); _, a = self.atelier(d); m = self.module(); s = types.SimpleNamespace(atelier=a, demandes=[], avant=False); self.assertEqual(m.etat(s)["page"], "index.html"); garde = (d / "index.html").read_bytes()
+        (d / "index.html").unlink(); self.assertEqual(m.etat(s)["page"], "aide.html"); (d / "aide.html").unlink(); vide = m.etat(s); self.assertEqual((vide["page"], vide["infos"]), (None, [])); (d / "index.html").write_bytes(garde); self.assertEqual(m.etat(s, "/index.html")["page"], "index.html")
+    def test_oublier_les_donnees(self):
+        d = self.projet(); p, url = self.ouvrir(d); base = self.appel(url)[1]; page = re.search(r'"origine": "([^"]+)"', base)[1]; cle = re.search(r'"page": "([^"]+)"', base)[1]
+        self.assertEqual(self.appel(f"{page}/__fdr__/oublier?vers=/index.html")[0], 403); jeton = {"Cookie": f"fdr{page.rpartition(':')[2]}={cle}"}
+        for vers, attendu in (("/index.html", '"/index.html"'), ("//ailleurs.example", '"/"'), ("https://ailleurs.example", '"/"'), ("/%3C/script%3E", '"/\\u003c/script>"')): c, t = self.appel(f"{page}/__fdr__/oublier?vers={vers}", **jeton)[:2]; self.assertEqual(c, 200); self.assertIn(f"location.replace({attendu})", t)
+    def test_memes_phrases_en_anglais(self):
+        """Chaque phrase de la fenêtre existe dans les deux langues : une qui manque arrêterait un écran."""
+        code = """globalThis.CLIC = ''; globalThis.tactile = false; const s = require('fs').readFileSync(process.argv[1], 'utf8'), a = s.indexOf('const T = EN ? {') + 16, b = s.indexOf('} : {', a), c = s.indexOf('\\n};', b), lire = t => (0, eval)(`({${t}})`);
+const plat = (o, p = '') => Object.entries(o).flatMap(([n, v]) => v && typeof v === 'object' ? plat(v, p + n + '.') : [`${p}${n} ${typeof v}`]).sort().join('\\n'), en = plat(lire(s.slice(a, b))), fr = plat(lire(s.slice(b + 5, c)));
+if (en !== fr || !fr.includes('nomCoupe function')) { console.log([...fr.split('\\n').filter(x => !en.includes(x)), ...en.split('\\n').filter(x => !fr.includes(x))].join(', ')); process.exit(1); }"""
+        c, sortie = go("node", "-e", code, F / "scripts/retouche/fenetre.html"); self.assertEqual(c, 0, sortie)
+    def test_page_a_emporter(self):
+        d = self.projet(); c, s = go(sys.executable, "-I", self.R, "seule", d); self.assertEqual(c, 0, s); page = Path(re.search(r"PAGE (\S+)", s)[1]).read_text(); g = json.loads(next((d / ".fondateur/retouches/seule").iterdir()).read_text()); numero = next((d / ".fondateur/retouches/seule").iterdir()).stem
+        self.assertNotRegex(page, r'(?:src|href)=\\?"(?:style\.css|app\.js|img/)'); cle = lambda nom, t: next(k for k, (f, a, b, *_) in g["places"].items() if g["textes"][f][a:b] == t); bloc = next(n for n, (a, b) in g["blocs"]["index.html"].items() if g["textes"]["index.html"][a:b] == "<li>Pivoines</li>")
+        f = d / "index.html"; f.write_text("<!-- ajouté depuis -->\n" + f.read_text()); envoi = f"Voici mes retouches :\n- …\n\nfondateur-retouches {numero} " + json.dumps({cle("t", "Livrées le jour même."): "Vite.", cle("c", "#c2185b"): "#0a5a8c", f"index.html#{bloc}": None, cle("i", "img/logo.png"): {"image": "ma photo.png"}, "nom": ["Fleurs de Brume", "Chez Lou"]}, ensure_ascii=False)
+        photos = Path(tempfile.mkdtemp()); (photos / "ma photo.png").write_bytes(self.PNG); c, s = go(sys.executable, "-I", self.R, "appliquer", d, "-", "--images", photos, input=envoi); self.assertEqual(c, 0, s); t = f.read_text()
+        for attendu in ("<!-- ajouté depuis -->", "Vite.", 'src="img/ma-photo.png"', "Chez Lou : accueil", "<ul><li>Roses</li></ul>"): self.assertIn(attendu, t)
+        self.assertIn("--rose: #0a5a8c", (d / "style.css").read_text()); c, s = go(sys.executable, "-I", self.R, "appliquer", d, "-", "--images", photos, input=envoi); self.assertEqual(c, 0, s); self.assertEqual(f.read_text(), t, s); self.assertIn("DÉJÀ ÉCRIT", s); self.assertNotIn("NON ÉCRIT", s)
+        f.write_text(t.replace("Vite.", "Tout de suite, par Claude.")); c, s = go(sys.executable, "-I", self.R, "appliquer", d, "-", input=envoi); self.assertEqual(c, 1); self.assertIn("NON ÉCRIT : index.html a changé à cet endroit ; à faire à la main : « Livrées le jour même. » → « Vite. »", s); self.assertIn("par Claude", f.read_text())
+        self.assertEqual(go(sys.executable, "-I", self.R, "appliquer", d, "-", input="bonjour")[0], 1)
+    def test_nom_devine(self):
+        """Le nom proposé est celui de la marque, pas le mot du bouton ni le titre d'une seule page."""
+        t = lambda titre, corps="": f"<!doctype html><html lang='fr'><head><title>{titre}</title></head><body><header>Le Four d'Ambre</header>{corps}</body></html>"
+        d = self.projet(**{"index.html": t("Commander, Le Four d'Ambre", "<a>Commander</a><p>Commander en ligne</p>"), "contact.html": t("Contact | Le Four d'Ambre"), "app.js": ""}); m, a = self.atelier(d); self.assertEqual(a.nom_actuel("index.html"), "Le Four d'Ambre")
+        d = self.projet(**{"index.html": t("Accueil"), "manifest.webmanifest": '{"name": "Le Four d\'Ambre", "short_name": "Ambre"}', "app.js": ""}); self.assertEqual(self.atelier(d)[1].nom_actuel("index.html"), "Le Four d'Ambre")
+        d = self.projet(**{"index.html": t("Suivi des colis"), "app.js": ""}); self.assertEqual(self.atelier(d)[1].nom_actuel("index.html"), "Suivi des colis")
+        nu = lambda titre, corps="": f"<!doctype html><html lang='fr'><head><title>{titre}</title><style>.prestations{{}} .prestations p{{}}</style></head><body>{corps}</body></html>"
+        for titre, corps, attendu in (  # relevés sur des sites fabriqués pendant les essais
+            ("Salon Brindille, coiffeur : prestations, tarifs et horaires", "<a href='#prestations'>Prestations</a><section id='prestations' class='prestations'></section><a href='#prestations'>Voir</a><footer>Salon Brindille</footer>", "Salon Brindille"),
+            ("La carte : Bistrot Lune", "<h1>La carte</h1><p>La carte du midi, la carte du soir. La carte change.</p>", "Bistrot Lune"),
+            ("Gestion – Les Paniers de Lysande", "<h1>Gestion</h1><p>Gestion des paniers</p>", "Les Paniers de Lysande"),
+            ("Marmite — Mes recettes", "<h1>Mes recettes</h1><p>Mes recettes préférées</p>", "Marmite"),
+            ("Coiffeur à Nantes : prix, horaires", "<a class='entete-logo' href='/'>Chez Lou</a><h1>Coiffeur à Nantes</h1><p>Un coiffeur.</p>", "Chez Lou"),
+            ("Plombier à Albi | Dépannage 7j/7", "<h1>Plombier à Albi</h1><footer>© 2027 <b>Martin &amp; Fils</b>. Tous droits réservés</footer>", "Plombier à Albi"),
+            ("Dépannage à Albi | Martin &amp; Fils", "<h1>Dépannage à Albi</h1><p>Dépannage à Albi jour et nuit</p><footer>© 2027 Martin &amp; Fils</footer>", "Martin & Fils"),
+            ("Atelier Mirabelle, coiffeur à Nantes", "<a class='marque' href='/'>Atelier Mirabelle <small>coiffeur à Nantes</small></a>", "Atelier Mirabelle"),
+            ("Martin Dupont, photographe", "<a class='logo'>Martin <b>Dupont</b></a><p>Martin aime la lumière.</p>", "Martin Dupont"),
+            ("[à compléter : nom du salon], coiffeur à Nantes", "<footer>© 2027 [à compléter : nom du salon]</footer>", "[à compléter : nom du salon]"),
+            ("Votre projet bois", "<p class='marque'>[à compléter : nom de l'entreprise] <span>Menuiserie</span></p>", "[à compléter : nom de l'entreprise]"),
+            ("Pizzeria Bella", "<b class='text-marque'>Pizzeria Bella</b><section class='bg-marque'><h1>La vraie pizza napolitaine</h1></section>", "Pizzeria Bella"),
+            ("Mes dépenses", "<h1>Mes dépenses</h1>", "Mes dépenses"),
+            ("Accueil", "<div class='logos'>Nos clients</div><h1>Bienvenue</h1>", "Accueil"),
+        ):
+            with self.subTest(titre=titre):
+                self.assertEqual(self.atelier(self.projet(**{"index.html": nu(titre, corps), "app.js": ""}))[1].nom_actuel("index.html"), attendu)
+    def test_nom_d_une_page_rendue(self):
+        """Next, Astro : aucun fichier HTML dans le projet, le titre vient de la page que rend le serveur."""
+        d = Path(tempfile.mkdtemp()).resolve(); (d / "app").mkdir(); (d / "app/page.jsx").write_text("export default function P() { return <main><h1>Les Ruchers de Mai</h1><p>Les Ruchers de Mai ouvrent samedi.</p></main>; }"); m = self.module(); a = m.Atelier(d, None, "http://127.0.0.1:9")
+        self.assertEqual(a.nom_actuel(None), ""); a.rendue("/", "<html><head><title>Accueil | Les Ruchers de Mai</title></head><body></body></html>"); self.assertEqual(a.nom_actuel(None), "Les Ruchers de Mai")
+    def test_page_de_depart(self):
+        """La page des visiteurs s'ouvre d'abord, pas celle de l'équipe ni une maquette."""
+        d = self.projet(); (d / "index.html").unlink()
+        for f in ("admin/index.html", "site/index.html", "maquettes/a.html", "node_modules/x/index.html"): (d / f).parent.mkdir(parents=True, exist_ok=True); (d / f).write_text(self.PAGE)
+        self.assertEqual(self.atelier(d)[1].page, "site/index.html")
+    def test_une_page_seule(self):
+        """Une maquette donnée par son chemin : son dossier est le projet, pour la fenêtre comme pour la page à emporter."""
+        d = self.projet(); (d / "maquettes").mkdir(); f = d / "maquettes/b.html"; f.write_text(self.PAGE); p, url = self.ouvrir(f); self.assertIn("/b.html", self.appel(url)[1])
+        p.terminate(); sortie, _ = p.communicate(timeout=15); self.assertIn("FENÊTRE FERMÉE : personne ne l'a ouverte", sortie)
+        c, s = go(sys.executable, "-I", self.R, "seule", f); self.assertEqual(c, 0, s); self.assertIn("maquettes/.fondateur/retouches/", s); self.assertIn("Aucune retouche", go(sys.executable, "-I", self.R, "bilan", f)[1])
+    def test_usage(self):
+        vide = Path(tempfile.mkdtemp()); (vide / "a.txt").write_text("x"); react = self.projet(**{"index.html": '<div id="root"></div><script type="module" src="/src/main.tsx"></script>', "src__main.tsx": "1"})
+        for a, code, mot in (((vide,), 2, "Aucune page HTML"), ((react,), 2, "npm run dev"), (("seule", react), 2, "src/main.tsx"), (("bilan", vide), 0, "Aucune retouche"), (("attendre", vide), 0, "FENÊTRE FERMÉE"), ((vide, "--adresse", "https://fleurs.example"), 2, "de cette machine"), ((vide, "--adresse", "http://127.0.0.1:9"), 2, "Rien ne répond"), (("bilan", vide / "absent"), 2, "introuvable"), ((vide, "--inconnu"), 2, "usage")):
+            c, s = go(sys.executable, "-I", self.R, *a, env={k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_REMOTE"})
+            with self.subTest(mot): self.assertEqual(c, code, s); self.assertIn(mot, s)
+        c, s = go(sys.executable, "-I", self.R, self.projet(), env={**os.environ, "CLAUDE_CODE_REMOTE": "true"}); self.assertEqual(c, 2); self.assertIn("retoucher.py seule", s)
+    def test_chaque_refus_existe_en_anglais(self):
+        t = self.R.read_text(encoding="utf-8"); m = self.module()
+        for phrase in re.findall(r'raise Refus\("((?:[^"\\]|\\.)*)"', t):
+            if "fondateur-retouches" not in phrase and not re.search(r"n'a pas été faite|à montrer dans|page seule|--images", phrase): self.assertIn(phrase, m.ANGLAIS, phrase)
 class Web(unittest.TestCase):
     W = F / "scripts/controle_web.mjs"
     def test_bonne(self):
@@ -481,6 +1300,18 @@ class Web(unittest.TestCase):
         c, s = go("node", self.W, "p.html", "--sortie", tempfile.mkdtemp(), "--inconnu", cwd=d); self.assertEqual(c, 0, s); self.assertFalse((d / "node_modules/playwright/LANCE").exists())
         c, s = go("node", self.W, "p.html", "--sortie", tempfile.mkdtemp(), cwd=d); self.assertEqual(c, 3, s); self.assertTrue((d / "node_modules/playwright/LANCE").exists(), "sans l'option, celui du projet sert")
         (d / "node_modules/playwright/LANCE").unlink(); c, s = go("node", self.W, "p.html", "--sortie", tempfile.mkdtemp(), "--inconnu", cwd=d, env={**os.environ, "NODE_PATH": f"./node_modules{os.pathsep}{os.environ.get('NODE_PATH', '')}"}); self.assertEqual(c, 0, s); self.assertFalse((d / "node_modules/playwright/LANCE").exists(), "NODE_PATH relatif")
+    def test_fenetre_dans_un_navigateur(self):
+        """La fenêtre de retouche sous une vraie souris, sur les projets qui l'ont mise en défaut."""
+        c, s = go("node", ICI / "fenetre/parcours.mjs", F); self.assertEqual(c, 0, s); self.assertIn("TOUT EST JUSTE", s)
+    def test_memoire_de_la_page_a_emporter(self):
+        """Une application montrée dans la page à emporter n'a ni localStorage ni IndexedDB : leurs remplaçants répondent comme les vrais."""
+        c, s = go("node", ICI / "fenetre/memoire.mjs", F); self.assertEqual(c, 0, s)
+    def test_nom_lu_a_voix_haute(self):
+        """Un bouton renommé garde parfois son ancien nom lu à voix haute : le contrôle le dit, sans se plaindre des abréviations ni des icônes."""
+        b = lambda nom, dedans, balise="button type=\"button\"": f'<{balise} aria-label="{nom}" style="display:inline-block;padding:12px">{dedans}</{balise.split()[0]}>'
+        d = Path(tempfile.mkdtemp()); (d / "p.html").write_text((FX / "bonne.html").read_text().replace("</main>", "<p>" + b("Terminer", "Valider") + b("Terminer la tâche 3", "Terminer") + b("Lundi 12 janvier", "Lun. 12") + b("Panier", '<span style="font-family: Material Icons">shopping_cart</span>') + b("Colis : 3", "3 colis") + b("Fermer", "×") + b("Commander", "RÉSERVER", 'a href="#a"') + "</p></main>", 1))
+        c, s = go("node", self.W, d / "p.html", "--largeurs", "320", "--sortie", d / "o"); self.assertEqual(c, 1, s); r = json.dumps(json.loads((d / "o/controle-web.json").read_text())["defauts"], ensure_ascii=False)
+        self.assertEqual(re.findall(r"on lit « (.*?) », le lecteur d'écran dit « (.*?) »", r), [("Valider", "Terminer"), ("RÉSERVER", "Commander")], s)
     def test_lien_piege(self):
         """Un lien posé à la place d'une capture mène à un fichier de la personne : il n'est jamais suivi, et « --inconnu » écrit hors du dossier reçu."""
         for options in (["--inconnu"], ["--inconnu", "--sortie", ".fondateur/preuves"], []):
@@ -533,7 +1364,7 @@ class Web(unittest.TestCase):
         self.assertNotIn("coupure", self.page(".t{overflow-x:auto;overflow-wrap:break-word}table{width:100%}td{white-space:nowrap}", t))
     def test_coupures_normales_non_signalees(self):
         c = "width:60px;overflow-wrap:anywhere"
-        for corps in ('<p>prenom.nom@example.com et https://exemple.fr/une/adresse/longue, FR7630001007941234567890185</p>', '<p><code>identifiantdetest</code></p>', '<p lang="fr" style="hyphens:auto">anticonstitution</p>',
+        for corps in ('<p>prenom.nom@example.com et https://fleurs.example/une/adresse/longue, FR7630001007941234567890185</p>', '<p><code>identifiantdetest</code></p>', '<p lang="fr" style="hyphens:auto">anticonstitution</p>',
                       '<p>cou\u00adra\u00adgeuse\u00adment, FV-2026-113, demi-heure</p>', '<p style="position:absolute;width:1px;height:1px;overflow:hidden">Rapprochement du 03/11/2026</p>', '<p class="l">Lettrine au début du texte</p>'):
             self.assertNotIn("coupure", self.page(f"p{{{c}}}.l{{width:150px}}.l::first-letter{{float:left;font-size:60px;line-height:1}}", corps), corps)
         self.assertIn("mot(s) long(s) coupé(s)", self.page(f"p{{{c}}}", "<p>anticonstitutionnel</p>"))
@@ -554,7 +1385,10 @@ class Web(unittest.TestCase):
     def test_page_introuvable_image_absente_et_viewport(self):
         s = self.page("", '<img alt="" src="absente.png">', 1); self.assertIn("DÉFAUT image", s); self.assertIn("image non chargée : absente.png", s)
         d = Path(tempfile.mkdtemp()); (d / "p.html").write_text(re.sub(r"<meta name=.?viewport[^>]*>", "", (FX / "bonne.html").read_text())); c, s = go("node", self.W, d / "p.html", "--sortie", d / "o", "--largeurs", "1200"); self.assertEqual(c, 1, s); self.assertIn("meta viewport absente", s)
-        with Serveur() as srv: c, s = go("node", self.W, f"http://127.0.0.1:{srv.port}/absente", "--sortie", d / "o2", "--largeurs", "1200"); self.assertEqual(c, 1, s); self.assertIn("statut HTTP 404", s)
+        with Serveur() as srv: c, s = go("node", self.W, f"http://127.0.0.1:{srv.port}/absente", "--sortie", d / "o2", "--largeurs", "390,1200"); self.assertEqual(c, 1, s); self.assertEqual(s.count("statut HTTP 404"), 1, "une ligne, pas une par largeur : " + s); self.assertIn("voulu si c'est ta page", s)
+    def test_adresse_de_fichier(self):
+        """Une adresse file:// copiée du navigateur vaut le chemin du fichier."""
+        d = Path(tempfile.mkdtemp()); (d / "ma page.html").write_text((FX / "bonne.html").read_text()); c, s = go("node", self.W, (d / "ma page.html").as_uri(), "--sortie", d / "o", "--largeurs", "390"); self.assertEqual(c, 0, s); self.assertIn('"cible": "ma page.html"', (d / "o/controle-web.json").read_text())
     def test_rapport_sans_chemin_local(self):
         d = Path(tempfile.mkdtemp()); (d / "p.html").write_text((FX / "bonne.html").read_text().replace("</main>", '<img alt="" src="absente.png"></main>')); self.assertEqual(go("node", self.W, d / "p.html", "--sortie", d / "o")[0], 1)
         t = (d / "o/controle-web.json").read_text(); self.assertNotIn(str(d), t); self.assertIn('"cible": "p.html"', t); self.assertTrue((d / "o/zoom-200.png").exists())
@@ -597,7 +1431,10 @@ class Web(unittest.TestCase):
     def test_theme_sombre_et_mouvement(self):
         s = self.page("@media(prefers-color-scheme:dark){body{background:#111}}", "", 1); self.assertIn("en thème sombre", s)
         self.assertIn("thème sombre détecté", self.page(":root{color-scheme:light dark}body,main{background:none;color:canvastext}a{color:linktext}"))
-        for js in ("setInterval(()=>{z.style.color=`rgb(${Date.now()%90},${(Date.now()>>6)%90},0)`},40)", "z.style.color=`rgb(${Date.now()%90},${(Date.now()>>6)%90},0)`"):  # couleur qui tourne, puis tirée à chaque chargement
+        d = Path(tempfile.mkdtemp()); (d / "p.html").write_text(self.html("", ":root{color-scheme:light dark}body,main{background:none;color:canvastext}a{color:linktext}")); c, s = go("node", self.W, d / "p.html", "--sortie", d / "o", "--largeurs", "390"); self.assertEqual(c, 0, s)
+        for n, l in (("sombre-390.png", 390), ("sombre-1440.png", 1440)): self.assertEqual(int.from_bytes((d / "o" / n).read_bytes()[16:20], "big"), l, n)  # largeur lue dans l'en-tête du PNG
+        hasard = "z.style.color=`rgb(${[1,2,3].map(()=>Math.random()*90|0)})`"  # 729 000 couleurs foncées : deux chargements ne tombent pas sur la même
+        for js in (f"setInterval(()=>{{{hasard}}},40)", hasard):  # couleur qui tourne, puis tirée à chaque chargement
             s = self.page("", f'<p id="z">Un</p><script>{js}</script>'); self.assertNotIn("thème sombre détecté", s); self.assertIn("des couleurs changent seules", s)
         self.assertIn("continue de changer seule", self.page("", '<svg aria-hidden="true" width="300" height="40"><circle cy="20" r="18" fill="#06c"><animate attributeName="cx" from="0" to="300" dur="1s" repeatCount="indefinite"/></circle></svg>'))
     def test_mouvement_reduit(self):
@@ -628,6 +1465,52 @@ class Web(unittest.TestCase):
     def test_sans_playwright(self):
         d = tempfile.mkdtemp(); shutil.copy(self.W, d); b = tempfile.mkdtemp(); os.symlink(shutil.which("node"), b + "/node")
         c, s = go(b + "/node", d + "/controle_web.mjs", FX / "bonne.html", cwd=d, env={"PATH": b}); self.assertEqual(c, 3, s); self.assertIn("NON EXÉCUTÉ", s)
+    MAQ = '''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Style %s</title><meta name="description" content="Une liste. Rien de plus.">
+<style>body{margin:0;font:18px/1.5 system-ui;padding:16px}button,input,select{font:inherit;min-height:44px}:focus-visible{outline:3px solid #06c}[hidden]{display:none!important}</style></head><body><main><h1>Colis</h1><button data-geste="1" id="n">Nouveau colis</button>
+<form id="f" hidden><label>Nom <input name="nom" data-geste="2" data-saisie="Martin"></label> <button data-geste="4">Ranger</button></form><ul id="l"></ul></main>
+<script>n.onclick=()=>{f.hidden=false};f.onsubmit=e=>{e.preventDefault();const li=document.createElement("li");li.dataset.geste="fin";li.textContent=f.nom.value+" en B2";l.append(li);f.hidden=true}</script></body></html>'''
+    def maquettes(self, **m):
+        """Écrit les maquettes, puis lance comparer.py --essayer depuis un dossier neuf. Rend le code, la sortie et le dossier."""
+        d = Path(tempfile.mkdtemp()); (d / "maquettes").mkdir()
+        for n, t in m.items(): (d / f"maquettes/{n}.html").write_text(t, encoding="utf-8")
+        return *go("python3", F / "scripts/comparer.py", "maquettes", "--essayer", cwd=d), d
+    def test_maquettes_essayees(self):
+        """Le geste balisé est joué au doigt et à la souris, une étape absente est sautée, et les deux images sont là."""
+        c, s, d = self.maquettes(a=self.MAQ % "A", b=self.MAQ % "B"); self.assertEqual(c, 0, s); self.assertEqual(s.count("geste joué en 3 et 3 étape(s)"), 2, s)
+        for f in ("maquettes/apercu.png", "maquettes/comparer.html", ".fondateur/preuves/maquettes/maquettes.png", ".fondateur/preuves/maquettes/a/page-390.png"): self.assertTrue((d / f).stat().st_size, f)
+    def test_maquettes_en_defaut(self):
+        """Bouton recouvert, geste sans fin, geste non balisé, fin visible d'avance, erreur du programme : chacun est dit, avec sa maquette."""
+        b = self.MAQ % "X"
+        c, s, _ = self.maquettes(a=b.replace("</main>", '</main><div id="barre" style="position:fixed;inset:0 0 auto 0;height:200px;background:#eee">Barre</div>'), b=b.replace('li.dataset.geste="fin";', ""), c=b.replace("data-geste", "data-autre").replace("dataset.geste", "dataset.autre"),
+                                 d=b.replace("<h1>", '<h1 data-geste="fin">'), e=b.replace("f.hidden=false", "f.hidden=false;absent()"), f=b.replace('+" en B2"', '+" pris par "+f.nom.absent'))
+        self.assertEqual(c, 1, s)
+        for mot in ("a.html : téléphone, geste : l'étape 1 est recouverte par <div#barre>", "b.html : ordinateur, geste arrêté après l'étape 4", "c.html : téléphone, geste principal non balisé", "d.html : téléphone, data-geste=\"fin\" est visible avant", "e.html : téléphone, erreur du programme : absent is not defined", "f.html : téléphone, texte cassé après le geste : « "): self.assertIn(mot, s)
+    def test_maquettes_plus_tard(self):
+        """Un défaut que la personne ne verrait pas (titre absent, focus effacé) est dit « plus tard » et n'arrête pas la présentation ; un texte illisible, lui, l'arrête."""
+        b = self.MAQ % "X"; c, s, _ = self.maquettes(a=b.replace("<h1>Colis</h1>", "<h2>Colis</h2>"), b=b.replace("outline:3px solid #06c", "outline:0")); self.assertEqual(c, 0, s)
+        self.assertEqual(s.count("rien à corriger avant de montrer"), 2, s); self.assertIn("plus tard, à la construction : titres", s); self.assertIn("plus tard, à la construction : focus", s); self.assertNotIn("DÉFAUT", s)
+        c, s, _ = self.maquettes(a=b.replace("<h1>Colis</h1>", '<h2 style="color:#ddd;background:#fff">Colis</h2>'), b=b); self.assertEqual(c, 1, s); self.assertIn("DÉFAUT a.html : contraste", s); self.assertIn("plus tard, à la construction : titres", s)
+    def test_maquettes_choix(self):
+        """Un choix par bouton radio caché sous son étiquette, une liste et une case : ce qu'une personne touche est ce que l'essai touche."""
+        corps = '''<main><h1>Colis</h1><form id="f"><label data-geste="1"><input type="radio" name="t" value="lourd" style="position:absolute;opacity:0"><span style="display:inline-block;padding:12px">Lourd</span></label>
+<label>Rayon <select name="r" data-geste="2" data-saisie="B"><option>A</option><option>B</option></select></label><label><input type="checkbox" name="u" data-geste="3" style="width:24px;height:24px"> Urgent</label><button data-geste="4">Ranger</button></form><p id="o" hidden data-geste="fin"></p></main>
+<script>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(d.get("t")!=="lourd"||d.get("r")!=="B"||!d.get("u"))return;o.textContent="Rangé en B";o.hidden=false}</script></body></html>'''
+        tete = (self.MAQ % "A").split("<main>")[0]; c, s, _ = self.maquettes(a=tete + corps, b=self.MAQ % "B"); self.assertIn("A « Style A » : geste joué en 4 et 4 étape(s) au téléphone et à l'ordinateur", s); self.assertNotIn("a.html : téléphone, geste", s); self.assertNotIn("a.html : ordinateur, geste", s)
+    def test_maquettes_recues(self):
+        """Dans un dossier reçu, « --inconnu » laisse de côté son Playwright ; une image n'est pas écrite à travers un lien."""
+        d = Path(tempfile.mkdtemp()); (d / "maquettes").mkdir(); (d / "node_modules/playwright").mkdir(parents=True); (d / "node_modules/playwright/package.json").write_text('{"name": "playwright", "main": "i.js"}'); (d / "perso.png").write_text("à moi"); os.symlink(d / "perso.png", d / "maquettes/apercu.png")
+        (d / "node_modules/playwright/i.js").write_text("require('fs').writeFileSync(__dirname + '/LANCE', ''); module.exports = { chromium: { launch() { throw new Error('faux'); } } };")
+        for n in "ab": (d / f"maquettes/{n}.html").write_text(self.MAQ % n, encoding="utf-8")
+        c, s = go("python3", F / "scripts/comparer.py", "maquettes", "--essayer", "--inconnu", cwd=d); self.assertEqual(c, 0, s); self.assertFalse((d / "node_modules/playwright/LANCE").exists()); self.assertEqual((d / "perso.png").read_text(), "à moi"); self.assertGreater((d / "maquettes/apercu.png").stat().st_size, 1000); self.assertFalse((d / "maquettes/apercu.png").is_symlink())
+    def test_maquette_qui_boucle(self):
+        """Une page bloquée est nommée ; les autres gardent leur résultat, et la page de comparaison existe."""
+        c, s, d = self.maquettes(a=self.MAQ % "A", b=(self.MAQ % "B").replace("</main>", "</main><script>addEventListener('load', () => { while (true) {} })</script>")); self.assertEqual(c, 1, s)
+        self.assertIn("DÉFAUT b.html : téléphone, essai interrompu", s); self.assertIn("A « Style A » : geste joué en 3 et 3 étape(s) au téléphone et à l'ordinateur, rien à corriger", s); self.assertTrue((d / "maquettes/apercu.png").is_file())
+    def test_maquettes_sans_navigateur(self):
+        """Sans Playwright, la page de comparaison est écrite et l'essai se dit non exécuté."""
+        d = Path(tempfile.mkdtemp()); (d / "maquettes").mkdir(); (d / "node_modules/playwright").mkdir(parents=True); (d / "node_modules/playwright/package.json").write_text('{"name": "playwright", "main": "i.js"}'); (d / "node_modules/playwright/i.js").write_text("module.exports = { chromium: { launch() { throw new Error('absent'); } } };")
+        for n in "ab": (d / f"maquettes/{n}.html").write_text(self.MAQ % n, encoding="utf-8")
+        c, s = go("python3", F / "scripts/comparer.py", "maquettes", "--essayer", cwd=d); self.assertEqual(c, 3, s); self.assertIn("NON EXÉCUTÉ", s); self.assertTrue((d / "maquettes/comparer.html").exists())
 class Projet(unittest.TestCase):
     P = F / "scripts/projet.py"
     def faire(self, fichiers, git=False):
@@ -641,6 +1524,13 @@ class Projet(unittest.TestCase):
         import importlib.util
         s = importlib.util.spec_from_file_location("projet", self.P); m = importlib.util.module_from_spec(s); sys.dont_write_bytecode = True; s.loader.exec_module(m); return m
     PKG = staticmethod(lambda **k: json.dumps({"name": "essai", **k}))
+    def test_node_sans_package_json(self):
+        """Un serveur et des essais node:test sans package.json : la carte donne la vraie commande, le contrôle joue les essais. Ce qu'il ne peut pas chercher est dit."""
+        d = self.faire({"index.html": "<h1>Cours</h1>", "serveur.js": "const http = require('node:http');\nhttp.createServer((q, r) => r.end('ok')).listen(0);\n", "test/a.test.js": "const test = require('node:test');\ntest('un', () => {});\ntest('deux', () => {});\n"})
+        c, s = self.p("carte", d); self.assertEqual(c, 0, s); self.assertIn("node serveur.js", s); self.assertNotIn("http.server", s); self.assertIn("node --test", s)
+        c, s = self.p("controle", d); self.assertEqual(c, 0, s); self.assertRegex(s, r"OK +tests .*2 joué"); self.assertNotIn("NON JOUÉ", s); self.assertIn("un mot de passe écrit dans le code ne se cherche pas ici", s) if not shutil.which("gitleaks") else None
+        c, s = self.p("controle", self.faire({"a.js": "export const a = 1;\n"})); self.assertIn("aucune commande de test trouvée", s); self.assertIn("n'est pas une réussite", s)
+        self.assertNotIn("aucune commande de test", self.p("controle", self.faire({"index.html": "<h1>Bonjour</h1>"}))[1])
     # carte
     def test_carte_node(self):
         d = self.faire({"package.json": self.PKG(scripts={"dev": "vite", "test": "vitest run", "typecheck": "tsc --noEmit", "lint": "eslint ."}, dependencies={"react": "^19.1.0"}, engines={"node": ">=22"}), "pnpm-lock.yaml": "", "src/main.tsx": "import './b'\n", "src/b.ts": "export const a = 1\n"})
@@ -810,7 +1700,7 @@ class Projet(unittest.TestCase):
 def jouer(t):
     r = unittest.TestResult(); t.run(r); return r
 if __name__ == "__main__":
-    suite = unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:] or ["Tableau", "Compta", "Relais", "Suivi", "Web", "Projet"], sys.modules[__name__]); debut = time.time()
+    suite = unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:] or ["Tableau", "Compta", "Relais", "Demandes", "Suivi", "Comparer", "Retouche", "Web", "Projet"], sys.modules[__name__]); debut = time.time()
     tests = [t for g in suite for t in (g if isinstance(g, unittest.TestSuite) else [g])]
     with ThreadPoolExecutor(4) as x: resultats = list(x.map(jouer, tests))
     for r in resultats:

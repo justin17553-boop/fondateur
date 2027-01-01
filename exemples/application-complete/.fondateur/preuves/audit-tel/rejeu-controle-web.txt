@@ -1,6 +1,0 @@
-== index axe-core : version 4.14.1, 19 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-index 
-== confidentialite axe-core : version 4.14.1, 13 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-confidentialite 
-== conditions axe-core : version 4.14.1, 12 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-conditions 
-== mentions axe-core : version 4.14.1, 12 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-mentions 
-== aide axe-core : version 4.14.1, 13 règle(s) réussie(s), 0 en défaut, 0 à juger 0 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-aide 
-== gestion axe-core : version 4.14.1, 22 règle(s) réussie(s), 0 en défaut, 0 à juger DÉFAUT console : Failed to load resource: the server responded with a status of 401 (Unauthorized) 1 défaut(s). Captures et rapport : .fondateur/preuves/audit-tel/rejeu-gestion 

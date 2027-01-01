@@ -8,11 +8,11 @@ Un seul réalisateur garde tout en tête : c'est le mode le plus rapide. Il y ma
 
 ## 1. Avant le premier lot
 
-1. Lis la demande, puis le plan, en entier. S'ils se contredisent, la demande l'emporte.
+1. Lis la demande, les réponses de la personne, puis le plan, en entier. S'ils se contredisent, ce qu'elle a dit en dernier l'emporte.
 2. Cherche ce qui est déjà fait. Un lot dont la note, dans `.fondateur/lots/`, est `pret` ne se refait pas : reprends au premier lot sans note `pret`. `python3 <dossier Fondateur>/scripts/relais.py etat <projet>` en donne la liste. Les notes d'un autre plan ne te concernent pas.
 3. Confronte les lots : pour chacun qui attend quelque chose d'un autre, écris ce que l'un produit, ce que l'autre attend, puis « accord » ou la décision prise.
 4. Lance les contrôles existants. Tu connais ainsi l'état de départ, échecs anciens compris.
-5. Garde de quoi comparer et revenir en arrière. Avec git (l'historique des versions), note le numéro du commit de départ, le dernier état enregistré. Sans git, copie les fichiers à modifier hors du projet. Suis l'usage du projet pour les branches et les commits, et demande l'accord avant d'en créer.
+5. Garde de quoi comparer et revenir en arrière. Avec git (l'historique des versions), note le numéro du commit de départ, le dernier état enregistré. Sans git, archive d'abord les fichiers à modifier (`.fondateur/preuves/avant.zip`). Suis l'usage du projet pour les branches et les commits, et demande l'accord avant d'en créer.
 
 ## 2. Pour chaque lot
 
@@ -51,12 +51,13 @@ Une décision qui change un critère ou un autre lot remonte au PDG avant de con
 
 ## 5. Continuer, ou s'arrêter
 
-On t'a demandé de dérouler le plan : ne demande pas « je continue ? » entre deux lots. Un doute ordinaire se tranche et s'écrit. Quatre cas seulement t'arrêtent :
+On t'a demandé de dérouler le plan : ne demande pas « je continue ? » entre deux lots. Un doute ordinaire se tranche et s'écrit. Cinq cas seulement t'arrêtent :
 
 1. un geste irréversible ou destructeur ;
 2. un point sensible : secret, droit d'accès, donnée personnelle réelle, paiement ;
 3. un effet hors du projet : envoi, publication, mise en ligne, fusion dans une branche partagée, installation sur la machine ;
-4. un plan si faux que toute suite serait un pari.
+4. un plan si faux que toute suite serait un pari ;
+5. une étape que la personne a demandé à voir avant la suite : « montre-moi les écrans avant le programme ».
 
 Pose alors la question exacte et avance sur les lots qui n'en dépendent pas.
 

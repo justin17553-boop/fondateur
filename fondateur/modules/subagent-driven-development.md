@@ -11,7 +11,7 @@ Un agent neuf ne voit que ce qu'on lui donne : il reste concentré, et le relect
 | Situation | Mode |
 |---|---|
 | Un seul lot, ou des lots très liés | `modules/executing-plans.md` : un réalisateur, un contrôle à la fin |
-| Lots séparés, longs ou à risque | ce module, l'un après l'autre |
+| Lots séparés, longs ou à risque | ce module ; l'un après l'autre s'ils dépendent l'un de l'autre |
 | La même petite retouche dans plusieurs fichiers | un seul agent et une seule relecture pour le groupe |
 | Lots sans rien en commun, et du temps à gagner | `modules/dispatching-parallel-agents.md`, puis une relecture par lot |
 | Sous-agents impossibles ici | tiens les rôles l'un après l'autre : c'est un auto-contrôle, à nommer ainsi |
@@ -19,7 +19,7 @@ Un agent neuf ne voit que ce qu'on lui donne : il reste concentré, et le relect
 ## 2. Avant le premier lot
 
 - Relis le plan face à la demande. Cherche deux lots qui se contredisent, et un lot qui impose ce qu'une relecture refuserait : un test qui ne vérifie rien, un passage recopié. Tranche, ou pose toutes les questions en une seule fois.
-- Note l'état de départ : numéro du commit (le dernier état enregistré par git), ou copie des fichiers rangée hors du projet. Chaque lot aura le sien.
+- Note l'état de départ : numéro du commit (le dernier état enregistré par git), ou archive des fichiers (`.fondateur/preuves/avant-<lot>.zip`). Chaque lot aura le sien.
 - Branches et commits : suis l'usage du projet, avec accord.
 
 ## 3. Écrire la mission
@@ -68,9 +68,9 @@ Ne lui demande ni de suivre le plan entier ni de lire l'historique. L'agent ne l
 
 ## 7. Fermer, puis passer au suivant
 
-Un lot est clos quand les deux verdicts sont bons, ou quand chaque constat restant porte ta décision et sa raison. Le lot suivant ne part qu'après. Transmets les questions restées dans la note au rôle nommé.
+Un lot est clos quand les deux verdicts sont bons, ou quand chaque constat restant porte ta décision et sa raison. Un lot qui en dépend ne part qu'après. Transmets les questions restées dans la note au rôle nommé.
 
-Après le dernier lot, `verificateur` contrôle l'ensemble face à la demande d'origine : des lots justes un par un peuvent mal s'emboîter. Donne-lui aussi les défauts mineurs reportés et les décisions prises en route, puis recopie-les dans le bilan. S'il trouve plusieurs défauts, fais une seule mission de correction groupée.
+Après le dernier lot, `verificateur` contrôle l'ensemble face à la demande d'origine, aux réponses et au plan accepté : des lots justes un par un peuvent mal s'emboîter. Donne-lui aussi les défauts mineurs reportés et les décisions prises en route, puis recopie-les dans le bilan. S'il trouve plusieurs défauts, fais une seule mission de correction groupée.
 
 **Exemple sans code.** Lot 2 : cinq fiches de sociétés fictives. `prospecteur` les rédige, chaque fait avec sa source. `relecteur` reçoit les fiches et les sources : « Conformité : la fiche 4 n'a pas de date de consultation. Qualité : fiche 3, effectif 40, la source dit 14. » `prospecteur` corrige ces deux points, `relecteur` revoit ces deux points, le lot 3 commence.
 
@@ -80,7 +80,7 @@ Après le dernier lot, `verificateur` contrôle l'ensemble face à la demande d'
 - Pour chaque lot, le relecteur n'est pas celui qui a produit.
 - Les noms, formes et valeurs livrés sont ceux de la fiche, à l'identique.
 - `python3 <dossier Fondateur>/scripts/relais.py etat <projet>` ne montre ni défaut grave ouvert ni question sans réponse.
-- Aucun lot n'a commencé avant la clôture du précédent.
+- Aucun lot n'a commencé avant la clôture de ceux dont il dépend.
 - Le contrôle final porte sur l'ensemble et date d'après la dernière correction ; le bilan cite les mineurs reportés et les décisions.
 
 *Adapté de `subagent-driven-development` (Jesse Vincent, MIT), voir `THIRD_PARTY_NOTICES.md`.*

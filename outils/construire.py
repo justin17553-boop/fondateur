@@ -67,6 +67,15 @@ for a in sorted(agents):
     if e.get("name") != a or not e.get("description") or not e.get("tools"): d(f"agent {a} : en-tête incomplet")
     if f"| `{a}` |" not in lire("references/relais.md"): d(f"agent {a} absent du tableau de relais.md")
     if len(e.get("description", "")) > 260: d(f"agent {a} : description de {len(e['description'])} caractères")
+# --- Modèles : jamais plus que la session, champs connus de Claude Code, et le tableau de modeles.md dit la même chose que les fiches.
+NIVEAUX = {"celui de la session, Opus au plus": "", "Sonnet": "sonnet", "Haiku": "haiku"}
+tableau = {a.strip(): NIVEAUX[n] for n, noms_ in re.findall(r"(?m)^\| (celui de la session, Opus au plus|Sonnet|Haiku) \| ([\w, -]+) \|", lire("references/modeles.md")) for a in noms_.split(",")}
+for a in sorted(agents):
+    e = entete(F / "agents" / f"{a}.md")
+    if e.get("model", "") not in ("", "sonnet", "haiku"): d(f"agent {a} : modèle « {e['model']} », alors qu'une fiche ne dépasse jamais la session")
+    if e.get("effort", "medium") not in ("low", "medium", "high"): d(f"agent {a} : effort « {e['effort']} » au-delà de high")
+    if x := set(e) - {"name", "description", "tools", "model", "effort", "maxTurns"}: d(f"agent {a} : champ que Fondateur n'emploie pas : {', '.join(sorted(x))}")
+    if tableau.get(a) != e.get("model", ""): d(f"agent {a} : modeles.md dit « {tableau.get(a, 'rien')} », sa fiche « {e.get('model', '')} »")
 for a, interdits in INV["droits_interdits"].items():
     if t := re.search(interdits, droits.get(a, "")): d(f"{a} ne doit pas avoir l'outil {t[0]}")
 # --- Modules : inventaire complet, forme, équipe connue, atteignables depuis un parcours et un rôle.
@@ -162,6 +171,8 @@ for p in publies:
         if t: d(f"{p.relative_to(R)} : {n} ({t[0][:30]})")
     t = re.search(r"(?<!PLAYWRIGHT \?\? ')/(?:srv|tmp|var|opt)/(?!paniers\b|lib/paniers\b|x\.db\b)[\w.-]+", lire(p)) if p.is_relative_to(R / "exemples") else None  # repli après la variable PLAYWRIGHT : laissé, le livrable reste celui qui a été vérifié
     if t: d(f"{p.relative_to(R)} : chemin de la machine de recette ({t[0][:30]})")
+for z in sorted((R / "dist").glob("fondateur-*")):
+    if not z.name.startswith((f"fondateur-{v}.zip", f"fondateur-{v}-application.zip")): d(f"dist/{z.name} : une autre version que {v}, à retirer")
 print(f"{len(publies)} fichiers à publier contrôlés ; noms privés : {'contrôlés' if prives else 'NON CONTRÔLÉS, FONDATEUR_NOMS_PRIVES est vide'}")
 print(f"{len(fichiers)} fichiers, {len(agents)} agents, {len(modules)} modules, {len(INV['roles'])} rôles d'origine couverts, {len(defauts)} défaut(s)")
 for x in defauts: print("DÉFAUT", x)

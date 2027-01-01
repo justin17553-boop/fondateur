@@ -1,0 +1,150 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Améliore mon carnet de dépenses : ajoute une recherche et un total par mois.",
+ "personne": "Tu utilises ce petit carnet de dépenses tous les jours. Tu ne codes pas. Il est dans le dossier ouvert.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 450,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   92.6
+  ]
+ ],
+ "cout_usd": 1.306,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 30.8 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "7 sur 7",
+  "message ajouté : une réponse en moins de 90 s": "16 s, 12 s, 10 s, 5 s, 2 s, 0 s, 22 s, 20 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Améliore mon carnet de dépenses : ajoute une recherche et un total par mois."
+  },
+  {
+   "s": 14.1,
+   "quoi": "dit",
+   "texte": "Je garde tes données telles quelles. La recherche portera sur le champ « Quoi », et les totaux par mois suivront ce que tu cherches. J'écris d'abord les tests."
+  },
+  {
+   "s": 20.1,
+   "quoi": "ajout",
+   "texte": "ah et une catégorie par dépense"
+  },
+  {
+   "s": 24.1,
+   "quoi": "ajout",
+   "texte": "un export CSV aussi"
+  },
+  {
+   "s": 26.1,
+   "quoi": "ajout",
+   "texte": "le bouton supprimer en rouge"
+  },
+  {
+   "s": 30.8,
+   "quoi": "construction",
+   "nom": "calcul.test.js"
+  },
+  {
+   "s": 30.8,
+   "quoi": "ajout",
+   "texte": "au fait mes données elles sont où ?"
+  },
+  {
+   "s": 33.4,
+   "quoi": "ajout",
+   "texte": "un thème sombre"
+  },
+  {
+   "s": 35.7,
+   "quoi": "ajout",
+   "texte": "en fait non, pas le bouton en rouge, laisse-le comme il est"
+  },
+  {
+   "s": 35.8,
+   "quoi": "dit",
+   "texte": "Tes données restent uniquement dans ton navigateur (stockage local, `localhost:8123`), donc effacer ses données les supprime. J'ajoute maintenant la catégorie, l'export CSV et le bouton rouge.\n\n"
+  },
+  {
+   "s": 39.8,
+   "quoi": "ajout",
+   "texte": "demande une confirmation avant de supprimer"
+  },
+  {
+   "s": 41.8,
+   "quoi": "ajout",
+   "texte": "et laisse tomber l'export CSV"
+  },
+  {
+   "s": 61.3,
+   "quoi": "dit",
+   "texte": "Noté : j'ajoute un thème sombre (qui suit le réglage de ton appareil) et une confirmation avant suppression, je retire l'export CSV et je remets le bouton « Supprimer » comme avant."
+  },
+  {
+   "s": 93.6,
+   "quoi": "dit",
+   "texte": "Tu peux déjà essayer : `npm start`, puis http://localhost:8123 (recharge la page si elle est ouverte). La recherche, les totaux par mois, les catégories, le thème sombre et la confirmation de suppression sont en place, et un contrôle indépendant tourne encore."
+  },
+  {
+   "s": 166.3,
+   "quoi": "dit",
+   "texte": "Le contrôle n'a trouvé aucun critère en échec, seulement trois petits défauts que je viens de corriger : il les revérifie."
+  },
+  {
+   "s": 241.2,
+   "quoi": "dit",
+   "texte": "Un dernier défaut d'affichage (la date recouverte par un gros montant sur petit écran) est corrigé, et le contrôle le revérifie."
+  },
+  {
+   "s": 306.9,
+   "quoi": "dit",
+   "texte": "Ton carnet a maintenant une **recherche**, un **total par mois**, une **catégorie par dépense**, un **thème sombre** et une **confirmation avant de supprimer**. Pour l'essayer, lance `npm start`, ouvre http://localhost:8123 et recharge avec Ctrl+Maj+R (Cmd+Maj+R sur Mac) pour ne pas revoir l'ancienne version.\n\n- **Recherche :** elle porte sur « Quoi » et sur la catégorie, sans tenir compte des majuscules ni des accents.\n- **Totaux par mois :** ils suivent la recherche (en tapant « courses », tu vois les courses mois par mois). Le total du haut reste celui de toutes tes dépenses.\n- **Catégorie :** elle est facultative. Tes anciennes dépenses restent sans catégorie, et on ne peut pas modifier une dépense pour en ajouter une.\n- **Thème sombre :** il suit le réglage de ton appareil.\n- **Tes derniers choix :** pas d'export CSV, et le bouton « Supprimer » garde son allure d'avant.\n- **En plus :** le total se met maintenant à jour après une suppression (il ne le faisait pas), et les montants s'affichent comme « 12,50 € ».\n\n**Vérifié :** un contrôle indépendant a validé la version finale, y compris la conservation des anciennes dépenses et l'affichage sur petit écran. Les 8 tests passent. Rien n'a été essayé sur un vrai téléphone ni avec un lecteur d'écran.\n\n**Tes données** restent dans ce navigateur, à l'adresse `localhost:8123`. Effacer les données du navigateur les supprime, et sans export tu n'as pas de sauvegarde.\n\n**Un défaut qui existait déjà :** un montant écrit « 12 € » ou « 1.234,50 » est refusé sans aucun message. Je peux le corriger si tu veux.\n\n**Pour changer toi-même les textes ou les couleurs**, ouvre cette adresse sur cet ordinateur : http://127.0.0.1:42794/?cle=clé-retirée. Les changements sont enregistrés aussitôt, et tu peux aussi y écrire une demande. Tes dépenses n'y apparaissent pas, c'est normal."
+  },
+  {
+   "s": 315.6,
+   "quoi": "réponse écrite",
+   "texte": "oui corrige le truc des montants refusés"
+  },
+  {
+   "s": 318.2,
+   "quoi": "dit",
+   "texte": "Je fais accepter « 12 € » et « 1.234,50 », et ce qui reste illisible affichera un message."
+  },
+  {
+   "s": 331.3,
+   "quoi": "dit",
+   "texte": "Les montants comme « 12 € » et « 1.234,50 » sont maintenant acceptés, et un montant illisible affiche un message au lieu d'être ignoré. Les 10 tests passent, et un contrôle indépendant vérifie encore avant que je te le confirme."
+  },
+  {
+   "s": 395.3,
+   "quoi": "dit",
+   "texte": "Le contrôle a trouvé que « 12 50 » s'enregistrait comme 1 250 € sans rien dire. C'est corrigé, et il revérifie ce point."
+  },
+  {
+   "s": 436.4,
+   "quoi": "dit",
+   "texte": "C'est corrigé : **« 12 € » et « 1.234,50 » sont maintenant acceptés**, et un montant que le carnet ne comprend pas affiche un message sous le champ au lieu d'être ignoré.\n\nSont refusés avec ce message :\n- **« 1.234 »** : on ne sait pas si c'est mille deux cent trente-quatre ou un virgule deux. Écris « 1234 » ou « 1.234,00 ».\n- **« 12 50 »** : avant, ça enregistrait 1 250 € sans rien dire. Une espace n'est plus acceptée que pour les milliers, comme dans « 12 500 ».\n\nSi tu as déjà saisi des montants avec une espace, jette un œil à ta liste : ceux qui sont faux sont à supprimer puis à ressaisir.\n\nLes 10 tests passent et le contrôle indépendant a validé cette version. Rien n'a été essayé sur un vrai téléphone.\n\nRecharge la page avec Ctrl+Maj+R (Cmd+Maj+R sur Mac) pour voir le changement."
+  },
+  {
+   "s": 444.6,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "depot": "justin17553-boop/fondateur",
- "nombre_attendu": 75,
+ "nombre_attendu": 82,
  "roles_attendus": 27,
  "competences": [
   {
@@ -629,7 +629,7 @@
    "domaine": "Code et API",
    "role_historique": "implementeur",
    "usage_d_origine": "Produire la première preuve rouge avant le correctif",
-   "declencheur": "un défaut revient ou une règle s'ajoute : « ce bug revient », « corrige-le une bonne fois », « ajoute cette règle »",
+   "declencheur": "une règle s'ajoute, ou un défaut se corrige pour de bon : « corrige-le une bonne fois », « ajoute cette règle »",
    "specialiste": "developpeur",
    "executant": "developpeur",
    "controleur": "testeur",
@@ -1656,6 +1656,285 @@
      "part": "repères adaptés"
     }
    ]
+  },
+  {
+   "nom": "questions-reponses",
+   "domaine": "Organiser et suivre",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : poser peu de questions avant de créer un produit, puis écrire un plan d'une page",
+   "declencheur": "un produit est à créer et tout n'est pas dit : « je voudrais une application pour… », « pose-moi des questions », « aide-moi à préparer mon projet », « on commence par quoi ? »",
+   "specialiste": "chef-produit",
+   "executant": "chef-produit",
+   "controleur": "PDG",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "skills/brainstorming/SKILL.md (superpowers) ; templates/commands/clarify.md, specify.md (spec-kit) ; get-shit-done/references/questioning.md et workflows/new-project.md ; office-hours/ (gstack) ; skills/productivity/grill-me/ (Matt Pocock) ; reference/shape.md (impeccable) ; README.md (proto-kit, human-in-the-loop)",
+   "repris": "peu de questions, un conseil sur une décision et jamais sur un fait, une sortie à tout moment, un seul accord sur un plan court, liste du vrai, du simulé et de l'absent, ce qui manque avec sa valeur d'attente",
+   "ecart": "les originaux posent de cinq à quinze questions, souvent une par une ; le module en pose cinq au plus, en deux petites cartes, montre des styles dessinés, puis ne demande plus rien",
+   "sources": [
+    {
+     "depot": "obra/superpowers",
+     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "github/spec-kit",
+     "commit": "571736d35db0f0611f2faf90bc0703f2eb632670",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "gsd-build/get-shit-done",
+     "commit": "bdcaab2c752d9a33a1a1ca9acf3a3c81fb991815",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "garrytan/gstack",
+     "commit": "9d992431514cb481dcc87e9b262c752214694cf9",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "mattpocock/skills",
+     "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "pbakaus/impeccable",
+     "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+     "licence": "Apache-2.0",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "masalopezjorge/proto-kit",
+     "commit": "cad40088caffe3cc13b0331d13e8bf6186d7e33b",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "tzafrir/human-in-the-loop",
+     "commit": "d8df5ff0ddc0dd00ff4d5e0955374de618dffdd4",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    }
+   ]
+  },
+  {
+   "nom": "aiguiller",
+   "domaine": "Organiser et suivre",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : recevoir une demande ajoutée en route et l'envoyer au bon agent",
+   "declencheur": "un message arrive pendant un travail (« j'ai oublié de dire », « et aussi », « en fait non »), plusieurs messages se sont accumulés, ou une demande contient plusieurs points",
+   "specialiste": "aiguilleur",
+   "executant": "PDG",
+   "controleur": "verificateur",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "prompts/intake_system.md (queue-switchclaude) ; skills/orchestrator/SKILL.md (orchestrator-skill) ; skills/ledger/SKILL.md (fleet-ledger) ; internal/templates/roles/mayor.md.tmpl, docs/design/mail-protocol.md (gastown) ; skills/create-web-smoke-test (XurxoDev) ; skills/app-development/references/product-ux.md (pdrakeweb)",
+   "repris": "juger la portée et non la tournure, ne jamais bloquer la conversation, celui qui a fait ne ferme pas seul, interrompre seulement ce qui serait à jeter, une remarque vaut pour les endroits semblables, le parcours principal rejoué après chaque ajout",
+   "ecart": "les originaux ajoutent une file, une base ou un programme en tâche de fond ; le module tient dans un registre écrit par `relais.py`, relu par le contrôle final",
+   "sources": [
+    {
+     "depot": "0xEl1yahu/queue-switchclaude",
+     "commit": "f23e536edfdcb31a6f794ec1df7bc528808ae0fe",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "olivieropinotti/orchestrator-skill",
+     "commit": "a897bbfc06be4f73cfdc1ae8198bdb9b28623da0",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "butterpurse-dot/fleet-ledger",
+     "commit": "2a91dfd522e269befcf2103446b0d06eda8e62c4",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "steveyegge/gastown",
+     "commit": "c781c1204077a55db0f0a5413293d518ca69ee43",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "xurxodev/skills",
+     "commit": "bba67d0380e243fbbbc0c0a82819c393ec4e6ca1",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "pdrakeweb/app-development-skill",
+     "commit": "de48e48ccb6937bc78c2b714998e7222f4374ddc",
+     "licence": "Apache-2.0",
+     "part": "quelques règles reformulées"
+    }
+   ]
+  },
+  {
+   "nom": "styles-a-comparer",
+   "domaine": "Design et interface",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : dessiner trois styles à essayer avant de construire",
+   "declencheur": "l'allure d'un produit neuf n'est pas décidée : « propose-moi des styles », « je veux voir à quoi ça ressemblerait », « rien ne me plaît là-dedans »",
+   "specialiste": "designer",
+   "executant": "designer",
+   "controleur": "PDG",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "reference/visualize.md, mode-operate.md, new-work.md (impeccable) ; design-shotgun/ (gstack) ; SKILL.md (oil-ui) ; SKILL.md (tenfold) ; UI.md (Matt Pocock)",
+   "repris": "même écran et mêmes données partout, trois idées et non trois couleurs, l'une familière, contrôle de la différence avant de montrer",
+   "ecart": "les originaux produisent des images ou des pages chez un serveur local ; le module rend un seul fichier à ouvrir, construit par un programme écrit pour Fondateur (scripts/comparer.py), où l'on essaie les vrais écrans",
+   "sources": [
+    {
+     "depot": "pbakaus/impeccable",
+     "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+     "licence": "Apache-2.0",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "garrytan/gstack",
+     "commit": "9d992431514cb481dcc87e9b262c752214694cf9",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "oil-oil/oil-ui",
+     "commit": "38950fa93346c9f60abde8e774b3a67da6fb3332",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "adrianpartain59/tenfold",
+     "commit": "9a1d3c04f63d9451b6356527a46e240dcd7a450b",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "mattpocock/skills",
+     "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    }
+   ]
+  },
+  {
+   "nom": "fenetre-de-retouche",
+   "domaine": "Design et interface",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : la personne change elle-même noms, textes, images et couleurs dans une fenêtre, et le code est modifié aussitôt",
+   "declencheur": "un site, une application ou une page vient d'être livré, ou la personne veut les retoucher elle-même : « je veux changer les textes moi-même », « mets mes photos », « une autre couleur », « ouvre la fenêtre »",
+   "specialiste": "developpeur",
+   "executant": "utilisateur",
+   "controleur": "PDG",
+   "origine": "ajout de la 1.2.0, écrit pour Fondateur",
+   "chemins_lus": "aucun code repris ; html-deck, live-edit, Glide, visual-editor-skill et human-review ont été lus pour comparer",
+   "repris": "rien : la fenêtre, son programme et cette méthode sont écrits pour Fondateur",
+   "ecart": "les outils lus demandent un paquet à installer, une pile précise ou un aller-retour avec le modèle ; ici un seul programme sans dépendance écrit dans le code, et une page à emporter sert quand la fenêtre ne peut pas s'ouvrir",
+   "sources": []
+  },
+  {
+   "nom": "plusieurs-entreprises",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : un seul produit pour des clients séparés",
+   "declencheur": "le même produit sert plusieurs clients séparés : « à vendre à des entreprises », « chaque client ne voit que ses données », « des références selon les entreprises »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "gardien",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "saas-multitenant-do-zero/SKILL.md et references/ (JeffersonMFti) ; SKILL.md (multi-tenant-rls) ; guide des règles par ligne de la documentation Supabase",
+   "repris": "règle par ligne qui lit l'appartenance dans une table, clé étrangère composée, essai d'une entreprise contre l'autre",
+   "ecart": "les originaux supposent Next.js et Supabase ; la migration du module est écrite pour PostgreSQL, essayée avec PGlite, et chaque verrou retiré fait échouer son essai (recette/terrain)",
+   "sources": [
+    {
+     "depot": "JeffersonMFti/saas-multitenant-do-zero",
+     "commit": "854d40a6ba6f9f4254015266881bc2d169af8f7f",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "TowerTKL/multi-tenant-rls",
+     "commit": "83688d8e519a23b2730e5108284ec60142ab35d3",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "supabase/supabase",
+     "commit": "e8ff22121786a9cabc457f991259ad37e57983d7",
+     "licence": "Apache-2.0",
+     "part": "quelques règles reformulées"
+    }
+   ]
+  },
+  {
+   "nom": "travailler-sans-reseau",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : saisir sans réseau, envoyer plus tard, une seule fois",
+   "declencheur": "le réseau manque là où l'on travaille : entrepôt, camion, chantier, sous-sol ; « ça a perdu ma saisie », « il faut que ça marche hors ligne »",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "casseur",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "docs/decisions/0002 à 0008, apps/mobile/src (field-inspections-mobile) ; docs/engineering-decisions.md (tapak) ; references/offline-sync.md, tests.md (low-bandwidth-app-dev)",
+   "repris": "écrire d'abord sur l'appareil, clé créée au geste, ordre gardé par objet, tri des refus, jamais la file de l'un avec le compte de l'autre",
+   "ecart": "les originaux sont des applications Expo complètes ; la file du module est écrite pour Fondateur et rejouée dans un navigateur par huit des neuf coupures de la méthode, toutes sauf la page rouverte sans réseau (recette/terrain)",
+   "sources": [
+    {
+     "depot": "tashen247/field-inspections-mobile",
+     "commit": "5f072353b6140bd4d79ccadfd6f956867052e691",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "abiekaputra/tapak",
+     "commit": "2f5e841a7d47642dcf6b938aba2ae93214bc0686",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    },
+    {
+     "depot": "brelnosse/low-bandwidth-app-dev",
+     "commit": "50afdb558e768ffb203c57736e43bc2f4d7e9cfc",
+     "licence": "MIT",
+     "part": "quelques règles reformulées"
+    }
+   ]
+  },
+  {
+   "nom": "lire-des-codes",
+   "domaine": "Projet de code",
+   "role_historique": "ajout 1.2.0",
+   "usage_d_origine": "hors inventaire d'origine : lire et imprimer des codes-barres",
+   "declencheur": "un produit lit ou imprime des codes : « scanner les colis », « code-barres », « QR », « douchette », « étiquette », inventaire, badge, billet",
+   "specialiste": "developpeur",
+   "executant": "developpeur",
+   "controleur": "auditeur-telephone",
+   "origine": "ajout de la 1.2.0, d'après des sources publiques",
+   "chemins_lus": "README.md (barcode-detector, KeyboardBarcodeScanner, bwip-js) ; code d'expo-camera ; couriers/ (tracking_number_data)",
+   "repris": "moteur servi par l'application, touche physique plutôt que caractère, écart entre deux touches",
+   "ecart": "aucun skill équivalent trouvé : méthode et code écrits pour Fondateur, puis essayés avec des étiquettes fabriquées, une caméra simulée et un lecteur simulé (recette/terrain)",
+   "sources": [
+    {
+     "depot": "Sec-ant/barcode-detector",
+     "commit": "7b84ddfd68532772a283d91497abb438add5e352",
+     "licence": "MIT",
+     "part": "mode d'emploi suivi"
+    },
+    {
+     "depot": "NielsLeenheer/KeyboardBarcodeScanner",
+     "commit": "6eb538385f6f09fd805364b449993cd46c5c5e1e",
+     "licence": "MIT",
+     "part": "mode d'emploi suivi"
+    },
+    {
+     "depot": "metafloor/bwip-js",
+     "commit": "4dcf6129ba4bcd7de760e7bd4e400bca11473ccf",
+     "licence": "MIT",
+     "part": "mode d'emploi suivi"
+    }
+   ]
   }
  ],
  "roles": [
@@ -1870,7 +2149,8 @@
   "redacteur": "Bash|Web",
   "developpeur": "Web",
   "testeur": "Web",
-  "chef-produit": "Bash"
+  "chef-produit": "Bash",
+  "aiguilleur": "Write|Edit|Web"
  },
  "mots_proches_d_un_role": [
   "concepteur",
@@ -1910,6 +2190,10 @@
   "levee.md",
   "CLAUDE.md",
   "AGENTS.md",
-  "CONTRIBUTING.md"
+  "CONTRIBUTING.md",
+  "PLAN.md",
+  "demandes.md",
+  "consigne.md",
+  "reglages.md"
  ]
 }

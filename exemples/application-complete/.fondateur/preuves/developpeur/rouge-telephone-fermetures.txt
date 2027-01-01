@@ -1,0 +1,277 @@
+Fri Jan  1 04:00:44 UTC 2027
+
+> paniers-de-lysande@1.0.0 test
+> node --disable-warning=ExperimentalWarning --test "server/tests/*.test.js"
+
+TAP version 13
+# Subtest: semaine : la forme du contrat
+ok 1 - semaine : la forme du contrat
+  ---
+  duration_ms: 46.177615
+  type: 'test'
+  ...
+# Subtest: commander puis revoir sa commande ; rien d’autre que prénom et téléphone n’est gardé
+ok 2 - commander puis revoir sa commande ; rien d’autre que prénom et téléphone n’est gardé
+  ---
+  duration_ms: 57.450862
+  type: 'test'
+  ...
+# Subtest: même clé dix fois en même temps : une seule ligne, la même réponse
+ok 3 - même clé dix fois en même temps : une seule ligne, la même réponse
+  ---
+  duration_ms: 61.407695
+  type: 'test'
+  ...
+# Subtest: C4 : 20 demandes ensemble quand il reste 5 paniers
+ok 4 - C4 : 20 demandes ensemble quand il reste 5 paniers
+  ---
+  duration_ms: 125.57014
+  type: 'test'
+  ...
+# Subtest: complet indique ce qui reste ; la base refuse aussi une écriture directe
+ok 5 - complet indique ce qui reste ; la base refuse aussi une écriture directe
+  ---
+  duration_ms: 60.133042
+  type: 'test'
+  ...
+# Subtest: C3 : la limite change le vendredi visé, et l’ancien formulaire est prévenu
+ok 6 - C3 : la limite change le vendredi visé, et l’ancien formulaire est prévenu
+  ---
+  duration_ms: 14.931796
+  type: 'test'
+  ...
+# Subtest: C3 et C6 : annulation avant la limite, effacement immédiat, répétable ; refus ensuite
+ok 7 - C3 et C6 : annulation avant la limite, effacement immédiat, répétable ; refus ensuite
+  ---
+  duration_ms: 16.963881
+  type: 'test'
+  ...
+# Subtest: C6 : prénom et téléphone effacés 30 jours après le retrait, pas avant
+ok 8 - C6 : prénom et téléphone effacés 30 jours après le retrait, pas avant
+  ---
+  duration_ms: 15.476691
+  type: 'test'
+  ...
+# Subtest: saisies refusées avec le bon champ, sans écriture
+ok 9 - saisies refusées avec le bon champ, sans écriture
+  ---
+  duration_ms: 22.438041
+  type: 'test'
+  ...
+# Subtest: demandes illisibles, trop grandes, mauvaise méthode, jeton inconnu
+ok 10 - demandes illisibles, trop grandes, mauvaise méthode, jeton inconnu
+  ---
+  duration_ms: 15.414634
+  type: 'test'
+  ...
+# Subtest: la base se rouvre : données et jetons conservés
+ok 11 - la base se rouvre : données et jetons conservés
+  ---
+  duration_ms: 10.59169
+  type: 'test'
+  ...
+# Subtest: C5 : liste avec le mot de passe, refusée sans lui ; déconnexion et expiration
+ok 12 - C5 : liste avec le mot de passe, refusée sans lui ; déconnexion et expiration
+  ---
+  duration_ms: 116.355243
+  type: 'test'
+  ...
+# Subtest: connexion limitée après des échecs, puis rouverte
+ok 13 - connexion limitée après des échecs, puis rouverte
+  ---
+  duration_ms: 85.338677
+  type: 'test'
+  ...
+# Subtest: commandes limitées par adresse
+ok 14 - commandes limitées par adresse
+  ---
+  duration_ms: 41.809725
+  type: 'test'
+  ...
+# Subtest: journal : ni prénom, ni téléphone, ni jeton, ni mot de passe, ni adresse demandée
+ok 15 - journal : ni prénom, ni téléphone, ni jeton, ni mot de passe, ni adresse demandée
+  ---
+  duration_ms: 35.061442
+  type: 'test'
+  ...
+# Subtest: site, gestion, application et repli ; en-têtes de sécurité
+ok 16 - site, gestion, application et repli ; en-têtes de sécurité
+  ---
+  duration_ms: 32.403131
+  type: 'test'
+  ...
+# Subtest: les fichiers de site/assets/ sont servis
+ok 17 - les fichiers de site/assets/ sont servis
+  ---
+  duration_ms: 22.770544
+  type: 'test'
+  ...
+# Subtest: aucune sortie de dossier, même par lien symbolique
+ok 18 - aucune sortie de dossier, même par lien symbolique
+  ---
+  duration_ms: 19.49604
+  type: 'test'
+  ...
+# Subtest: 5 paniers par téléphone et par vendredi, quelle que soit l’écriture du numéro
+not ok 19 - 5 paniers par téléphone et par vendredi, quelle que soit l’écriture du numéro
+  ---
+  duration_ms: 83.099314
+  type: 'test'
+  location: 'server/tests/limites.test.js:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    0612345678
+    
+    201 !== 422
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 422
+  actual: 201
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/limites.test.js:14:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 20 demandes ensemble avec le même téléphone : 5 paniers, pas un de plus
+not ok 20 - 20 demandes ensemble avec le même téléphone : 5 paniers, pas un de plus
+  ---
+  duration_ms: 166.593447
+  type: 'test'
+  location: 'server/tests/limites.test.js:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    20 !== 5
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 5
+  actual: 20
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/limites.test.js:30:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: l’effacement à 30 jours passe même avec beaucoup de commandes le même vendredi
+ok 21 - l’effacement à 30 jours passe même avec beaucoup de commandes le même vendredi
+  ---
+  duration_ms: 38.504854
+  type: 'test'
+  ...
+# Subtest: FERMETURES : la semaine et la commande passent au vendredi ouvert suivant
+not ok 22 - FERMETURES : la semaine et la commande passent au vendredi ouvert suivant
+  ---
+  duration_ms: 24.890879
+  type: 'test'
+  location: 'server/tests/limites.test.js:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '2027-01-08'
+    - '2027-01-22'
+               ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2027-01-22'
+  actual: '2027-01-08'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/limites.test.js:47:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: FERMETURES : liste lue depuis le réglage, vide par défaut, faute de frappe refusée
+not ok 23 - FERMETURES : liste lue depuis le réglage, vide par défaut, faute de frappe refusée
+  ---
+  duration_ms: 1.111424
+  type: 'test'
+  location: 'server/tests/limites.test.js:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    
+    null !== []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ~
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://server/tests/limites.test.js:59:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+ok 24 - hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+  ---
+  duration_ms: 0.991318
+  type: 'test'
+  ...
+# Subtest: hiver : mercredi 20:00:00 vise le vendredi suivant
+ok 25 - hiver : mercredi 20:00:00 vise le vendredi suivant
+  ---
+  duration_ms: 0.159348
+  type: 'test'
+  ...
+# Subtest: été : la limite suit l’heure de Paris (UTC+2), pas UTC
+ok 26 - été : la limite suit l’heure de Paris (UTC+2), pas UTC
+  ---
+  duration_ms: 0.983644
+  type: 'test'
+  ...
+# Subtest: jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+ok 27 - jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+  ---
+  duration_ms: 0.330587
+  type: 'test'
+  ...
+# Subtest: le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+ok 28 - le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+  ---
+  duration_ms: 0.137004
+  type: 'test'
+  ...
+# Subtest: la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+ok 29 - la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+  ---
+  duration_ms: 0.141732
+  type: 'test'
+  ...
+# Subtest: semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+ok 30 - semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+  ---
+  duration_ms: 0.102965
+  type: 'test'
+  ...
+# Subtest: dates : ajout de jours à travers les années, vendredi réel seulement
+ok 31 - dates : ajout de jours à travers les années, vendredi réel seulement
+  ---
+  duration_ms: 0.18659
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 27
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 548.079151
+code de retour : 1

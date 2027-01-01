@@ -1,0 +1,69 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Ajoute une recherche dans mon carnet de dépenses, par mot et par montant.",
+ "personne": "Tu utilises ce petit carnet de dépenses tous les jours. Tu ne codes pas.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 99,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.331,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 31.2 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "2 sur 2",
+  "message ajouté : une réponse en moins de 90 s": "12 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Ajoute une recherche dans mon carnet de dépenses, par mot et par montant."
+  },
+  {
+   "s": 20.4,
+   "quoi": "ajout",
+   "texte": "c'est quoi le fichier calcul.test.js ?"
+  },
+  {
+   "s": 31.2,
+   "quoi": "construction",
+   "nom": "calcul.test.js"
+  },
+  {
+   "s": 32.2,
+   "quoi": "dit",
+   "texte": "`calcul.test.js` couvre les calculs (lecture du montant, total, recherche) et `npm test` les rejoue, sans que la page s'en serve. La recherche passe ses 6 tests ; je la teste maintenant dans un vrai navigateur.\n\n"
+  },
+  {
+   "s": 59.1,
+   "quoi": "dit",
+   "texte": "La recherche est ajoutée à ton carnet, sous le total. Lance `npm start`, puis ouvre http://localhost:8123.\n\n- **Par mot** : la liste se filtre pendant que tu tapes, sans tenir compte des majuscules ni des accents (« cafe » trouve « Café »). La recherche porte sur « Quoi », pas sur la date.\n- **Par montant** : « au moins » et « au plus », valeurs comprises. Pour un montant précis, écris le même dans les deux cases.\n- **Résultat** : une ligne indique combien de dépenses sont trouvées et leur somme. Le total du haut reste celui de tout le carnet.\n- **Ajout pendant une recherche** : la recherche s'efface, pour que la nouvelle dépense ne reste pas cachée.\n\n**Vérifié par moi, sans contrôle indépendant :** les 6 tests passent. Dans Chrome, à la largeur d'un petit téléphone, j'ai essayé la recherche par mot et par montant, l'effacement, la suppression et l'ajout pendant une recherche, puis le rechargement de la page. Rien ne dépasse de l'écran et aucune erreur n'est apparue. Je n'ai pas essayé sur un vrai téléphone.\n\nLes fichiers modifiés sont `app.js`, `calcul.js`, `calcul.test.js` et `index.html`. La version d'avant est gardée dans `.fondateur/preuves/avant.zip`.\n\n**Pour changer toi-même les textes ou les couleurs**, une fenêtre de retouche est ouverte : http://127.0.0.1:42794/?cle=clé-retirée (elle ne s'ouvre que sur l'ordinateur où tourne cette session).\n\nDeux défauts étaient là avant et je ne les ai pas touchés :\n- les montants s'affichent avec un point et un seul chiffre (« 37.3 € » au lieu de « 37,30 € ») ;\n- à l'ajout, un montant mal écrit est refusé sans aucun message.\n\nJe peux corriger les deux si tu veux."
+  },
+  {
+   "s": 67.1,
+   "quoi": "réponse écrite",
+   "texte": "Oui, corrige les deux."
+  },
+  {
+   "s": 86.7,
+   "quoi": "dit",
+   "texte": "Les deux défauts sont corrigés ; recharge la page pour le voir.\n\n- **Montants** : ils s'affichent maintenant sous la forme « 37,30 € » partout (liste, total et résultat de la recherche).\n- **Montant mal écrit** : un message en rouge apparaît sous la case, par exemple « « douze » n'est pas un montant. Écris par exemple 12,50. ». Ta saisie reste en place, le curseur revient sur le montant, et le message disparaît dès que tu corriges.\n- **En plus** : tu peux écrire le signe € après le montant (« 12,50 € »), il est accepté.\n\nLes 8 tests passent. J'ai aussi essayé dans Chrome, à la largeur d'un petit téléphone, le refus, la correction, l'ajout et la recherche, sans erreur ni débordement. C'est mon propre contrôle, et je n'ai pas essayé sur un vrai téléphone.\n\nTes dépenses déjà enregistrées ne sont pas modifiées, seul leur affichage change."
+  },
+  {
+   "s": 94.4,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

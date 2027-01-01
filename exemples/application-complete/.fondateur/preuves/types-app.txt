@@ -1,0 +1,7 @@
+$ npm run typecheck
+code 0
+
+
+> paniers-de-lysande-app@1.0.0 typecheck
+> tsc --noEmit
+

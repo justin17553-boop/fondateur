@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="__LANGUE__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Retouches</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4fd8'/%3E%3Cpath d='M9 23l1.4-5L20 8.4a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L14 21.6z' fill='%23fff'/%3E%3C/svg%3E">
+<style nonce="__SEL__">
+:root {
+  color-scheme: light dark;
+  --fond: #e6e9ee; --panneau: #fff; --creux: #f4f6f8; --encre: #14171c; --doux: #545d69; --trait: #d5dae1; --bord: #878f9b;
+  --accent: #1f4fd8; --sur-accent: #fff; --accent-doux: #e7edfc; --non: #b3261e; --alerte: #7a4a00; --alerte-fond: #fff3dc; --oui: #17703d; --ombre: 0 12px 40px rgb(20 23 28 / .18);
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0e1013; --panneau: #1a1d22; --creux: #23272e; --encre: #eef0f3; --doux: #a8b0bc; --trait: #30353e; --bord: #7b8492;
+    --accent: #8fadff; --sur-accent: #0c1430; --accent-doux: #232d49; --non: #ff9d94; --alerte: #ffcf7a; --alerte-fond: #3a2c10; --oui: #7fd6a2; --ombre: 0 12px 40px rgb(0 0 0 / .5);
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: var(--fond); color: var(--encre); font: 15px/1.45 var(--police); -webkit-text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h2, h3, p, ul, ol, dl { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* Barre du haut */
+.barre { display: flex; align-items: center; gap: 10px 14px; padding: 9px 14px; background: var(--panneau); border-bottom: 1px solid var(--trait); }
+.qui { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.segments, .gestes { flex: none; }
+.lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.qui h1 { margin: 0; font-size: 1em; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barre select { max-width: 30ch; min-width: 0; text-overflow: ellipsis; }
+.segments { display: inline-flex; padding: 3px; border-radius: 9px; background: var(--creux); box-shadow: inset 0 0 0 1px var(--trait); }
+.segments button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--doux); font-weight: 550; }
+.segments [aria-pressed=true] { background: var(--panneau); color: var(--encre); box-shadow: 0 1px 3px rgb(0 0 0 / .18), 0 0 0 1px var(--trait); }
+#dit { flex: 1 1 14ch; min-width: 0; color: var(--doux); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dit::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--bord); vertical-align: 1px; }
+#dit:empty::before { display: none; }
+#dit.oui::before { background: var(--oui); }
+#dit.non { color: var(--non); }
+#dit.non::before { background: var(--non); }
+.gestes { display: flex; gap: 8px; }
+.bouton { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 0 13px; border: 1px solid var(--trait); border-radius: 8px; background: var(--panneau); font-weight: 550; }
+.bouton:hover:not(:disabled) { border-color: var(--bord); }
+.fort { border-color: var(--accent); background: var(--accent); color: var(--sur-accent); }
+.fort:hover:not(:disabled) { border-color: var(--accent); filter: brightness(1.08); }
+.bouton svg, .rond svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* La page montrée, et le panneau */
+.etabli { display: grid; grid-template-columns: minmax(0, 1fr) 376px; min-height: 0; }
+.scene { position: relative; display: grid; place-items: center; min-height: 0; padding: 16px; overflow: hidden; }
+#cadre { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px var(--trait), 0 6px 24px rgb(20 23 28 / .1); }
+#cadre.telephone { width: 390px; max-width: 100%; max-height: 844px; border-radius: 28px; }
+#vue { display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+.panneau { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; background: var(--panneau); border-left: 1px solid var(--trait); }
+.onglets { display: flex; padding: 0 8px; border-bottom: 1px solid var(--trait); }
+.onglets button { flex: 1; min-height: 44px; padding: 0 4px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--doux); font-weight: 550; }
+.onglets [aria-selected=true] { border-color: var(--accent); color: var(--encre); }
+.onglets button:focus-visible { outline-offset: -3px; }
+.contenu { overflow: auto; overscroll-behavior: contain; padding: 4px 18px 24px; transition: opacity .15s; }
+.contenu[inert] { opacity: .5; transition-delay: .3s; }
+.partie { padding: 16px 0; border-bottom: 1px solid var(--trait); }
+.partie:last-child { border: 0; }
+.partie > * + * { margin-top: 12px; }
+h2 { font-size: 18px; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 650; }
+.aide { color: var(--doux); font-size: 14px; }
+.ou { color: var(--doux); font: 12.5px/1.4 var(--code); overflow-wrap: anywhere; }
+.alerte { padding: 9px 11px; border-radius: 8px; background: var(--alerte-fond); color: var(--alerte); font-size: 14px; }
+.lien { padding: 4px 0; border: 0; background: none; color: var(--accent); font-weight: 550; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Champs */
+.reste { display: grid; gap: 8px; justify-items: start; padding: 9px 11px; border-radius: 8px; background: var(--creux); font-size: 14px; }
+.reste .bouton { text-align: left; padding-block: 6px; }
+.champ { display: grid; gap: 5px; }
+.champ > label, .nom-champ { font-size: 14px; font-weight: 600; }
+input[type=text], input[type=url], textarea, select { width: 100%; min-height: 40px; padding: 8px 11px; border: 1px solid var(--bord); border-radius: 8px; background: var(--panneau); }
+select { padding-right: 6px; }
+textarea { display: block; max-height: 40vh; resize: none; overflow: auto; field-sizing: content; line-height: 1.45; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: -1px; border-color: var(--accent); }
+.erreur { color: var(--non); font-size: 14px; }
+.case { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; }
+.case input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+textarea:disabled { opacity: .45; }
+.trous { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.trous input { width: auto; min-width: 7ch; flex: 1 1 auto; field-sizing: content; }
+.donnee { display: grid; gap: 2px; flex: 1 1 auto; font-size: 13px; color: var(--doux); }
+.donnee input { font-size: 15px; color: var(--encre); }
+.trous:has(.donnee) { align-items: end; }
+.calcule { padding: 4px 9px; border-radius: 6px; background: var(--creux); color: var(--doux); }
+
+/* Couleurs */
+.couleur { display: grid; grid-template-columns: 40px minmax(0, 1fr) 11ch; gap: 4px 11px; align-items: center; }
+.couleur > div { min-width: 0; }
+.couleur b { display: block; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.couleur b::first-letter { text-transform: uppercase; }
+.pastille { position: relative; width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .22), 0 0 0 1px var(--trait); overflow: hidden; }
+.pastille input { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.pastille:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.couleur input[type=text] { min-height: 36px; padding: 4px 8px; font: 13.5px var(--code); }
+.portee, .palette { grid-column: 1 / -1; }
+.portee { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; font-size: 14px; }
+.portee label { display: flex; gap: 7px; align-items: center; min-height: 28px; }
+.portee input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+.palette { display: flex; flex-wrap: wrap; gap: 6px; }
+.palette button { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .22), 0 0 0 1px var(--trait); }
+.reglage { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.reglage > span:first-child { min-width: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.pas { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pas output { min-width: 8ch; text-align: center; }
+.rond { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--trait); border-radius: 9px; background: var(--panneau); }
+.rond:hover:not(:disabled) { border-color: var(--bord); }
+
+/* Image, blocs, listes */
+.apercu { display: grid; place-items: center; height: 132px; border: 1px dashed var(--bord); border-radius: 10px; background: repeating-conic-gradient(var(--creux) 0 25%, var(--panneau) 0 50%) 0 0 / 18px 18px; overflow: hidden; }
+.apercu.dessus { border: 2px solid var(--accent); }
+.apercu img { max-width: 100%; max-height: 130px; object-fit: contain; }
+.rangee { display: flex; flex-wrap: wrap; gap: 8px; }
+.fil { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; color: var(--doux); font-size: 14px; }
+.fil button { min-height: 30px; padding: 0 7px; border: 0; border-radius: 6px; background: var(--creux); }
+.liste button { display: grid; grid-template-columns: 9.5ch minmax(0, 1fr); gap: 10px; width: 100%; min-height: 40px; padding: 7px 8px; border: 0; border-radius: 8px; background: none; text-align: left; }
+.liste button:hover { background: var(--creux); }
+.liste small { color: var(--doux); font-size: 13px; line-height: 1.6; }
+.liste span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.histoire li { padding: 11px 0; border-bottom: 1px solid var(--trait); }
+.histoire del { color: var(--doux); }
+.histoire ins { text-decoration: none; font-weight: 550; }
+.histoire del, .histoire ins { overflow-wrap: anywhere; }
+
+/* Demander à Claude */
+.demande { padding: 12px 18px 14px; border-top: 1px solid var(--trait); background: var(--creux); }
+.demande label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.demande > div { display: flex; gap: 8px; align-items: flex-end; }
+.demande textarea { max-height: 22vh; }
+.demandes { margin-top: 10px; max-height: 20vh; overflow: auto; font-size: 14px; }
+.demandes li { display: flex; gap: 9px; padding: 3px 0; }
+.demandes li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--bord); }
+.demandes .faite::before { background: var(--oui); }
+.demandes span { color: var(--doux); }
+
+dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); padding: 26px; border: 0; border-radius: 16px; background: var(--panneau); color: var(--encre); box-shadow: var(--ombre); }
+dialog::backdrop { background: rgb(14 16 19 / .5); }
+dialog > * + * { margin-top: 14px; }
+dialog textarea { height: 11em; field-sizing: fixed; font: 13px/1.5 var(--code); }
+dialog .histoire { max-height: 34vh; overflow: auto; }
+
+@media (min-width: 861px) and (max-width: 1250px) { .etabli { grid-template-columns: minmax(0, 1fr) 340px; } #annuler span, #refaire span { display: none; } }
+@media (max-width: 860px) {
+  .etabli { grid-template-columns: none; grid-template-rows: minmax(0, 1fr) auto; }
+  .scene { padding: 0; }
+  #cadre, #cadre.telephone { width: 100%; max-height: none; border-radius: 0; }
+  .panneau { max-height: 52dvh; border: 0; border-top: 1px solid var(--trait); box-shadow: 0 -8px 24px rgb(20 23 28 / .1); }
+  .panneau.repos .contenu, .panneau.repos .demande { display: none; }
+  .barre { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .barre .segments button { padding: 0 9px; }
+  .barre .bouton { padding: 0 11px; }
+  .qui { order: 8; flex: 0 1 46%; }
+  .barre select { width: 100%; max-width: none; min-height: 36px; }
+  #vues, #annuler span, #refaire span { display: none; }
+  .qui h1, .qui:not(:has(select:not([hidden]))) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #dit { order: 9; white-space: normal; line-height: 1.3; }
+  .gestes { margin-left: auto; }
+  .contenu { padding: 0 14px 16px; }
+  .demande { padding: 8px 10px; }
+  .demande label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demandes { margin-top: 6px; max-height: 9vh; }
+  @media (max-height: 560px) { .contenu:focus-within ~ .demande { display: none; } }
+  input[type=text], input[type=url], textarea, select { font-size: 16px; }   /* en dessous, l'iPhone zoome tout seul */
+}
+@media (pointer: coarse) { .segments button, .bouton { min-height: 44px; } .rond, .pastille { width: 44px; height: 44px; } .couleur { grid-template-columns: 44px minmax(0, 1fr) 12ch; } .palette button { width: 36px; height: 36px; } .liste button, .fil button, .portee label { min-height: 44px; } }
+@media (prefers-reduced-motion: no-preference) { .segments button, .bouton { transition: background .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<header class="barre">
+  <div class="qui"><h1 id="projet"></h1><select id="pages" data-nom="page" hidden></select></div>
+  <div class="segments" id="modes" role="group" data-nom="modes"><button type="button" data-mode="retoucher" aria-pressed="true" data-t="retoucher"></button><button type="button" data-mode="utiliser" aria-pressed="false" data-t="utiliser"></button></div>
+  <div class="segments" id="vues" role="group" data-nom="vues"><button type="button" data-vue="telephone" aria-pressed="false" data-t="telephone"></button><button type="button" data-vue="ordinateur" aria-pressed="true" data-t="ordinateur"></button></div>
+  <p id="dit" role="status"></p>
+  <div class="gestes">
+    <button type="button" class="bouton" id="annuler" data-nom="annuler" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 2.5 6.5 6 10M3 6.5h6.5a4 4 0 0 1 0 8H7"/></svg><span data-t="annuler"></span></button>
+    <button type="button" class="bouton" id="refaire" data-nom="refaire" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3 3.5 3.5L10 10M13 6.5H6.5a4 4 0 0 0 0 8H9"/></svg><span data-t="refaire"></span></button>
+    <button type="button" class="bouton fort" id="terminer" data-t="terminer"></button>
+  </div>
+</header>
+<main class="etabli">
+  <section class="scene" data-nom="scene"><div id="cadre"><iframe id="vue" data-nom="scene"></iframe></div></section>
+  <aside class="panneau" id="panneau" data-nom="panneau">
+    <div class="onglets" role="tablist" id="onglets"></div>
+    <div class="contenu" id="contenu" role="tabpanel" tabindex="-1"></div>
+    <form class="demande" id="demande">
+      <label for="souhait" data-t="demander"></label>
+      <div><textarea id="souhait" rows="1"></textarea><button class="bouton" data-t="envoyer"></button></div>
+      <ul class="demandes" id="demandes" hidden></ul>
+    </form>
+  </aside>
+</main>
+<dialog id="fin" data-nom="boite"></dialog>
+<script nonce="__SEL__">
+(() => {
+'use strict';
+const R = /*__REGLAGES__*/null, EN = R.langue === 'en', $ = id => document.getElementById(id), tactile = matchMedia('(pointer: coarse)').matches, CLIC = EN ? tactile ? 'Tap' : 'Click' : tactile ? 'Toucher' : 'Cliquer sur';
+const T = EN ? {
+  hors: 'This page cannot be edited here', horsAide: 'It is a file, an error or another site. The previous page is still there.', revenir: 'Back to the previous page',
+  boite: 'Your changes', retoucher: 'Edit', utiliser: 'Use', telephone: 'Phone', ordinateur: 'Computer', annuler: 'Undo', refaire: 'Redo', terminer: 'Done', page: 'Page shown', modes: 'What a click does', vues: 'Width of the page', scene: 'Your page', panneau: 'What can be changed',
+  element: 'Element', couleurs: 'Colors', site: 'Page', histoire: 'History', demander: 'Anything else? Ask Claude', envoyer: 'Send', sujet: x => `About: ${x}`,
+  toucher: `${CLIC} what you want to change`, toucherAide: 'A text, an image, a button: what can be changed shows up here. Each change is written to the code right away.', tout: 'Everything on this screen', filtrer: 'Search in this list',
+  encours: 'Saving…', enregistre: 'Saved', dans: (f, l) => `in ${f}, line ${l}`, rien: 'Nothing changed', annule: 'Undone', refait: 'Redone', prete: `${CLIC} a text, an image or a color`, enUtilisation: 'The page works as usual: open a screen, then go back to Edit', perdu: 'This could not be saved.', imprevu: 'This gesture failed, and nothing was changed. Try again, or ask Claude below.', repete: n => `The app shows it ${n} times: the change applies to all of them.`,
+  texte: 'Text', gras: 'In bold', italique: 'In italics', petit: 'In small', liens: 'Link text', suite: 'Text, next part', alt: 'Description of the image, read aloud', placeholder: 'Example shown in the field', nomLu: 'Name read aloud', bulle: 'Tooltip', altVide: 'Empty: the image is only decoration.',
+  calcule: 'This text comes from a calculation or from the data of the app.', demanderCela: 'Ask Claude to change it', garde: x => `This app keeps its data in this browser: it still shows the earlier version of “${x}”. The change is in the code.`, gardeAide: 'What was typed here to try it out will be erased.', repartir: 'Start again from the data in the code', tous: n => `In all ${n} places at once`, plusieurs: n => `The code has this text in ${n} places. Which one?`, jumeaux: n => `Also change it on ${n} other page${n > 1 ? 's' : ''}`, aussiLa: n => `Also change it in ${n} other place${n > 1 ? 's' : ''} of the code`, ensemble: n => `Written in ${n} places in the code: they change together.`, trous: 'The gray parts are worked out by the app.', donnees: 'This comes from the data of the app: it changes everywhere the app shows it.', nombre: 'A number is needed here, for example 12 or 8.50.',
+  lien: 'Where this link goes', lienCalcule: 'This address is worked out by the app.', image: 'Image', imageFond: 'Background image', changerImage: 'Change the image', imageAide: 'Or drop a file on the image. A heavy photo is made lighter.', imageCalculee: 'This image is chosen by the app.', reduire: 'Preparing the image…', heic: 'This browser cannot open this photo. Save it as JPEG, or open this window in Safari.',
+  apparence: 'Look', couleurTexte: 'Text color', couleurFond: 'Background', couleurTrait: 'Border', taille: 'Text size', partout: n => n > 1 ? `Everywhere (${n} places)` : 'Everywhere', ici: 'Only here', commun: 'Same as everywhere', plusGrand: 'Larger', plusPetit: 'Smaller', aussi: 'Colors of the site', codeCouleur: 'color code', lisible: (a, b) => `Hard to read on this background: contrast ${a}, ${b} needed.`,
+  bloc: 'This block', monter: 'Move up', descendre: 'Move down', dupliquer: 'Duplicate', supprimer: 'Delete', dedans: 'Inside:',
+  palette: 'Colors of the site', paletteAide: 'Each color changes everywhere it is used.', sombre: 'Dark mode', autres: 'Other colors in the code', aucune: 'No color in the code of this page.', places: n => `${n} place${n > 1 ? 's' : ''}`, polices: 'Fonts', actuelle: 'Current font', systeme: 'Same as the device', moderne: 'Modern', arrondie: 'Rounded', classique: 'Classic, with serifs', douce: 'Soft', machine: 'Typewriter', policeAide: 'These fonts are already on phones and computers: nothing to download.', tailles: 'Sizes and corners', dures: n => `${n} text${n > 1 ? 's are' : ' is'} hard to read on this screen.`, montrer: 'Show me',
+  nom: 'Name of the site or app', nomActuel: 'Name today', nomNeuf: 'New name', ouNom: n => n ? `Found in ${n} place${n > 1 ? 's' : ''}.` : 'This name is nowhere in the pages.', nomCoupe: o => `Still the old name, because it is written there in two pieces: ${o}. ${CLIC} it in the page to change it.`, nomLaisses: 'Left alone, because an address or a technical name uses it:', renommer: 'Change it everywhere', nomReste: (a, n) => n ? `“${a}” is still written in ${n} other place${n > 1 ? 's' : ''}.` : `“${a}” is still written in other places.`, nomPartout: v => `Use “${v}” everywhere`, onglet: 'Title of the browser tab', description: 'Sentence for search engines', descriptionAide: 'About 150 characters: what someone finds here.',
+  vide: 'This text cannot be empty. To take it out, use Delete.', videHistoire: 'No change yet.', avant: 'Changes from an earlier time are already in the code. To undo one, ask Claude: it kept the list.', demandeVide: 'Write what you want changed first.', partie: 'Sent. Claude replies in the conversation.', attend: 'waiting', faite: 'done',
+  finie: 'Everything is saved', finieRien: 'No change', finieAide: 'Every change is already in the code. You can close this window and go back to the conversation.', pasImage: 'There is no image here', cache: 'Done. The app went back to its first screen', coupee: 'This window is no longer connected to the code', coupeeAide: 'What was already saved is safe. To carry on, ask Claude in the conversation:', rouvre: 'Open the retouch window again', fermer: 'Close',
+  seuleFin: 'Send your changes to Claude', seuleAide: 'Copy this text, then paste it in the conversation. Claude writes the changes in the code.', copier: 'Copy for Claude', copie: 'Copied. Now paste it in the conversation.', seuleTexte: 'See the text to copy', seuleMain: 'This browser did not copy it. Select the text below, then copy it.', seuleImages: n => n > 1 ? 'Attach these photos to your message:' : 'Attach this photo to your message:', seuleTete: n => `Here are my changes for “${n}”:`, aFaire: 'For Claude to do', continuer: 'Keep editing', pret: 'Kept here. Press Done to send everything to Claude', pasGarde: 'Not sent yet: press Done before closing', retoucherPage: `${CLIC} what you want to change. When it looks right, press Done.`,
+  genres: { grandTitre: 'Main title', titre: 'Title', bouton: 'Button', lien: 'Link', image: 'Image', dessin: 'Drawing', texte: 'Text', champ: 'Field', etiquette: 'Label', ligne: 'List item', liste: 'List', menu: 'Menu', entete: 'Top of page', pied: 'Bottom of page', partie: 'Section', tableau: 'Table', case: 'Cell', figure: 'Figure', legende: 'Caption', formulaire: 'Form', citation: 'Quote', question: 'Question', video: 'Video', page: 'Page', bloc: 'Block' },
+  faits: { texte: 'Text', couleur: 'Color', taille: 'Size', police: 'Font', lien: 'Link', image: 'Image', nom: 'Name everywhere', rempli: 'Filled in everywhere', supprimer: 'Deleted', dupliquer: 'Duplicated', monter: 'Moved up', descendre: 'Moved down' },
+} : {
+  hors: 'Cette page ne se retouche pas ici', horsAide: 'C’est un fichier, une erreur ou un autre site. La page d’avant est toujours là.', revenir: 'Revenir à la page d’avant',
+  boite: 'Retouches', retoucher: 'Retoucher', utiliser: 'Utiliser', telephone: 'Téléphone', ordinateur: 'Ordinateur', annuler: 'Annuler', refaire: 'Refaire', terminer: 'Terminer', page: 'Page montrée', modes: 'Ce que fait un clic', vues: 'Largeur de la page', scene: 'La page', panneau: 'Ce qui se change',
+  element: 'Élément', couleurs: 'Couleurs', site: 'Page', histoire: 'Historique', demander: 'Autre chose à changer ? Le demander à Claude', envoyer: 'Envoyer', sujet: x => `Au sujet de : ${x}`,
+  toucher: `${CLIC} ce qui doit changer`, toucherAide: 'Un texte, une image, un bouton : ce qui se change apparaît ici. Chaque changement est écrit aussitôt dans le code.', tout: 'Tout ce qui se voit sur cet écran', filtrer: 'Chercher dans cette liste',
+  encours: 'Enregistrement…', enregistre: 'Enregistré', dans: (f, l) => `dans ${f}, ligne ${l}`, rien: 'Rien n’a changé', annule: 'Annulé', refait: 'Refait', prete: `${CLIC} un texte, une image ou une couleur`, enUtilisation: 'La page marche comme d’habitude : ouvrir un écran, puis revenir à « Retoucher »', perdu: 'Ce changement n’a pas pu être enregistré.', imprevu: 'Ce geste n’a pas marché, et rien n’a été changé. Réessayer, ou le demander à Claude en bas.', repete: n => `L’application le montre ${n} fois : le changement vaut pour tous.`,
+  texte: 'Texte', gras: 'En gras', italique: 'En italique', petit: 'En petit', liens: 'Texte du lien', suite: 'Suite du texte', alt: 'Description de l’image, lue à voix haute', placeholder: 'Exemple montré dans le champ', nomLu: 'Nom lu à voix haute', bulle: 'Bulle au survol', altVide: 'Vide : l’image n’est qu’un décor.',
+  calcule: 'Ce texte vient d’un calcul ou des données de l’application.', demanderCela: 'Demander à Claude de le changer', garde: x => `Cette application garde ses données dans ce navigateur : elle montre encore l’ancienne version de « ${x} ». Le changement est bien dans le code.`, gardeAide: 'Ce qui a été saisi ici pour l’essayer sera effacé.', repartir: 'Repartir des données du code', tous: n => `Aux ${n} endroits à la fois`, plusieurs: n => `Ce texte est à ${n} endroits dans le code. Lequel changer ?`, jumeaux: n => `Changer aussi sur ${n} autre${n > 1 ? 's' : ''} page${n > 1 ? 's' : ''}`, aussiLa: n => `Changer aussi à ${n} autre${n > 1 ? 's' : ''} endroit${n > 1 ? 's' : ''} du code`, ensemble: n => `Écrit à ${n} endroits du code : ils changent ensemble.`, trous: 'Les parties grises sont calculées par l’application.', donnees: 'Cela vient des données de l’application : le changement vaut partout où elle l’affiche.', nombre: 'Ici, il faut un nombre, par exemple 12 ou 8,50.',
+  lien: 'Où mène ce lien', lienCalcule: 'Cette adresse est calculée par l’application.', image: 'Image', imageFond: 'Image de fond', changerImage: 'Changer l’image', imageAide: 'Ou déposer un fichier sur l’image. Une photo lourde est allégée.', imageCalculee: 'Cette image est choisie par l’application.', reduire: 'Préparation de l’image…', heic: 'Ce navigateur n’ouvre pas cette photo. L’enregistrer en JPEG, ou ouvrir cette fenêtre dans Safari.',
+  apparence: 'Apparence', couleurTexte: 'Couleur du texte', couleurFond: 'Fond', couleurTrait: 'Contour', taille: 'Taille du texte', partout: n => n > 1 ? `Partout (${n} endroits)` : 'Partout', ici: 'Seulement ici', commun: 'Comme partout', plusGrand: 'Plus grand', plusPetit: 'Plus petit', aussi: 'Couleurs du site', codeCouleur: 'code de la couleur', lisible: (a, b) => `Difficile à lire sur ce fond : contraste ${a}, il faut ${b}.`,
+  bloc: 'Ce bloc', monter: 'Monter', descendre: 'Descendre', dupliquer: 'Recopier', supprimer: 'Supprimer', dedans: 'Dans :',
+  palette: 'Couleurs du site', paletteAide: 'Chaque couleur change partout où elle sert.', sombre: 'Mode sombre', autres: 'Autres couleurs du code', aucune: 'Aucune couleur dans le code de cette page.', places: n => `${n} endroit${n > 1 ? 's' : ''}`, polices: 'Polices', actuelle: 'Police actuelle', systeme: 'Celle de l’appareil', moderne: 'Moderne', arrondie: 'Arrondie', classique: 'Classique, à empattements', douce: 'Douce', machine: 'Machine à écrire', policeAide: 'Ces polices sont déjà sur les téléphones et les ordinateurs : rien à télécharger.', tailles: 'Tailles et arrondis', dures: n => `${n} texte${n > 1 ? 's sont difficiles' : ' est difficile'} à lire sur cet écran.`, montrer: 'Montrer',
+  nom: 'Nom du site ou de l’application', nomActuel: 'Nom actuel', nomNeuf: 'Nouveau nom', ouNom: n => n ? `Trouvé à ${n} endroit${n > 1 ? 's' : ''}.` : 'Ce nom n’est nulle part dans les pages.', nomCoupe: o => `Reste à l’ancien nom, parce qu’il y est écrit en deux morceaux : ${o}. ${tactile ? 'Le toucher' : 'Cliquer dessus'} dans la page pour le changer.`, nomLaisses: 'Laissé tel quel, parce qu’une adresse ou un nom technique s’en sert :', renommer: 'Changer partout', nomReste: (a, n) => n ? `« ${a} » est encore écrit à ${n} autre${n > 1 ? 's' : ''} endroit${n > 1 ? 's' : ''}.` : `« ${a} » est encore écrit ailleurs.`, nomPartout: v => `Mettre « ${v} » partout`, onglet: 'Titre de l’onglet du navigateur', description: 'Phrase pour les moteurs de recherche', descriptionAide: 'Environ 150 caractères : ce que l’on trouve ici.',
+  vide: 'Ce texte ne peut pas être vide. Pour l’enlever : « Supprimer ».', videHistoire: 'Aucun changement pour l’instant.', avant: 'Les changements d’une autre fois sont déjà dans le code. Pour revenir sur l’un d’eux, le demander à Claude : il en a gardé la liste.', demandeVide: 'Écrire d’abord ce qui doit changer.', partie: 'Envoyé. Claude répond dans la conversation.', attend: 'en attente', faite: 'fait',
+  finie: 'Tout est enregistré', finieRien: 'Aucun changement', finieAide: 'Chaque changement est déjà dans le code. Cette fenêtre peut être fermée : la suite est dans la conversation.', pasImage: 'Il n’y a pas d’image à cet endroit', cache: 'C’est fait. L’application est revenue à son premier écran', coupee: 'Cette fenêtre n’est plus reliée au code', coupeeAide: 'Ce qui était enregistré est gardé. Pour continuer, écrire à Claude dans la conversation :', rouvre: 'Rouvre la fenêtre de retouche', fermer: 'Fermer',
+  seuleFin: 'Envoyer les changements à Claude', seuleAide: 'Copier ce texte, puis le coller dans la conversation. Claude écrit les changements dans le code.', copier: 'Copier pour Claude', copie: 'Copié. Il reste à le coller dans la conversation.', seuleTexte: 'Voir le texte à copier', seuleMain: 'Ce navigateur ne l’a pas copié. Sélectionner le texte ci-dessous, puis le copier.', seuleImages: n => n > 1 ? 'Joindre ces photos au message :' : 'Joindre cette photo au message :', seuleTete: n => `Voici mes retouches pour « ${n} » :`, aFaire: 'À faire par Claude', continuer: 'Continuer', pret: 'Gardé ici. « Terminer » envoie le tout à Claude', pasGarde: 'Pas encore envoyé : « Terminer » avant de fermer', retoucherPage: `${CLIC} ce qui doit changer. Quand tout est bon : « Terminer ».`,
+  genres: { grandTitre: 'Grand titre', titre: 'Titre', bouton: 'Bouton', lien: 'Lien', image: 'Image', dessin: 'Dessin', texte: 'Texte', champ: 'Champ', etiquette: 'Étiquette', ligne: 'Ligne', liste: 'Liste', menu: 'Menu', entete: 'Haut de page', pied: 'Bas de page', partie: 'Partie', tableau: 'Tableau', case: 'Case', figure: 'Figure', legende: 'Légende', formulaire: 'Formulaire', citation: 'Citation', question: 'Question', video: 'Vidéo', page: 'Page', bloc: 'Bloc' },
+  faits: { texte: 'Texte', couleur: 'Couleur', taille: 'Taille', police: 'Police', lien: 'Lien', image: 'Image', nom: 'Nom partout', rempli: 'Complété partout', supprimer: 'Supprimé', dupliquer: 'Recopié', monter: 'Monté', descendre: 'Descendu' },
+};
+const POLICES = { systeme: 'system-ui, sans-serif', moderne: '"Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif', arrondie: 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", Quicksand, Nunito, sans-serif', classique: 'Charter, "Iowan Old Style", Georgia, Cambria, serif', douce: 'Optima, Candara, "Noto Sans", source-sans-pro, sans-serif', machine: 'ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace' };
+const ICONES = { monter: 'M8 13V3M4 7l4-4 4 4', descendre: 'M8 3v10M4 9l4 4 4-4', dupliquer: 'M6 6h7v7H6zM3 10V3h7', supprimer: 'M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5 5 13h6l.5-8.5', plus: 'M8 3v10M3 8h10', moins: 'M3 8h10' };
+const petit = matchMedia('(max-width: 860px)'), vue = $('vue'), contenu = $('contenu');
+let etat = null, elu = null, attendu = null, mode = 'retoucher', onglet = 'element', liste = [], peuLisibles = 0, tour = 0, ici = null, coupee = false, libre = false;
+
+/** Construit un élément. Le texte passe toujours par des nœuds : jamais de balise venue de la page. */
+const h = (nom, props, ...enfants) => {
+  const e = document.createElement(nom);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'fond') e.style.background = v;
+    else if (k in e && !/^(list|role)$/.test(k)) e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...enfants.flat(2).filter(x => x !== null && x !== undefined && x !== false && x !== ''));
+  return e;
+};
+const icone = nom => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONES[nom]); s.append(p); return s; };
+let compte = 0;
+const id = () => `c${++compte}`, partie = (...x) => h('section', { className: 'partie' }, ...x), endroit = ou => ou ? T.dans(ou[0], ou[1]) : '';
+const dit = (phrase, sorte = '') => { $('dit').textContent = $('dit').title = phrase; $('dit').className = sorte; };
+const net = t => String(t || '').replace(/\s+/g, ' ').trim();
+const vers = m => vue.contentWindow && vue.contentWindow.postMessage(m, R.seule ? '*' : R.origine);
+
+// --- Liaison avec le programme, ou mémoire de la page quand elle est seule
+const MOI = Math.random().toString(36).slice(2);   // cet onglet, parmi ceux ouverts sur la même fenêtre
+const envoyer = async (nom, corps, entetes = { 'Content-Type': 'application/json' }) => {
+  const paquet = corps instanceof Blob ? corps : JSON.stringify(corps || {});
+  let r;
+  try { r = await fetch('/' + nom, { method: 'POST', headers: { ...entetes, 'X-Cle': R.cle, 'X-Onglet': MOI }, body: paquet, keepalive: typeof paquet === 'string' && paquet.length < 50000 }); } catch { throw Object.assign(new Error(T.perdu), { coupe: true }); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.erreur || T.perdu), { relire: d.relire });
+  return d;
+};
+const poste = R.seule ? seul() : {
+  etat: async url => { const r = await fetch('/etat?url=' + encodeURIComponent(url || ''), { headers: { 'X-Cle': R.cle } }); if (!r.ok) throw new Error(T.perdu); return r.json(); },
+  image: (d, blob) => envoyer('image', blob, { 'Content-Type': 'application/octet-stream', 'X-Infos': encodeURIComponent(JSON.stringify(d)) }),
+  ...Object.fromEntries(['quoi', 'changer', 'ici', 'bloc', 'nom', 'annuler', 'refaire', 'demande', 'libre', 'fermer'].map(n => [n, d => envoyer(n, d)])),
+};
+
+// --- Un changement à la fois, dans l'ordre ; ce qui attend part avant toute autre chose
+let file = Promise.resolve();
+const attente = new Set();
+const enFile = faire => { file = file.then(faire).catch(echec); return file; };
+const vider = () => { for (const f of [...attente]) f(); return file; };
+let rate = false;
+/** Un refus porte sa phrase. Toute autre erreur est un défaut de cette fenêtre : elle se lit dans la console, la personne lit une phrase simple. */
+const echec = e => { rate = true; const refus = e.constructor === Error; if (!refus) console.error(e); dit(refus && e.message || T.imprevu, 'non'); if (e.relire) return recharger(); if (e.coupe) couper(); };
+const saisie = (ecrire, delai = 550) => {
+  let minuterie, valeur, plein = false;
+  const partir = () => { clearTimeout(minuterie); attente.delete(partir); if (!plein) return file; plein = false; return enFile(() => ecrire(valeur)); };
+  return { change(v) { valeur = v; plein = true; attente.add(partir); clearTimeout(minuterie); minuterie = setTimeout(partir, delai); dit(T.encours); }, partir };
+};
+const ditPret = r => dit(r.garde ? T.pret : T.pasGarde, r.garde ? 'oui' : '');   // page à emporter : le vert, seulement pour ce que le navigateur garde
+const noter = r => {
+  rate = false;
+  if (r.gestes) { etat.gestes = r.gestes; etat.annuler = r.annuler; etat.refaire = r.refaire; }
+  $('annuler').disabled = !etat.annuler; $('refaire').disabled = !etat.refaire;
+  if (r.rien || !R.seule) dit(r.rien ? T.rien : `${T.enregistre} ${endroit(r.ou)}`, 'oui'); else ditPret(r);
+  if (onglet === 'histoire') montrer();
+  return r;
+};
+/** Écrit, et recommence une fois avec un repère neuf si le code a bougé entre-temps. */
+const ecrire = async (faire, relire) => { try { return noter(await faire()); } catch (e) { if (e.relire !== true) throw e; await relire(); return noter(await faire()); } };
+const relireElement = el => async () => { el.q = await poste.quoi(el.d); };
+const relireEtat = async () => { etat = { ...etat, ...await poste.etat(ici) }; vers({ fenetre: 'mode', regles: etat.style.regles }); };
+/** La page a sa propre clé : la fenêtre la donne une fois, le navigateur la garde. */
+const entrer = chemin => { vue.src = `${R.origine}/__fdr__/entrer?${new URLSearchParams({ cle: R.page, vers: chemin })}`; };
+const recharger = (n = null, suite = false) => vers({ fenetre: 'recharger', n, suite });   // « suite » : la page se relit toute seule, la personne reste où elle en est
+
+// --- Couleurs et tailles : essai immédiat dans la page, puis écriture
+const regle = (s, corps) => (s.conditions || []).reduceRight((c, x) => `${x}{${c}}`, `${s.selecteur || ':root'}{${corps}}`);
+const essayer = (s, valeur) => vers({ fenetre: 'essai', css: regle(s, `${s.nom}:${valeur}${s.nom.startsWith('--') ? '' : ' !important'}`) });
+const apresStyle = async r => { if (!r.rien) { await relireEtat(); vers({ fenetre: 'styles', css: R.seule ? poste.css() : null }); } return r; };
+const hexa = v => /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : /^#[0-9a-f]{3}$/i.test(v) ? '#' + [...v.slice(1)].map(c => c + c).join('').toLowerCase() : null;
+const toile = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const enHexa = v => {
+  const t = /^\s*[\d.]+(deg)?\s+[\d.]+%\s+[\d.]+%\s*$/.test(v) ? `hsl(${v})` : /^\s*\d+[\s,]+\d+[\s,]+\d+\s*$/.test(v) ? `rgb(${v})` : v;
+  if (!toile || !CSS.supports('color', t)) return '#000000';
+  toile.clearRect(0, 0, 1, 1); toile.fillStyle = t; toile.fillRect(0, 0, 1, 1);
+  const d = toile.getImageData(0, 0, 1, 1).data, a = d[3] / 255 || 1;
+  return hexa(v) || '#' + [0, 1, 2].map(i => Math.min(255, Math.round(d[i] / (d[3] ? 1 : a))).toString(16).padStart(2, '0')).join('');
+};
+const palette = () => [...new Set((etat.style.variables || []).filter(v => v.genre === 'couleur').map(v => enHexa(v.valeur)))].slice(0, 14);
+const joli = nom => net(nom.replace(/^[-$@]+/, '').replace(/^(?:color|couleur|clr|c)-/, '').replace(/[-_]+/g, ' ')) || nom;
+
+/** Une couleur : pastille à ouvrir, code à taper. « change » reçoit la valeur, et dit si le geste continue. */
+const champCouleur = (nom, sous, valeur, change) => {
+  const c = id(), pastille = h('span', { className: 'pastille', fond: valeur }), choix = h('input', { type: 'color', value: valeur, 'aria-label': nom }), code = h('input', { type: 'text', value: valeur, id: c, maxLength: 9, spellcheck: false, autocapitalize: 'off', autocomplete: 'off', 'aria-label': `${nom}, ${T.codeCouleur}` });
+  const poser = (v, continu) => { pastille.style.background = v; choix.value = v; if (document.activeElement !== code) code.value = v; change(v, continu); };
+  choix.addEventListener('input', () => poser(choix.value, true));
+  choix.addEventListener('change', () => poser(choix.value, false));
+  code.addEventListener('input', () => { const v = hexa(code.value.trim().replace(/^(?!#)/, '#')); if (v) poser(v, true); });
+  code.addEventListener('blur', () => { code.value = choix.value; });
+  pastille.append(choix);
+  return h('div', { className: 'couleur' }, pastille, h('div', null, h('b', null, nom), sous && h('span', { className: 'aide' }, sous)), code);
+};
+const pas = (nom, valeur, change) => {
+  const o = h('output', null, valeur);
+  return h('div', { className: 'reglage' }, h('span', null, nom), h('span', { className: 'pas' }, h('button', { type: 'button', className: 'rond', 'aria-label': `${nom} : ${T.plusPetit}`, onclick: () => change(1 / 1.08, o) }, icone('moins')), o, h('button', { type: 'button', className: 'rond', 'aria-label': `${nom} : ${T.plusGrand}`, onclick: () => change(1.08, o) }, icone('plus'))));
+};
+const multiplier = (v, k) => v.replace(/(?<![\w.#-])(\d*\.?\d+)(px|rem|em|vw|vh|vmin|vmax|svh|dvh|cqi|cqw|ch|ex|pt|mm|cm|%)(?![\w%])/g, (_, n, u) => +(n * k).toPrecision(4) + u);
+
+// --- Onglet « Élément »
+const nomTexte = (t, k) => ({ strong: T.gras, b: T.gras, em: T.italique, i: T.italique, small: T.petit, a: T.liens })[t.genre] || (k ? T.suite : T.texte);
+const nomAttribut = g => ({ 'attribut:alt': T.alt, 'attribut:placeholder': T.placeholder, 'attribut:aria-label': T.nomLu, 'attribut:title': T.bulle, 'attribut:value': T.texte })[g] || T.texte;
+const ajuster = z => { if (!CSS.supports('field-sizing', 'content')) { z.style.height = 'auto'; z.style.height = z.scrollHeight + 2 + 'px'; } };
+
+const ailleurs = ({ jumeaux: l, endroits }) => endroits || l.some(x => x.code || x.fichier === etat.page || !/\.html?$/i.test(x.fichier)) ? T.aussiLa(endroits || l.length) : T.jumeaux(new Set(l.map(x => x.fichier)).size);
+/** Le même texte, le même lien ou la même image se trouve aussi ailleurs dans le code : une case à cocher, ou une phrase quand rien ne les distingue. */
+const aussiAilleurs = (x, refaire = () => {}) => {
+  if (!x?.jumeaux?.length) return { cles: () => [], vue: null };
+  if (x.ensemble) return { cles: () => x.jumeaux, vue: h('p', { className: 'aide' }, T.ensemble(x.ensemble)) };
+  const c = h('input', { type: 'checkbox', checked: x.repete, onchange: () => { if (c.checked || R.seule) refaire(); } });
+  return { cles: () => c.checked ? x.jumeaux : [], vue: h('label', { className: 'case' }, c, ailleurs(x)) };
+};
+/** Un numéro ou un e-mail changé partout : la page montre changés ses autres endroits aussi. « k » : le texte où la personne tape. */
+const repandre = (x, el, k, v, autres) => { if (x.endroits && autres.cles().length) vers({ fenetre: 'coordonnees', cle: x.cle, t: el.t, k, de: x.valeur, vers: v }); };
+let coupes = { nom: '', ou: [] };   // l'ancien nom, là où il est écrit en deux morceaux
+/** Change le nom partout : depuis l'onglet « Page », ou sous le texte où la personne vient de le changer. */
+const renommer = x => { vider(); enFile(async () => { const r = noter(await poste.nom({ ...x, essai: false })), n = elu?.d.n ?? null; await relireEtat(); if (R.seule) vers({ fenetre: 'nom', ...x }); else if (onglet === 'element') recharger(n, true); else recharger(); if (R.seule) ditPret(r); else dit(`${T.enregistre} : ${T.places(r.nombre)}`, 'oui'); coupes = { nom: x.ancien, ou: r.coupes }; if (r.coupes.length) onglet = 'site'; montrer(); }); };
+const TROU = /\[[^[\]:]{2,30}:[^[\]]{2,60}\]/;
+/** Elle clique sur le nom du site et le change : il reste à l'ancien dans le titre de l'onglet, le bas de page, les autres pages. La fenêtre le dit, et propose. De même pour « [à compléter : téléphone] ». */
+const nomAilleurs = texte => {
+  const avant = net(texte), ancien = TROU.exec(avant)?.[0] || net(etat.nom), d = ancien.length > 1 ? avant.indexOf(ancien) : -1, lettre = /[\p{L}\p{N}]/u, debut = avant.slice(0, d), fin = avant.slice(d + ancien.length);
+  if (d < 0 || lettre.test(debut.slice(-1)) || lettre.test(fin[0] || '')) return { vue: null, voir() {} };
+  const vue = h('div', { className: 'reste', role: 'status', hidden: true });
+  let tour = 0;
+  return { vue, async voir(v) {
+    const moi = ++tour, t = net(v), neuf = t.length > debut.length + fin.length && t.startsWith(debut) && t.endsWith(fin) ? net(t.slice(debut.length, t.length - fin.length)) : '';
+    let n = -1;
+    if (neuf && neuf !== ancien && neuf.length <= 80 && !neuf.includes(ancien)) { const r = await poste.nom({ ancien, neuf, essai: true }).catch(() => null); if (r) n = r.ailleurs ?? r.nombre; }
+    if (moi !== tour) return;
+    vue.hidden = !(n > 0);
+    vue.replaceChildren(...n > 0 ? [h('p', null, T.nomReste(ancien, R.seule ? 0 : n)), h('button', { type: 'button', className: 'bouton', onclick: () => renommer({ ancien, neuf }) }, T.nomPartout(neuf))] : []);
+  } };
+};
+const champTexte = (c, k) => {
+  const el = elu, texte = k < el.d.textes.length ? el.d.textes[k] : null, nom = texte ? nomTexte(texte, k) : nomAttribut(c.genre), i = id();
+  if (c.parts) return champATrous(c, k, nom);
+  if (!c.cle && !c.choix) return h('div', { className: 'champ' }, h('span', { className: 'nom-champ' }, nom), h('p', null, `« ${net(c.valeur)} »`), h('p', { className: 'aide' }, T.calcule), h('button', { type: 'button', className: 'lien', onclick: () => demander(`« ${net(c.valeur).slice(0, 80)} » : `) }, T.demanderCela));
+  const erreur = h('p', { className: 'erreur', id: i + 'e', hidden: true }), alt = c.genre === 'attribut:alt', debut = c.montre ?? c.valeur, zone = h('textarea', { id: i, rows: 1, value: debut, disabled: !!c.choix, 'aria-describedby': i + 'e', lang: document.documentElement.lang });
+  let dernier = debut, cles = c.choix ? [] : [c.cle];   // l'endroit du code est retenu ici : la suite de la frappe va au même, même si ce mot existe aussi ailleurs
+  Object.assign(zone, { k, tenu: [k, c.cle], propre: () => net(zone.value) === net(dernier) });
+  const autres = aussiAilleurs(c, () => { if (net(zone.value) !== net(c.valeur)) envoi.change(zone.value); }), nomDuSite = texte ? nomAilleurs(debut) : { voir() {} };
+  const envoi = saisie(async v => {
+    try {
+      const r = await ecrire(() => poste.changer({ cle: cles[0], valeur: v.trim(), de: c.valeur, jumeaux: autres.cles(), aussi: cles.slice(1) }), relireElement(el));
+      if (r.lien && el.d.lien) { el.d.lien.valeur = r.lien; vers({ fenetre: 'attribut', t: el.t, nom: 'href', valeur: r.lien }); const l = el === elu && contenu.querySelector('input[inputmode=url]'); if (l) l.value = r.lien; }
+    } catch (e) { erreur.textContent = e.message; erreur.hidden = false; throw e; }
+    repandre(c, el, k, v, autres);
+    if (texte) { texte.texte = v; if (el.d.textes[k]) el.d.textes[k].texte = v; } else el.d.attributs[c.genre.slice(9)] = v;
+    dernier = c.montre = v; if (el.q.champs[k]) el.q.champs[k].montre = v;
+    nomDuSite.voir(v);
+  });
+  const partir = () => {
+    ajuster(zone);
+    const v = c.lignes ? zone.value : zone.value.replace(/\n/g, ' ');
+    if (!v.trim() && !alt) { erreur.textContent = T.vide; erreur.hidden = false; return; }
+    erreur.hidden = true;
+    if (texte) vers({ fenetre: 'texte', t: el.t, k, valeur: v, ancien: el.d.n === null || texte.n === null || c.ou && c.ou[0] !== etat.page ? c.valeur : null });
+    else vers({ fenetre: 'attribut', t: el.t, nom: c.genre.slice(9), valeur: v });
+    if (v !== dernier) envoi.change(v);
+  };
+  zone.addEventListener('input', partir);
+  zone.addEventListener('blur', () => { if (!zone.value.trim() && !alt) { zone.value = dernier; partir(); } envoi.partir(); });
+  zone.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && (!e.shiftKey || !c.lignes)) { e.preventDefault(); envoi.partir(); } });
+  requestAnimationFrame(() => ajuster(zone));
+  return h('div', { className: 'champ' }, h('label', { htmlFor: i }, nom),
+    c.choix && h('p', { className: 'aide' }, T.plusieurs(c.choix.length)), c.choix && h('select', { 'aria-label': T.plusieurs(c.choix.length), onchange: e => { cles = e.target.value === '*' ? c.choix.map(x => x.cle) : [e.target.value]; zone.disabled = false; zone.focus(); } }, h('option', { value: '', disabled: true, selected: true }, '…'), h('option', { value: '*' }, T.tous(c.choix.length)), c.choix.map(x => h('option', { value: x.cle }, `${endroit(x.ou)} : ${x.extrait}`))),
+    zone, erreur, alt && h('p', { className: 'aide' }, T.altVide), autres.vue, nomDuSite.vue, c.ou && !c.choix && h('p', { className: 'ou' }, endroit(c.ou)));
+};
+let aRelire = false;
+const champATrous = (c, k, nom) => {
+  const el = elu, cases = [], erreur = h('p', { className: 'erreur', id: id(), hidden: true }), vus = c.parts.map(p => String(p.calcule ?? p.montre ?? p.valeur ?? p.fixe));
+  const bouts = c.parts.map((p, j) => {
+    if (!p.cle) { const fixe = p.calcule ?? p.fixe; return fixe === '' || net(fixe) ? h('span', { className: 'calcule' }, fixe || '…') : null; }
+    const entree = h('input', { type: 'text', inputMode: p.nombre ? 'decimal' : 'text', value: p.montre ?? p.valeur, 'aria-label': p.nom || `${nom}, ${j + 1}`, 'aria-describedby': erreur.id });
+    const faux = () => p.nombre && !/^\d{1,12}([.,]\d{1,4})?$/.test(entree.value.replace(/\s/g, ''));
+    const autres = aussiAilleurs(p, () => { if (entree.value.trim() !== p.valeur) envoi.change(entree.value.trim()); });
+    if (autres.vue) cases.push(autres.vue);
+    const envoi = saisie(async v => {
+      try { await ecrire(() => poste.changer({ cle: p.cle, valeur: v, de: p.valeur, jumeaux: autres.cles() }), relireElement(el)); repandre(p, el, k, v, autres); } catch (e) { erreur.textContent = e.message; erreur.hidden = false; throw e; }
+      p.montre = v; aRelire = !R.seule;
+    });
+    // L'application recalcule la phrase quand la page est relue : au moment où l'on quitte le champ, pas au milieu d'un mot
+    const quitter = () => envoi.partir().then(() => { if (aRelire) { aRelire = false; setTimeout(() => recharger(elu?.d.n ?? null, true), 350); } });
+    entree.addEventListener('input', () => {
+      const v = entree.value.trim();
+      erreur.hidden = true;
+      if (!v || faux()) return;
+      if (!R.seule) { const anciens = [...vus]; vus[j] = v; vers({ fenetre: 'parties', t: el.t, k, anciens, valeurs: vus }); }
+      envoi.change(v);
+    });
+    entree.addEventListener('blur', () => { if (entree.value.trim() && faux()) { erreur.textContent = T.nombre; erreur.hidden = false; } quitter(); });
+    entree.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); entree.blur(); } });
+    return p.nom ? h('label', { className: 'donnee' }, h('span', null, p.nom), entree) : entree;
+  });
+  return h('div', { className: 'champ' }, h('span', { className: 'nom-champ' }, nom), h('div', { className: 'trous' }, bouts), erreur, ...cases, h('p', { className: 'aide' }, c.parts.some(p => p.nom) ? T.donnees : T.trous), [...new Set((c.parts.some(p => p.ou) ? c.parts.filter(p => p.cle).map(p => p.ou || c.ou) : [c.ou]).map(endroit))].map(x => h('p', { className: 'ou' }, x)));
+};
+
+const portees = {};   // choix « partout » ou « seulement ici », gardé d'un élément à l'autre
+const choixPortee = (genre, source, change) => {
+  const el = elu, seul_ = poste.ici && el.d.n !== null && !R.seule, n = source?.nom?.startsWith('--') ? (etat.style.variables.find(v => v.cle === source.cle) || {}).usages : 0;
+  if (!source?.cle) return seul_ ? { valeur: () => 'ici', vue: h('p', { className: 'aide portee' }, T.ici, source?.ici && source.n === el.d.n && h('button', { type: 'button', className: 'lien', onclick: () => { vider(); enFile(() => ecrireIci(el, genre, '')); } }, T.commun)) } : null;
+  if (!seul_) return { valeur: () => 'partout', vue: h('p', { className: 'aide portee' }, T.partout(n)) };
+  const nom = id(), bouton = v => h('label', null, h('input', { type: 'radio', name: nom, checked: (portees[genre] || 'partout') === v, onchange: () => { portees[genre] = v; change(); } }), v === 'ici' ? T.ici : T.partout(n));
+  return { valeur: () => portees[genre] || 'partout', vue: h('div', { className: 'portee', role: 'radiogroup', 'aria-label': T.partout(0) }, bouton('partout'), bouton('ici')) };
+};
+const PROPRIETES = { texte: 'color', fond: 'background-color', taille: 'font-size' };
+const ecrireIci = async ({ d }, genre, valeur) => { await ecrire(() => poste.ici({ page: d.page, structure: d.structure, n: d.n, propriete: PROPRIETES[genre], valeur }), async () => {}); vers({ fenetre: 'poserStyle', n: d.n, nom: PROPRIETES[genre], valeur }); };
+const couleurElement = (genre, nom, c) => {
+  if (!c) return null;
+  const el = elu, s = c.source, portee = choixPortee(genre, s, () => {});
+  if (!portee) return null;
+  const envoi = saisie(v => portee.valeur() === 'ici' ? ecrireIci(el, genre, v) : ecrire(() => poste.changer({ cle: s.cle, valeur: v }), relireElement(el)).then(apresStyle), 350);
+  const change = (v, continu) => {
+    if (portee.valeur() === 'ici') vers({ fenetre: 'essai', css: `[data-fdr="${el.d.n}"]{${PROPRIETES[genre]}:${v} !important}` });
+    else essayer(s, s.valeur.slice(0, s.de) + v + s.valeur.slice(s.a));
+    envoi.change(v);
+    if (!continu) envoi.partir();
+  };
+  const p = h('div', { className: 'palette', role: 'group', 'aria-label': T.aussi }, palette().map(v => h('button', { type: 'button', fond: v, 'aria-label': v, title: v, onclick: () => { ligne.querySelector('[type=color]').value = v; ligne.querySelector('[type=text]').value = v; ligne.querySelector('.pastille').style.background = v; change(v, false); } })));
+  const ligne = champCouleur(nom, [s?.nom?.startsWith('--') && joli(s.nom), s?.conditions && sombre(s) && T.sombre].filter(Boolean).join(', '), enHexa(s?.cle ? s.valeur.slice(s.de, s.a) : c.valeur), change);
+  ligne.append(portee.vue, p);
+  return ligne;
+};
+const tailleElement = t => {
+  if (!t) return null;
+  const el = elu, s = t.source, portee = choixPortee('taille', s, () => {});
+  if (!portee) return null;
+  let taille = parseFloat(t.valeur), k = 1;
+  const envoi = saisie(async v => { if (portee.valeur() === 'ici') await ecrireIci(el, 'taille', `${+(taille / (t.racine || 16)).toFixed(3)}rem`); else { k = 1; await ecrire(() => poste.changer({ cle: s.cle, facteur: v }), relireElement(el)).then(apresStyle); } }, 450);
+  const ligne = pas(T.taille, `${Math.round(taille)} px`, (f, o) => {
+    if (taille * f < 9 || taille * f > 160) return;
+    taille *= f; k *= f; o.textContent = `${Math.round(taille)} px`;
+    if (portee.valeur() === 'ici') vers({ fenetre: 'essai', css: `[data-fdr="${el.d.n}"]{font-size:${taille}px !important}` }); else essayer(s, multiplier(s.valeur, k));
+    envoi.change(k);
+  });
+  return h('div', null, ligne, portee.vue);
+};
+const apparence = () => {
+  const { couleurs: c, taille, contraste } = elu.d, lignes = [couleurElement('texte', T.couleurTexte, c.texte), couleurElement('fond', T.couleurFond, c.fond), couleurElement('trait', T.couleurTrait, c.trait?.source ? c.trait : null), tailleElement(taille)].filter(Boolean);
+  if (!lignes.length) return null;
+  const nombre = x => x.toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
+  return partie(h('h3', null, T.apparence), contraste && contraste.rapport < contraste.voulu - .02 && h('p', { className: 'alerte' }, T.lisible(nombre(Math.floor(contraste.rapport * 10) / 10), nombre(contraste.voulu))), ...lignes);
+};
+
+const choisirImage = cible => {
+  const entree = h('input', { type: 'file', accept: 'image/*,.svg', hidden: true, onchange: () => entree.files[0] && prendreImage(cible, entree.files[0]) });
+  return entree;
+};
+const reduire = async (fichier, largeurVue) => {
+  if (/svg|gif/.test(fichier.type)) return { blob: fichier, largeur: 0, hauteur: 0 };
+  let i;
+  try { i = await createImageBitmap(fichier, { imageOrientation: 'from-image' }); } catch { throw new Error(T.heic); }
+  const k = Math.min(1, Math.max(1600, (largeurVue || 0) * 2) / Math.max(i.width, i.height)), c = h('canvas', { width: Math.round(i.width * k), height: Math.round(i.height * k) });
+  c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+  const en = (type, q) => new Promise(r => c.toBlob(r, type, q));
+  let blob = await en('image/webp', .86);
+  if (!blob || blob.type !== 'image/webp') blob = fichier.type === 'image/png' ? await en('image/png') : await en('image/jpeg', .86);
+  return { blob: k === 1 && fichier.size < blob.size && /png|jpeg|webp|avif/.test(fichier.type) && fichier.size < 400000 ? fichier : blob, largeur: c.width, hauteur: c.height };
+};
+const prendreImage = (cible, fichier, el = elu) => enFile(async () => {
+  dit(T.reduire);
+  const { blob, largeur, hauteur } = await reduire(fichier, el.d.image?.boite), envoi = { cle: cible.cle, jumeaux: cible.autres.cles().map(({ cle }) => ({ cle })), nom: fichier.name || 'image', largeur, hauteur, alt: el.d.attributs.alt || '' };
+  const r = await ecrire(() => poste.image(envoi, blob), relireElement(el));
+  if (R.seule) { vers({ fenetre: 'poserImage', n: el.d.n, url: r.url }); if (el.d.image) el.d.image.vue = r.url; montrer(); return; }
+  if (cible.ancienne && el.d.n === null) vers({ fenetre: 'image', ancienne: cible.ancienne, neuve: r.url });
+  if (el.d.n !== null && el.d.image && !el.d.image.dessin && cible.cle === (el.q.image || {}).cle) { vers({ fenetre: 'poserImage', n: el.d.n, url: r.url }); return; }
+  recharger(el.d.n, true);
+});
+const partieImage = (titre = null) => {
+  const d = elu.d, x = elu.q.image || null, fond = d.fondImage, autres = aussiAilleurs(x?.cle ? x : null), cible = x?.cle ? { cle: x.cle, ancienne: d.image.valeur, autres } : fond?.cle ? { cle: fond.cle, autres } : null;
+  elu.cible = cible;   // une photo collée ou déposée sur la page suit la même case
+  if (!d.image && !fond) return null;
+  titre ||= h('h3', null, d.image ? T.image : T.imageFond);
+  if (!cible) return partie(titre, h('p', { className: 'aide' }, T.imageCalculee), h('button', { type: 'button', className: 'lien', onclick: () => demander('') }, T.demanderCela));
+  const entree = choisirImage(cible), url = d.image?.vue || (/url\(["']?(.*?)["']?\)/.exec(fond?.vue || '') || [])[1];
+  const cadre = h('div', { className: 'apercu' }, url && h('img', { src: url, alt: '' }));
+  cadre.addEventListener('dragover', e => { e.preventDefault(); cadre.classList.add('dessus'); });
+  cadre.addEventListener('dragleave', () => cadre.classList.remove('dessus'));
+  cadre.addEventListener('drop', e => { e.preventDefault(); cadre.classList.remove('dessus'); if (e.dataTransfer.files[0]) prendreImage(cible, e.dataTransfer.files[0]); });
+  return partie(titre, cadre, entree, h('button', { type: 'button', className: 'bouton', onclick: () => entree.click() }, T.changerImage), h('p', { className: 'aide' }, T.imageAide), autres.vue, x?.ou && h('p', { className: 'ou' }, endroit(x.ou)));
+};
+
+const relatif = f => { const de = (etat.page || '').split('/').slice(0, -1), v = f.split('/'); while (de.length && v.length > 1 && de[0] === v[0]) { de.shift(); v.shift(); } return [...de.map(() => '..'), ...v].join('/'); };
+const partieLien = () => {
+  const el = elu, x = el.q.lien, i = id();
+  if (!x) return null;
+  if (!x.cle) return h('div', { className: 'champ' }, h('span', { className: 'nom-champ' }, T.lien), h('p', { className: 'ou' }, x.valeur), h('p', { className: 'aide' }, T.lienCalcule));
+  const erreur = h('p', { className: 'erreur', hidden: true }), entree = h('input', { type: 'text', id: i, value: x.valeur, list: i + 'l', inputMode: 'url', spellcheck: false, autocapitalize: 'off' });
+  const envoi = saisie(async v => { try { await ecrire(() => poste.changer({ cle: x.cle, valeur: v, de: x.valeur, jumeaux: autres.cles() }), relireElement(el)); el.d.lien.valeur = v; vers({ fenetre: 'attribut', t: el.t, nom: 'href', valeur: v }); repandre(x, el, -1, v, autres); } catch (e) { erreur.textContent = e.message; erreur.hidden = false; throw e; } }, 1100);
+  const autres = aussiAilleurs(x, () => { if (entree.value.trim() !== x.valeur) envoi.change(entree.value.trim()); });
+  entree.addEventListener('input', () => { erreur.hidden = true; if (entree.value.trim()) envoi.change(entree.value.trim()); });
+  entree.addEventListener('change', envoi.partir);
+  entree.addEventListener('keydown', e => { if (e.key === 'Enter') envoi.partir(); });
+  return h('div', { className: 'champ' }, h('label', { htmlFor: i }, T.lien), entree, erreur, autres.vue, h('datalist', { id: i + 'l' }, (etat.pages || []).map(p => h('option', { value: relatif(p.fichier) }, p.titre))));
+};
+const partieBloc = () => {
+  const el = elu, d = el.d, b = el.q.blocs?.[0]?.n === d.n ? el.q.blocs[0] : null;
+  if (!b && !d.chemin.length) return null;
+  const agir = geste => () => { vider(); enFile(async () => { const r = await ecrire(() => poste.bloc({ cle: (el.q.blocs[0] || {}).cle, geste, n: d.n }), relireElement(el)); elu = null; if (R.seule) { vers({ fenetre: 'retirer', n: d.n }); montrer(); } else { geler(); recharger(r.n ?? null); } }); };
+  const bouton = (g, actif = true) => h('button', { type: 'button', className: 'bouton', disabled: !actif, onclick: agir(g) }, icone(g), T[g]);
+  return partie(h('h3', null, T.bloc),
+    d.chemin.length > 0 && h('p', { className: 'fil' }, T.dedans, d.chemin.map((c, k) => h('button', { type: 'button', onclick: () => vers({ fenetre: 'choisir', parent: k }) }, T.genres[c.genre] || T.genres.bloc))),
+    b && h('div', { className: 'rangee' }, !R.seule && [bouton('monter', b.monter), bouton('descendre', b.descendre), bouton('dupliquer')], bouton('supprimer')));
+};
+const resume = d => `${(T.genres[d.genre] || T.genres.bloc).toLowerCase()}${d.extrait ? ` « ${d.extrait.slice(0, 60).replace(/[«»()]/g, ' ').replace(/\s+/g, ' ').trim()} »` : ''}`;
+
+let remplir = null;
+const vueElement = () => {
+  if (!elu) {
+    const filtre = h('input', { type: 'text', placeholder: T.filtrer, 'aria-label': T.filtrer }), ul = h('ul', { className: 'liste' });
+    remplir = () => ul.replaceChildren(...liste.map((x, k) => [x, k]).filter(([x]) => net(x.extrait).toLowerCase().includes(filtre.value.trim().toLowerCase())).map(([x, k]) => h('li', null, h('button', { type: 'button', onclick: () => vers({ fenetre: 'choisir', rang: k }) }, h('small', null, T.genres[x.genre] || T.genres.bloc), h('span', null, x.extrait || '…')))));
+    filtre.addEventListener('input', remplir); remplir();
+    return [partie(h('h2', null, T.toucher), h('p', { className: 'aide' }, R.seule ? T.retoucherPage : T.toucherAide)), liste.length && partie(h('h3', null, T.tout), liste.length > 8 && filtre, ul)];
+  }
+  const champs = elu.q.champs.map(champTexte), lien = partieLien(), titre = h('h2', null, T.genres[elu.d.genre] || T.genres.bloc), copies = elu.d.copies > 1 && h('p', { className: 'aide' }, T.repete(elu.d.copies));
+  if (elu.d.image) { const i = partieImage(titre); i.append(...champs, ...[lien, copies].filter(Boolean)); return [i, apparence(), partieBloc()]; }
+  return [partie(titre, copies, ...champs, lien), partieImage(), apparence(), partieBloc()];
+};
+
+// --- Onglets « Couleurs », « Page » et « Historique »
+const sombre = v => /prefers-color-scheme:\s*dark/.test((v.conditions || []).join()) || /dark|sombre|nuit|night/i.test(v.selecteur || '');
+const vueCouleurs = () => {
+  const s = etat.style, couleurs = s.variables.filter(v => v.genre === 'couleur'), claires = couleurs.filter(v => !sombre(v)), noires = couleurs.filter(sombre);
+  const ligne = v => { const envoi = saisie(x => ecrire(() => poste.changer({ cle: v.cle, valeur: x }), relireEtat).then(apresStyle), 350); return champCouleur(joli(v.nom), v.usages ? T.places(v.usages) : '', enHexa(v.valeur), (x, continu) => { essayer(v, /^[\d.]+(deg)?\s|^\d+[\s,]/.test(v.valeur) ? v.valeur : x); envoi.change(x); if (!continu) envoi.partir(); }); };
+  const dure = c => { let cles = c.cles; const envoi = saisie(x => ecrire(() => poste.changer({ cle: cles[0], valeur: x, aussi: cles.slice(1) }), relireEtat).then(apresStyle), 300); return champCouleur(c.valeur, T.places(cles.length), enHexa(c.valeur), (x, continu) => { envoi.change(x); if (!continu) envoi.partir(); }); };
+  const police = (v, nom, essai) => { const i = id(), envoi = saisie(x => ecrire(() => poste.changer({ cle: v.cle, valeur: x }), relireEtat).then(apresStyle), 0); return h('div', { className: 'champ' }, h('label', { htmlFor: i }, nom), h('select', { id: i, onchange: e => { const x = e.target.value === '' ? v.valeur : e.target.value; essayer(essai, x); envoi.change(x); } }, h('option', { value: '' }, `${T.actuelle} : ${v.valeur.split(',')[0].replace(/["']/g, '')}`), Object.entries(POLICES).map(([k, x]) => h('option', { value: x }, T[k])))); };
+  const tailles = s.variables.filter(v => v.genre === 'taille' && /^(?:[\d.]+(?:px|rem|em|%)|clamp\(.*|min\(.*|max\(.*)$/.test(v.valeur) && !sombre(v)).slice(0, 24);
+  const taille = v => { let k = 1; const envoi = saisie(x => { k = 1; return ecrire(() => poste.changer({ cle: v.cle, facteur: x }), relireEtat).then(apresStyle); }, 450); return pas(joli(v.nom), v.valeur.length > 12 ? '' : v.valeur, (f, o) => { k *= f; const x = multiplier(v.valeur, k); if (x.length <= 12) o.textContent = x; essayer(v, x); envoi.change(k); }); };
+  return [
+    peuLisibles > 0 && partie(h('p', { className: 'alerte' }, T.dures(peuLisibles), ' ', h('button', { type: 'button', className: 'lien', onclick: () => vers({ fenetre: 'montrerPeuLisible' }) }, T.montrer))),
+    claires.length > 0 && partie(h('h2', null, T.palette), h('p', { className: 'aide' }, T.paletteAide), ...claires.map(ligne)),
+    noires.length > 0 && partie(h('h3', null, T.sombre), ...noires.map(ligne)),
+    s.couleurs.length > 0 && partie(h('h3', null, claires.length ? T.autres : T.palette), ...s.couleurs.slice(0, 24).map(dure)),
+    !couleurs.length && !s.couleurs.length && partie(h('p', { className: 'aide' }, T.aucune)),
+    (s.polices.length > 0 || s.variables.some(v => v.genre === 'police')) && partie(h('h3', null, T.polices), ...s.variables.filter(v => v.genre === 'police').map(v => police(v, joli(v.nom), v)), ...s.polices.map(v => police(v, v.selecteur, { ...v, nom: 'font-family' })), h('p', { className: 'aide' }, T.policeAide)),
+    tailles.length > 0 && partie(h('h3', null, T.tailles), ...tailles.map(taille)),
+  ];
+};
+const vuePage = () => {
+  const ancien = h('input', { type: 'text', value: etat.nom, id: id() }), neuf = h('input', { type: 'text', id: id() }), ou = h('p', { className: 'aide', role: 'status' }), laisses = h('p', { className: 'aide' }), bouton = h('button', { type: 'button', className: 'bouton', disabled: true }, T.renommer);
+  let minuterie;
+  const chercher = () => { clearTimeout(minuterie); minuterie = setTimeout(async () => {
+    if (ancien.value.trim().length < 2) return;
+    try {
+      const r = await poste.nom({ ancien: ancien.value, neuf: neuf.value.trim() || ancien.value, essai: true });
+      ou.textContent = T.ouNom(r.nombre);
+      laisses.textContent = Object.keys(r.laisses).length ? `${T.nomLaisses} ${Object.keys(r.laisses).slice(0, 4).join(', ')}.` : '';
+      bouton.disabled = !r.nombre || !neuf.value.trim() || net(neuf.value) === net(ancien.value);
+    } catch (e) { ou.textContent = e.message; }
+  }, 250); };
+  ancien.addEventListener('input', chercher); neuf.addEventListener('input', chercher); chercher();
+  bouton.addEventListener('click', () => renommer({ ancien: ancien.value, neuf: neuf.value }));
+  const info = c => {
+    const i = id(), zone = h('textarea', { id: i, rows: 1, value: c.valeur }), envoi = saisie(v => ecrire(() => poste.changer({ cle: etat.infos.find(x => x.nom === c.nom).cle, valeur: v }), relireEtat).then(async r => { await relireEtat(); return r; }), 700);
+    zone.addEventListener('input', () => { ajuster(zone); if (zone.value.trim()) envoi.change(net(zone.value)); });
+    zone.addEventListener('blur', envoi.partir);
+    zone.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); envoi.partir(); } });
+    requestAnimationFrame(() => ajuster(zone));
+    return h('div', { className: 'champ' }, h('label', { htmlFor: i }, c.nom === 'titre' ? T.onglet : T.description), zone, c.nom === 'description' && h('p', { className: 'aide' }, T.descriptionAide), h('p', { className: 'ou' }, endroit(c.ou)));
+  };
+  const alerte = h('p', { className: 'alerte', role: 'status', hidden: true }), alerter = () => { alerte.hidden = !coupes.ou.length; alerte.textContent = coupes.ou.length ? T.nomCoupe(coupes.ou.map(endroit).join(' ; ')) : ''; };
+  alerter();
+  if (coupes.ou.length) poste.nom({ ancien: coupes.nom, neuf: coupes.nom, essai: true }).then(r => { coupes.ou = r.coupes; alerter(); }).catch(() => {});   // corrigé depuis ?
+  return [partie(h('h2', null, T.nom), h('div', { className: 'champ' }, h('label', { htmlFor: ancien.id }, T.nomActuel), ancien, ou), h('div', { className: 'champ' }, h('label', { htmlFor: neuf.id }, T.nomNeuf), neuf), laisses, bouton, alerte), etat.infos.length > 0 && partie(...etat.infos.map(info))];
+};
+const deQuoi = g => ['couleur', 'taille', 'police'].includes(g.genre) && g.nom ? { color: T.couleurTexte, 'background-color': T.couleurFond, background: T.couleurFond, 'font-size': '', 'font-family': '' }[g.nom] ?? joli(g.nom) : '';
+const intitule = g => { const q = deQuoi(g); return q && /^(Couleur|Fond|Text color|Background)/.test(q) ? q : `${T.faits[g.genre === 'nom' && g.de[0] === '[' ? 'rempli' : g.genre] || g.genre}${q ? ' ' + q : ''}`; };
+const lignesHistoire = () => [...etat.gestes].reverse().map(g => h('li', null, h('b', null, intitule(g)), ' ', g.de && h(g.vers ? 'del' : 'span', null, g.de), g.vers && ' → ', g.vers && h('ins', null, g.vers), g.ou?.length > 0 && h('p', { className: 'ou' }, g.ou.map(endroit).join(' ; '))));
+const vueHistoire = () => [partie(h('h2', null, T.histoire), etat.gestes.length ? h('ol', { className: 'histoire' }, lignesHistoire()) : h('p', { className: 'aide' }, T.videHistoire), etat.avant && h('p', { className: 'aide' }, T.avant))];
+
+const VUES = { element: vueElement, couleurs: vueCouleurs, site: vuePage, histoire: vueHistoire };
+/** Un élément vient d'être touché : tant que ses champs ne sont pas là, ceux du précédent ne se remplissent plus. */
+const geler = (oui = true) => { contenu.inert = oui && onglet === 'element'; contenu.setAttribute('aria-disabled', contenu.inert); };
+/** Entre l'appui et le relâchement, rien n'est redessiné : le bouton pressé disparaîtrait sous le doigt, et le geste serait perdu. */
+let appui = 0, apres = null;
+const relacher = () => { clearTimeout(appui); appui = 0; if (apres) apres(); };
+contenu.addEventListener('pointerdown', () => { clearTimeout(appui); appui = setTimeout(relacher, 1500); }, true);
+for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (appui) setTimeout(relacher, 0); }, true);
+const montrer = (haut = false) => {
+  if (!etat) return;
+  if (appui) { apres = () => montrer(haut); return; }
+  const tenu = contenu.contains(document.activeElement) && document.activeElement.getAttribute('aria-label');
+  apres = null; aRefaire = false;
+  for (const b of $('onglets').children) { const oui = b.dataset.o === onglet; b.setAttribute('aria-selected', oui); b.tabIndex = oui ? 0 : -1; }
+  contenu.setAttribute('aria-labelledby', 'o-' + onglet);
+  const y = contenu.scrollTop;
+  contenu.replaceChildren(...[ancienne && partie(h('p', { className: 'alerte' }, T.garde(ancienne)), h('button', { type: 'button', className: 'bouton', onclick: () => { vider().then(() => { vue.src = `${R.origine}/__fdr__/oublier?${new URLSearchParams({ vers: ici })}`; }); } }, T.repartir), h('p', { className: 'aide' }, T.gardeAide)), ...VUES[onglet]()].flat().filter(Boolean));
+  geler(!!attendu);
+  contenu.scrollTop = haut ? 0 : y;
+  if (tenu && !haut) [...contenu.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === tenu)?.focus({ preventScroll: true });
+};
+const aller = o => { vider(); onglet = o; $('panneau').classList.remove('repos'); montrer(true); if (o === 'element' && !elu) vers({ fenetre: 'lister' }); };
+for (const o of Object.keys(VUES)) $('onglets').append(h('button', { type: 'button', role: 'tab', id: 'o-' + o, 'data-o': o, 'aria-controls': 'contenu', onclick: () => { if (o === onglet && petit.matches) $('panneau').classList.toggle('repos'); else aller(o); } }, T[o]));
+$('onglets').addEventListener('keydown', e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return; const b = [...$('onglets').children], n = b[(b.findIndex(x => x.dataset.o === onglet) + k + b.length) % b.length]; aller(n.dataset.o); n.focus(); });
+
+// --- Demander à Claude
+const demander = debut => { $('panneau').classList.remove('repos'); $('souhait').value = debut; $('souhait').focus(); ajuster($('souhait')); };
+const montrerDemandes = () => { const l = etat.demandes || []; $('demandes').hidden = !l.length; $('demandes').replaceChildren(...[...l].reverse().map(d => h('li', { className: d.faite ? 'faite' : '' }, h('div', null, d.texte, ' ', h('span', null, `(${d.faite ? T.faite : d.etat && !/^attend/.test(d.etat) ? d.etat : T.attend})`))))); };
+$('souhait').addEventListener('input', e => ajuster(e.target));
+$('souhait').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('demande').requestSubmit(); } });
+$('demande').addEventListener('submit', e => {
+  e.preventDefault();
+  const texte = $('souhait').value.trim();
+  if (!texte) { dit(T.demandeVide, 'non'); return $('souhait').focus(); }
+  vider();
+  enFile(async () => {
+    const ou = elu?.q.ou || elu?.q.champs.find(c => c.ou)?.ou, r = await poste.demande({ texte, sur: elu ? resume(elu.d) + (ou ? `, ${endroit(ou)}` : '') : '' });
+    $('souhait').value = ''; ajuster($('souhait')); etat.demandes = r.liste; montrerDemandes(); dit(R.seule ? T.pret : T.partie, 'oui');
+  });
+});
+
+// --- Barre du haut
+const presser = (groupe, attribut, valeur) => { for (const b of $(groupe).children) b.setAttribute('aria-pressed', b.dataset[attribut] === valeur); };
+const largeur = v => {
+  presser('vues', 'vue', v);
+  $('cadre').className = v === 'telephone' ? 'telephone' : '';
+  const l = $('cadre').clientWidth, k = v === 'ordinateur' && l < 1100 && matchMedia('(min-width: 861px)').matches ? l / 1180 : 1;
+  Object.assign(vue.style, { width: `${100 / k}%`, height: `${100 / k}%`, transform: k === 1 ? 'none' : `scale(${k})` });
+};
+let vueCourante = 'ordinateur';
+$('vues').addEventListener('click', e => { const v = e.target.closest('button')?.dataset.vue; if (v) largeur(vueCourante = v); });
+const adapter = () => { largeur(vueCourante); $('souhait').placeholder = petit.matches ? T.demander : ''; };
+addEventListener('resize', adapter); adapter();
+$('modes').addEventListener('click', e => {
+  const m = e.target.closest('button')?.dataset.mode;
+  if (!m || m === mode) return;
+  vider(); mode = m; presser('modes', 'mode', m);
+  vers({ fenetre: 'mode', retoucher: m === 'retoucher' });
+  dit(m === 'retoucher' ? T.prete : T.enUtilisation);
+  if (petit.matches && m === 'utiliser') $('panneau').classList.add('repos');
+  if (m === 'retoucher') vers({ fenetre: 'lister' });
+});
+$('pages').addEventListener('change', async e => { await vider(); elu = attendu = null; geler(); if (R.seule) poste.ouvrir(e.target.value); else vers({ fenetre: 'aller', url: '/' + e.target.value.split('/').map(encodeURIComponent).join('/') }); });
+const remonter = sens => { vider(); enFile(async () => { const r = noter(await poste[sens]({})); dit(sens === 'annuler' ? T.annule : T.refait, 'oui'); if (R.seule) return; await relireEtat(); recharger(elu?.d.n ?? null, true); return r; }); };
+$('annuler').addEventListener('click', () => remonter('annuler'));
+$('refaire').addEventListener('click', () => remonter('refaire'));
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.altKey && /^[zy]$/i.test(e.key) && !document.activeElement?.matches('textarea, input[type=text]')) { e.preventDefault(); const s = e.shiftKey || /y/i.test(e.key) ? 'refaire' : 'annuler'; if (!$(s).disabled) remonter(s); } });
+const cibleImage = () => elu && !attendu && (elu.cible || (elu.q.image?.cle ? { cle: elu.q.image.cle, ancienne: elu.d.image?.valeur, autres: aussiAilleurs(elu.q.image) } : elu.d.fondImage?.cle ? { cle: elu.d.fondImage.cle, autres: aussiAilleurs(null) } : null));
+for (const n of ['dragover', 'drop']) addEventListener(n, e => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });   // un fichier lâché à côté n'ouvre pas la photo à la place de la fenêtre
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith('image/')), texte = e.clipboardData?.getData('text/plain').trim(), c = cibleImage(); if (e.target.id === 'souhait' || texte && texte !== f?.name && e.target.matches?.('input, textarea')) return;   // une photo copiée apporte son nom de fichier : ce n'est pas un texte à coller
+  if (f && c) { e.preventDefault(); prendreImage(c, f); } });
+addEventListener('pagehide', vider);
+
+const boite = (...x) => { $('fin').replaceChildren(...x.filter(Boolean)); if (!$('fin').open) $('fin').showModal(); };
+$('fin').addEventListener('cancel', e => { if (coupee) e.preventDefault(); });
+$('terminer').addEventListener('click', async () => {
+  await vider();
+  if (rate) { rate = false; return; }
+  if (R.seule) return poste.finir();
+  coupee = true;
+  try { await poste.fermer({}); } catch { /* déjà fermé */ }
+  boite(h('h2', null, etat.gestes.length ? T.finie : T.finieRien), h('p', null, T.finieAide), etat.gestes.length > 0 && h('ol', { className: 'histoire' }, lignesHistoire()));
+});
+const couper = () => { if (coupee) return; coupee = true; boite(h('h2', null, T.coupee), h('p', null, T.coupeeAide), h('p', { className: 'calcule' }, T.rouvre)); };
+
+// --- Ce que dit la page
+const recevoir = {
+  async prete(m) {
+    const change = m.page !== ici;
+    ici = m.page;
+    if (change) { await vider(); elu = attendu = null; }
+    try { etat = { ...(etat || {}), ...await poste.etat(ici) }; } catch (e) { geler(false); return echec(e); }
+    const clic = attendu;
+    if (clic) setTimeout(() => { if (attendu !== clic) return; elu = attendu = null; montrer(true); }, 3000);   // la page relue ne l'a pas retrouvé
+    $('projet').textContent = etat.nom || etat.projet; $('projet').classList.toggle('lu', etat.pages.length > 1); document.title = `${etat.nom || etat.projet} : ${EN ? 'edit' : 'retouches'}`;
+    $('pages').hidden = etat.pages.length < 2;
+    $('pages').replaceChildren(...etat.pages.map(p => h('option', { value: p.fichier, selected: p.fichier === etat.page }, court(p.titre))));
+    if (premier) { premier = false; largeur(vueCourante = etat.telephone && !petit.matches ? 'telephone' : 'ordinateur'); dit(T.prete); }
+    vers({ fenetre: 'mode', retoucher: mode === 'retoucher', regles: etat.style.regles, noms: T.genres });
+    if (dehors) { dehors = false; dit(T.prete); }
+    if (R.seule) poste.rejouer();
+    vers({ fenetre: 'lister' }); if (!R.seule) vers({ fenetre: 'garde', vieux: etat.perimees });
+    $('annuler').disabled = !etat.annuler; $('refaire').disabled = !etat.refaire;
+    montrerDemandes(); if (!change && occupe()) aRefaire = true; else montrer();
+  },
+  async choisi(m) {
+    if (m.meme) {   // ses couleurs ou sa taille ont changé
+      const el = attendu || elu;
+      if (!el) return;
+      Object.assign(el.d, { couleurs: m.d.couleurs, contraste: m.d.contraste, taille: m.d.taille, fondImage: m.d.fondImage });
+      if (attendu || onglet !== 'element') return;
+      if (occupe()) aRefaire = true; else montrer();
+      return;
+    }
+    const moi = ++tour, envoye = vider();   // ce qui vient d'être tapé part d'abord, à sa place
+    // « suite » : la page s'est redessinée. Si la personne venait de toucher un élément, c'est ce geste-là qui continue.
+    if (attendu || !m.suite) { attendu = m; geler(); }
+    await envoye;
+    if (moi !== tour) return;
+    let q;
+    const tient = !attendu && onglet === 'element' && document.activeElement?.tenu;
+    try { q = await poste.quoi(tient ? { ...m.d, tenu: tient } : m.d); } catch (e) {
+      if (moi !== tour) return;
+      if (attendu && e.relire && !m.suite) { dit(e.message, 'non'); return recharger(null, true); }   // la page est relue, puis l'élément touché s'y retrouve
+      if (attendu) { elu = attendu = null; montrer(true); }
+      return echec(e);
+    }
+    if (moi !== tour) return;
+    const clic = attendu, neuf = { d: m.d, q, t: m.t };
+    attendu = null;
+    // Un autre élément : ses champs remplacent tout. Le même, redessiné : les champs déjà là restent les siens.
+    if (clic || !elu) elu = neuf; else Object.assign(elu, neuf);
+    if (!clic && (onglet !== 'element' || occupe())) {
+      const z = document.activeElement, c = q.champs[z?.k];
+      if (onglet !== 'element' || !z.propre?.() || attente.size || !c?.suit || net(c.valeur) === net(z.value)) { aRefaire = true; return; }
+      montrer();   // Claude, ou un autre onglet, a changé ce texte et la personne n'y tapait rien : son champ montre le nouveau, curseur à la fin
+      const y = [...contenu.querySelectorAll('textarea')].find(x => x.k === z.k);
+      if (y) { y.focus({ preventScroll: true }); y.setSelectionRange(y.value.length, y.value.length); }
+      return;
+    }
+    onglet = 'element';
+    if (!clic) return montrer();
+    $('panneau').classList.remove('repos'); montrer(true);
+    const zone = contenu.querySelector('textarea');
+    if (zone && !tactile) { zone.focus({ preventScroll: true }); if (zone.value.length < 45) zone.select(); else zone.setSelectionRange(zone.value.length, zone.value.length); }
+  },
+  async rien(m) {
+    if (m.suite && onglet === 'element' && occupe()) { aRefaire = true; return; }
+    const moi = ++tour, avant = elu || attendu;
+    attendu = null;
+    await vider();
+    if (moi !== tour) return;
+    elu = null;
+    if (avant && onglet === 'element') montrer(true);
+    vers({ fenetre: 'lister' });
+  },
+  async depot(m) { await choix; for (let i = 0; attendu && i < 60; i++) await new Promise(r => setTimeout(r, 50)); const c = cibleImage(); if (c) prendreImage(c, m.fichier); else dit(T.pasImage, 'non'); },
+  cache() { if (onglet === 'element' && occupe()) { aRefaire = true; return; } elu = attendu = null; if (onglet === 'element') montrer(true); dit(T.cache, 'oui'); },
+  liste(m) { liste = m.liste; if (elu || onglet !== 'element') return; if (remplir && occupe()) remplir(); else montrer(); },
+  lisibilite(m) { const avant = peuLisibles; peuLisibles = m.nombre; if (onglet === 'couleurs' && avant !== peuLisibles && !contenu.contains(document.activeElement)) montrer(); },
+  touche(m) { if (['annuler', 'refaire'].includes(m.nom) && navigator.userActivation?.isActive !== false && !$(m.nom).disabled) remonter(m.nom); },
+  adresse(m) { ici = m.page; vers({ fenetre: 'lister' }); },
+  // Un éditeur qui affiche la fenêtre dans une page à lui, un navigateur sans cookies : la clé de la page ne tient pas, elle se lira sans
+  async fermee() { if (libre) return; libre = true; await poste.libre({}); entrer(ici || R.depart); },
+  la() { clearTimeout(muette); },
+  garde(m) { if (ancienne === m.extrait) return; ancienne = m.extrait; if (occupe()) aRefaire = true; else montrer(); },
+  lien(m) { if (elu?.t !== m.t || !elu.d.lien) return; elu.d.lien.valeur = m.valeur; const l = contenu.querySelector('input[inputmode=url]'); if (l && l !== document.activeElement) l.value = m.valeur; },
+  morceaux(m) { poste.morceaux?.(m.nombre); },
+  erreur() { /* l'application a sa propre console */ },
+  ouvrir(m) { const de = etat.page.split('/').slice(0, -1); for (const x of m.href.split(/[?#]/)[0].split('/')) if (x === '..') de.pop(); else if (x && x !== '.') de.push(x); const f = de.join('/'), p = etat.pages.find(x => x.fichier === f || x.fichier === `${f}/index.html`.replace(/^\//, '')); if (R.seule && p) { vider(); poste.ouvrir(p.fichier); } },
+};
+const court = t => { const x = net(t.replace(etat.nom || '\0', '')).replace(/^[\s:|–—·-]+|[\s:|–—·-]+$/g, ''); return x ? x[0].toUpperCase() + x.slice(1) : t; };   // « Aide : Les Paniers » → « Aide »
+let muette, ancienne = null, dehors = false, premier = true, aRefaire = false;   // le panneau ne se redessine pas sous les doigts : il attend que l'on quitte le champ
+const occupe = () => !contenu.inert && contenu.contains(document.activeElement) && document.activeElement.matches('input, textarea, select');
+contenu.addEventListener('focusout', e => { if (aRefaire && !contenu.contains(e.relatedTarget)) setTimeout(() => { if (!aRefaire || attendu || occupe()) return; aRefaire = false; if (onglet === 'element' && elu) vers({ fenetre: 'reprendre' }); else montrer(); }, 60); });
+addEventListener('message', e => {
+  if (e.source !== vue.contentWindow || !R.seule && e.origin !== R.origine || typeof e.data?.retouche !== 'string' || !Object.hasOwn(recevoir, e.data.retouche)) return;
+  const r = recevoir[e.data.retouche](e.data);
+  if (e.data.retouche === 'choisi') choix = r;
+});
+let choix = Promise.resolve();
+
+// --- Page seule : tout reste ici, puis part vers Claude en un message
+function seul() {
+  const S = R.seule, memoire = 'retouches-' + S.id, journal = [], refaits = [], demandes = [];
+  let page = S.pages[0], css = '';
+  let garde = true;
+  const garder = () => {   // tout, photos comprises. Quand le navigateur n'a plus la place : le reste, sans la dernière photo
+    for (let l = journal; ;) try { localStorage.setItem(memoire, JSON.stringify({ journal: l, demandes })); garde = l === journal; return; } catch {
+      garde = false;
+      const i = l.findLastIndex(x => x.image);
+      if (i < 0) return;
+      l = l.filter((x, j) => j !== i);
+    }
+  };
+  try { const x = JSON.parse(localStorage.getItem(memoire)); if (x) { journal.push(...x.journal); demandes.push(...x.demandes); } } catch { /* première fois */ }
+  const suite = plus => ({ garde, gestes: journal.map(x => ({ genre: x.genre, nom: x.nom || '', de: x.de, vers: x.vers, ou: x.ou ? [x.ou] : [] })), annuler: journal.length, refaire: refaits.length, ...plus });
+  const groupe = cle => { for (const p of S.pages) if (p.cles.communs[cle]) return p.cles.communs[cle][0]; };   // ce qui est recopié d'une page à l'autre porte le même numéro
+  const recopies = cle => { const x = page.cles.communs[cle]; return x ? { jumeaux: Array.from({ length: x[1] }, (_, i) => ({ fichier: `${i}.html`, code: x[2] })), repete: x[3], endroits: x[4] ? x[1] : 0 } : {}; };
+  const numeros = () => journal.filter((x, i) => x.partout && S.pages.some(p => p.cles.communs[x.cle]?.[4]) && !journal.some((y, j) => j > i && y.cle === x.cle));   // les numéros et les e-mails changés partout
+  /** Où se trouve, dans la page ouverte, un endroit du code désigné par sa clé. */
+  const ici = cle => {
+    for (const [k, x] of Object.entries(page.cles.textes)) if (x[0] === cle) { const [n, i] = k.split('.'); return { n: +n, i: +i }; }
+    for (const [k, x] of Object.entries(page.cles.attributs)) if (x === cle) { const j = k.indexOf('.'); return { n: +k.slice(0, j), attribut: k.slice(j + 1) }; }
+  };
+  const noterGeste = g => {
+    const d = journal[journal.length - 1];
+    if (g.de === g.vers && !g.bloc && !journal.some(x => x.cle === g.cle)) return suite({ rien: true });
+    if (d && d.cle === g.cle && !g.image) { d.vers = g.vers; d.valeur = g.valeur; d.montre = g.montre; d.aussi = g.aussi; d.partout = g.partout; } else journal.push(g);
+    refaits.length = 0; garder();
+    return suite({});
+  };
+  /** Une phrase à parties calculées, avec ce que la personne y a changé jusqu'ici. */
+  const entier = parts => net(parts.map(x => { const v = x.cle && journal.findLast(j => j.cle === x.cle)?.valeur; return 'calcule' in x ? x.calcule : v === undefined || !x.cle ? x.fixe : x.fixe.replace(x.fixe.trim(), () => v); }).join(''));
+  const valeurs = () => new Map(journal.filter(x => x.montre?.css).map(x => [x.cle, x]));
+  const lignes = () => { const v = new Map(); for (const x of journal) { const a = v.get(x.cle), g = x.partout ? groupe(x.cle) ?? null : null; v.delete(x.cle); if (g !== null) for (const k of [...v.keys()]) if (groupe(k) === g) v.delete(k); v.set(x.cle, { ...x, de: a ? a.de : x.de }); } return [...v.values()].filter(x => x.bloc || x.de !== x.vers); };
+  const style = () => {   // les couleurs déjà changées, telles qu'elles seront dans le code
+    const s = structuredClone(page.etat.style), v = valeurs();
+    for (const x of s.variables) if (v.has(x.cle)) x.valeur = v.get(x.cle).montre.valeur;
+    for (const r of s.regles) for (const p of Object.values(r.proprietes)) for (const c of p.couleurs || []) if (v.has(c.cle)) { const n = v.get(c.cle).valeur; p.valeur = p.valeur.slice(0, c.de) + n + p.valeur.slice(c.a); c.a = c.de + n.length; }
+    for (const r of s.regles) for (const p of Object.values(r.proprietes)) if (v.has(p.cle)) p.valeur = v.get(p.cle).montre.valeur;
+    return s;
+  };
+  const chercher = cle => { for (const v of page.etat.style.variables) if (v.cle === cle) return { s: v, avant: v.valeur, tout: x => x }; for (const v of page.etat.style.polices) if (v.cle === cle) return { s: { ...v, nom: 'font-family' }, avant: v.valeur, tout: x => x }; for (const r of page.etat.style.regles) for (const [nom, p] of Object.entries(r.proprietes)) { if (p.cle === cle) return { s: { ...r, nom }, avant: p.valeur, tout: x => x }; for (const c of p.couleurs || []) if (c.cle === cle) return { s: { ...r, nom }, avant: p.valeur.slice(c.de, c.a), tout: x => p.valeur.slice(0, c.de) + x + p.valeur.slice(c.a) }; } return null; };
+  /** « Acacia : 8 € » : le nom et le prix sont dans une même fiche du programme. Même recherche que champ_des_donnees dans retoucher.py. */
+  const desDonnees = (v, autour) => {
+    const maintenant = cle => journal.findLast(j => j.cle === cle)?.valeur, seul = (mot, ou) => new RegExp(`(?<![\\p{L}\\p{N}_])${mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'u').exec(ou), lu = x => parseFloat(String(x).replace(/\s/g, '').replace(',', '.'));
+    if (!v || v.length > 200) return null;
+    for (const voisin of [v, autour.slice(0, 600)]) {
+      const essais = [];
+      for (const f of page.cles.donnees) {
+        const mots = Object.entries(f.mots).map(([m, [cle, nom]]) => [net(maintenant(cle) ?? m), cle, nom]).filter(([m]) => voisin.includes(m) && seul(m, voisin));
+        if (mots.length) essais.push({ f, mots, fort: mots.reduce((s, [m]) => s + m.length, 0) });
+      }
+      if (!essais.length) continue;
+      const fort = Math.max(...essais.map(e => e.fort)), l = essais.filter(e => e.fort === fort).map(({ f, mots }) => {
+        const bouts = []; let reste = v;
+        for (const [m, cle, nom] of mots.sort((a, b) => b[0].length - a[0].length)) { const r = seul(m, reste); if (r) { bouts.push({ d: r.index, g: r.index + m.length, cle, nom }); reste = reste.slice(0, r.index) + ' '.repeat(m.length) + reste.slice(r.index + m.length); } }
+        for (const r of reste.matchAll(/(?<![\p{L}\p{N}_.,])(?:\d{1,3}(?: \d{3})+|\d{1,12})(?:[.,]\d+)?(?![\p{L}\p{N}_])/gu)) {
+          const x = lu(r[0]), la = f.nombres.flatMap(([n, cle, centimes, nom]) => { const a = maintenant(cle), b = centimes && maintenant(centimes); return b ? lu(b) === x ? [[centimes, nom]] : [] : (a ? lu(a) : n) === x ? [[cle, nom]] : centimes && x && Math.abs(n - x * 100) < 1e-6 ? [[centimes, nom]] : []; });
+          if (la.length === 1) bouts.push({ d: r.index, g: r.index + r[0].length, cle: la[0][0], nom: la[0][1], nombre: true });
+        }
+        return { f, bouts: bouts.sort((a, b) => a.d - b.d), poids: bouts.reduce((s, b) => s + b.g - b.d, 0) };
+      }).sort((a, b) => b.poids - a.poids);
+      if (!l[0].poids || l[1]?.poids === l[0].poids) return null;   // rien de sûr : deux fiches donneraient ce texte
+      const parts = []; let i = 0;
+      for (const b of l[0].bouts) { if (v.slice(i, b.d).trim()) parts.push({ calcule: v.slice(i, b.d) }); const t = v.slice(b.d, b.g); parts.push({ fixe: (v[b.d - 1] === ' ' && !v.slice(i, b.d).trim() ? ' ' : '') + t, cle: b.cle, valeur: t, nom: b.nom, nombre: b.nombre, ou: l[0].f.ou, ...recopies(b.cle) }); i = b.g; }
+      if (v.slice(i).trim()) parts.push({ calcule: v.slice(i) });
+      return { cle: null, genre: 'texte', valeur: v, parts, ou: l[0].f.ou };
+    }
+    return null;
+  };
+  /** Où un nom est écrit en deux morceaux dans la page montrée : [[page]], ou rien. */
+  let repondre;
+  const morceaux = nom => new Promise(r => { repondre = n => r(n ? [[page.fichier]] : []); setTimeout(repondre, 1500, 0); setTimeout(vers, 50, { fenetre: 'morceaux', nom }); });
+  const lui = {
+    morceaux: n => repondre?.(n),
+    css: () => css,
+    etat: async () => ({ ...page.etat, nom: journal.findLast(x => x.genre === 'nom')?.vers ?? page.etat.nom, style: style(), infos: page.etat.infos.map(i => ({ ...i, valeur: journal.findLast(x => x.cle === i.cle)?.valeur ?? i.valeur })), pages: S.pages.map(p => ({ fichier: p.fichier, titre: p.titre })), demandes, ...suite({}) }),
+    quoi: async d => {
+      const c = page.cles, champ = (cle, genre, valeur, lignes, autour) => {   // écrit dans la page, sinon par son programme : un seul endroit, plusieurs, ou un texte à parties calculées
+        if (cle) return { cle, genre, valeur, lignes, ...recopies(cle) };
+        const v = net(valeur), deja = journal.findLast(j => j.js && !j.montre?.parts && net(j.vers) === v), tous = Object.hasOwn(c.js, v) ? c.js[v] : [], siens = tous.filter(x => !x.langue || x.langue === d.langue.slice(0, 2).toLowerCase()), ou = siens.length ? siens : tous;   // deux dictionnaires : celui de la langue affichée
+        if (deja) return { cle: deja.cle, genre, valeur };
+        const tel = ou.find(x => c.communs[x.cle]?.[4]);
+        if (tel || ou.length === 1) return { cle: (tel || ou[0]).cle, genre, valeur, ou: (tel || ou[0]).ou, ...recopies((tel || ou[0]).cle) };
+        if (ou.length > 1) return { cle: null, genre, valeur, choix: ou };
+        let mieux = null;
+        for (const m of c.modeles) {
+          const parts = m.parts.map(p => p && { ...p, montre: journal.findLast(j => j.cle === p.cle)?.valeur }), fixe = p => p.montre === undefined || !p.cle ? p.fixe : p.fixe.replace(p.fixe.trim(), () => p.montre);
+          const r = new RegExp('^' + parts.map((p, i) => { const mot = x => x ? fixe(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*') + (x === parts.at(-1) ? '$' : '') : ''; return p ? mot(p) : parts[i + 1] ? `(?=(?<t${i}>.*?)${mot(parts[i + 1])})\\k<t${i}>` : i === parts.length - 1 ? '(.*)' : '()'; }).join('') + '$').exec(v), poids = parts.reduce((s, p) => s + (p ? p.fixe.trim().length : 0), 0);
+          if (r && (!mieux || poids > mieux.poids)) { let k = 0; mieux = { poids, ou: m.ou, parts: parts.flatMap(p => { if (p) return [p.cle ? { ...p, ...recopies(p.cle) } : p]; const t = r[++k]; return desDonnees(net(t), `${v} ${net(autour || '')}`)?.parts || [{ calcule: t }]; }) }; }
+        }
+        return mieux ? { cle: null, genre, valeur, parts: mieux.parts, ou: mieux.ou } : genre === 'texte' && desDonnees(v, net(autour || '')) || { cle: null, genre, valeur };
+      };
+      return { champs: [...d.textes.map(t => { const x = c.textes[`${t.n}.${t.i}`]; return champ(x && (x[1] === net(t.texte) || journal.some(j => j.cle === x[0] || j.partout && groupe(j.cle) === c.communs[x[0]]?.[0]) || c.communs[x[0]]?.[4] && numeros().length) ? x[0] : null, 'texte', net(t.texte), true, t.autour); }), ...Object.entries(d.attributs).filter(([, v]) => net(v)).map(([n, v]) => champ(c.attributs[`${d.n}.${n}`], 'attribut:' + n, v))],
+        blocs: d.n !== null && c.blocs.includes(d.n) ? [{ cle: 'b' + d.n, n: d.n }] : [], lien: d.lien && { cle: c.attributs[`${d.lien.n}.href`] || null, valeur: d.lien.valeur, ...recopies(c.attributs[`${d.lien.n}.href`]) }, image: d.image && { cle: d.image.dessin ? null : c.attributs[`${d.image.n}.src`] || null, valeur: '', ...recopies(c.attributs[`${d.image.n}.src`]) } };
+    },
+    changer: async d => {
+      const st = chercher(d.cle), t = elu && elu.q.champs.findIndex(c => c.cle === d.cle), info = page.etat.infos.find(i => i.cle === d.cle);
+      if (st) { const v = d.facteur ? multiplier(journal.findLast(x => x.cle === d.cle)?.valeur ?? st.avant, d.facteur) : d.valeur; for (const c of d.aussi || []) await lui.changer({ cle: c, valeur: v }); const r = noterGeste({ nom: st.s.nom, genre: d.facteur ? 'taille' : /^#/.test(v) ? 'couleur' : 'police', cle: d.cle, de: st.avant, vers: v, valeur: v, page: page.fichier, montre: { css: regle(st.s, `${st.s.nom}:${st.tout(v)}${st.s.nom.startsWith('--') ? '' : ' !important'}`), valeur: st.tout(v) } }); lui.composer(); return r; }
+      if (info) return noterGeste({ genre: 'texte', cle: d.cle, de: info.valeur, vers: d.valeur, valeur: d.valeur, page: page.fichier });
+      if (elu.q.lien?.cle === d.cle) return noterGeste({ genre: 'lien', cle: d.cle, partout: !!d.jumeaux?.length, de: elu.q.lien.valeur, vers: d.valeur, valeur: d.valeur, page: page.fichier, montre: { n: elu.d.lien.n, attribut: 'href' } });
+      const troue = elu.q.champs.find(c => c.parts?.some(p => p.cle === d.cle));
+      if (troue) {   // le reste du texte est calculé : on remplace la phrase entière à l'écran, la partie fixe dans le code
+        const montre = { ancien: journal.find(j => j.montre?.parts && entier(j.montre.parts) === net(troue.valeur))?.montre.ancien ?? net(troue.valeur), parts: troue.parts }, r = noterGeste({ genre: 'texte', cle: d.cle, js: true, de: journal.find(j => j.cle === d.cle)?.de ?? troue.parts.find(p => p.cle === d.cle).valeur, vers: d.valeur, valeur: d.valeur, partout: !!d.jumeaux?.length, page: page.fichier, montre });
+        troue.valeur = entier(troue.parts);
+        vers({ fenetre: 'poser', ancien: montre.ancien, valeur: troue.valeur });
+        return r;
+      }
+      const t2 = t >= 0 ? t : elu.q.champs.findIndex(c => c.choix?.some(x => x.cle === d.cle)), c = elu.q.champs[t2], x = t2 < elu.d.textes.length ? elu.d.textes[t2] : null, js = Object.values(page.cles.js).some(l => l.some(x => x.cle === d.cle));
+      return noterGeste({ genre: 'texte', cle: d.cle, de: journal.find(j => j.cle === d.cle)?.de ?? net(c.valeur), vers: d.valeur, valeur: d.valeur, js, aussi: d.aussi, partout: !!d.jumeaux?.length, page: page.fichier, montre: x && !js ? { n: x.n, i: x.i } : x ? { ancien: journal.find(j => j.cle === d.cle)?.montre.ancien ?? net(c.valeur) } : { n: elu.d.n, attribut: c.genre.slice(9) } });
+    },
+    bloc: async d => noterGeste({ genre: 'supprimer', bloc: true, cle: d.cle, n: d.n, de: elu.d.extrait || T.genres[elu.d.genre], vers: '', page: page.fichier, montre: { retirer: d.n } }),
+    image: async (d, blob) => { const url = await new Promise(r => { const l = new FileReader(); l.onload = () => r(l.result); l.readAsDataURL(blob); }); return { ...noterGeste({ genre: 'image', image: d.nom, cle: d.cle, partout: !!d.jumeaux?.length, de: elu.d.extrait || T.image, vers: d.nom, valeur: d.nom, page: page.fichier, montre: { n: elu.d.n, url } }), url }; },
+    nom: async d => {   // renommé deux fois : Claude ne connaît que le nom de départ
+      const noms = journal.filter(x => x.genre === 'nom'), deja = noms.findLast(x => x.vers === net(d.ancien)), de = deja?.de ?? net(d.ancien), vers_ = net(d.neuf);
+      if (!d.essai) noterGeste({ genre: 'nom', cle: deja?.cle || `nom${new Set(noms.map(x => x.cle)).size || ''}`, de, vers: vers_, valeur: [de, vers_], page: page.fichier, montre: { nom: [de, vers_] } });
+      const places = p => [...new Set([de, de.replace(/&/g, '&amp;')])].reduce((n, x) => n + p.html.split(x).length - 1, 0);
+      return { nombre: places(page), ailleurs: S.pages.reduce((n, p) => n + places(p), 0) - lignes().filter(x => x.genre === 'texte' && net(x.de).includes(de) && !net(x.vers).includes(de)).reduce((n, x) => n + 1 + (x.aussi?.length || 0), 0), laisses: {}, coupes: await morceaux(net(d.ancien)), ...suite({}) };
+    },
+    annuler: async () => { const g = journal.pop(); refaits.push(g); garder(); lui.remettre(g, journal.findLast(x => x.cle === g.cle)?.valeur ?? g.de); return suite({}); },
+    refaire: async () => { const g = refaits.pop(); journal.push(g); garder(); lui.remettre(g, g.valeur); return suite({}); },
+    remettre(g, valeur) {   // sur place quand c'est possible : l'application reste sur l'écran où l'on était
+      const m = g.montre;
+      if (g.page !== page.fichier || !m || !(m.css || 'i' in m || m.attribut || m.ancien)) return lui.ouvrir(g.page);
+      if (m.css) { lui.composer(); etat.style = style(); vers({ fenetre: 'mode', regles: etat.style.regles }); vers({ fenetre: 'styles', css }); } else vers({ fenetre: 'poser', ...m, parts: null, valeur: m.parts ? entier(m.parts) : valeur });
+      if (g.partout) vers({ fenetre: 'coordonnees', cle: g.cle, de: g.de, vers: valeur });
+      vers({ fenetre: 'reprendre' });
+    },
+    demande: async d => { demandes.push({ n: '', texte: d.texte, sur: d.sur, faite: false, etat: '' }); garder(); return { liste: demandes }; },
+    composer() { css = [...valeurs().values()].map(x => x.montre.css).join('\n'); },
+    ouvrir(f) { page = S.pages.find(p => p.fichier === f) || page; elu = null; vue.srcdoc = page.html; },
+    rejouer() {
+      lui.composer();
+      if (css) vers({ fenetre: 'essai', css });
+      for (const { montre: m, valeur, page: p, cle, partout } of journal.filter((x, i) => !journal.some((y, j) => j > i && y.cle === x.cle))) if (m && partout && p !== page.fichier && !m.nom) {
+        for (const [k, x] of Object.entries(page.cles.communs)) if (x[0] !== null && x[0] === groupe(cle)) { const la = ici(k); if (la) vers(m.url ? { fenetre: 'poserImage', n: la.n, url: m.url } : { fenetre: 'poser', ...la, valeur }); }
+      } else if (m && (p === page.fichier || m.nom) && !m.css) vers(m.nom ? { fenetre: 'nom', ancien: m.nom[0], neuf: m.nom[1] } : 'retirer' in m ? { fenetre: 'retirer', n: m.retirer } : m.url ? { fenetre: 'poserImage', n: m.n, url: m.url } : { fenetre: 'poser', ...m, parts: null, valeur: m.parts ? entier(m.parts) : valeur });
+      for (const x of numeros()) vers({ fenetre: 'coordonnees', cle: x.cle, de: x.de, vers: x.vers });
+    },
+    finir() {
+      const l = lignes(), images = l.filter(x => x.image), court = x => net(x).slice(0, 140), code = {};
+      for (const x of l) for (const cle of [x.bloc ? `${x.page}#${x.n}` : x.cle, ...x.aussi || []]) code[cle] = x.image ? { image: x.image } : x.valeur ?? null;
+      const partout = l.filter(x => x.partout).map(x => x.cle);
+      if (partout.length) code.aussi = partout;
+      if (!l.length && !demandes.length) return boite(h('h2', null, T.finieRien), h('p', null, T.retoucherPage), h('button', { type: 'button', className: 'bouton fort', onclick: () => $('fin').close() }, T.continuer));
+      const texte = [T.seuleTete(page.etat.nom || page.etat.projet), ...l.map(x => `- ${intitule(x)}${x.partout ? `, ${T.partout(1).toLowerCase()}` : ''} : ${x.bloc ? `« ${court(x.de)} »` : `« ${court(x.de)} » → « ${court(x.vers)} »`}`), ...demandes.map(d => `- ${T.aFaire} : ${d.texte}${d.sur ? ` (${d.sur})` : ''}`), '', `fondateur-retouches ${S.id} ${JSON.stringify(code)}`].join('\n');
+      const zone = h('textarea', { readOnly: true, value: texte, 'aria-label': T.seuleTexte }), fait = h('p', { role: 'status', className: 'aide' }), brut = h('details', null, h('summary', null, T.seuleTexte), zone);
+      const copier = async () => {
+        let oui = true;
+        try { await navigator.clipboard.writeText(texte); } catch { brut.open = true; zone.focus(); zone.select(); try { oui = document.execCommand('copy'); } catch { oui = false; } }
+        fait.textContent = oui ? T.copie : T.seuleMain;
+      };
+      boite(h('h2', null, T.seuleFin), h('p', null, T.seuleAide), images.length > 0 && h('p', { className: 'alerte' }, `${T.seuleImages(images.length)} ${images.map(x => x.image).join(', ')}`),
+        h('div', { className: 'rangee' }, h('button', { type: 'button', className: 'bouton fort', onclick: copier }, T.copier), h('button', { type: 'button', className: 'bouton', onclick: () => $('fin').close() }, T.continuer)), fait,
+        h('ol', { className: 'histoire' }, l.map(x => h('li', null, h('b', null, intitule(x)), ' ', h(x.vers ? 'del' : 'span', null, court(x.de)), x.vers && ' → ', x.vers && h('ins', null, court(x.vers)))), demandes.map(d => h('li', null, h('b', null, T.aFaire), ' ', d.texte))), brut);
+    },
+  };
+  return lui;
+}
+
+for (const e of document.querySelectorAll('[data-t]')) e.textContent = T[e.dataset.t];
+for (const e of document.querySelectorAll('[data-nom]')) { e.setAttribute(e.tagName === 'IFRAME' ? 'title' : 'aria-label', T[e.dataset.nom]); if (e.tagName === 'BUTTON') e.title = T[e.dataset.nom]; }
+if (petit.matches) $('panneau').classList.add('repos');
+vue.sandbox = 'allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock' + (R.seule ? '' : ' allow-same-origin');
+if (R.seule) { poste.ouvrir(R.seule.pages[0].fichier); } else {
+  vue.allow = 'camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen';
+  entrer(R.depart);
+  // Un fichier, une erreur du serveur : rien n'y répond. La personne peut toujours revenir.
+  vue.addEventListener('load', () => {
+    clearTimeout(muette);
+    muette = setTimeout(() => {
+      if (coupee) return;
+      elu = attendu = null; dehors = true; geler(false); dit(T.hors, 'non'); $('panneau').classList.remove('repos');
+      contenu.replaceChildren(partie(h('h2', null, T.hors), h('p', { className: 'aide' }, T.horsAide), h('button', { type: 'button', className: 'bouton', onclick: () => entrer(ici || R.depart) }, T.revenir)));
+    }, 1500);
+    vers({ fenetre: 'la' });
+  });
+  let absence, frappe = 0;
+  addEventListener('input', () => { frappe = Date.now(); }, true);
+  // Claude a changé le code : la page se recharge, mais pas au milieu d'un mot
+  const relire = () => { const d = 1500 - (Date.now() - frappe); if (d > 0) return setTimeout(relire, d); vider().then(async () => { const n = elu?.d.n ?? null; await relireEtat().catch(() => {}); recharger(n, true); }); };
+  const fil = new EventSource('/suivre?cle=' + encodeURIComponent(R.cle));
+  fil.onopen = () => clearTimeout(absence);
+  fil.onerror = () => { clearTimeout(absence); absence = setTimeout(couper, 5000); };
+  fil.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.genre === 'fichiers' || m.genre === 'ailleurs' && m.de !== MOI) relire();
+    else if (m.genre === 'demandes') { etat.demandes = m.liste; montrerDemandes(); }
+    else if (m.genre === 'fin') { fil.close(); if (!coupee) couper(); }
+  };
+}
+})();
+</script>
+</body>
+</html>

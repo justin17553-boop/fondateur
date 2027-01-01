@@ -6,7 +6,7 @@ But : aider à décider si une idée mérite d'être lancée, avec des chiffres 
 
 ## 1. Poser l'idée
 
-En cinq lignes : ce que c'est, pour qui, ce qui est vendu et à quel prix, où et comment, budget et contraintes. Il manque le client, le produit ou le prix : pose trois questions au plus, en un seul message, ou avance avec une hypothèse écrite. Calcule tout de suite ce qui peut l'être.
+En cinq lignes : ce que c'est, pour qui, ce qui est vendu et à quel prix, où et comment, budget et contraintes. Il manque le client, le produit ou le prix : pose trois questions au plus, en un seul tour, à choix si la session a un outil pour cela, ou avance avec une hypothèse écrite. Une application ou un site en fait partie : une seule série de questions pour le tout (`modules/questions-reponses.md`). Calcule tout de suite ce qui peut l'être.
 
 ## 2. Regarder ce qui existe
 

@@ -1,0 +1,60 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Quand j'ajoute une dépense, le champ ne se vide pas. Corrige.",
+ "personne": "Tu utilises ce carnet tous les jours. Tu ne codes pas.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 54,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.2,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 13.6 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Quand j'ajoute une dépense, le champ ne se vide pas. Corrige."
+  },
+  {
+   "s": 13.6,
+   "quoi": "construction",
+   "nom": "app.js"
+  },
+  {
+   "s": 22.3,
+   "quoi": "dit",
+   "texte": "Le champ se vide maintenant après un ajout, essayé dans Chrome ; je vérifie encore le bouton « Supprimer » avant de te faire le bilan."
+  },
+  {
+   "s": 30.2,
+   "quoi": "dit",
+   "texte": "C'est corrigé : après « Ajouter » ou la touche Entrée, « Quoi », « Montant » et « Date » se vident, et le curseur revient dans « Quoi » pour saisir la dépense suivante. La correction tient en deux lignes dans `app.js`.\n\nJ'ai vérifié moi-même dans Chrome, avec des dépenses fictives :\n- les champs se vident et la dépense s'ajoute à la liste ;\n- les deux dépenses ajoutées sont toujours là après rechargement de la page ;\n- un montant non reconnu, comme « douze », n'ajoute rien et ta saisie reste en place pour que tu la corriges ;\n- les 3 tests du projet passent.\n\nLa date se vide aussi. Si tu préfères la garder pour saisir plusieurs dépenses du même jour, je peux le faire.\n\n**Un autre défaut, que je n'ai pas corrigé :** quand tu supprimes une dépense, elle disparaît mais **le total ne change pas** tant que tu n'as pas rechargé la page. Je l'ai reproduit dans Chrome. La correction tient en une ligne ; veux-tu que je la fasse ?\n\nJ'ai aussi vu en lisant le code qu'un montant non reconnu ne donne aucun message, et que 2,50 € s'affiche « 2.5 € ».\n\nTon dossier n'a pas git, j'ai donc gardé une copie des fichiers d'avant la correction dans `.fondateur/preuves/avant.zip`."
+  },
+  {
+   "s": 37.6,
+   "quoi": "réponse écrite",
+   "texte": "Oui, corrige le total à la suppression."
+  },
+  {
+   "s": 46.4,
+   "quoi": "dit",
+   "texte": "Le total se met maintenant à jour dès que tu supprimes une dépense, sans recharger la page.\n\nJe l'ai vérifié moi-même dans Chrome avec des dépenses fictives : de 5,50 €, le total passe à 3 € après une suppression et reste à 3 € après rechargement. Il tombe à 0 € quand la dernière dépense est supprimée. L'ajout vide toujours les champs, et les 3 tests du projet passent."
+  },
+  {
+   "s": 53.9,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

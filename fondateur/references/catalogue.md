@@ -11,8 +11,8 @@ Trouve la ligne, ouvre la référence, choisis ses modules, vérifie quels compo
 | Rédaction, documents | « rédige », « rapport », « présentation », « Word », « PDF » | `recherche-redaction.md` | analyste si des faits manquent → redacteur, puis developpeur pour un Word, un PDF ou une présentation → relecteur, puis verificateur qui rouvre le fichier | Document au format demandé | Fichier rouvert ou rendu, contenu relu |
 | Données, tableur | « analyse ce tableau », « CSV », « Excel », « indicateurs » | `donnees.md` | analyste → analyste → verificateur | Synthèse chiffrée et calculs rejouables | Chiffres recalculés par un second chemin |
 | Comptes | « factures », « journal », « rapprochement », « TVA », « bilan de l'année » | `comptabilite.md` | comptable → comptable, developpeur pour le tableau de bord → casseur, puis verificateur | Journal, rapprochement, écarts, tableau de bord, export | Totaux recalculés, chaque ligne remonte à sa pièce |
-| Site, interface | « site », « page », « style Apple », « refais l'écran » | `web.md` | designer → developpeur → auditeur-telephone, verificateur | Site qui s'ouvre et brief visuel | Contrôle mobile et ordinateur, clavier, contrastes |
-| Logiciel web, mobile, bureau | « application », « outil », « corrige ce bug », « ajoute » | `logiciel.md` | chef-produit et designer si interface → developpeur → testeur, verificateur | Code qui démarre et tests | Tests joués, parcours réel exécuté |
+| Site, interface | « site », « page », « style Apple », « refais l'écran » | `web.md` | designer (site à créer : trois maquettes au choix de la personne) → developpeur → auditeur-telephone, verificateur | Site qui s'ouvre et brief visuel | Contrôle mobile et ordinateur, clavier, contrastes |
+| Logiciel web, mobile, bureau | « application », « outil », « corrige ce bug », « ajoute » | `logiciel.md` | chef-produit et designer si interface (application à créer : plan et trois maquettes à accepter) → developpeur → testeur, verificateur | Code qui démarre et tests | Tests joués, parcours réel exécuté |
 | Comprendre, ranger un code | « comment ça marche », « je reprends ce projet », « c'est un bazar », « explique-moi ce code » | `logiciel.md` | developpeur, ou redacteur pour expliquer → developpeur, redacteur → relecteur, testeur | Carte d'une page, code allégé ou explication | Fichiers cités ouverts, comportement identique avant et après |
 | Socle d'un projet | « crée le projet », « base de données », « GitHub », « teste automatiquement », « un assistant dans mon site » | `logiciel.md`, `outils-code.md` | developpeur, deployeur → developpeur → testeur, gardien, casseur | Projet qui s'installe en une commande, migration, contrôle automatique | Copie vide jouée, aller et retour de la base, défaut planté puis vu |
 | Mise en ligne, magasins | « mets-la sur Google Play », « App Store », « publie » | `distribution.md` | deployeur et juriste → deployeur → gardien, verificateur | Builds, fiches, déclarations, gestes restants | État exact : testé, prêt à soumettre ou publié |
@@ -31,6 +31,10 @@ Trouve la ligne, ouvre la référence, choisis ses modules, vérifie quels compo
 
 | Besoin | Où | Quand |
 |---|---|---|
+| Questions avant de créer, plan d'une page | `modules/questions-reponses.md` | Produit à créer dont tout n'est pas dit |
+| Trois styles dessinés à essayer | `modules/styles-a-comparer.md` | L'allure n'est pas décidée |
+| Demandes ajoutées en route | `modules/aiguiller.md` | Un message arrive pendant un travail, ou contient plusieurs points |
+| Modèle de Claude pour chaque agent | `modeles.md` | Avant de lancer un agent |
 | Cadrage, reprise, passation, qualité | `transverse.md` | Travail « Accompagné » ou « Équipe » |
 | Accessibilité | `web.md`, section Accessibilité | Toute interface ou document lu par d'autres |
 | Sécurité défensive | `securite.md` | Comptes, paiements, données personnelles, entrées externes, API exposée |
@@ -45,9 +49,10 @@ Une demande peut toucher plusieurs lignes. Prends comme parcours principal celui
 
 | Demande | Enchaînement | Ce qui passe d'une étape à l'autre |
 |---|---|---|
-| « Un site style Apple pour mon produit » | web | brief visuel → code et empreinte → rapport de contrôle |
-| « Une petite app et son API » | api → logiciel → web | contrat d'API → serveur et client → tests de liaison |
-| « Une application, un site qui la présente, sur le web, Google Play et l'App Store » | logiciel → web → juridique → distribution | règles du produit → identité visuelle commune → contrat d'API → application et site → constats de sécurité → données collectées → textes légaux → fiches et builds, avec l'état de chaque cible |
+| « Un site style Apple pour mon produit » | web | réponses, maquette retenue et plan accepté → brief visuel → code et empreinte → rapport de contrôle |
+| « Une petite app et son API » | api → logiciel → web | réponses, maquette retenue et plan accepté → contrat d'API → serveur et client → tests de liaison |
+| « Une application, un site qui la présente, sur le web, Google Play et l'App Store » | logiciel → web → juridique → distribution | réponses et plan accepté → règles du produit → maquette retenue, identité visuelle commune → contrat d'API → application et site → constats de sécurité → données collectées → textes légaux → fiches et builds, avec l'état de chaque cible |
+| « Je voudrais une application pour la gestion de colis » | transverse → logiciel → web | questions à choix → trois maquettes et un plan d'une page → accord → écrans et programme, dans l'ordre choisi |
 | « Tiens ma compta et montre-moi où j'en suis » | comptes → données → web ou tableur | journal contrôlé → indicateurs → tableau de bord qui redonne les mêmes totaux |
 | « Analyse ce tableau et fais une synthèse » | données → rédaction | chiffres vérifiés et requêtes → texte qui les cite |
 | « Mon idée tient-elle la route, et fais-moi la page pour la tester » | projet d'entreprise → web | prix et promesse retenus → page de prévente, non publiée |

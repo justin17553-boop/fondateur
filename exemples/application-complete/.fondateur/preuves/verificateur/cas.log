@@ -1,0 +1,41 @@
+19:59:59 201 2027-01-08
+annule 19:59:59 200
+20:00 annule [
+  409,
+  {
+    erreur: 'trop_tard',
+    message: 'L’annulation n’est plus possible : la limite du mercredi 20 h est passée.'
+  }
+]
+20:00 cmd pour 8 semaine_changee semaine 2027-01-15
+été 19:59:59 2027-07-09
+été 20:00 2027-07-16
+12x5 concurrentes 201,201,201,201,201,201,201,201,409,409,409,409 restants 0 Tous les paniers de ce vendredi sont réservés.
+en base 40
+tel 06 33 33 33 33 201 
+tel +33 6 33 33 33 33 422 5 paniers au plus par numéro de téléphone et par vendredi, commandes déjà passées comprises.
+tel 0033633333333 422 5 paniers au plus par numéro de téléphone et par vendredi, commandes déjà passées comprises.
+tel +33 (0)6 33 33 33 33 422 5 paniers au plus par numéro de téléphone et par vendredi, commandes déjà passées comprises.
+tel 06.33.33.33.33 422 5 paniers au plus par numéro de téléphone et par vendredi, commandes déjà passées comprises.
+qté -1 422 Choisissez entre 0 et 5 paniers.
+1.5 422 Choisissez entre 0 et 5 paniers.
+"2" 422 Choisissez entre 0 et 5 paniers.
+6 422 5 paniers au plus par commande.
+0 422 Choisissez au moins un panier.
+lieu 422 Choisissez un lieu de retrait.
+prénom vide 422 Indiquez votre prénom (40 caractères au plus, sans chiffres).
+html 422 Indiquez votre prénom (40 caractères au plus, sans chiffres).
+tel court 422 Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.
+accent/apostrophe 201 14
+sans session 401 401 401
+liste 8 janv 1 1 14 [ '2027-01-08', '2027-01-15', '2027-01-22', '2027-01-29' ] [ 'id', 'prenom', 'telephone', 'petits', 'grands', 'lieu', 'total' ]
+brute 401,401,401,401,401,401,401,401,429,429
+session après 9 h 401
+effacées à J+30 1 0
+/.env 404
+/app/..%2f..%2f.env.example 404
+/%2e%2e/server/app.js 404
+/server/app.js 404
+/../package.json 404
+/donnees/paniers.sqlite 404
+journal contient données ? false

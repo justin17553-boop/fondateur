@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fait ce que fait un visiteur du dépôt, avec une configuration vierge. visiteur.py [dossier du dépôt ou d'un clone] [modèle] [--github propriétaire/dépôt]
-Ajoute le catalogue, installe le plug-in, puis tape l'appel seul. Contrôle : version, vingt agents, skill, trois propositions, dossier intact.
+Ajoute le catalogue, installe le plug-in, puis tape l'appel seul. Contrôle : version, agents, skill, trois propositions, dossier intact.
 Avec --github, le catalogue vient de GitHub, et non du dossier."""
 import hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -21,6 +21,6 @@ with tempfile.TemporaryDirectory() as t:
     dire(f"Version: {V}" in r.stdout, f"version {V} installée")
     r = subprocess.run(["claude", "-p", "/fondateur:fondateur", "--output-format", "stream-json", "--verbose", *(["--model", *M] if M else []), "--permission-mode", "acceptEdits", "--allowedTools", "Bash,Read,Glob,Grep,Skill"], cwd=p, env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=110)
     e = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]; debut = next((x for x in e if x.get("subtype") == "init"), {}); fin = next((x.get("result") or "" for x in e if x.get("type") == "result"), "")
-    dire(sum("fondateur" in str(x) for x in debut.get("agents", [])) == 20, "vingt agents enregistrés"); dire("fondateur:fondateur" in debut.get("skills", []), "skill enregistré")
+    N = len(list((D / "fondateur/agents").glob("*.md"))); dire(sum("fondateur" in str(x) for x in debut.get("agents", [])) == N, f"{N} agents enregistrés"); dire("fondateur:fondateur" in debut.get("skills", []), "skill enregistré")
     dire(all(re.search(rf"^\W*{i}[.)]", fin, re.M) for i in (1, 2, 3)) and "depenses.csv" in fin, "trois propositions tirées du dossier"); dire(empreinte() == avant, "dossier intact")
 print(f"{defauts} échec(s)"); sys.exit(bool(defauts))

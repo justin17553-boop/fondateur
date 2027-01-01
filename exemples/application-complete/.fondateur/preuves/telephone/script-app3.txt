@@ -1,0 +1,24 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+const {DatabaseSync}=require('node:sqlite');
+const db=new DatabaseSync(__dirname+'/base.sqlite');let k=0;
+const jusqua=async cible=>{let r=(await (await fetch(U+'/api/semaine')).json()).restants;while(r>cible){const n=Math.min(5,r-cible);db.prepare("insert into commandes (cle,jeton_hash,vendredi,petits,grands,lieu,prenom,telephone,total,cree_le) values (?,?,'2027-01-08',?,0,'ferme','Rempli','07'||printf('%08d',?),?,'2027-01-01')").run('r'+Date.now()+k,'r'+Date.now()+k,n,k++,n*14);r-=n;}};
+const vu=p=>p.evaluate(()=>({actif:document.activeElement.innerText?.slice(0,30),alertes:[...document.querySelectorAll('[role=alert]')].filter(e=>e.getBoundingClientRect().height>0).map(e=>e.innerText)}));
+(async()=>{
+ const {b,p}=await ouvrir(320,568);await p.goto(U+'/app/',{waitUntil:'networkidle'});
+ const plus=p.getByRole('button',{name:'Ajouter un petit panier'});for(let i=0;i<5;i++)await plus.click();
+ await p.locator('[role=radio]').nth(0).click();await p.fill('#prenom','Zoé');await p.fill('#telephone','06 33 44 55 66');
+ await jusqua(2);await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(1200);
+ console.log('complet reste 2',await vu(p),(await p.locator('main').ariaSnapshot()).split('\n').filter(l=>/reste|Erreur|alert|status/i.test(l)));await p.screenshot({path:`${O}/app-resteDeux-320.png`});
+ await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(800);console.log('2e appui',await vu(p),(await p.locator('main').ariaSnapshot()).split('\n').filter(l=>/reste|Erreur/i.test(l)));await p.screenshot({path:`${O}/app-resteDeux-2-320.png`});
+ for(let i=0;i<3;i++)await p.getByRole('button',{name:'Retirer un petit panier'}).click();
+ await jusqua(0);await p.getByRole('button',{name:'Commander',exact:true}).click();await p.waitForTimeout(1200);
+ console.log('complet',await vu(p),await p.locator('main').ariaSnapshot());await p.screenshot({path:`${O}/app-complet-apres-envoi-320.png`});
+ await p.reload({waitUntil:'networkidle'});console.log(JSON.stringify(await p.evaluate(mesures)));await p.screenshot({path:`${O}/app-complet-320.png`});
+ await p.goto(U+'/',{waitUntil:'networkidle'});await p.locator('#semaine').screenshot({path:`${O}/site-complet-320.png`});console.log(await p.locator('#semaine').ariaSnapshot());
+ // paysage avec encoche simulée
+ await p.setViewportSize({width:844,height:390});const cdp=await p.context().newCDPSession(p);
+ try{await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:0,left:47,right:47,bottom:21}});console.log('encoche simulée')}catch(e){console.log('encoche non simulable',e.message)}
+ await p.goto(U+'/app/#ma-commande',{waitUntil:'networkidle'});console.log(await p.evaluate(()=>{const n=document.querySelector('[role=navigation]'),a=n.querySelector('a').getBoundingClientRect();return {navPad:getComputedStyle(n).paddingBottom,x:a.x,bas:innerHeight-a.bottom}}));await p.screenshot({path:`${O}/app-encoche-paysage.png`});
+ await p.setViewportSize({width:390,height:844});await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:47,bottom:34}}).catch(()=>{});await p.reload({waitUntil:'networkidle'});await p.screenshot({path:`${O}/app-encoche-portrait.png`});console.log(await p.evaluate(()=>getComputedStyle(document.querySelector('[role=navigation]')).paddingBottom));
+ await b.close();
+})();

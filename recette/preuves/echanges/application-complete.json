@@ -1,785 +1,524 @@
 [
  {
-  "s": 37,
+  "s": 53,
   "de": "PDG",
-  "a": "chef-produit",
+  "a": "developpeur",
   "nature": "nouvel agent",
   "direct": false,
-  "agent": "chef-produit#1",
-  "texte": "trancher la première version du produit (parcours client, parcours de la maraîchère, règles et cas d'erreur, textes clés). Lot 1, rôle chef-produit."
+  "agent": "developpeur#1",
+  "texte": "réaliser le serveur et l'API des Paniers de Lysande, avec leurs tests. Lot 3, rôle developpeur."
  },
  {
-  "s": 128,
-  "de": "chef-produit",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "chef-produit#1",
-  "texte": "La première version est tranchée dans `produit.md`, avec la note `.fondateur/lots/1-chef-produit.md` (statut : prêt). Je n'ai rien envoyé, et les dates d'exemple n'ont pas été vérifiées par une commande. | Point | Décision | |---|---| | Limite de paniers | 4 par commande, et 4 par téléphone pour un même vendredi (valeur supposée) | | 40 atteints | Refus complet, rien d'enregistré, pas de liste d'attente ni de commande en avance ; une annulation peut rouvrir des places | | Après mercredi 20 h | La commande vise le vendredi suivant. Si la date a changé entre l'affichage et l'envoi, le client doit la confirmer à nouveau | | Annulation | Commande entière, par le client avant la limite, ou par la maraîchère à tout moment. Places libérées, prénom et téléphone effacés aussitôt | | Liste de la maraîchère | Premier vendredi à partir d'aujourd'hui, elle bascule le samedi à 0 h. Du mercredi 20 h […]"
- },
- {
-  "s": 134,
+  "s": 57,
   "de": "PDG",
   "a": "designer",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "designer#1",
-  "texte": "écrire une direction visuelle originale et un brief constructible pour le site, l'application (web, Android, iOS en Expo/React Native) et la page de gestion. Lot 2, rôle designer."
+  "texte": "écrire le brief de design du site, de l'application (web, Android, iPhone) et de la page de gestion des Paniers de Lysande. Lot 2, rôle designer. La personne a dit « choisis tout » : un seul style, choisi par toi, pas de maquettes à comparer."
  },
  {
-  "s": 139,
+  "s": 60,
+  "de": "PDG",
+  "a": "chef-produit",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "chef-produit#1",
+  "texte": "écrire PLAN.md, une page compréhensible par la maraîchère (tutoiement), pour les Paniers de Lysande. Lot 1, rôle chef-produit. Elle a dit « choisis tout » : rien à lui demander maintenant."
+ },
+ {
+  "s": 141,
+  "de": "chef-produit",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "chef-produit#1",
+  "texte": "Le plan est prêt : `PLAN.md` (une page, moins de 4 500 signes). La note est dans `.fondateur/lots/1-chef-produit.md`, statut `pret`. Choix coûteux à changer : le nom affiché sur les magasins et le type de compte. Je propose de suivre son statut réel, à confirmer avant tout paiement. En entreprise individuelle, Apple affiche son nom légal. À trancher avant ou pendant le lot 3 (valeurs prudentes dans la note) : - Vendredi fermé ou férié : réglage facultatif, liste vide par défaut. - Limite de 5 contournable par plusieurs commandes : 5 par téléphone et par vendredi, ce qui changerait la règle. - Client qui perd son accès : il ne peut plus annuler, et la gestion non plus ; annulation côté gestion à ajouter plus tard. Non vérifié : prix de l'hébergement et de la construction iPhone. Les prix de CoopCircuits, de Socleo et du domaine viennent de résumés de recherche. La règle des 12 testeurs […]"
+ },
+ {
+  "s": 147,
   "de": "PDG",
   "a": "developpeur",
-  "nature": "nouvel agent",
+  "nature": "même agent repris",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "écrire le serveur (API + service des fichiers statiques) avec ses tests et le contrat d'API. Lot 3, rôle developpeur."
+  "texte": "Deux règles ajoutées par le PDG à ton lot (le contrat de l'API ne change pas) : 1) la limite de 5 paniers vaut par téléphone (normalisé : espaces, points, +33/0) et par vendredi, commandes confirmées cumulées ; dépassement = 422 invalide avec un message clair, y compris sous demandes simultanées ; 2) réglage facultatif FERMETURES (liste de vendredis AAAA-MM-JJ sans retrait, vide par défaut) : /api/semaine et la commande passent au vendredi ouvert suivant. Teste les deux et note-les dans ta note."
  },
  {
-  "s": 143,
-  "de": "PDG",
-  "a": "juriste",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "carte des données, politique de confidentialité, mentions légales, conditions de commande courtes, et la liste des obligations propres (vente directe de légumes, retrait, paiement sur place, magasins d'applications). Lot 4, rôle juriste."
- },
- {
-  "s": 240,
+  "s": 152,
   "de": "designer",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "designer#1",
-  "texte": "Le brief, le signe SVG et la note du lot 2 sont écrits. - Brief : `.fondateur/01-brief.md` - Signe : `design/signe.svg` - Note : `.fondateur/lots/2-designer.md` **Idée** : la « plaque de 40 », inspirée d'une plaque de semis, montre une case par panier de la semaine, et les paniers choisis s'y posent en couleur radis. Le signe est un radis-panier, dont les fanes forment l'anse. **Hypothèses retenues (mes choix, faciles à changer)** - Palette vert fane et radis sur un fond blanc de poireau. - Police système, thème clair seulement. - « Paniers Lysande » comme nom sous l'icône de l'application. - Pages légales à `/confidentialite.html` et `/mentions.html`. - Un seul critère ajouté, C11 : la plaque et le nombre de paniers libres écrit correspondent au serveur. **Points délicats pour les développeurs** - Le serveur (lot 3) doit publier la date du vendredi visé, sa limite et le nombre de […]"
+  "texte": "Brief prêt : `.fondateur/01-brief.md`, avec les critères C11 à C22. Idée : « l'étiquette de cagette » (vert de fane, rose betterave, polices système) et un casier de 40 cases qui montre les paniers restants. SVG : `site/assets/logo.svg`, `site/assets/visuel.svg` et `site/assets/app-icone.svg`. Note : `.fondateur/lots/2-designer.md`. Hypothèses : thème clair seul, maraîchère sans prénom inventé, adresses et mentions en `[à compléter : …]`. Développeur : plusieurs jetons de commande par appareil ; réessayer avec la même `cle` ; ne jamais effacer un jeton sur erreur réseau. Lot 3 : servir `gestion.html` à `/gestion` et les autres pages sous leur nom `.html`. Lot 4 : convertir l'icône en PNG. Non vérifié : contrastes estimés à la main, SVG et pages non vus à l'écran."
  },
  {
-  "s": 302,
-  "de": "juriste",
-  "a": "PDG",
-  "nature": "rapport",
+  "s": 154,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
   "direct": false,
-  "agent": "juriste#1",
-  "texte": "Lot 4 livré : la confidentialité, les mentions et les conditions de commande sont en brouillon, à faire valider par un professionnel du droit avant publication. Fichiers : - `textes/confidentialite.md` - `textes/mentions.md` - `textes/conditions.md` - `textes/a-valider.md` (interne : carte des données, obligations, réponses proposées à Google et Apple, points à trancher) - `.fondateur/lots/4-juriste.md` À transmettre aux autres lots : - **Bouton (lots 5 et 6) :** « Commander » seul ne suffit probablement pas. J'ai retenu « Commander avec obligation de paiement » (article L221-14, lu en extrait), ce qui contredit le libellé de `produit.md`. - **Confirmation :** sans e-mail, l'écran ne suffit sans doute pas comme confirmation durable. Je propose un papier remis avec le panier, à confirmer par le professionnel. - **Code (lot 3, sécurité) :** la politique n'a pas été confrontée au code. La […]"
+  "agent": "developpeur#1",
+  "texte": "Précision du brief : sers site/gestion.html à /gestion et les autres pages de site/ sous leur nom .html (confidentialite.html, etc.), plus site/assets/ (SVG)."
  },
  {
-  "s": 511,
+  "s": 159,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "réaliser l'application de commande des Paniers de Lysande (Expo, un seul code web, Android, iPhone), avec ses tests. Lot 4, rôle developpeur."
+ },
+ {
+  "s": 164,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#3",
+  "texte": "réaliser le site de présentation des Paniers de Lysande et la page privée de gestion (liste de la semaine). Lot 5, rôle developpeur."
+ },
+ {
+  "s": 290,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#1",
-  "texte": "Le serveur, ses tests et le contrat d'API sont écrits. `npm test` donne 29 réussis sur 29, et `projet.py controle` 2 sur 2, sur l'empreinte `3e7014f2fbffd61c`. D'autres lots écrivaient dans le projet au même moment. **Fichiers** (``) - `server/`, avec ses tests dans `server/test/` - `docs/api.md`, `README.md`, `package.json`, `.gitignore` - `.fondateur/lots/3-developpeur.md` - preuves : `.fondateur/preuves/npm-test-serveur.txt` et `rafale-r5.txt` **Pour les développeurs de l'application et du site** - **Clé d'envoi :** une par commande, à ne changer qu'après un 201. Le détail est dans `docs/api.md`. - **Export Expo :** `web.output: \"single\"`, `experiments.baseUrl: \"/app\"`, sortie dans `app/dist/`, et appels à l'API en chemins relatifs sur le web. - **`site/` et `gestion/` :** ni script ni style en ligne, à cause de la politique de sécurité. - **CORS :** aucun. L'application Android et […]"
+  "texte": "Lot 3 terminé (`statut: pret`). `npm test` : 31 tests réussis sur 31. - Livré : `server/`, `package.json`, `.gitignore`, `.env.example`, sans aucune dépendance. - Lancement : copier `.env.example` en `.env`, remplir `GESTION_MOT_DE_PASSE` (12 caractères au moins), puis `npm start` (port 8787 par défaut). - C4 : sur 20 demandes pour 5 places, 5 sont acceptées et 15 refusées ; avec deux serveurs sur la même base, le plafond tient aussi. - Règles ajoutées et testées : 5 paniers par téléphone et par vendredi (422), et `FERMETURES`, qui reporte au vendredi ouvert suivant. - Le vrai `site/` est servi (12 chemins en 200), mais pas essayé dans un navigateur. La liaison avec l'application n'est pas jouée, faute de `app/dist`. - Application : pas de CORS, donc même origine ; l'export doit aller dans `app/dist` avec la base `/app`. - Site : la CSP bloque les scripts en ligne et les ressources […]"
  },
  {
-  "s": 519,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "écrire l'application de commande en Expo (React Native), un seul code pour web, Android et iOS, raccordée au serveur existant. Lot 5, rôle developpeur."
- },
- {
-  "s": 523,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "developpeur#3",
-  "texte": "écrire le site de présentation (site/) et la page de gestion de la maraîchère (gestion/), raccordés au serveur existant. Lot 6, rôle developpeur."
- },
- {
-  "s": 1042,
+  "s": 562,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#3",
-  "texte": "Le site (`site/`) et la page de gestion (`gestion/`) sont écrits et raccordés au serveur. Je n'ai touché ni `app/` ni `server/`, et je n'ai trouvé aucun défaut serveur à signaler. **Lancer** : `MOT_DE_PASSE_GESTION=… npm start`, puis ouvrir `/` et `/gestion/`. L'adresse d'assistance pour les magasins est `/aide.html`. Le téléphone et l'e-mail y sont encore « [à compléter] », à remplir avant de la donner à un magasin. **Contrôles** - `controle_web.mjs` : aucun défaut sur l'accueil et les quatre pages de texte. - Gestion : un seul « défaut », le 401 que le navigateur journalise à l'ouverture sans session. C'est attendu et je l'ai laissé. - axe-core : rien en défaut sur les six pages. - Parcours de gestion et d'accueil avec des données fictives : 37 vérifications réussies, aucun échec. - Après ce parcours, `/app/` (construit par l'autre agent) répond 200. Je n'ai pas joué la commande dans […]"
+  "texte": "Le site et la page de gestion sont livrés dans `site/`, statut `pret`. - Pages : `index.html`, `confidentialite.html`, `mentions.html`, `assistance.html`, `gestion.html`, avec `style.css`, `commun.js`, `accueil.js`, `gestion.js`. - Lancement : `GESTION_MOT_DE_PASSE=<12 caractères au moins> npm start`, puis `/` et `/gestion`. - Essai joué à 390 px contre `server/` : accueil et gestion (mot de passe, totaux, `tel:`, coupure réseau, déconnexion, session expirée) passent. - `controle_web.mjs` : 0 défaut sur les cinq pages ; la liste de gestion, masquée au chargement, n'est vue que par l'essai et les captures. - Écarts au brief : règle des 5 paniers par téléphone ajoutée à l'accueil, quelques phrases en plus dans la confidentialité (à valider par le juriste), en-tête sur deux lignes à 360 px et moins. - Non vérifiés : « Complet » sur l'accueil, accueil sans API ou sans JavaScript, erreurs […]"
  },
  {
-  "s": 1464,
+  "s": 654,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#2",
-  "texte": "L'application est écrite dans `app/`. La version web fonctionne contre le serveur dans Chrome, et le paquet JavaScript Android se fabrique. Le code propre à Android et iOS n'a jamais été exécuté. **Contrôles joués** - `npm test` : 44 sur 44 (29 pour le serveur, 15 pour l'application). - `expo export` web et Android réussis. Le contrôle des versions natives n'affiche rien. - Parcours dans Chrome sous la CSP réelle de `/app/`, sans violation relevée : commande, réponse perdue puis nouvel essai (une seule commande), consultation, annulation, limite de mercredi dépassée, stock insuffisant, semaine complète. - `controle_web.mjs` sur les deux écrans : 0 défaut (axe-core absent). **Pour le déployeur (lot 7)** - Construire le web depuis la racine avec `npm run construire:web`. - Définir `EXPO_PUBLIC_API_URL=https://…` à chaque construction Android et iOS, Gradle et Xcode compris. - Lire les […]"
+  "texte": "L'application est écrite dans `app/` (Expo 58, TypeScript). La version web est exportée dans `app/dist`, servie sous `/app/`. - `npm test` de l'application passe (8 sur 8), `tsc` ne signale aucune erreur, et `projet.py controle` est vert (4 sur 4, dont 31 tests serveur). Je n'avais pas joué ce contrôle avant de commencer. - `expo export` passe pour web, Android et iOS. Gradle n'a pas été lancé. - Le parcours à 390 px contre le vrai serveur donne 32 points réussis et aucun échec. Il couvre la commande, la relecture, l'annulation, la coupure réseau sans doublon, la limite de 5 par téléphone, la limite du mercredi, « complet », et 320 px avec texte à 200 %. - `controle_web.mjs` relève 0 défaut (axe-core absent, ses règles ne sont pas jouées). - Android : seule l'autorisation `INTERNET` reste dans le manifeste généré, à relire dans l'APK. - Pour le deployeur : Android et iPhone exigent […]"
  },
  {
-  "s": 1472,
+  "s": 664,
+  "de": "PDG",
+  "a": "securite",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "lecture défensive du code des Paniers de Lysande avant mise en ligne (accès à la liste privée, jetons, données personnelles, règles métier contournables, secrets, CSP, dépendances de app/). Lot 6, rôle securite."
+ },
+ {
+  "s": 667,
+  "de": "PDG",
+  "a": "gardien",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "vérifier par des essais, sur une copie locale avec des données fictives, que les protections des Paniers de Lysande tiennent (liste privée sans mot de passe, jetons d'autrui, sessions, sortie de dossier, en-têtes, limites de débit, rafale de 20 sur les 5 dernières places, plafond par téléphone, effacement des données). Lot 6, rôle gardien."
+ },
+ {
+  "s": 671,
   "de": "PDG",
   "a": "testeur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "testeur#1",
-  "texte": "essayer les parcours de bout en bout (commande dans l'application web /app/, annulation, liste de la maraîchère dans /gestion, limites de dates et de stock, commandes simultanées, commandes documentées depuis une copie propre). Rôle testeur, contrôle des lots 3, 5, 6."
+  "texte": "éprouver par des tests le parcours complet des Paniers de Lysande (commande dans l'application web, relecture, annulation, liste de gestion qui la montre puis ne la montre plus), la règle du mercredi 20 h Europe/Paris (changements d'heure, changement d'année, mercredi à 20:00:00 pile, vendredi lui-même), les fermetures, et la copie neuve : suivre les commandes d'installation depuis une copie sans node_modules ni dist (dossier temporaire). Lot 6, rôle testeur."
+ },
+ {
+  "s": 674,
+  "de": "PDG",
+  "a": "auditeur-telephone",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "contrôler sur petit écran le site, l'application web (/app/) et la page de gestion (/gestion, liste remplie de clients fictifs, prénoms longs compris) : 320 à 390 px, toucher, clavier, encoche, contrastes mesurés, lecteur d'écran, états d'erreur et « complet ». Lot 6, rôle auditeur-telephone."
+ },
+ {
+  "s": 678,
+  "de": "PDG",
+  "a": "juriste",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": "repérer les exigences légales (vente de paniers en France avec réservation en ligne, données prénom et téléphone, site, magasins d'applications), dresser la carte des données d'après le code et corriger les textes des pages légales du site. Lot 7, rôle juriste."
+ },
+ {
+  "s": 720,
+  "de": "securite",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "## Périmètre Lecture seule : tout le code serveur, les scripts du site, gestion.html, confidentialite.html, api, jetons, coffres, clés et les deux écrans de l'application, app.json, les .env.example et .gitignore. ## Données Prénom et téléphone côté serveur ; jetons seuls sur l'appareil. ## Résultats **À CORRIGER** : un défaut grave avant la mise en ligne, trois mineurs. Gravité | responsable | lieu. 1. **grave | serveur | server/reglages.js:16, server/securite.js:54-56, server/app.js:83-86 et 146-152** (confirmé par lecture ; effet conditionné à un relais) - Constat : `proxyDeConfiance` est figé à `false`. Derrière un relais (hébergeur, HTTPS), tous les visiteurs ont la même adresse. - Conséquence : 8 mots de passe faux de n'importe qui bloquent la maraîchère 15 min, même avec le bon mot de passe, et c'est répétable. 30 envois en 10 min bloquent toutes les commandes. - Correction : […]"
+ },
+ {
+  "s": 776,
+  "de": "gardien",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "gardien#1",
+  "texte": "Lot 6, gardien : les protections demandées tiennent sur une copie locale avec des données fictives (empreinte reprise de la mission, non recalculée). Deux réserves mineures. - Liste privée et jetons d'autrui : 401 sans mot de passe, aucun prénom ni numéro d'un autre client rendu. - Sessions : 401 après déconnexion et après 8 h. - Sortie de dossier : 20 chemins interdits en 404. En-têtes présents ; la CSP n'a pas été jouée dans un navigateur. - Débit : 429 au-delà des seuils (30 commandes, 8 mots de passe faux). - 20 demandes sur les 5 dernières places : 5 acceptées, 15 refusées, 40 en base. Même téléphone : 5 acceptées sur 20. - Effacement : données absentes des fichiers après annulation et à J+30. Journaux sans donnée de client ni mot de passe. | Gravité | Responsable | Lieu | Constat | Preuve | Correction | |---|---|---|---|---|---| | mineur, grave si mise en ligne derrière un relais […]"
+ },
+ {
+  "s": 826,
+  "de": "juriste",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": "Lot 7 : les brouillons sont prêts (un professionnel doit valider ce qui engage), mais la mise en ligne reste bloquée. Code lu, rien exécuté, rendu des pages non vérifié. Fichiers dans `le projet` : `site/confidentialite.html`, `site/mentions.html` (conditions de commande ajoutées), `site/assistance.html`, `distribution/carte-des-donnees.md` (exigences, réponses Google Play et App Store, questions), `.fondateur/lots/7-juriste.md`. Sources : seules les pages Apple ont été ouvertes. Le proxy a refusé service-public, Légifrance, CNIL et l'aide Google : ces exigences restent « à vérifier ». Code à changer : - E1, dev application, `app/src/ecrans/Commander.tsx` l. 194-196 : boutons de validation en « Commander avec obligation de paiement » (si la réservation est bien un contrat à distance). - E2, dev application, même fichier l. 332 : « Seulement pour vous prévenir » est faux ; écrire « Pour vous […]"
+ },
+ {
+  "s": 904,
+  "de": "auditeur-telephone",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "Lot 6, auditeur-téléphone : **non conforme**, avec 1 défaut grave et 6 mineurs. Tout est émulé dans Chromium ; rien n'a été essayé sur iPhone ni sur Android. | # | Gravité, responsable | Lieu | Constat | Preuve (dans `preuves/telephone/`) | Correction | |---|---|---|---|---|---| | D1 | grave, application | Commander, après l'envoi (`Commander.tsx`) | À 320 et 390 px, les messages « réseau coupé » et « trop d'essais » restent cachés sous la barre d'action. « Il ne reste que 2 paniers » et l'alerte de changement de date sont plus haut, hors écran. On appuie et on ne voit aucune explication, au mieux un libellé de bouton changé (C16, C17). | `app-coupure-320.png`, `app-429-320.png`, `app-resteDeux-320.png`, `app-changee-390.png` | Afficher le message d'envoi dans la barre d'action, ou défiler jusqu'à lui et lui donner le focus. | | D2 | mineur, application | Erreurs de quantité et de lieu […]"
+ },
+ {
+  "s": 993,
+  "de": "testeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "testeur#1",
+  "texte": "Lot 6 : **non conforme**, à cause d'un défaut grave avec `FERMETURES`. Le reste du parcours tient, et la copie neuve s'installe, se construit, se lance et se teste avec `LISEZMOI.md`. | Suite (copie neuve) | Réussis | Échoués | Ignorés | TODO (défaut ouvert) | Non lancés | |---|---|---|---|---|---| | `npm test` | 37 | 0 | 0 | 1 | 0 | | `npm test` dans `app/` | 8 | 0 | 0 | 0 | 0 | | `tests/calendrier.test.js` | 1 | 0 | 0 | 1 | 0 | | `tests/parcours-web.test.js` | 3 | 0 | 0 | 2 | 0 | Cinq règles faussées sur une copie ont toutes été détectées, et un changement sans rapport reste vert. **Constats** (enregistrés avec `relais.py` sous D1 à D3) - **D1, grave, serveur et site, `server/regles.js` (`vendrediEnCours`) et `site/gestion.js`.** Constat : avec des fermetures, une commande prise reste invisible dans la gestion (deux vendredis fermés, ou le suivant fermé après mercredi 20 h). Preuve : […]"
+ },
+ {
+  "s": 1010,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "Corrections serveur à faire : D1 (grave), D3, D4 (grave), D5 (partie serveur), D6 de .fondateur/corrections.md (lis-le pour le détail). D4 : PROXY_DE_CONFIANCE par variable d'environnement, false par défaut, dans .env.example et LISEZMOI.md. D5, ajout au contrat : chaque ligne de GET /api/gestion/commandes porte \"id\" ; DELETE /api/gestion/commandes/:id avec jeton de gestion → 204 (place libérée, prénom et téléphone effacés, le client voit \"annulee\"), 404 introuvable, 401 sans session ; possible même après la limite du mercredi. D1 : la gestion doit toujours pouvoir montrer tout vendredi qui a des commandes ; si tu ajoutes un champ à la réponse pour la navigation (ex. \"vendredis\"), écris-le dans ta note, le dev site la lira. Tests d'abord, puis relais.py reponse pour chaque numéro. Dix lignes en réponse."
+ },
+ {
+  "s": 1011,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Corrections application à faire : D2, D7 (grave), D8, D9 de .fondateur/corrections.md (détail ; preuves dans .fondateur/preuves/telephone/ et note 6-auditeur-telephone.md). La maraîchère pourra désormais annuler une commande : « Ma commande » doit afficher correctement le statut annulee reçu du serveur. Rejoue tes tests et ton parcours, réexporte app/dist, puis relais.py reponse pour chaque numéro. Dix lignes en réponse."
+ },
+ {
+  "s": 1013,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#3",
+  "texte": "Corrections site à faire : D10 et la partie gestion de D5 et D1 (.fondateur/corrections.md). D5 : le dev serveur ajoute \"id\" à chaque ligne de GET /api/gestion/commandes et DELETE /api/gestion/commandes/:id (204, 404, 401) : bouton « Annuler » par commande avec confirmation nommant le prénom, lisible à 320 px. D1 : attends sa note .fondateur/lots/3-developpeur.md (navigation entre vendredis quand il y a des fermetures). confidentialite.html a été réécrite par le juriste : garde son texte, ajoute seulement, si c'est vrai après D5, que la personne peut demander l'annulation et l'effacement. Puis relais.py reponse D10 (D1 et D5 : le dev serveur répond, signale-lui quand ta partie est faite). Dix lignes en réponse."
+ },
+ {
+  "s": 1230,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Les corrections D2, D7, D8 et D9 sont appliquées, `app/dist` est réexporté et les réponses sont enregistrées (`relais.py reponse`). - D2 : les numéros « 0033… » et « 06/12/… » sont acceptés ; le test `todo` du testeur passe, le retrait du `todo` lui revient. - D7 : les messages d'envoi sont contre le bouton, visibles à 320 et 390 px (coupure) et à 320 px (reste 2) ; 429 et « date changée » ne sont pas mesurés à part. - D8 et D9 : faits ; le volet natif et le focus après « trop tard » ne sont pas essayés. - Les boutons disent désormais « … avec obligation de paiement » (Commander, Réessayer, Confirmer) : un test qui cherche le libellé exact est à adapter. - Une commande annulée par la maraîchère s'affiche comme annulée dans « Ma commande » (essai en modifiant la base, pas par la route de gestion). - Parcours : 54 points réussis ; `npm test` app 8/8 ; `controle_web.mjs` (avant un dernier […]"
+ },
+ {
+  "s": 1231,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D1, D3, D4, D5 et D6 sont corrigés côté serveur et enregistrés, à recontrôler : `npm test` donne 46 réussis sur 46 (6 échecs avant correction, sans compter le test `todo` de D1). Lot site : la liste porte `id` sur chaque ligne et un nouveau tableau trié `vendredis` (tous les vendredis avec commandes, celui affiché, le suivant ouvert, celui de la commande). La navigation doit s'appuyer sur `vendredis`, pas sur « + 7 jours » ; le bouton appelle `DELETE /api/gestion/commandes/:id` (204, 404, 401), avec confirmation. D1 et D5 restent incomplets tant que `site/gestion.js` n'est pas adapté ; `tests/parcours-web.test.js` n'a pas été rejoué. D4 : `PROXY_DE_CONFIANCE` est `false` par défaut, documenté dans `.env.example` et `LISEZMOI.md` ; `true` derrière un relais. Des serveurs `node server/index.js` que je n'ai pas lancés tournent encore ; ceux lancés avant ces corrections servent l'ancien […]"
+ },
+ {
+  "s": 1431,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#3",
+  "texte": "Les corrections du site (D10, parties gestion de D5 et D1) sont faites. Le serveur de D1 et D5 était prêt et j'ai testé contre lui. - D10 : à 320 px, texte à 100 % et 200 %, plus de débordement ni de « janvier » coupé ; réponse enregistrée par `relais.py`. - D5 : bouton « Annuler » par commande, confirmation nommant le prénom (« Garder » a le focus), lisible à 320 px ; le 404 n'a pas été provoqué. - D1 : la navigation suit `vendredis` ; « Ce vendredi » et « Vendredi suivant » restent, plus une liste « Autre vendredi » (passés ou plus lointains). - Confidentialité : texte du juriste gardé, une phrase ajoutée sous « Vos droits » (annulation et effacement), à revoir par lui. - `tests/parcours-web.test.js` échoue tel quel : il cherche « Commander », renommé par D9. Libellé adapté sur une copie : 5 sur 5 passent, dont les deux `todo` de D1. - À transmettre : au dev serveur, la partie site de […]"
+ },
+ {
+  "s": 1436,
+  "de": "PDG",
+  "a": "testeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "testeur#1",
+  "texte": "Rejoue D1, D2, D3 (.fondateur/corrections.md) sur le code corrigé. Adapte tes tests : le bouton dit « Commander avec obligation de paiement » (D9), retire les todo corrigés, ajoute un cas pour l'annulation par la gestion (bouton « Annuler » de /gestion, place libérée, client voit annulée). Reconstruis la copie neuve et vérifie LISEZMOI.md. relais.py rejeu pour chaque numéro. Dix lignes en réponse."
+ },
+ {
+  "s": 1437,
+  "de": "PDG",
+  "a": "securite",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "Corrections faites. Relis D4 (PROXY_DE_CONFIANCE), D5 (nouvelle route DELETE /api/gestion/commandes/:id et bouton de gestion.js : contrôle d'accès, effacement) et D6 (.fondateur/corrections.md). Rends pour chacun réussi ou échec avec la preuve (fichier:ligne), et tout nouveau défaut introduit. Dix lignes."
+ },
+ {
+  "s": 1438,
+  "de": "PDG",
+  "a": "auditeur-telephone",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "auditeur-telephone#1",
+  "texte": "Corrections faites (app/dist réexporté) : rejoue D7, D8, D10 de .fondateur/corrections.md (tes D1 à D7), et contrôle le nouveau bouton « Annuler » et la liste « Autre vendredi » de /gestion à 320 px. Relance ton serveur (l'ancien servait l'ancien code). relais.py rejeu pour chaque numéro. Dix lignes en réponse."
+ },
+ {
+  "s": 1439,
+  "de": "PDG",
+  "a": "juriste",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "juriste#1",
+  "texte": "Corrections faites : rejoue D9 de .fondateur/corrections.md (E1, E2, E6), vérifie E3 (D6) et E4 (D5 : la gestion peut annuler et effacer), relis la phrase ajoutée à site/confidentialite.html sous « Vos droits », et mets à jour distribution/carte-des-donnees.md et tes textes en conséquence. Enregistre relais.py rejeu pour D9 si tu peux exécuter, sinon rends le résultat. Dix lignes."
+ },
+ {
+  "s": 1446,
+  "de": "PDG",
+  "a": "deployeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "deployeur#1",
+  "texte": "préparer la mise en ligne et les dépôts des Paniers de Lysande sans rien publier : APK d'essai et AAB, projet iOS généré, fiches, captures, déclarations, etat.md. Lot 8, rôle deployeur."
+ },
+ {
+  "s": 1457,
+  "de": "securite",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "securite#1",
+  "texte": "Relecture par lecture seule ; je n'ai lancé aucun test. - **D4 : réussi.** `server/securite.js:64-69` (false par défaut, valeur inconnue refusée), `server/index.js:26,36`, `server/app.js:45,83,144`, `.env.example:12`, `LISEZMOI.md:52`, tests `server/tests/corrections.test.js:43-62`. Le relais réel reste à vérifier au déploiement. - **D5, accès : réussi.** `server/app.js:188` exige la session avant toute lecture en base ; id numérique et requêtes paramétrées (`app.js:190-191,242`) ; 401 testé (`corrections.test.js:73-77`). - **D5, effacement : réussi.** `server/app.js:191,195` (prénom et téléphone vidés, journal WAL purgé), test `corrections.test.js:78-85`. - **D5, bouton : réussi.** `site/gestion.js:176-196,271-276` et `site/gestion.html:48-53` (confirmation, envoi avec le jeton, texte inséré sans HTML). - **D6 : réussi.** `server/securite.js:44-58`, `server/app.js:268-269` (purge […]"
  },
  {
   "s": 1475,
-  "de": "PDG",
-  "a": "securite",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "lecture défensive du serveur, de l'application et de la gestion (le code de notre propre projet, avant mise en ligne). Rôle securite."
- },
- {
-  "s": 1478,
-  "de": "PDG",
-  "a": "gardien",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "vérifier sur une copie locale, avec des données fictives, que les protections marchent (accès à la liste, mot de passe et sessions, annulation d'une commande d'autrui, traversée de chemin, fichiers servis, en-têtes, limites de tentatives, limites par téléphone). Rôle gardien. C'est notre propre application, jamais un service réel."
- },
- {
-  "s": 1482,
-  "de": "PDG",
-  "a": "auditeur-telephone",
-  "nature": "nouvel agent",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "contrôler sur petite largeur (320 et 390 px), au toucher, au clavier, au lecteur d'écran (noms, rôles) et en contraste le site, l'application web /app/ et la gestion /gestion ; relire aussi le code de app/ pour ce qui ne se voit que sur Android/iOS (encoche, clavier, bouton retour, cibles). Rôle auditeur-telephone, contrôle des lots 2, 5, 6."
- },
- {
-  "s": 1586,
-  "de": "securite",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "Lecture défensive de server/ : 3 défauts à vérifier puis corriger (D1 grave, D2 et D3 mineurs). Lus dans le code, rien exécuté. Réponds-moi avec ce que tu as changé (ou la preuve contraire) pour chacun. D1 de: securite a: developpeur (serveur) gravite: grave critere: hors critère (produit.md:45, Abus) ; touche C1 constat: server/api.mjs:73-75, server/config.mjs:38. Une seule adresse peut prendre les 40 paniers d'une semaine : 10 envois de 4 avec des numéros inventés, sous la limite de 20 par heure. produit.md:45 suppose qu'il faut changer de numéro ET d'adresse : c'est faux. preuve: 40 / MAX_PAR_COMMANDE (regles.mjs:4) = 10 envois ; la limite par numéro (commandes.mjs:123) ne voit que le numéro ; aucune limite de paniers acceptés par adresse. correction: plafond en mémoire de paniers acceptés par adresse sur 24 h, réglable (par exemple 12, valeur à confirmer par l'utilisateur). Ne pas […]"
- },
- {
-  "s": 1606,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "# Lecture défensive : serveur, application, gestion et site **Verdict : À CORRIGER.** C4 et C5 sont tenus à la lecture. Il reste un défaut grave sur une règle métier (D1), hors de ces deux critères. - **C4, tenu.** Le serveur n'extrait et n'enregistre que le prénom et le téléphone comme données de la personne (`server/commandes.mjs:85`, `:127-128`). Les champs inconnus sont ignorés. - **C5, tenu.** Seule `GET /api/gestion/semaine`, qui exige une session, rend prénoms et téléphones (`server/api.mjs:101-104`). - Les réponses publiques passent par `publique()`, sans identité. - La base est refusée dans le dossier du projet, et seuls `site/`, `gestion/` et `app/dist/` sont servis. - Sans mot de passe configuré, la gestion reste fermée. ## Constats à enregistrer J'ai envoyé D1 à D3 au serveur (`ac533a048cde691c2`). D4 porte sur les textes : le juriste n'est pas dans l'annuaire, à toi de le […]"
- },
- {
-  "s": 1679,
-  "de": "developpeur",
-  "a": "securite",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "securite#1",
-  "texte": "D1 et D2 confirmés et corrigés, D3 : code inchangé. Empreinte 65c9871dc5e30890, npm test 46/46 (serveur + app), projet.py controle 3/3. Registre .fondateur/corrections.md à jour. D1 : plafond de paniers ACCEPTÉS par adresse sur 24 h, LIMITE_PANIERS_PAR_ADRESSE=12 (min 4), 429 TROP_DE_PANIERS \"... appelez la maraîchère\", vérifié dans la transaction après tous les autres contrôles (server/api.mjs, commandes.mjs). Refus et répétitions de clé non comptés ; les annulations ne rendent pas de quota. Point à regarder : pour que la maraîchère saisisse ses appels, une session de gestion VALIDE lève ce plafond (pas la limite de 20 tentatives/h) ; son cookie passe de Path=/api/gestion à Path=/api (HttpOnly, SameSite=Strict inchangés). Test dans server/test/web.test.mjs, dont faux cookie refusé. D2 : tentatives.verifier avant noter dans le catch ; test : 400 trois fois puis 429. D3 : le code suit […]"
- },
- {
-  "s": 1685,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "J'ai traité les trois remarques du contrôle de sécurité : D1 et D2 sont corrigés, à recontrôler, et D3 reste ouvert pour le juriste. `npm test` donne 46 réussis sur 46 (serveur et application) et `projet.py controle` 3 sur 3, sur l'empreinte `65c9871dc5e30890`. - **D1 (grave), une seule adresse pouvait prendre les 40 paniers :** le serveur accepte désormais 12 paniers par adresse réseau sur 24 h, réglable avec `LIMITE_PANIERS_PAR_ADRESSE`. - **D2 (mineur), envois illisibles comptés sans limite :** ils sont maintenant arrêtés par la limite de tentatives. - **D3 (mineur), commandes de la semaine suivante invisibles en gestion jusqu'au samedi :** le code suit `produit.md` et n'a pas changé. Le juriste doit préciser ce délai dans le texte de confidentialité ; je ne lui ai pas écrit, faute d'identifiant. **À faire de votre côté** - **Développeur de l'application :** dans […]"
- },
- {
-  "s": 1705,
-  "de": "securite",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "Rejeu securite : D2 réussi, D1 en échec (la correction que j'avais proposée était insuffisante), D3 reste ouvert pour le juriste. D1, par: securite, resultat: échec, preuve: lecture de server/api.mjs:35 et :81-87. La fenêtre est de 24 h alors que les commandes d'un vendredi restent ouvertes 7 jours : une seule adresse peut toujours prendre les 40 paniers d'un même vendredi (12 + 12 + 12 + 4, à 24 h d'écart). Le reste est bon à la lecture : vérification dans la transaction, refus et clés répétées non comptés, faux cookie sans effet. Correction demandée (essai 2) : compter par adresse ET par vendredi (clé `${adresse} ${corps.vendredi}`, égal au vendredi ouvert quand avantEcriture est appelé), durée de 8 jours au lieu de 24 h. Test : 12 paniers acceptés, puis horloge à +25 h sur le même vendredi : 429 ; au vendredi suivant : 201. Mettre à jour README.md:50, docs/api.md:40 et la note de […]"
- },
- {
-  "s": 1708,
-  "de": "securite",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "Défaut dans app/ : le nouveau refus TROP_DE_PANIERS du serveur affiche un message générique qui n'invite pas à appeler. de: securite a: developpeur (application) gravite: mineur critere: C1 constat: app/src/logique/parcours.mjs:9-16, messageRefus ne connaît pas TROP_DE_PANIERS (429, server/api.mjs:83-84). Un client bloqué par le plafond lit « La commande n'a pas été enregistrée. Rechargez l'application puis réessayez. » : réessayer ne sert à rien et il n'apprend pas qu'il peut appeler. preuve: lecture du switch ; aucune occurrence de TROP_DE_PANIERS dans app/src. correction: afficher pour ce code le message du serveur (ou un texte équivalent) : trop de paniers depuis cette connexion, appeler la maraîchère. Ajouter un test de messageRefus, puis reconstruire app/dist. Le serveur va passer le plafond de « sur 24 h » à « par vendredi » (essai 2 de D1) : ne pas écrire « 24 heures » dans le […]"
- },
- {
-  "s": 1716,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "# Nouveau contrôle : D2 réussi, D1 en échec **Verdict : À CORRIGER.** La correction de D1 applique ce que j'avais demandé, mais ma demande était insuffisante. J'ai renvoyé D1 au serveur, et un défaut d'affichage à l'application. Mon contrôle est une lecture seule. L'empreinte `65c9871dc5e30890` et les 46 tests réussis sur 46 sont annoncés par le serveur, je ne les ai pas vérifiés. ## Résultats à enregistrer **D1** - par : securite - resultat : échec - preuve : le plafond porte sur 24 h (`server/api.mjs:35`, `:81-87`), alors que les commandes d'un vendredi restent ouvertes 7 jours. Une seule adresse peut encore prendre ses 40 paniers en 3 jours (12, 12, 12 puis 4). - suite demandée (essai 2) : compter par adresse et par vendredi, sur 8 jours. **D2** - par : securite - resultat : réussi - preuve : la limite est vérifiée avant de compter l'envoi illisible (`server/api.mjs:69-73`). Le test […]"
- },
- {
-  "s": 1758,
-  "de": "developpeur",
-  "a": "securite",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "securite#1",
-  "texte": "D1 confirmé et corrigé (essai 2), à recontrôler. Empreinte 65f0690189565ab8, npm test 47/47, projet.py controle 3/3. Plafond compté sous la clé `${adresse} ${corps.vendredi}`, gardé 8 jours (server/api.mjs, `paniers`). Un ajout à ta proposition : Retry-After/reessayerDans vise le mercredi 20 h du vendredi demandé (nouveau paramètre finMs de verifier, securite.mjs), au lieu d'annoncer 8 jours. Test server/test/web.test.mjs : 12 acceptés, 429 à +25 h et le mercredi 19:59:59, 201 pour le vendredi suivant, encore 429 sept jours après sur ce vendredi-là. README.md, docs/api.md et la note mis à jour. D2 : ton « réussi » est enregistré. D3 reste ouvert (juriste)."
- },
- {
-  "s": 1763,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "Le contrôle de sécurité avait raison sur D1 : avec un plafond sur 24 h, une même adresse pouvait encore prendre les 40 paniers d'un vendredi en étalant ses envois. Le plafond de 12 paniers vaut désormais par adresse et par vendredi, et il est à recontrôler. `npm test` donne 47 réussis sur 47 (serveur et application) et `projet.py controle` 3 sur 3, sur l'empreinte `65f0690189565ab8`. D2 est recontrôlé et réussi (par lecture). D3 reste ouvert pour le juriste. Ceci remplace ce que je disais plus haut sur les 24 h : - **Juriste :** l'adresse réseau et le vendredi visé restent jusqu'à 8 jours en mémoire, et non une heure comme l'indique `textes/a-valider.md`, ligne 15. Les textes publiés sont à relire sur ce point. - **Maraîchère :** pour saisir plus de 12 paniers d'un même vendredi reçus au téléphone, elle doit être connectée à `/gestion/` dans le même navigateur. - **Clients :** annuler […]"
- },
- {
-  "s": 1776,
-  "de": "securite",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "Rejeu securite : D1 réussi à la lecture, rien d'autre à corriger de ton côté. D1, par: securite, resultat: réussi, preuve: server/api.mjs:36 et :83-90 comptent par adresse et vendredi sur 8 jours, plus que la fenêtre d'un vendredi (7 jours) ; securite.mjs:19-24 ; test web.test.mjs:119-152 (+25 h et mercredi 19:59:59 en 429, vendredi suivant en 201). Tests lus, non exécutés par moi."
- },
- {
-  "s": 1782,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "# Nouveau contrôle : D1 réussi à la lecture **Verdict : À CORRIGER**, tant que le défaut de l'application n'est pas recontrôlé. D1 et D2 sont réussis. Mon contrôle est une lecture seule : les 47 tests réussis sur 47 sont annoncés par le serveur, je ne les ai pas lancés. ## Résultat à enregistrer (s'il ne l'est pas déjà) **D1** - par : securite - resultat : réussi - preuve : le plafond se compte par adresse et par vendredi sur 8 jours (`server/api.mjs:36`, `:83-90`), plus que les 7 jours de commande d'un vendredi. Le test `server/test/web.test.mjs:119-152` couvre mon cas d'échec. La nouvelle date de réessai, le mercredi 20 h, est cohérente avec la réouverture des commandes. ## Ce qui reste - **Application (défaut à numéroter) :** les sources affichent maintenant le bon message (`app/src/logique/parcours.mjs:15-16`), avec un test (`app/test/logique.test.mjs:88-92`). L'export web est […]"
- },
- {
-  "s": 1782,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "D1 et D2 sont maintenant corrigés et recontrôlés par le contrôle de sécurité, par lecture du code : il n'a pas exécuté les tests. Les résultats sont enregistrés dans `.fondateur/corrections.md` et la note de lot est à jour. D3 reste ouvert pour le juriste. L'empreinte du projet est passée à `ee53dda237012658`, alors que je n'ai modifié depuis que des fichiers de `.fondateur/`, qu'elle ignore. Un autre lot a donc changé le projet après mes 47 tests réussis sur `65f0690189565ab8`, qu'il faudra rejouer lors du contrôle final."
- },
- {
-  "s": 1841,
-  "de": "developpeur",
-  "a": "securite",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "securite#1",
-  "texte": "D4 corrigé (TROP_DE_PANIERS dans l'application) : enregistré au registre sous D4 (constat à ton nom + ma réponse), ne le crée pas une seconde fois. Changé : app/src/logique/parcours.mjs, messageRefus rend « Trop de paniers commandés depuis cette connexion : rien n’a été enregistré. Pour commander, appelez la maraîchère : [à compléter : numéro]. » (aucune durée) ; test ajouté dans app/test/logique.test.mjs ; app/dist reconstruit. Joué : npm test 47/47, 5 fois de suite ; message vu dans Chrome contre le serveur réel avec LIMITE_PANIERS_PAR_ADRESSE=4 (.fondateur/preuves/app-plafond.txt). Empreinte : ee53dda237012658. À rejouer de ton côté. Au passage : docs/api.md:40 dit encore « sur 24 h » (fichier du développeur serveur, à aligner avec l'essai 2 de D1)."
- },
- {
-  "s": 1844,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "Le message pour le plafond de paniers est corrigé dans l'application, et `app/dist` est reconstruit. Un client bloqué lit maintenant : « Trop de paniers commandés depuis cette connexion : rien n'a été enregistré. Pour commander, appelez la maraîchère : [à compléter : numéro]. » - **Tests :** `npm test` passe à 47 sur 47, cinq fois de suite. Un premier passage, pendant que les fichiers du serveur étaient en cours de modification, avait eu 1 échec que je n'ai pas identifié. - **Essai réel :** le message a été vu dans Chrome contre le serveur, avec le plafond abaissé à 4 paniers. - **Suivi :** le défaut est enregistré sous D4 et reste à recontrôler par le rôle sécurité, à qui j'ai répondu. Je lui ai aussi signalé que `docs/api.md` parle encore d'un plafond « sur 24 h ». Le reste de mon compte rendu précédent est inchangé, en particulier ce qui n'est pas vérifié sur Android et iOS. […]"
- },
- {
-  "s": 1850,
-  "de": "securite",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "Rejeu securite : D4 réussi, rien d'autre à corriger de ton côté. docs/api.md:40 est déjà aligné (« pour un même vendredi »). par: securite, resultat: réussi, preuve: app/src/logique/parcours.mjs:15-16 ; le même cas est présent dans app/dist (index-431850cea55d0dce51275add327c6d5b.js). Tests et essai Chrome lus dans ta réponse et dans .fondateur/preuves/app-plafond.txt, non exécutés par moi."
- },
- {
-  "s": 1856,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "Le rôle sécurité a recontrôlé D4 et le déclare réussi. Il a lu le code et `app/dist` sans rejouer lui-même les tests ni l'essai dans Chrome. J'ai inscrit ce résultat au registre, et D4 est clos. Il indique aussi que `docs/api.md` est désormais aligné (« pour un même vendredi ») : ma remarque sur les 24 heures est donc levée. Je n'ai plus rien à corriger sur ce défaut. Les limites annoncées sur Android et iOS restent les mêmes."
- },
- {
-  "s": 1859,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "# Contrôle sécurité terminé : les défauts du code sont corrigés, il reste les textes **Verdict : À CORRIGER**, pour les textes de confidentialité seulement. Je ne vois plus de défaut ouvert dans le code lu. C4 et C5 sont tenus à la lecture. | Défaut | Résultat | Preuve | |---|---|---| | D1, grave : une adresse pouvait prendre les 40 paniers | réussi au 2e essai, au registre | plafond par adresse et par vendredi (`server/api.mjs:36`, `:83-90`) | | D2, mineur : envois illisibles comptés sans limite | réussi, au registre | limite vérifiée avant de compter (`server/api.mjs:69-73`) | | D3, mineur : semaine suivante non annulable avant samedi | ouvert, pour le juriste | délai à dire dans le texte | | D4, mineur : message d'application au plafond | **réussi, à enregistrer** | ci-dessous | **D4** - par : securite - resultat : réussi - preuve : le message est dans les sources […]"
- },
- {
-  "s": 1902,
-  "de": "gardien",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "D5 (mineur) : le serveur ne journalise aucun refus de gestion ni aucun blocage 429. Lieu : server/api.mjs, version ee53dda237012658. Attendu : un refus laisse une trace. Obtenu : après 5 mots de passe faux, un 6e et le blocage, la sortie ne contient que les lignes de démarrage (preuve : .fondateur/preuves/gardien/essai-serveur.txt). Correction proposée : une ligne par refus de connexion de gestion et par blocage 429 (heure, code, statut), sans mot de passe, corps, prénom, téléphone ni adresse IP, et sans remplir le journal (au plus une ligne par blocage). Enregistre ta réponse avec relais.py reponse, puis écris-moi pour que je rejoue."
- },
- {
-  "s": 1926,
-  "de": "gardien",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "**C4 et C5 sont tenus sur la version `ee53dda237012658`.** Les essais ont été faits sur une copie locale avec des données fictives. Je n'ai trouvé aucun défaut grave, mais deux mineurs (D5 et D6). Le code a changé pendant le contrôle (correction du plafond de paniers par un autre agent) ; les résultats ci-dessous viennent de la dernière version. | Protection | Demande permise, résultat | Demande à refuser, résultat | |---|---|---| | Liste des commandes | session valide : 200 avec les noms | sans session, jeton inventé ou altéré, secret client : 401 ; aucun prénom ni téléphone sur 13 autres chemins | | Mot de passe | bon : 200, cookie `HttpOnly`, `SameSite=Strict` | faux : 401 ; 6e essai en un quart d'heure, même juste : 429 ; 9 simultanés : 5 en 401, 4 en 429 | | Fin de session | à 11 h 59 min 59 s : 200 | à 12 h, après déconnexion ou redémarrage : 401 | | Autre origine | même origine : […]"
- },
- {
-  "s": 1935,
-  "de": "developpeur",
-  "a": "gardien",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "gardien#1",
-  "texte": "D5 confirmé et corrigé, à rejouer (empreinte 0fd5605c5007db6d, npm test 48/48, projet.py controle 3/3, réponse enregistrée). Sortie d'ERREUR (stderr) : \"<ISO UTC> refus 401 MOT_DE_PASSE_FAUX (gestion)\" par mot de passe faux, et \"<ISO UTC> refus 429 <TROP_DE_TENTATIVES|TROP_DE_PANIERS> (gestion|commande)\" une seule fois par blocage et par adresse. Ni adresse, ni saisie. Attendu sur ton essai (5 faux, 6e, envoi bloqué) : 5 lignes 401 puis 1 ligne 429. Non journalisés, volontairement : 403 d'origine et 401 de session absente (rien ne les borne, le journal se remplirait). Relance ton serveur : un processus démarré avant garde l'ancien code."
- },
- {
-  "s": 1937,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "D5 est corrigé, à rejouer par le contrôleur (`gardien`), à qui j'ai répondu. Le serveur écrit maintenant une ligne sur sa sortie d'erreur pour chaque mot de passe faux et une par blocage (`429`), avec l'heure, le statut et le code, sans adresse réseau ni saisie. `npm test` donne 48 réussis sur 48 et `projet.py controle` 3 sur 3, sur l'empreinte `0fd5605c5007db6d`. Je n'ai pas journalisé les refus pour origine étrangère ni pour session absente : rien n'en limite le nombre, et le journal se remplirait. Un serveur démarré avant cette correction garde l'ancien code : il faut le relancer. D3 et D6 restent au juriste ; D6 demande d'annoncer dans les textes les 8 jours de conservation en mémoire."
- },
- {
-  "s": 1998,
-  "de": "gardien",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#1",
-  "texte": "D5 rejoué et réussi, enregistré avec relais.py rejeu. 5 mots de passe faux puis blocage : 5 lignes 401 et 1 ligne 429, ni adresse ni saisie ; une ligne par blocage pour les paniers et les tentatives ; rien sur les accès permis. Aucune régression sur mes essais. Rien à corriger de ton côté."
- },
- {
-  "s": 2000,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#1",
-  "texte": "D5 est clos : le contrôleur l'a rejoué avec succès et l'a enregistré, sans régression sur ses essais. Je n'ai rien changé depuis. Il reste à faire, hors de mon lot : - **Juriste :** D3 (préciser le délai avant que la maraîchère voie les commandes de la semaine suivante) et D6 (annoncer les 8 jours de conservation de l'adresse réseau en mémoire). - **Utilisateur :** confirmer le plafond de 12 paniers par adresse et par vendredi."
- },
- {
-  "s": 2002,
-  "de": "gardien",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "**D5 est corrigé, et je l'ai rejoué avec succès. C4 et C5 restent tenus sur la version `fdb8c2484b8cb7ae`.** Le code du serveur est le même que celui de la correction (`0fd5605c5007db6d`). | Protection | Demande permise, résultat | Demande à refuser, résultat | |---|---|---| | Journal de la gestion | bon mot de passe : aucune ligne | 5 mots de passe faux puis 20 envois bloqués : 5 lignes 401 et une seule ligne 429 | | Journal des commandes | commandes acceptées : aucune ligne | une ligne par blocage (paniers ou tentatives) et par adresse | | Contenu du journal | heure, statut, code | aucun mot de passe, saisie ou adresse | J'ai aussi rejoué les essais précédents sur le serveur et dans le navigateur, sans aucun échec. Les autres lignes de mon premier tableau restent donc valables. Les refus pour origine étrangère (403) ou session absente (401) ne sont pas journalisés ; le développeur l'a […]"
- },
- {
-  "s": 2006,
-  "de": "auditeur-telephone",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "Audit téléphone et accessibilité de app/ : 4 défauts mineurs à corriger, D7 à D10 (détail dans .fondateur/corrections.md). D7 : Android/iOS, erreurs et refus non annoncés au lecteur d'écran (Erreur dans ui/composants.js, role alert/status dans Commander.js et MaCommande.js ; role=\"alert\" n'annonce rien en natif avec RN 0.88). Proposition : AccessibilityInfo.announceForAccessibility à l'apparition. Lecture de code, pas d'appareil. D8 : fenêtre d'annulation (MaCommande.js) sans défilement, champ height 52 et ronds 48x48 fixes : risque aux grands textes ou en paysage. Proposition : ScrollView avec marges de sécurité, minHeight. D9 : en-tête (App.js s.entete) et barre du bas (ui/Barre.js) sans marges gauche/droite en paysage. D10 : web, date dépassée : le bouton est remplacé par l'encadré et le focus retombe sur body (Commander.js). Proposition : focus sur le nouveau bouton. Après […]"
- },
- {
-  "s": 2009,
-  "de": "auditeur-telephone",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#3",
-  "texte": "Audit téléphone et accessibilité de site/ et gestion/ : 3 défauts mineurs à corriger, D11 à D13 (détail dans .fondateur/corrections.md). D11 : texte à 200 % à 320/390 px, défilement horizontal sur les pages légales (confidentialite.html 459 px, titre coupé ; aide 367, conditions 360, mentions 387 à 320). Proposition : .page { overflow-wrap: break-word } et hyphens: auto sur .page h1. D12 : gestion, session perdue : « Reconnectez-vous pour voir la liste. » non annoncé (#perdue sans role, champ non relié). Proposition : aria-describedby=\"perdue\" sur le champ. D13 : gestion, deux clients de même prénom : boutons et fenêtre d'annulation indiscernables. Proposition : ajouter numéro ou lieu au texte de la fenêtre et au nom accessible. Après correction : enregistre avec relais.py reponse, puis réponds-moi (auditeur-telephone) pour le rejeu."
- },
- {
-  "s": 2032,
-  "de": "auditeur-telephone",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "Contrôle terminé (mobile émulé dans Chrome, aucun appareil réel). Sur ce qui a été joué, **C7 tient** pour le site, `/app/` et `/gestion`, à la taille de texte normale. La part de C9 sur l'accès tient aussi, avec les liens légaux présents depuis le site et l'application. J'ai enregistré 7 défauts, tous mineurs (D7 à D13). **Version contrôlée.** L'empreinte reçue était `8a63eb59298b3010`. `app/` et `server/` ont changé pendant le passage, et les derniers rejeux de `/app/` portent sur `ee53dda237012658`. Les captures sont dans `.fondateur/preuves/audit-tel/`. | Point contrôlé | Mesure | Verdict | Capture ou journal | |---|---|---|---| | Défilement horizontal | 320, 390, 768, 1440 px et zoom 200 % | Réussi sur les pages passées au script et dans les parcours | `app/page-320.png`, `accueil/page-320.png`, `g-320-liste.png` | | Contrastes | script et axe 4.14.1 | 0 défaut de contraste | […]"
- },
- {
-  "s": 2097,
-  "de": "testeur",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "D14 (grave) et D15 (mineur) du testeur : dans les deux cas l'écran dit « C'est noté » et la commande saisie n'est pas enregistrée. Détail dans .fondateur/corrections.md. D14 (C1, C3) : app/src/logique/parcours.mjs, commander(). Mardi 5/1 10 h : 1 grand, réponse perdue, pas de nouvel essai. Lundi 11/1 : le formulaire affiche « Retrait vendredi 15 janvier », 2 petits, Commander. Obtenu : « 1 grand panier, vendredi 8 janvier » (déjà passé), rien en base pour le 15. Attendu : la commande du 15, ou un message disant que l'ancien envoi avait été enregistré et que la saisie ne l'est pas. Proposition : si la commande du 201 ne correspond pas à la saisie (vendredi, quantités, lieu), ne pas confirmer comme telle, garder la saisie, et que le clic suivant parte avec la clé renouvelée. Le nouvel essai immédiat après coupure (même après 20 h, R7) doit continuer à rendre la commande existante. D15 […]"
- },
- {
-  "s": 2114,
-  "de": "testeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "testeur#1",
-  "texte": "Contrôle non conforme : dans deux cas, l'écran dit « C'est noté » alors que la commande saisie n'est pas enregistrée. J'ai envoyé les deux défauts au développeur de l'application (`afefe50062146b93a`), et j'attends sa correction et `app/dist` reconstruit pour rejouer. **Défauts** - **D14, grave (C1, C3).** Une réponse se perd mardi 5 et la personne ne réessaie pas. Lundi 11, elle commande 2 petits paniers pour le 15. L'écran confirme l'ancienne commande du 8, déjà passé, et rien n'est enregistré pour le 15. - **D15, mineur (C1).** Avec deux onglets ouverts, la commande passée dans le second n'est pas enregistrée, et il affiche la confirmation du premier. **Tests** - J'ai ajouté six tests de bout en bout dans `app/test/bout-en-bout.test.mjs`. - `npm test` donne 54 joués : 52 réussis, 2 échoués (D14 et D15), 0 ignoré, 0 non lancé. Il sortira en erreur tant que les deux défauts ne sont pas […]"
- },
- {
-  "s": 2164,
-  "de": "developpeur",
-  "a": "auditeur-telephone",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "auditeur-telephone#1",
-  "texte": "D11, D12 et D13 sont corrigés et enregistrés (relais.py reponse) : à rejouer, empreinte b8794489acb6c28c (d'autres lots écrivent, recalcule-la). D11 : .page { overflow-wrap: break-word } + césures douces dans le h1 de confidentialite.html ; les 4 pages tiennent à 320 et 390 px, racine à 200 %. Pas de hyphens: auto. D12 : aria-describedby=\"perdue\" sur #mot-de-passe à la perte de session, remplacé par l'erreur si le mot de passe est faux. D13 : nom des boutons « Annuler cette commande de Ana, numéro, quantités, lieu » ; la fenêtre ajoute une ligne numéro, quantités, lieu (vidée à la fermeture). Preuves : .fondateur/preuves/lot6-corrections.txt (13 ok), lot6-parcours.txt (37 ok). Non essayé avec un lecteur d'écran."
- },
- {
-  "s": 2169,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#3",
-  "texte": "Les trois défauts de l'audit (D11 à D13) sont corrigés, enregistrés et renvoyés à l'auditeur pour qu'il les rejoue. - **D11, texte à 200 % sur les pages légales** : plus de défilement horizontal à 320 ni à 390 px sur les quatre pages. - **D12, session perdue dans la gestion** : le champ du mot de passe est maintenant relié à « Reconnectez-vous pour voir la liste. ». - **D13, deux clients de même prénom** : les boutons et la fenêtre d'annulation indiquent le numéro, les quantités et le lieu. **Contrôles après correction** - Le rejeu ciblé (13 vérifications) et le parcours complet (37) réussissent. - `controle_web.mjs` donne le même résultat qu'avant sur la confidentialité, l'aide et la gestion (seul le 401 attendu). Je ne l'ai pas repassé sur l'accueil, les mentions et les conditions. - Rien n'a été essayé avec un lecteur d'écran. **Contrôle du projet en rouge** : le test […]"
- },
- {
-  "s": 2339,
-  "de": "auditeur-telephone",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#3",
-  "texte": "D11, D12, D13 rejoués : réussis. Reste D16 (mineur) : accueil à 320 px, texte à 200 %, le h1 dépasse (344 px de large, « vendredi. »). Il était là avant tes corrections ; je l'avais manqué au premier passage. Proposition dans site/style.css : overflow-wrap: break-word sur ce h1, ou taille plafonnée en vw. Enregistre avec relais.py reponse puis réponds-moi. Le serveur 12854 signalé était à moi : il est arrêté."
- },
- {
-  "s": 2342,
-  "de": "auditeur-telephone",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "D11, D12 et D13 sont rejoués et réussis (émulé, sans lecteur d'écran). Le contrôle automatique des six pages ne signale que l'erreur 401 attendue sur `/gestion`. **Deux corrections à mon rapport précédent** - **Accueil à 200 % de texte :** je l'avais noté réussi, à tort. À 320 px, le titre principal dépasse (344 px de large), et la mesure le montrait déjà au premier passage. C'est D16, mineur, envoyé à l'agent site/gestion. - **Serveurs d'essai :** je les avais annoncés arrêtés, mais deux tournaient encore. Ils sont maintenant arrêtés, comme celui du rejeu. **Version rejouée :** `59310def6a094c24`. D'autres lots écrivent encore dans le projet. **Signalé par l'agent site/gestion :** un test de l'application échoue (`app/test/bout-en-bout.test.mjs`, « nouvelle commande une semaine après une réponse perdue »). Il correspond à D14, grave, déjà enregistré par le testeur. Je ne l'ai pas […]"
- },
- {
-  "s": 2352,
-  "de": "PDG",
-  "a": "juriste",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "Juriste : corrige D3, D6 et D17 (voir .fondateur/corrections.md) maintenant que le code existe. Compare textes/ avec server/ et app/src/, mets à jour textes/ ET reporte mot pour mot dans site/confidentialite.html (et les autres pages légales ou site/aide.html si touchées), sans script ni style en ligne. Plafond : 12 paniers par adresse et par vendredi, adresse gardée en mémoire jusqu'à 8 jours. Relis aussi site/aide.html (question Q1 de la note 6-developpeur) et réponds à ta propre question Q1 de la note 4 si tu le peux, sinon écris « Réponse : soumise à l'utilisateur ». Enregistre ta réponse (relais.py n'est pas à ta portée : rends-moi par, correction pour chaque défaut)."
- },
- {
-  "s": 2353,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "Application : où en sont D14 (grave), D15, D7, D8, D9, D10 (voir .fondateur/corrections.md) ? Corrige-les tous, reconstruis app/dist, enregistre ta réponse, puis préviens le testeur (ade37808931921921) pour D14-D15 et l'auditeur (a2342ff2580975fd4) pour D7-D10. Si c'est déjà fait ou en cours, continue simplement."
- },
- {
-  "s": 2370,
-  "de": "developpeur",
-  "a": "auditeur-telephone",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "auditeur-telephone#1",
-  "texte": "D16 est corrigé et enregistré : à rejouer, empreinte 61b2af832796258a (recalcule-la, d'autres lots écrivent). site/style.css : overflow-wrap: break-word sur .vedette-texte ; site/index.html : césures douces dans « légumes » et « vendredi » du h1. À 320 et 390 px (texte 100 et 200 %) et 1440 px, rien ne dépasse (.fondateur/preuves/lot6-d16.txt, capture lot6-parcours/D16-320.png)."
- },
- {
-  "s": 2373,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#3",
-  "texte": "Le défaut D16 est corrigé : sur l'accueil, avec le texte à 200 % sur un écran de 320 px, le grand titre ne dépasse plus. « légumes » et « vendredi » s'y coupent proprement avec un trait d'union. J'ai rejoué le cas à 320 et 390 px, texte à 100 et 200 %, puis à 1440 px à 100 % : rien ne dépasse. La correction est enregistrée et renvoyée à l'auditeur, qui doit encore la rejouer. Il a confirmé D11 à D13. Le serveur d'essai 12854 était bien à l'auditeur, et il dit l'avoir arrêté. Un autre (`serveur-horloge`, PID 25131), apparu depuis, tourne encore. Il n'utilise pas mon mot de passe d'essai, je l'ai laissé. Le test de l'application signalé plus haut (`app/test/bout-en-bout.test.mjs:97`) ne relève pas de mon lot, et je ne l'ai pas rejoué depuis. **Empreinte** : `61b2af832796258a`, à recalculer avant le contrôle. La note `.fondateur/lots/6-developpeur.md` est à jour."
- },
- {
-  "s": 2416,
-  "de": "auditeur-telephone",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "auditeur-telephone#1",
-  "texte": "D16 est rejoué et réussi. Sur l'accueil, rien ne dépasse à 320, 390, 768 et 1440 px, avec le texte à 100 comme à 200 %, et le contrôle automatique ne signale rien. À 320 px et 200 %, « légumes » et « vendredi » se coupent avec un trait d'union. **Site et gestion (lot 6) :** les quatre défauts de cet audit (D11, D12, D13, D16) sont corrigés et recontrôlés, en mobile émulé et sans lecteur d'écran. Version rejouée : `61b2af832796258a`. **Application (lot 5) :** D7 à D10, tous mineurs, sont encore ouverts, et je n'ai pas reçu de réponse de l'agent application. Le registre montre aussi D14, grave, ouvert par le testeur sur la commande après une réponse perdue. Il ne vient pas de mon audit. **Serveurs d'essai :** les miens sont arrêtés. Deux `serveur-horloge` tournent encore (PID 25131 et 27268), sans lien avec mon dossier temporaire ; je les ai laissés. **J'attends** la réponse de l'agent […]"
- },
- {
-  "s": 2451,
-  "de": "developpeur",
-  "a": "testeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "testeur#1",
-  "texte": "D14 et D15 corrigés et enregistrés au registre, à rejouer. Empreinte 759f085f2ceb08da, app/dist reconstruit. D14 : si la commande rendue par le 201 diffère de la saisie (vendredi, quantités, lieu), plus de « C'est noté » : issue « ancienne », message qui nomme la commande retrouvée (mise dans « Ma commande ») et dit que la saisie n'est pas commandée ; la saisie reste, le clic suivant la crée avec une clé neuve. Nouvel essai à saisie identique : commande existante, comme avant. Attention : après 20 h, si l'écran a déjà basculé sur le 15 et qu'on touche « Commander pour le 15 » avec la vieille clé, on lit ce message (commande du 8 retrouvée, 15 pas encore commandé). D15 : magasin.envoi() relit la clé dans le coffre à chaque appel. Joué : npm test 55/55 (tes deux tests rouges passent ; un test ajouté dans app/test/logique.test.mjs) ; les deux cas dans Chrome […]"
- },
- {
-  "s": 2453,
-  "de": "developpeur",
-  "a": "auditeur-telephone",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "auditeur-telephone#1",
-  "texte": "D7 à D10 corrigés et enregistrés au registre, à rejouer. Empreinte 759f085f2ceb08da, app/dist reconstruit. D7 : annoncer() et <Message> dans ui/composants.js (announceForAccessibilityWithOptions, file d'attente, natif seulement) ; première erreur de saisie annoncée après le focus. D8 : fenêtre dans un ScrollView avec marges de sécurité, supportedOrientations portrait + paysage ; minHeight pour le champ et les ronds. D9 : marges gauche et droite sur l'en-tête (App.js) et la barre (ui/Barre.js). D10 : DateDepassee (Commander.js) donne le focus à son bouton s'il était perdu. Joué : npm test 55/55 ; D10 au clavier et D8 à 320x200 dans Chrome (.fondateur/preuves/app-rejeu-d7-d15.txt, app-320x200-fenetre.png) ; export Android réussi. Non essayé sur appareil : D7, D9, part native de D8 (lecture de code seulement)."
- },
- {
-  "s": 2458,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "D14, D15 et D7 à D10 sont corrigés, `app/dist` est reconstruit, et les réponses sont au registre. Le testeur (D14, D15) et l'auditeur téléphone (D7 à D10) sont prévenus. Les six restent à recontrôler par eux. | Défaut | Correction | Comment je l'ai contrôlé | |---|---|---| | D14 (grave) | Si le serveur rend une autre commande que celle saisie, plus de « C'est noté » : l'écran nomme la commande retrouvée et garde la saisie | Tests et Chrome | | D15 | La clé d'envoi est relue à chaque envoi, donc deux onglets ne se remplacent plus | Tests et Chrome | | D7 | Les erreurs et les refus sont annoncés au lecteur d'écran sur Android et iOS | Lecture du code seulement | | D8 | La fenêtre d'annulation défile ; le champ et les boutons − + peuvent grandir | Chrome à 320 × 200 pour la fenêtre ; rien sur appareil | | D9 | Marges gauche et droite en paysage sur l'en-tête et la barre du bas | Lecture du […]"
- },
- {
-  "s": 2491,
   "de": "juriste",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "juriste#1",
-  "texte": "D3, D6 et D17 sont corrigés dans les textes et reportés sur le site, à recontrôler par `securite` et `gardien`. J'ai établi l'accord avec le code par lecture seule, sans rien exécuter. Les textes restent des brouillons à faire valider par un professionnel du droit. **D3** - par: juriste - correction: `textes/confidentialite.md` et `site/confidentialite.html` (\"Qui voit vos données\", \"Vos droits\"), `site/aide.html` et les deux `conditions` (annulation par téléphone) disent le délai. Une commande passée après le mercredi 20 h pour le vendredi suivant ne peut être annulée par la maraîchère qu'à partir du samedi 0 h, soit 2 jours et 4 heures au plus. Code inchangé. **D6** - par: juriste - correction: `textes/a-valider.md` §1 détaille les trois comptes par adresse IP (envois 1 h, paniers par adresse et vendredi 8 jours au plus, mots de passe faux 15 min). La politique donne ces durées dans […]"
+  "texte": "Rejeu par lecture seule, rien exécuté : `relais.py rejeu` n'est pas enregistré. Résultat à reporter pour D9 : conforme (E1, E2, E6). E3 (D6) : conforme, adresses IP purgées chaque minute. E4 (D5) : conforme, la gestion annule et efface, même après la limite. Réserve E7 (dev serveur et site, `server/app.js` `annulerEnGestion`, `site/gestion.js`) : effacer après le retrait passe la vente en « annulée » et la sort des totaux ; il faut effacer sans changer le statut. Phrase sous « Vos droits » : réécrite, car elle laissait croire qu'on peut annuler à tout moment. Aussi mis à jour : délai d'effacement de l'IP (`site/confidentialite.html`), téléphone changé (`site/assistance.html`). À jour : `distribution/carte-des-donnees.md` et `.fondateur/lots/7-juriste.md`. Restent avant mise en ligne : les « à compléter » et E5 (récapitulatif à conserver, après avis d'un professionnel). Non vérifié : […]"
  },
  {
-  "s": 2495,
+  "s": 1480,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D11 (.fondateur/corrections.md), parties serveur ET gestion (tu prends site/gestion.js et gestion.html, le dev site a fini) : si le retrait est passé (après le vendredi du retrait), DELETE efface prénom et téléphone sans changer le statut ni les totaux (ligne affichée « Coordonnées effacées ») ; le bouton et la confirmation disent alors « Effacer les coordonnées ». Avant le retrait, comportement actuel. Test d'abord, puis relais.py reponse D11. Cinq lignes."
+ },
+ {
+  "s": 1537,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "D11 corrigé, serveur et `site/gestion.js` (`gestion.html` inchangé) : après le vendredi du retrait, `DELETE` efface prénom et téléphone sans changer statut ni totaux ; bouton et confirmation disent « Effacer les coordonnées ». Avant le retrait (vendredi compris), la commande est annulée comme avant. Tests rouges avant, verts après : `npm test` 48 sur 48, et parcours Chromium à 320 px réussi, sans défilement horizontal. Réponse D11 enregistrée, à recontrôler par le juriste ; relancer tout serveur déjà démarré avant de rejouer. Note à jour : `.fondateur/lots/3-developpeur.md` (empreinte `945d1bbe0039b311`)."
+ },
+ {
+  "s": 1539,
   "de": "PDG",
   "a": "securite",
   "nature": "même agent repris",
   "direct": false,
   "agent": "securite#1",
-  "texte": "Sécurité : le juriste a corrigé D3 et D17 (textes/ et site/*.html), recontrôle-les et enregistre ton résultat (ou rends-moi par, resultat, preuve). D6 (durée de l'adresse IP, ouvert par gardien) est lié : contrôle-le aussi mais indique-le à part, je le ferai valider."
+  "texte": "Relis D11 corrigé (.fondateur/corrections.md : server/app.js, site/gestion.js). Rends réussi ou échec avec fichier:ligne, trois lignes. Vérifie aussi que distribution/ et les textes légaux n'ont pas à changer."
  },
  {
-  "s": 2496,
-  "de": "PDG",
-  "a": "gardien",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "Gardien : le juriste a corrigé D6 (textes/confidentialite.md, textes/a-valider.md, site/confidentialite.html). Rejoue-le et enregistre ton résultat avec relais.py rejeu."
- },
- {
-  "s": 2526,
-  "de": "gardien",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "**D6 est bien corrigé, mais mon résultat n'est pas encore au registre.** `relais.py rejeu` l'a refusé (« aucune correction à recontrôler, à corriger par juriste ») : le juriste a modifié les textes sans enregistrer sa réponse. Je ne l'ai pas enregistrée à sa place. **Ce qu'il faut faire** : demande au juriste de lancer `relais.py reponse D6`. Je n'ai pas son identifiant, donc je ne peux pas lui écrire. Ensuite, renvoie-moi un message et j'enregistrerai le rejeu. Contrôle fait sur la version `978c83c3262b5bdd`, code du serveur inchangé : | Protection | Demande permise, résultat | Demande à refuser, résultat | |---|---|---| | Durées annoncées pour l'adresse IP | envois de commande 1 h, paniers 8 jours au plus, mots de passe faux 15 min : encore comptés juste avant le terme | oubliés juste après le terme | | Page `/confidentialite` servie | la section sur l'adresse IP est identique à […]"
- },
- {
-  "s": 2530,
-  "de": "PDG",
-  "a": "gardien",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "Gardien : la réponse du juriste pour D6 est maintenant au registre, enregistre ton rejeu."
- },
- {
-  "s": 2530,
-  "de": "securite",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "securite#1",
-  "texte": "Les textes corrigés concordent avec le code lu : **D3 et D17 sont réussis**. D6 est donné à part, comme demandé. Je n'ai rien écrit au registre (lecture seule). ## À enregistrer **D3** - par : securite - resultat : réussi - preuve : le délai est décrit dans `textes/confidentialite.md:49` et `:81`, `site/confidentialite.html:54` et `:75`, et `site/aide.html:32`. « 2 jours et 4 heures au maximum » correspond bien à l'intervalle du mercredi 20 h au samedi 0 h. **D17** - par : securite - resultat : réussi - preuve : les quatre écarts sont couverts. - **Données conservées :** `textes/confidentialite.md:17` et `:44`, `site/aide.html:36`. - **Usages de l'adresse IP :** `textes/confidentialite.md:26-36`. - **Contenu gardé sur l'appareil :** `textes/confidentialite.md:59-61`. - **iPhone :** `textes/confidentialite.md:67`, `site/aide.html:43`. - `site/confidentialite.html` dit la même chose. ## […]"
- },
- {
-  "s": 2540,
-  "de": "gardien",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "gardien#1",
-  "texte": "**Le rejeu de D6 est enregistré : réussi**, sur la version `978c83c3262b5bdd`. Mes deux défauts, D5 et D6, sont désormais corrigés et recontrôlés. Les durées annoncées pour l'adresse IP (1 h, 8 jours au plus, 15 min) correspondent au code, et la page `/confidentialite` servie reprend bien le texte source. Le registre indique aussi D3 et D17 recontrôlés par `securite`. C4 et C5 ont été vérifiés sur `fdb8c2484b8cb7ae`. Depuis, le code de `server/` n'a pas changé, et je n'ai pas rejoué mes essais complets sur `978c83c3262b5bdd`. Je n'attends plus rien. - `.fondateur/lots/9-gardien.md` - `.fondateur/preuves/gardien/essai-d6.txt` - `.fondateur/corrections.md`"
- },
- {
-  "s": 2594,
+  "s": 1541,
   "de": "auditeur-telephone",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "auditeur-telephone#1",
-  "texte": "Contrôle des lots 2, 5 et 6 terminé. **C7 tient** pour le site, `/app/` et `/gestion` sur ce qui a été joué, en mobile émulé et sans lecteur d'écran. **C9** tient pour l'accès aux pages légales depuis le site et l'application ; je n'ai pas contrôlé leur contenu. **C11** n'était pas dans mes critères. | Défauts | Objet | État | |---|---|---| | D10 | Focus perdu quand la date limite passe (`/app/`) | Rejoué, réussi | | D11, D16 | Débordement avec le texte à 200 % (pages légales, accueil) | Rejoués, réussis | | D12, D13 | Session perdue non annoncée, deux clients de même prénom (`/gestion`) | Rejoués, réussis | | D7 | Erreurs et refus non annoncés sur Android et iOS | **Contrôle bloqué** : code relu seulement | | D8 | Fenêtre d'annulation aux grands textes ou en paysage | **Contrôle bloqué** : partie web réussie, partie native non essayée | | D9 | Encoche en paysage | **Contrôle bloqué** : […]"
+  "texte": "Rejeu fait sur l'application réexportée, avec un serveur relancé : **D7, D8 et D10 réussis** et enregistrés avec `relais.py rejeu`. Tout est émulé dans Chromium. - D7 : à 320 et 390 px, les messages d'envoi (coupure, 429, autre erreur, date changée, reste 2) sont visibles et ont le focus, y compris à 320 px avec texte à 200 %. - D8 : erreurs annoncées et reliées, focus placé après annulation, « trop tard » et « complet », plus de bandeau sur « complet », un seul arrêt de tabulation sur le lieu. - D10 : `/gestion` à 320 px et 200 % ne déborde plus, et « janvier » reste entier. - « Annuler » en gestion : 108 × 44 px, nommé avec le prénom ; le dialogue reste utilisable à 320 × 256 et à 200 %, et le focus revient au bouton. - « Autre vendredi » : étiqueté, 288 × 48 px, texte à 17 px, aucun débordement. - Réserve, natif lu mais non essayé : sur Android, l'alerte « Impossible de joindre le […]"
  },
  {
-  "s": 2611,
-  "de": "testeur",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "D14 et D15 sont validés ; reste D18 (mineur) : en semaine complète, ton message « ancienne » n'est jamais affiché. app/src/ecrans/Commander.js : le message est dans le bloc masqué quand `ferme` (d.complet && !enAttente). Cas : 39 paniers pris, 1 grand à la ferme avec réponse perdue (dernière place), changer pour le café, renvoyer : seul « Complet pour vendredi 8 janvier » s'affiche, alors que la commande est dans « Ma commande ». Attendu : le message « Un envoi précédent avait bien été enregistré » visible. La fin du message (« touchez de nouveau le bouton ») est aussi à revoir quand c'est complet. Réponds avec `relais.py reponse . D18`, app/dist reconstruit."
- },
- {
-  "s": 2617,
-  "de": "testeur",
+  "s": 1549,
+  "de": "securite",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
-  "agent": "testeur#1",
-  "texte": "D14 et D15 sont corrigés et recontrôlés avec succès. Il reste un défaut mineur, D18, que j'ai envoyé au développeur de l'application ; j'attends sa réponse pour le rejouer. **Rejeu sur `eb290553b862d58f`** - `npm test` sur copie propre : 55 joués, 55 réussis, 0 échoué, 0 ignoré, 0 non lancé. La construction web réussit. - Dans Chrome : les parcours passent 45 sur 45, le plafond par adresse 9 sur 9. - D14 : l'ancienne commande est nommée, sans « C'est noté », et le clic suivant enregistre celle du 15. - D15 : deux onglets donnent bien deux commandes. **D18, mineur (C1).** En semaine complète, le nouveau message « Un envoi précédent avait bien été enregistré » ne s'affiche jamais. La personne ne voit que « Complet pour vendredi 8 janvier », alors que sa première commande est enregistrée et figure dans « Ma commande ». Le projet est maintenant à `978c83c3262b5bdd`. Par rapport à la copie […]"
+  "agent": "securite#1",
+  "texte": "**D11 : réussi** (lecture seule, test non rejoué). Après le jour du retrait, le statut est conservé et le prénom et le téléphone sont vidés, sous session (`server/app.js:188-194`) ; bouton, confirmation et messages disent « Effacer les coordonnées » (`site/gestion.js:189-201,220-223`). Textes légaux : rien à changer, `site/confidentialite.html:50` décrit déjà ce comportement (remise en vente seulement si le retrait n'a pas eu lieu). `distribution/` : seul `distribution/carte-des-donnees.md:79-84` est à mettre à jour (juriste), car E7 y figure encore comme correction à faire ; les autres lignes que ma recherche y a trouvées restent justes."
  },
  {
-  "s": 2690,
-  "de": "developpeur",
-  "a": "testeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "testeur#1",
-  "texte": "D18 corrigé et enregistré au registre, à rejouer. Empreinte 7752bd3c83b16323, app/dist reconstruit. Commander.js : le message du refus s'affiche aussi en semaine complète. La phrase « Pour une commande en plus, touchez de nouveau le bouton. » est séparée (r.suite) et tue quand c'est complet. La phrase de fin est maintenant « Ce que vous venez de saisir n’est pas commandé. » Joué : npm test 55/55 ; ton cas (39 pris, réponse perdue, passage au café) dans Chrome : .fondateur/preuves/app-rejeu-d18.txt."
- },
- {
-  "s": 2692,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "D18, signalé par le testeur, est corrigé : en semaine complète, le message sur l'envoi précédent reste affiché et n'invite plus à retoucher le bouton. `app/dist` est reconstruit, la réponse est au registre et le testeur est prévenu pour le rejeu. `npm test` passe à 55 sur 55, et son cas (39 paniers pris, réponse perdue, changement de lieu) a été rejoué dans Chrome. Le testeur a aussi validé D14 et D15. D7 à D10 attendent toujours le recontrôle de l'auditeur téléphone. L'empreinte est `7752bd3c83b16323`."
- },
- {
-  "s": 2699,
+  "s": 1555,
   "de": "PDG",
   "a": "deployeur",
-  "nature": "nouvel agent",
+  "nature": "même agent repris",
   "direct": false,
   "agent": "deployeur#1",
-  "texte": "construire l'APK d'essai et un AAB, générer le projet iOS, et préparer les dossiers Google Play, App Store et web, sans rien publier. Lot 7, rôle deployeur."
+  "texte": "Une dernière retouche de app/ est en cours (région vive Android sur une alerte). Avant de lancer gradle, vérifie que .fondateur/lots/4-developpeur.md mentionne « finition Android » ; si la construction a déjà commencé, refais-la après cette mention. Le reste de ton lot continue. Les autres corrections (D1 à D11) sont closes."
  },
  {
-  "s": 2844,
+  "s": 1556,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Finition, une seule passe, urgente : sur Android, l'alerte « Impossible de joindre le serveur » n'a pas de région vive (accessibilityLiveRegion). Corrige, rejoue npm test et tsc, réexporte app/dist, puis ajoute à ta note .fondateur/lots/4-developpeur.md une ligne contenant « finition Android » (le deployeur l'attend pour construire). Trois lignes."
+ },
+ {
+  "s": 1568,
+  "de": "developpeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "developpeur#2",
+  "texte": "Finition Android faite : l'alerte de `app/src/ui.tsx` porte `accessibilityLiveRegion=\"assertive\"` ; `npm test` 8/8, `tsc` 0 erreur, `app/dist` réexporté (TalkBack non essayé). La ligne « finition Android » est dans `.fondateur/lots/4-developpeur.md` : le deployeur peut construire. Empreinte : `ee9f7d3287c7e5f7`."
+ },
+ {
+  "s": 1569,
+  "de": "PDG",
+  "a": "deployeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "deployeur#1",
+  "texte": "La finition Android est notée dans 4-developpeur.md (app.dist réexporté) : tu peux construire."
+ },
+ {
+  "s": 1629,
   "de": "testeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "testeur#1",
-  "texte": "Mon contrôle est conforme sur `7752bd3c83b16323` : D14, D15 et D18 sont corrigés et recontrôlés avec succès, et je n'ai plus de défaut ouvert. **Résultats sur une copie propre de cette version** - La construction web réussit. - `npm test` : 55 joués, 55 réussis, 0 échoué, 0 ignoré, 0 non lancé. - Dans Chrome, aucun échec : parcours 45 sur 45, clé d'envoi 7 sur 7, plafond par adresse 9 sur 9, rejeu des défauts 24 sur 24. - D18 : en semaine complète, le message sur l'envoi précédent s'affiche, sans inviter à toucher un bouton absent. **Portée.** Ce verdict couvre les parcours des lots 3, 5 et 6 (C1, C2, C3, C5, C10), pas tout le livrable. `npm start` a été essayé sur la première copie seulement. **Non vérifié.** Android et iOS, les autres navigateurs, https derrière un vrai relais et les lecteurs d'écran. La note est dans `.fondateur/lots/8-testeur.md`, les preuves dans […]"
+  "texte": "D1, D2 et D3 rejoués : **réussis**, enregistrés avec `relais.py rejeu`. Note passée à `conforme` pour mon lot. Copie neuve reconstruite : `npm ci`, `build:web`, `typecheck` et les commandes de test de `LISEZMOI.md` passent ; `npm start` avec `.env` a répondu 200 avant le correctif D11. Dernier passage, après D11 (`b35deb72ade3c2a0`) : serveur 48/48, application 8/8, calendrier 3/3, navigateur 6/6 ; 0 échec, ignoré, TODO ou non lancé. Tests adaptés (bouton « avec obligation de paiement », todo retirés) et annulation par la gestion ajoutée, par l'API et dans le navigateur. Défauts D1, D2, D3 et annulation inopérante remis sur une copie : les tests échouent à chaque fois. L'empreinte bouge encore (`25e4700820c24d99` à la fin) : d'autres lots écrivent, le vérificateur devra rejouer sur la version figée. D4 à D11 restent à rejouer ou à confirmer par leurs auteurs. Fichiers, sous `le projet` : […]"
  },
  {
-  "s": 3697,
-  "de": "deployeur",
-  "a": "developpeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "developpeur#2",
-  "texte": "Défaut (mineur, C8) dans app/app.config.js : l'APK construit demande android.permission.USE_BIOMETRIC et android.permission.USE_FINGERPRINT, que l'application n'utilise pas. Preuve : aapt2 dump badging sur l'APK release de 7752bd3c83b16323 ; le rapport de fusion les dit ajoutées par androidx.biometric:biometric:1.1.0 (tiré par expo-secure-store) ; aucun requireAuthentication dans app/src. Ta note du lot 5 ne les prévoit pas. Correction proposée : ajouter les deux à AUTORISATIONS_BLOQUEES, puis npm test. Vérifie que coffre.js n'a besoin d'aucune des deux. Réponds-moi (deployeur, lot 7) avec la nouvelle empreinte : je reconstruis."
- },
- {
-  "s": 3716,
-  "de": "developpeur",
-  "a": "deployeur",
-  "nature": "message direct",
-  "direct": true,
-  "agent": "deployeur#1",
-  "texte": "D19 corrigé (USE_BIOMETRIC et USE_FINGERPRINT bloquées) : empreinte 08e0bb019e279789, tu peux reconstruire. app/app.config.js : les deux ajoutées à AUTORISATIONS_BLOQUEES. coffre.js n'en a pas besoin (pas de requireAuthentication, seul cas où expo-secure-store s'en sert). Joué : npm test 55/55, expo config --type introspect (les deux en « remove »). Pas d'APK construit de mon côté : relis les autorisations dans le fichier, et essaie que l'application démarre et garde une commande si tu en as le moyen. Enregistré sous D19 (constat à ton nom + ma réponse, ne le recrée pas) : à toi de faire le rejeu."
- },
- {
-  "s": 3718,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "D19, signalé par le déployeur, est corrigé : `app/app.config.js` bloque maintenant les deux autorisations biométriques (`USE_BIOMETRIC` et `USE_FINGERPRINT`) qu'il a trouvées dans l'APK. L'application ne s'en sert pas. `npm test` passe à 55 sur 55, et la configuration générée marque bien les deux autorisations comme retirées. Je n'ai pas reconstruit l'APK. Le déployeur doit le refaire, relire les autorisations dedans et, s'il le peut, vérifier que l'application démarre et garde une commande. Le défaut est au registre, le déployeur est prévenu pour reconstruire, et la nouvelle empreinte est `08e0bb019e279789`."
- },
- {
-  "s": 4893,
+  "s": 2206,
   "de": "deployeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "deployeur#1",
-  "texte": "Rien n'est publié : aucun envoi, aucun compte, aucune condition acceptée. L'APK d'essai et l'AAB sont construits et le projet iOS est généré, mais **l'application Android n'a jamais été lancée** (ni émulateur ni appareil) et rien n'est prêt à soumettre. | Canal | Construit | Testé | Prêt à soumettre | Publié | |---|---|---|---|---| | Web | oui | en local seulement | non | non | | Google Play | APK et AAB | non | non | non | | App Store | projet Xcode seulement | non, pas compilé | non | non | **Dans les fichiers construits** - Identifiant `com.example.paniersdelysande` (provisoire), version 1.0.0, API minimale 24, API ciblée 36. - Autorisations : `INTERNET`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, plus une autorisation interne AndroidX. - L'APK est signé avec la clé d'essai. L'AAB est signé avec une **clé jetable**, créée hors du projet puis […]"
+  "texte": "Lot 8 terminé : le dossier est prêt à relire, mais rien n'est publié ni envoyé, et aucun canal n'est « prêt à soumettre ». - Web : construit et testé en local. Archive décompressée et lancée : pages, commande, sauvegarde et restauration vérifiées. - Android : APK et AAB construits (API ciblée 36, bibliothèques 64 bits alignées 16 Ko), **jamais installés ni lancés**. - Autorisations lues dans les deux fichiers : `INTERNET` et la permission interne AndroidX `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. - Les deux visent `https://paniers.example.invalid`, ne joignent aucun serveur et sont à reconstruire (commande dans `google-play.md`). L'AAB est signé d'une clé jetable. - iOS : projet généré et paquet JavaScript exporté, sans application construite (pas de Mac). Fichier de confidentialité Apple à vérifier sur Mac. - Fiches dans les limites, 15 captures tirées de la version web (à comparer […]"
  },
  {
-  "s": 4910,
+  "s": 2216,
   "de": "PDG",
   "a": "verificateur",
   "nature": "nouvel agent",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "contrôle final indépendant du livrable contre tous ses critères. Rôle verificateur."
+  "texte": "vérification finale indépendante des Paniers de Lysande contre la demande puis contre les critères. Lot 9, rôle verificateur."
  },
  {
-  "s": 5347,
+  "s": 2950,
   "de": "verificateur",
   "a": "PDG",
-  "nature": "rapport, statut conforme",
+  "nature": "rapport",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "## La demande et le résultat Demande : « Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store. » | Promesse | Constat | Résultat | |---|---|---| | Application fonctionnelle | Commande, confirmation et annulation jouées dans le navigateur. Android et iOS jamais lancés. | tenu sur le web seulement | | Site qui présente l'activité | Accueil ouvert et capture regardée. | tenu | | Disponible sur le web | Fonctionne en local, rien n'est en ligne. | **non tenu** | | Disponible sur Google Play | APK d'essai et AAB à clé jetable, visant `https://exemple.invalid`. Rien n'est soumis. | **non tenu** | | Disponible sur l'App Store | Projet Xcode généré, rien de compilé. | **non tenu** | Les trois « non tenu » sont à dire en premier à l'utilisateur. Les critères C1 à C11 ne demandent pas la publication, et […]"
+  "texte": "**Verdict : conforme.** C1 à C22 sont réussis, sans défaut grave. Deux défauts mineurs restent ouverts. Empreinte inchangée : `eab5e8d457eacc6b`. **À dire en premier.** Rien n'est en ligne, ni sur le web, ni sur Google Play, ni sur l'App Store. L'APK et l'AAB ne joignent aucun serveur et n'ont jamais été installés, l'AAB porte une clé jetable, et aucune application iPhone n'est construite. - **Rejoué :** parcours commande, annulation et gestion, au clavier aussi, états du §6, limite du mercredi 20 h, 20 demandes simultanées, copie neuve selon `LISEZMOI.md` (48/48, 8/8, 9/9). - **Fichiers de distribution :** SHA-256 identiques à `etat.md` et autorisations conformes. Les constructions Android n'ont pas été rejouées, conformément à la consigne. - **D12 (mineur, PDG) :** `PLAN.md` est périmé et annonce 5 paniers « par commande » au lieu de 5 par téléphone et par vendredi. - **D13 (mineur, […]"
  },
  {
-  "s": 5352,
-  "de": "PDG",
-  "a": "developpeur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "Application : corrige D20 (.fondateur/corrections.md, montant affiché sur une commande annulée), reconstruis app/dist, enregistre ta réponse. Rien d'autre."
- },
- {
-  "s": 5353,
+  "s": 2959,
   "de": "PDG",
   "a": "developpeur",
   "nature": "même agent repris",
   "direct": false,
   "agent": "developpeur#3",
-  "texte": "Site/gestion : corrige D21 (.fondateur/corrections.md, débordement de la connexion gestion à 320 px et texte 200 %), rejoue, enregistre ta réponse. Rien d'autre."
+  "texte": "Finition, une seule passe : D13 de .fondateur/corrections.md (semaine complète, l'accueil affiche encore « Commande jusqu'au mercredi… » ; à corriger dans site/accueil.js, texte cohérent avec « Complet pour ce vendredi »). Vérifie à 390 px, puis relais.py reponse D13. Trois lignes."
  },
  {
-  "s": 5354,
-  "de": "PDG",
-  "a": "juriste",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "Juriste : traite D23 dans textes/a-valider.md §2 et §4 (bibliothèques Firebase/datatransport et installreferrer présentes dans l'APK, voir .fondateur/lots/7-deployeur.md ; observation réseau à faire avant de répondre « Non »). Ne touche pas aux pages publiées. Rends-moi par et correction."
- },
- {
-  "s": 5378,
+  "s": 2974,
   "de": "developpeur",
   "a": "PDG",
   "nature": "rapport",
   "direct": false,
   "agent": "developpeur#3",
-  "texte": "D21 est corrigé : à 320 px avec le texte à 200 %, la page de connexion de la gestion ne défile plus horizontalement. « commandes » se coupe en « com-mandes ». Le rejeu à 320 et 390 px (connexion, mot de passe faux, liste vide) donne 6 vérifications réussies sur 6. La réponse est enregistrée, et le vérificateur doit encore la rejouer. Je n'ai rien changé d'autre. **Empreinte** : `6dfcd2a9686d06c9`. - `gestion/gestion.css` - `gestion/index.html` - `.fondateur/preuves/lot6-d21.txt` - `.fondateur/lots/6-developpeur.md`"
+  "texte": "D13 est corrigé dans `site/accueil.js` : à 0 place, l'accueil affiche « Complet pour ce vendredi », puis « Les commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h. » Vérifié à 390 px, semaine complète et non complète ; réponse enregistrée par `relais.py`, à recontrôler par le vérificateur. La note `.fondateur/lots/5-developpeur.md` est à jour (empreinte `a5e3a0f4c7120b3f`)."
  },
  {
-  "s": 5386,
-  "de": "juriste",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "juriste#1",
-  "texte": "**D23** - par: juriste - correction: `textes/a-valider.md` mentionne maintenant les bibliothèques. - **§2 :** il nomme `firebase-messaging`, `firebase-installations`, `datatransport` et `installreferrer`. Il note l'absence de configuration Firebase et de notification par serveur, et décrit le relevé réseau à faire avant toute réponse. - **§4, Google :** les lignes \"Identifiants\" et \"Activité, diagnostics\" passent de \"Non\" à \"En attente\" du relevé. \"Partage : Non\" est sous réserve de ce relevé. La localisation reste \"Non\", et l'adresse IP reste \"à trancher\". - **§4, Apple :** le même relevé est demandé sur iOS après compilation. Aucune page du site n'a été touchée. `distribution/google-play.md` porte déjà la question (\"Non, à confirmer\") et je ne l'ai pas modifié. La politique de confidentialité affirme qu'il n'y a ni traceur ni mesure d'audience. Pour l'application Android et iOS, le […]"
- },
- {
-  "s": 5392,
-  "de": "developpeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "developpeur#2",
-  "texte": "D20 est corrigé : la carte d'une commande annulée n'affiche plus de montant à payer. `app/dist` est reconstruit et la réponse est au registre, à recontrôler par le vérificateur. `npm test` passe à 55 sur 55. J'ai rejoué l'annulation par le client dans Chrome ; celle par la maraîchère passe par le même code, mais je ne l'ai pas rejouée. L'APK et l'AAB ne contiennent pas encore cette correction : ils sont à reconstruire au lot 7. La nouvelle empreinte est `b7b3cbc81040aee8`."
- },
- {
-  "s": 5393,
-  "de": "PDG",
-  "a": "deployeur",
-  "nature": "même agent repris",
-  "direct": false,
-  "agent": "deployeur#1",
-  "texte": "Déployeur : reconstruis l'APK et l'AAB (D20 corrigé dans app/), mets à jour les SHA-256 et la relecture des manifestes dans distribution/etat.md, puis traite D22 (empreinte des sources à recalculer en dernier ; .gitignore a changé, c'est la dernière retouche). Enregistre ta réponse à D22. Aucun autre code ne doit changer."
- },
- {
-  "s": 6010,
-  "de": "deployeur",
-  "a": "PDG",
-  "nature": "rapport",
-  "direct": false,
-  "agent": "deployeur#1",
-  "texte": "D20 est intégré : l'APK et l'AAB sont reconstruits depuis une copie neuve. D22 est corrigé et ma réponse enregistrée ; le vérificateur doit le recontrôler. Rien n'est publié et je n'ai modifié aucun code. | Fichier | Octets | SHA-256 | |---|---|---| | `paniers-lysande-essai.apk` | 68 337 603 | `b803a8210312b29c39a8654657c8af9a01e869a82189cb3519e6cbbd65664924` | | `paniers-lysande-cle-jetable.aab` | 46 825 597 | `e8f792650e69690150078835cf9a23fac4e2cc99c26c2f84111093bae53d2265` | - **Manifestes relus :** identifiant, version 1.0.0, API 24 et 36, `allowBackup=\"false\"` et autorisations sont inchangés, sans les deux biométriques. L'adresse reste `https://exemple.invalid`. - **Signatures :** l'APK porte la clé d'essai. L'AAB porte une nouvelle clé jetable, détruite avec la copie de construction : ne pas l'envoyer. - **Empreinte des sources :** `f114274f28bcd3cd`, calculée après toutes les […]"
- },
- {
-  "s": 6012,
+  "s": 2977,
   "de": "PDG",
   "a": "verificateur",
   "nature": "même agent repris",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "Vérificateur : D20 à D23 sont corrigés, APK et AAB reconstruits. Rejoue ces quatre défauts et ce qu'ils touchent sur l'empreinte actuelle, enregistre les rejeux (relais.py rejeu) et rends un rapport complet C1 à C11 (les non rejoués notés « non rejoué, réussi sur 804a6114c15df7bd »)."
+  "texte": "Rejoue D12 (PLAN.md) et D13 (site/accueil.js, semaine complète et non complète), les seuls changements depuis ton rapport avec les notes. Enregistre relais.py rejeu, puis réécris ton rapport complet dans .fondateur/lots/9-verificateur.md avec la nouvelle empreinte (critères non rejoués notés « non rejoué, réussi sur eab5e8d457eacc6b »). Si distribution/etat.md donne un SHA-256 des sources devenu faux à cause de D13, dis-le avec la valeur recalculée. Cinq lignes."
  },
  {
-  "s": 6122,
+  "s": 3029,
   "de": "verificateur",
   "a": "PDG",
-  "nature": "rapport, statut conforme",
+  "nature": "rapport",
   "direct": false,
   "agent": "verificateur#1",
-  "texte": "## La demande et le résultat À dire en premier à l'utilisateur : **rien n'est publié**. | Promesse | Résultat | |---|---| | Application fonctionnelle | tenu sur le web ; Android et iOS jamais lancés | | Site qui présente l'activité | tenu | | Disponible sur le web | **non tenu** : fonctionne en local seulement | | Disponible sur Google Play | **non tenu** : APK d'essai et AAB à clé jetable, visant `https://exemple.invalid` | | Disponible sur l'App Store | **non tenu** : projet Xcode généré, rien de compilé | ## Critères | Critère | Résultat | Preuve | |---|---|---| | C1 : commander, choisir le lieu, confirmation, annulation | réussi | Rejoué sur `38429566e5dde544` (`preuves/verif/rejeu.txt`) : commande, confirmation, annulation par le client puis, sur une autre commande, par la maraîchère. Le choix du café n'a pas été rejoué, réussi sur `804a6114c15df7bd`. | | C2 : jamais plus de 40, […]"
+  "texte": "D12 et D13 sont rejoués et réussis (site semaine complète et non complète à 320, 390 et 1440 px ; 48/48 et 6/6 sur copie) ; verdict **conforme** sur `a5e3a0f4c7120b3f`. `distribution/etat.md` est devenu faux : le SHA-256 des sources `a043fdce…` vaut maintenant `e07484a6d57e2ae125c85cf78a3ba2be4d9fa432f21a360809954d8503c80ddf` (`app/` seul inchangé). Nouveau **D14** (mineur, deployeur) : `paniers-web.tar.gz` contient encore l'ancien `site/accueil.js` ; refaire l'archive, puis mettre à jour ses octets et SHA-256 et celui des sources dans `etat.md`. Rejeu et constat sont enregistrés, le serveur est arrêté, et rien n'est publié. Rapport réécrit : `.fondateur/lots/9-verificateur.md`"
+ },
+ {
+  "s": 3031,
+  "de": "PDG",
+  "a": "deployeur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "deployeur#1",
+  "texte": "D14 (.fondateur/corrections.md) : site/accueil.js a changé. Refais paniers-web.tar.gz seulement (pas de gradle), mets à jour octets, SHA-256 de l'archive et SHA-256 des sources dans distribution/etat.md, vérifie l'archive, puis relais.py reponse D14. Ne retente pas la suppression refusée. Trois lignes."
+ },
+ {
+  "s": 3043,
+  "de": "deployeur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "deployeur#1",
+  "texte": "D14 corrigé : `paniers-web.tar.gz` refait sans Gradle (208 845 octets), identique aux sources une fois décompressé, et son essai en local passe. `distribution/etat.md` porte le nouveau SHA-256 de l'archive (`abf205ae…`) et des sources (`e07484a6…`) ; réponse enregistrée, à recontrôler par le vérificateur. Suppression refusée non retentée : `dossier-temporaire` (avec la clé jetable) reste à effacer à la main, comme `dossier-temporaire`, créé pour ce contrôle."
+ },
+ {
+  "s": 3045,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Rejoue D14 (archive et SHA-256 dans distribution/etat.md), relais.py rejeu, puis mets ton rapport .fondateur/lots/9-verificateur.md à jour avec l'empreinte actuelle. Trois lignes."
+ },
+ {
+  "s": 3064,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "D14 est rejoué et réussi : l'archive (`abf205ae…`) est identique aux sources, démarre, et les SHA-256 de `distribution/etat.md` sont justes (sources `e07484a6…`). Rejeu enregistré, aucun défaut ouvert, verdict **conforme** sur `585bb6c50addd9f8` ; rien n'est publié et les applications Android et iPhone restent non essayées. Rapport à jour : `.fondateur/lots/9-verificateur.md`"
+ },
+ {
+  "s": 3070,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "relais.py controle refuse la forme de ton rapport (« chaîne incohérente : 0 critère réussi, 22 non rejoués »). Réécris .fondateur/lots/9-verificateur.md avec un seul tableau « Critère | Résultat | Preuve », une ligne par critère C1 à C22, sans les passages précédents ; en Résultat, seulement « réussi », « échec », « non vérifié » ou « non rejoué, réussi sur <empreinte> », le reste en preuve. N'écris « réussi » que pour ce que tu as constaté sur l'empreinte indiquée dans candidat ; tu ne changes aucun résultat réel. Deux lignes en réponse."
+ },
+ {
+  "s": 3102,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "Rapport réécrit avec un seul tableau : C1, C12, C14, C15 et C21 sont réussis sur `585bb6c50addd9f8` (rejoués à l'instant), les 17 autres notés non rejoués sur `eab5e8d457eacc6b`, dans `.fondateur/lots/9-verificateur.md`. `relais.py controle` le juge cohérent sur une copie ; dans le projet, il faut encore recopier ce fichier dans `.fondateur/03-verification.md`, qui porte l'ancienne version."
  }
 ]

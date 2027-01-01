@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true});
+await p.goto('file://app/index.html');await p.click('#bouton-exemples');await p.waitForSelector('text=120 colis en attente');
+await p.fill('#q','julie martin');await p.click('.ligne');await p.click('#remettre');await p.waitForTimeout(300);
+console.log('toucher trop rapide ignoré:',await p.evaluate(()=>enStock().length)===120);
+await p.waitForTimeout(200);await p.dblclick('#remettre');await p.waitForTimeout(300);
+console.log('double toucher sur Remis : un seul colis sorti, écran de succès resté:',await p.evaluate(()=>enStock().length)===119&&await p.isVisible('.succes'));await b.close()})();

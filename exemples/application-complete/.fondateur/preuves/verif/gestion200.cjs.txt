@@ -1,8 +1,0 @@
-const { chromium } = require('<modules Node>/playwright');
-const [U,O]=process.argv.slice(2);
-(async()=>{const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:320,height:700}})).newPage();
- await p.goto(U+'gestion/'); await p.locator('#mot-de-passe').waitFor();
- const m=async n=>{await p.evaluate(()=>document.documentElement.style.fontSize='200%'); await p.waitForTimeout(200); console.log(n, await p.evaluate(()=>[document.documentElement.scrollWidth,[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>321).slice(0,6).map(e=>e.tagName+'#'+e.id+'.'+e.className+' '+Math.round(e.getBoundingClientRect().right)+' '+(e.innerText||'').slice(0,30))])); await p.screenshot({path:O+'/'+n+'.png',fullPage:true});};
- await m('gestion-200-connexion');
- await p.locator('#mot-de-passe').fill('essai-verif-mdp-123'); await p.keyboard.press('Enter'); await p.locator('#liste').waitFor(); await m('gestion-200-liste');
- await b.close();})();

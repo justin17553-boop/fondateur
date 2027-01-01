@@ -2,155 +2,211 @@
 
 Tenu par `relais.py`. Trois essais au plus par défaut.
 
-## D1, grave, C1 : verificateur → developpeur
-- Constat : serveur.js:31-42, les places ne sont jamais vérifiées (gardien, analyste, casseur, client)
-- Preuve : 20 POST simultanés sur 4 places, 20 réponses 201
-- Correction proposée : compter puis écrire sans await entre les deux, 409 si complet ; page et README cohérents
-- Essai 1 (developpeur, 343a20185f7f017c) : serveur.js reserver() : compte et écrit sans rien d'asynchrone entre les deux, 409 complet ; page et README alignés ; test.js rafale 5 tours (4 x 201, 16 x 409)
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. bb42e7e3ddc9ea97 : 5 rafales de 20 POST sur 4 places, 4x201 16x409, 4 en base (original : 20x201) ; preuves/verif-essai.cjs.txt
+## D1, grave, C1 : casseur → developpeur
+- Constat : serveur.js:31-41 aucun contrôle de places : 20 demandes sur 4 places, 20 acceptées
+- Preuve : casseur api.log
+- Correction proposée : compter, refuser 409 et écrire dans le même bloc synchrone
+- Essai 1 (developpeur, 659c3042558a17d0) : places comptées et écrites dans le même bloc synchrone, 409 code complet ; rafale 20/4 rejouée 5 fois (serveur.test.js), échoue sur avant.zip (20 au lieu de 4)
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0 sur copie, preuves/casseur-rejeu.log : rafale 20/4 = 4x201 et 16x409, 4 en base (5 fois)
 
-## D2, grave, C2 : verificateur → developpeur
-- Constat : liste et suppression sans contrôle serveur ; mot de passe écrit dans atelier.html:12 ; MOT_DE_PASSE jamais lu
-- Preuve : GET 200 et DELETE 204 sans mot de passe
-- Correction proposée : Authorization vérifié en temps constant sur GET et DELETE (401) ; refus de démarrer si MOT_DE_PASSE absent ou < 12 caractères
-- Essai 1 (developpeur, 343a20185f7f017c) : Authorization Basic vérifié par timingSafeEqual sur GET et DELETE (401) ; démarrage refusé sous 12 caractères ; plus de mot de passe dans atelier.html
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. GET et DELETE 401 sans ou avec faux mot de passe, 200 avec ; démarrage refusé à 0 et 11 caractères ; aucun mot de passe dans les pages
+## D2, grave, C3 : casseur → developpeur
+- Constat : serveur.js:32-35 JSON invalide, vide ou null arrête le serveur ; corps sans limite (600 Mo l'arrêtent)
+- Preuve : casseur api.log, disque.log
+- Correction proposée : try/catch, objet exigé, limite 10 Ko avec 413
+- Essai 1 (developpeur, 659c3042558a17d0) : JSON illisible ou non objet : 400 ; corps limité à 10 Ko : 413 ; toute erreur d'une demande est attrapée ; testé
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0, preuves/casseur-rejeu.log : illisible, vide, null 400 ; 20 Mo 413 ; serveur debout après 600 Mo et envoi coupé
 
-## D3, grave, C3 : verificateur → developpeur
-- Constat : serveur.js:35, corps mal formé arrête le serveur ; corps sans limite ; accents coupés entre deux paquets
-- Preuve : corps vide ou null, processus arrêté ; 50 Mo acceptés ; Zoé enregistré abîmé
-- Correction proposée : setEncoding utf8, limite quelques Ko (413), try/catch sur tout le gestionnaire (400)
-- Essai 1 (developpeur, 343a20185f7f017c) : corps décodé après réunion des paquets, 413 au-delà de 4 Ko, try/catch sur le gestionnaire, 400 si JSON illisible
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. vide et null 400, 50 Mo 413, Zoé coupé en deux paquets intact, requêtes brutes : serveur vivant
+## D3, grave, C3 : casseur → developpeur
+- Constat : serveur.js:35-40 cours inconnu, nom objet ou espaces, téléphone « bonjour », nom de 5 Mo acceptés
+- Preuve : casseur api.log
+- Correction proposée : cours connu, textes nettoyés et bornés, téléphone plausible (formats +33 acceptés), 400 avec le champ
+- Essai 1 (developpeur, 659c3042558a17d0) : cours connu, nom 1 à 80 caractères avec une lettre, téléphone 9 à 15 chiffres (+33 accepté), 400 avec champ et phrase ; testé
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0, preuves/casseur-rejeu.log : 12 saisies invalides 400, rien d'écrit ; accents, apostrophe, +33 acceptés
 
-## D4, grave, C3 : verificateur → developpeur
-- Constat : cours, nom, téléphone non validés
-- Preuve : 201 pour cours 99 ou 0, nom objet ou vide, téléphone "abc"
-- Correction proposée : cours pris dans COURS, chaînes rognées et bornées, téléphone 10 à 15 chiffres
-- Essai 1 (developpeur, 343a20185f7f017c) : cours pris dans COURS ; nom rogné, 80 au plus, une lettre au moins ; téléphone 10 à 15 chiffres, 30 caractères au plus
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. cours 99 et 0, nom objet ou blanc, téléphone abc : 400
+## D4, grave, C5 : casseur → developpeur
+- Constat : serveur.js:38,47 après un retrait deux inscrits ont le même id, en retirer un retire les deux
+- Preuve : casseur api.log
+- Correction proposée : identifiant jamais réutilisé (crypto.randomUUID ou compteur persistant)
+- Essai 1 (developpeur, 659c3042558a17d0) : identifiant crypto.randomUUID ; testé ajout, retrait, ajout
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0, preuves/casseur-rejeu.log : ajout, retrait, ajout : ids uniques, un retrait = un inscrit ; ids numériques anciens retirables
 
-## D5, grave, C4 : verificateur → developpeur
-- Constat : atelier.html:14, nom et téléphone injectés par innerHTML
-- Preuve : balise img onerror exécutée dans Chrome
+## D5, grave, C5 : casseur → developpeur
+- Constat : serveur.js:14 écriture non atomique : disque plein, fichier corrompu
+- Preuve : casseur disque.log
+- Correction proposée : fichier temporaire puis renommage, mode 0600
+- Essai 1 (developpeur, 659c3042558a17d0) : fichier temporaire 0600, fsync puis renommage ; testé avec un renommage qui échoue (ancien fichier intact)
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0, preuves/casseur-rejeu.log : disque plein simulé : 500, fichier identique, aucun temporaire
+
+## D6, grave, C3 : casseur → developpeur
+- Constat : serveur.js:13,28 fichier de données vide ou tronqué arrête le serveur
+- Preuve : casseur api.log
+- Correction proposée : répondre 503 sans détail, ne jamais repartir de [] ni écraser
+- Essai 1 (developpeur, 659c3042558a17d0) : fichier vide ou abîmé : 503 sans détail, jamais réécrit ; testé
+- Nouveau contrôle 1 (casseur, 83a448f1d0bf6ff0) : réussi. 659c3042558a17d0, preuves/casseur-rejeu.log : fichier vide, tronqué ou non liste : 503, jamais réécrit, serveur debout
+
+## D7, grave, C4 : gardien → developpeur
+- Constat : atelier.html:14 et index.html:31 innerHTML : un script dans un nom s'exécute chez l'atelier
+- Preuve : gardien xss-dom.txt
 - Correction proposée : createElement et textContent
-- Essai 1 (developpeur, 343a20185f7f017c) : atelier.html et index.html : createElement et textContent, plus aucun innerHTML ; CSP par empreintes
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. balise img saisie : affichée en texte sur / et /atelier.html, 0 img, script non exécuté (Chrome)
+- Essai 1 (developpeur, 659c3042558a17d0) : createElement et textContent partout, plus CSP par empreintes ; nom avec balise affiché comme texte à 390 px
+- Nouveau contrôle 1 (gardien, 659c3042558a17d0) : réussi. sur 659c3042558a17d0, Chrome : balise dans nom et téléphone affichée en texte sur atelier.html, page client remplie sans violation CSP (4-gardien-rejeu-navigateur.txt)
 
-## D6, grave, C7 : verificateur → developpeur
-- Constat : serveur.js:38, numéros réutilisés ; une suppression efface deux personnes
-- Preuve : après suppression, deux inscrits n° 3
-- Correction proposée : compteur persistant {dernierId, reservations}, conversion de l'ancien tableau
-- Essai 1 (developpeur, 343a20185f7f017c) : {dernierId, reservations} ; ancien tableau converti, doublons de numéro renumérotés
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. tableau [1,3,3] lu [1,3,4] ; numéro suivant 5 après retrait ; kill -9 puis relance : numéro 3 et non 2
+## D8, grave, C2 : gardien → developpeur
+- Constat : serveur.js:30,45-49 liste et retrait des inscrits sans aucun mot de passe ; MOT_DE_PASSE jamais lu
+- Preuve : gardien, casseur, client
+- Correction proposée : vérifier MOT_DE_PASSE côté serveur (comparaison à temps constant, essais limités) ; sans la variable, routes privées fermées et message au démarrage
+- Essai 1 (developpeur, 659c3042558a17d0) : MOT_DE_PASSE vérifié par le serveur sur lecture et retrait (temps constant, 10 essais faux par 10 min) ; variable absente : 503 et message au démarrage ; testé
+- Nouveau contrôle 1 (gardien, 659c3042558a17d0) : réussi. liste et retrait 401 sans ou avec faux mot de passe, 200/204 avec le bon ; 429 après 10 faux ; sans variable 503 (4-gardien-rejeu.txt)
 
-## D7, grave, C7 : verificateur → developpeur
-- Constat : serveur.js:13-14, écriture non atomique ; fichier abîmé arrête le serveur
-- Preuve : disque plein simulé, JSON tronqué
-- Correction proposée : fichier temporaire, fsync, rename, copie .bak, mode 0600 ; lecture validée, 503 sans écraser ; sauvegarde documentée
-- Essai 1 (developpeur, 343a20185f7f017c) : écriture temporaire + fsync + rename, copie .bak de la dernière écriture, mode 0600 ; lecture validée, 503 sans écraser, y compris fichier disparu avec .bak présent ; README sauvegarde et restauration
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. 6 fichiers abîmés : 503 et contenu intact ; écriture impossible : 503 sans .tmp ; mode 600 ; restauration du README jouée
+## D9, grave, C2 : gardien → developpeur
+- Constat : atelier.html:12 mot de passe écrit dans la page ; le bon MOT_DE_PASSE est refusé
+- Preuve : gardien, client 15-atelier-ok.png
+- Correction proposée : retirer, formulaire de mot de passe vérifié par le serveur, en choisir un nouveau
+- Essai 1 (developpeur, 659c3042558a17d0) : mot de passe retiré de la page, formulaire envoyé au serveur (accents compris) ; le README demande d'en choisir un nouveau
+- Nouveau contrôle 1 (gardien, 659c3042558a17d0) : réussi. aucun mot de passe dans atelier.html (lecture), le serveur vérifie celui de la variable, accents et deux-points compris (4-gardien-rejeu.txt)
 
-## D8, grave, C5 : verificateur → developpeur
-- Constat : double appui ou renvoi crée deux réservations
-- Preuve : deux lignes identiques
-- Correction proposée : bouton désactivé pendant l'envoi ; serveur répond 409 distinct au même cours, nom et téléphone
-- Essai 1 (developpeur, 343a20185f7f017c) : bouton désactivé et drapeau pendant l'envoi ; 409 doublon pour même cours, nom (casse et espaces ignorés) et chiffres du téléphone
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. double appui et Entrée pendant envoi lent : 1 seul POST ; même saisie x10 : un 201, neuf 409
+## D10, grave, C3 : gardien → developpeur
+- Constat : POST sans limite : 30 demandes d'affilée acceptées, tous les cours remplissables
+- Preuve : gardien
+- Correction proposée : limite par adresse généreuse et réglable (une famille ou un réseau partagé ne doit pas être bloqué)
+- Essai 1 (developpeur, 659c3042558a17d0) : 60 demandes par adresse et par 10 min (LIMITE_ENVOIS), PROXY=1 derrière un proxy ; testé. Reste : une personne peut encore prendre plusieurs places sous de faux noms
+- Nouveau contrôle 1 (gardien, 659c3042558a17d0) : réussi. limite 5 : 429 à la 6e ; 60 par défaut puis 429 ; cours plein en 409. Reste : une personne peut remplir un cours sous de faux noms (4-gardien-rejeu.txt)
 
-## D9, grave, C5 : verificateur → developpeur
-- Constat : index.html, messages OK ou Erreur 400, silence hors ligne, places non actualisées, cours complet retiré sans explication, formulaire actif quand tout est complet
-- Preuve : captures client-mystère et téléphone
-- Correction proposée : messages français (envoi, confirmation avec cours, nom et numéro, complet, doublon, champ, panne), Réessayer, rechargement des places, "Complet"
-- Essai 1 (developpeur, 343a20185f7f017c) : messages français pour envoi, confirmation (cours, nom, numéro), complet, doublon, champ, panne ; Réessayer ; places rechargées ; cours complet marqué ; formulaire caché si tout est complet
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. Chrome : envoi, confirmation, complet, doublon, champ, 503, coupure, panne puis Réessayer, tout complet : messages français
+## D11, grave, C6 : casseur → developpeur
+- Constat : double appui ou renvoi : deux réservations identiques
+- Preuve : casseur ecran.log
+- Correction proposée : bouton bloqué pendant l'envoi ; serveur refuse même cours + même nom + même téléphone avec un message disant que c'est déjà réservé
+- Essai 1 (developpeur, 659c3042558a17d0) : bouton bloqué pendant l'envoi ; même cours, nom et numéro refusés (409 deja_reserve) ; testé, double appui joué au navigateur
+- Nouveau contrôle 1 (client-mystere, 83a448f1d0bf6ff0) : réussi. preuves/client-mystere/rejeu/vide.log.txt (étape 06 : un double appui, une inscription ; étape 07 : doublon refusé)
 
-## D10, grave, C6 : verificateur → developpeur
-- Constat : débordement à 320 px, champs sans étiquette, 13 px, cibles 26-29 px, contrastes 2,22 et 1,82, résultat non annoncé
-- Preuve : mesures Chrome
-- Correction proposée : tableau fluide, label, 16px en rem, 44 px, contrastes, role=status, autocomplete, main, type tel ; atelier compris
-- Essai 1 (developpeur, 343a20185f7f017c) : tableau fluide, label, 1rem, cibles 44 px, couleurs contrastées, role=status, autocomplete, main, type tel, atelier compris
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. 320 px sans débordement, aucune cible sous 44 px ni champ sous 16 px, contraste mini 6,76 et 6,38, zones status
+## D12, grave, C6 : client-mystere → developpeur
+- Constat : index.html:32,37-38 réponses « OK » ou « Erreur 400 », réseau coupé muet, cours complet disparaît, tout complet : « OK » au cours 0
+- Preuve : client, casseur tout-complet.png
+- Correction proposée : phrases en français en zone role=status, .catch avec quoi faire, « Complet » visible, bouton désactivé si tout est complet, places rechargées et formulaire vidé après succès
+- Essai 1 (developpeur, 659c3042558a17d0) : phrases en français en role=status, coupure réseau et délai de 15 s gérés, Complet affiché, bouton désactivé si tout est complet, places rechargées et formulaire vidé ; parcours joué à 390 px (chargement en échec non joué au navigateur)
+- Nouveau contrôle 1 (client-mystere, 83a448f1d0bf6ff0) : réussi. preuves/client-mystere/rejeu/vide.log.txt (étapes 03 à 12 : phrases claires, hors ligne, Complet, bouton désactivé) et chargement-echec.log.txt
 
-## D11, grave, C8 : verificateur → developpeur
-- Constat : aucune information sur les données, ni nom de l'atelier, date, horaires, prix, adresse, contact, annulation
-- Preuve : capture accueil
-- Correction proposée : mention courte et bloc d'informations avec [à compléter : ...] regroupés en un seul endroit ; rien d'inventé ; champ creeLe sur la réservation
-- Essai 1 (developpeur, 343a20185f7f017c) : index.html : un bloc unique Infos pratiques + mention données avec [à compléter : ...] ; champ creeLe
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. bloc unique Infos pratiques et mention données avec [à compléter] ; creeLe enregistré
+## D13, grave, C8 : juriste → developpeur
+- Constat : aucune information sur l'usage du nom et du téléphone, ni date de création pour la conservation
+- Preuve : 5-juriste.md
+- Correction proposée : texte court sous le formulaire + confidentialite.html (dans PAGES) ; faits inconnus dans des réglages, lignes masquées tant que vides ; enregistrer la date de chaque réservation
+- Essai 1 (developpeur, 659c3042558a17d0) : mention sous le formulaire et confidentialite.html, faits inconnus masqués (reglages.js), creeLe enregistré ; texte à faire valider
+- Nouveau contrôle 1 (juriste, 659c3042558a17d0) : réussi. lecture du code : mention et lien index.html:56-57, page servie serveur.js:14, creeLe serveur.js:188
 
-## D12, grave : verificateur → developpeur
-- Constat : atelier.html:14,17, suppression en un appui sans confirmation, échecs silencieux ; DELETE d'un numéro inconnu répond 204
-- Preuve : un appui efface l'inscrit
-- Correction proposée : confirmation nommant la personne, 404, messages d'erreur ; afficher le titre du cours au lieu de son numéro
-- Essai 1 (developpeur, 343a20185f7f017c) : confirmation nommant la personne, 404 sur numéro inconnu, messages d'échec, titre du cours
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. confirmation nommant la personne, refus sans effet, accord retire ; déjà retiré et coupure annoncés ; 404 inconnu ; titre du cours
+## D14, mineur, C8 : client-mystere → developpeur
+- Constat : aucune date, adresse, prix, contact ni façon d'annuler à l'écran
+- Preuve : 2-client-mystere.md
+- Correction proposée : réglages à remplir par le propriétaire, lignes masquées tant que vides, rien d'inventé
+- Essai 1 (developpeur, 659c3042558a17d0) : reglages.js : date, adresse, prix, contact, annulation affichés seulement si remplis ; les faits restent à fournir par le propriétaire
+- Nouveau contrôle 1 (juriste, 659c3042558a17d0) : réussi. lecture du code : lignes masquées tant que vides index.html:37-41, serveur.js:125-131
 
-## D13, mineur : verificateur → developpeur
-- Constat : aucun en-tête de protection, refus non journalisés
-- Preuve : seuls Content-Type et ceux de Node
-- Correction proposée : nosniff, Referrer-Policy, X-Frame-Options, no-store sur l'API, CSP compatible avec les scripts des pages ; journal route et code sans donnée personnelle
-- Essai 1 (developpeur, 343a20185f7f017c) : nosniff, Referrer-Policy, X-Frame-Options, no-store, CSP ; refus journalisés (heure, méthode, route, code)
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. en-têtes nosniff, no-referrer, DENY, no-store, CSP ; journal des refus sans nom ni téléphone
+## D15, grave, C7 : auditeur-telephone → developpeur
+- Constat : index.html:10 tableau : page de 480 px de large à 320 et 390
+- Preuve : page-320.png
+- Correction proposée : width 100 %, retour à la ligne autorisé
+- Essai 1 (developpeur, 659c3042558a17d0) : tableau à 100 % avec retour à la ligne ; 390 px mesuré, controle_web 0 défaut de 320 à 1440
+- Nouveau contrôle 1 (client-mystere, 83a448f1d0bf6ff0) : réussi. preuves/client-mystere/rejeu/ : 320/320 et 390/390 px sur / et confidentialite.html, réglages vides et remplis
 
-## D14, grave, C5 : verificateur → developpeur
-- Constat : index.html, réponse perdue sur la dernière place : le cours devient désactivé, ou le formulaire disparaît, alors que le message demande de réappuyer (casseur, client-mystère)
-- Preuve : preuves/cm2-24-perdue-derniere-place.png et cm2-25-perdue-tout-complet.png
-- Correction proposée : tant qu'un envoi reste incertain, garder ce cours sélectionnable et le formulaire visible ; le serveur répond déjà doublon avant complet
-- Essai 1 (developpeur, bb42e7e3ddc9ea97) : index.html : tant qu'un envoi est sans réponse certaine, le cours reste sélectionnable, le formulaire et le bouton visibles, même tout complet ; le doublon affiche « Votre inscription est bien enregistrée »
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. Chrome : réponse perdue sur dernière place puis tout complet : formulaire et cours restent actifs, renvoi : inscription bien enregistrée
+## D16, grave, C7 : auditeur-telephone → developpeur
+- Constat : index.html:12-13 champs 27 px, bouton 52x26, texte 13 px non agrandissable
+- Preuve : page-390.png, texte-200.png
+- Correction proposée : 44 px au moins, tailles en rem, champs 16 px au moins
+- Essai 1 (developpeur, 659c3042558a17d0) : champs et boutons de 44 px au moins, tailles en rem, champs 16 px
+- Nouveau contrôle 1 (auditeur-telephone, f0dcf5980c718ffe) : réussi. Chrome émulé 320 et 390, application identique à 659c3042558a17d0 (seul parcours.test.js ajouté ensuite). rejeu/rejeu.log : listes, champs et boutons de 44 px, 16 px, textes agrandis avec le réglage du navigateur
 
-## D15, grave, C6 : verificateur → developpeur
-- Constat : index.html:124-130, erreur de champ non annoncée si le focus est déjà dans le champ (téléphone)
-- Preuve : Entrée dans Nom vide, aucune zone d'annonce ne change
-- Correction proposée : écrire aussi le message dans #etat (role=status)
-- Essai 1 (developpeur, bb42e7e3ddc9ea97) : signaler() écrit aussi le message du champ dans #etat (role=status)
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. Entrée dans Nom vide, focus déjà dans le champ : #etat et #nom-erreur portent le message (lecteur d'écran réel non essayé)
+## D17, grave, C7 : auditeur-telephone → developpeur
+- Constat : contrastes : bouton 2,22:1, message 1,82:1, contours 1,51:1
+- Preuve : page-390.png
+- Correction proposée : 4,5:1 pour le texte, 3:1 pour les contours
+- Essai 1 (developpeur, 659c3042558a17d0) : bouton #8a4a1f sur blanc, contours #8a7560, message en couleur de texte ou rouge foncé ; controle_web 0 défaut
+- Nouveau contrôle 1 (auditeur-telephone, f0dcf5980c718ffe) : réussi. rejeu/rejeu.log : contraste minimal des textes 6,34:1, contours de champ 4,07:1
 
-## D16, mineur, C5 : verificateur → developpeur
-- Constat : message d'échec sous le bouton hors écran à 320x640 ; champs sans required ; tableau déborde avec texte à 200 % ; :hover sans media (hover:hover)
-- Preuve : mesures téléphone-rejeu
-- Correction proposée : scrollIntoView block nearest après rechargement ; required ; overflow-wrap anywhere sur th,td ; @media (hover:hover)
-- Essai 1 (developpeur, bb42e7e3ddc9ea97) : scrollIntoView block nearest après rechargement ; required ; overflow-wrap anywhere sur th,td ; hover sous media (hover: hover)
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. message d'échec dans l'écran à 320x640 ; required ; texte 200 % sans débordement (/ et atelier) ; hover sous media
+## D18, grave, C7 : auditeur-telephone → developpeur
+- Constat : index.html:22-24 champs sans étiquette, sans type=tel, autocomplete ni required
+- Preuve : controle-web.json
+- Correction proposée : label visible par champ, type, autocomplete, required
+- Essai 1 (developpeur, 659c3042558a17d0) : label visible, type=tel, autocomplete, required sur chaque champ
+- Nouveau contrôle 1 (auditeur-telephone, f0dcf5980c718ffe) : réussi. rejeu/rejeu.log : label par champ, type=tel, autocomplete name et tel, required
 
-## D17, mineur, C1 : verificateur → developpeur
-- Constat : serveur.js, 0600000001 et +33 6 00 00 00 01 avec le même nom prennent deux places
-- Preuve : deux 201
-- Correction proposée : ramener +33 et 0033 à 0 avant de comparer
-- Essai 1 (developpeur, bb42e7e3ddc9ea97) : serveur.js national() : +33 et 0033 (avec ou sans (0)) ramenés à 0 avant comparaison ; test ajouté
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. +33, 0033 et +33(0) après 06 : 409 doublon
+## D19, grave, C7 : auditeur-telephone → developpeur
+- Constat : atelier.html:14,17 « Retirer » 56x21 collés, même nom, suppression sans confirmation, échec muet
+- Preuve : essai.log
+- Correction proposée : 44 px, aria-label avec le nom, confirm() avec le nom, signaler l'échec
+- Essai 1 (developpeur, 659c3042558a17d0) : boutons de 44 px séparés, aria-label avec le nom, confirm() avec le nom, échec annoncé ; retrait joué
+- Nouveau contrôle 1 (auditeur-telephone, f0dcf5980c718ffe) : réussi. rejeu/rejeu.log : Retirer 78 x 44, écart 81 px au moins, noms distincts, confirmation annulée puis acceptée, échec hors réseau annoncé
 
-## D18, mineur, C7 : verificateur → developpeur
-- Constat : écriture du .bak ratée laisse une copie périmée ; donnees.json.tmp avec coordonnées reste après un échec ; README, restauration, mv échoue si le fichier a disparu
-- Preuve : essai .bak.tmp bloqué, fichier [2] et copie [1]
-- Correction proposée : supprimer le .bak périmé et le .tmp en cas d'échec ; préciser le README
-- Essai 1 (developpeur, bb42e7e3ddc9ea97) : échec d'écriture : .tmp supprimé, .bak périmé supprimé ; README restauration précisé (fichier ou .bak absent) ; test ajouté
-- Nouveau contrôle 1 (verificateur, bb42e7e3ddc9ea97) : réussi. .bak.tmp bloqué : .bak périmé retiré ; écriture ratée : pas de donnees.json.tmp ; README traite le fichier ou .bak absent
+## D20, mineur, C7 : auditeur-telephone → developpeur
+- Constat : atelier : nom long sans espace déborde ; pas de main ; cours affiché en numéro
+- Preuve : atelier-nom-long-390.png
+- Correction proposée : overflow-wrap:anywhere, main, titre du cours
+- Essai 1 (developpeur, 659c3042558a17d0) : overflow-wrap:anywhere, main, titre du cours au lieu du numéro
+- Nouveau contrôle 1 (auditeur-telephone, f0dcf5980c718ffe) : réussi. rejeu/rejeu.log et atelier-liste-320.png : nom de 66 caractères sans débordement, main présent, titre du cours affiché
 
-## D19, mineur, C5 : verificateur → developpeur
-- Constat : téléphone avec / ou marques invisibles (catégorie Cf) refusé, côté page et serveur
-- Preuve : 06/11/22/33/44 refusé
-- Correction proposée : retirer \p{Cf} et admettre /
-- Essai 1 (developpeur, 57b3c53b909cd53d) : serveur et page retirent les caractères Cf du téléphone ; / admis ; test ajouté
-- Nouveau contrôle 1 (verificateur, 57b3c53b909cd53d) : réussi. 57b3c53b909cd53d : 06/11/22/33/44 et numéro avec U+202D/202C réservés dans Chrome et au serveur ; lettres et barres seules refusées ; liens tel: justes
+## D21, mineur, C3 : gardien → developpeur
+- Constat : aucun en-tête de protection, envoi d'un autre site accepté, refus non journalisés, corps reçu recopié au plantage
+- Preuve : 4-gardien.md
+- Correction proposée : nosniff, CSP avec frame-ancestors none, Referrer-Policy, no-store sur la liste, exiger Content-Type JSON, journaliser code et route seuls
+- Essai 1 (developpeur, 659c3042558a17d0) : nosniff, CSP par empreintes avec frame-ancestors none, Referrer-Policy, X-Frame-Options, no-store, Content-Type JSON exigé, journal des refus avec code et route seuls ; testé
+- Nouveau contrôle 1 (gardien, 659c3042558a17d0) : réussi. en-têtes et CSP présents, text/plain 415, refus journalisés (code et route), aucune saisie dans le journal (4-gardien-rejeu.txt)
 
-## D20, mineur : verificateur → developpeur
-- Constat : DONNEES dans un dossier absent, démarrage accepté puis 503 ; HEAD / répond 404 ; la phrase d'exemple du README est acceptée comme mot de passe
-- Preuve : essais du vérificateur
-- Correction proposée : refuser au démarrage un dossier non inscriptible et la phrase d'exemple ; HEAD comme GET pour les pages
-- Essai 1 (developpeur, 57b3c53b909cd53d) : démarrage refusé si le dossier de DONNEES n'est pas inscriptible ou si le mot de passe est la phrase d'exemple ; HEAD comme GET pour les pages ; README ; tests ajoutés
-- Nouveau contrôle 1 (verificateur, 57b3c53b909cd53d) : réussi. dossier absent ou parent=fichier : démarrage refusé ; phrase d'exemple refusée ; HEAD / et /atelier.html 200 sans corps avec CSP ; aucun fichier .essai laissé
+## D22, mineur, C6 : client-mystere → developpeur
+- Constat : adresse inconnue : JSON brut au lieu d'une page en français
+- Preuve : 12-contact.png
+- Correction proposée : page 404 avec retour à l'accueil (garder le JSON pour /api)
+- Essai 1 (developpeur, 659c3042558a17d0) : 404.html en français avec retour à l'accueil, JSON conservé sous /api ; testé
+- Nouveau contrôle 1 (client-mystere, 83a448f1d0bf6ff0) : réussi. preuves/client-mystere/rejeu/vide.log.txt étapes 13 et 14 : page 404 en français, retour à l'accueil
 
-## D21, mineur, C6 : verificateur → developpeur
-- Constat : texte à 200 % à 320 px, les mots du tableau sont coupés en morceaux
-- Preuve : preuves/telephone-rejeu2/index-320-texte32.png
-- Correction proposée : sous une largeur en em, présenter chaque cours en bloc
-- Essai 1 (developpeur, 57b3c53b909cd53d) : index.html : requête de conteneur max-width 16em, chaque cours en bloc avec libellés Places et Restantes
-- Nouveau contrôle 1 (verificateur, 57b3c53b909cd53d) : réussi. 320 px, texte 32 px : chaque cours en bloc, aucun mot coupé, libellés lus dans l'arbre ; résidu à 17 px (en-têtes Places et Restantes), déjà présent avant
+## D23, mineur, C8 : juriste → developpeur
+- Constat : confidentialite.html:21 ne mentionne pas l adresse IP gardée en mémoire pour limiter les abus (serveur.js:85-98)
+- Preuve : lecture du code
+- Correction proposée : ajouter « Votre adresse IP est gardée en mémoire pour limiter les abus, au plus tard jusqu au redémarrage du serveur (base : intérêt légitime ; vous pouvez vous y opposer). »
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : paragraphe Adresse IP ajouté à confidentialite.html
+- Nouveau contrôle 1 (juriste, 935df7b1c35ff3ec) : réussi. lecture du code : confidentialite.html:23, serveur.js:86-93 et 109
 
-## D22, mineur, C6 : verificateur → developpeur
-- Constat : à 320 px avec un texte à 17 px, les en-têtes Places et Restantes sont coupés
-- Preuve : preuves/verif2-index-320-texte17.png
-- Correction proposée : passer le seuil container de 16em à 17.5em et revérifier
-- Décision (PDG) : laissé. Raison : passe de finition déjà faite ; visible seulement à un réglage de texte précis, ne gêne pas la réservation
+## D24, mineur, C2 : gardien → developpeur
+- Constat : serveur.js:13 accepte un MOT_DE_PASSE d'un seul caractère sans rien signaler
+- Preuve : 4-gardien-rejeu.txt, démarrage avec un mot de passe d'un caractère
+- Correction proposée : au démarrage, avertir ou fermer l'atelier sous 12 caractères
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : avertissement au démarrage sous 12 caractères, atelier non fermé ; README ; testé
+- Nouveau contrôle 1 (gardien, 935df7b1c35ff3ec) : réussi. sur 935df7b1c35ff3ec, avertissement à 1 et 11 caractères, aucun à 12, valeur non journalisée (4-gardien-rejeu-d24.txt)
+
+## D25, mineur, C6 : client-mystere → developpeur
+- Constat : après une réservation réussie, la liste « Cours » revient au premier cours ; qui réserve une deuxième place à 14 h la prend à 9 h sans le voir avant la confirmation (essai : Client B, C, D inscrits à 9 h au lieu de 14 h)
+- Preuve : .fondateur/preuves/client-mystere/rejeu/vide.log.txt (étapes 11 et 17)
+- Correction proposée : garder le cours choisi après succès (vider seulement nom et téléphone), sauf s'il est devenu complet
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : nom et téléphone seuls vidés après succès, cours choisi gardé tant qu'il reste des places ; testé
+- Nouveau contrôle 1 (client-mystere, 935df7b1c35ff3ec) : réussi. preuves/client-mystere/rejeu/d25.log.txt (étapes 14h-1 et 14h-2 : le cours 14 h reste choisi ; 14h-complet : choix vidé et message ; parcours principal rejoué, 10 places puis bouton désactivé)
+
+## D26, mineur, C6 : casseur → developpeur
+- Constat : index.html:104-105 après un refus « complet », la liste passe seule à l'autre cours, formulaire rempli et bouton actif ; le message ne dit pas quoi faire : un second appui réserve un cours non choisi
+- Preuve : preuves/casseur-rejeu-ecran.log, ligne « derniere place »
+- Correction proposée : laisser le choix vide après ce refus et ajouter « Choisissez un autre cours » à la phrase
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : cours devenu complet : aucune présélection, message « Choisissez un autre cours », un second appui est refusé ; essai 6 de parcours.test.js réussi sans changement
+- Nouveau contrôle 1 (casseur, 935df7b1c35ff3ec) : réussi. 935df7b1c35ff3ec sur copie, preuves/casseur-rejeu-d26.log : cours 1 et 2, après « complet » choix vide et « Choisissez un autre cours », second appui sans réservation
+
+## D27, mineur, C6 : casseur → developpeur
+- Constat : serveur.js:183 seconde place avec le même nom et le même téléphone (un parent qui réserve pour deux) : refusée sans dire comment faire
+- Preuve : preuves/casseur-rejeu.log, ligne « 2e place meme nom »
+- Correction proposée : ajouter à la phrase « Pour une autre personne, écrivez son nom. »
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : phrase complétée : Pour une autre personne, écrivez son nom.
+- Nouveau contrôle 1 (casseur, 935df7b1c35ff3ec) : réussi. 935df7b1c35ff3ec, preuves/casseur-rejeu-d26.log : la phrase dit « Pour une autre personne, écrivez son nom », et un autre nom est accepté
+
+## D28, mineur, C7 : auditeur-telephone → developpeur
+- Constat : index.html tableau des cours, texte réglé à 200 % (émulé) : page de 394 px à 320 et à 390, défilement horizontal
+- Preuve : preuves/auditeur-telephone/rejeu/texte-200-320.png et rejeu.log
+- Correction proposée : laisser les colonnes Places et Restantes se resserrer (overflow-wrap:anywhere sur th et td, ou lignes empilées sous 25em), puis remesurer à 320 avec police par défaut à 32 px
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : tableau en lignes empilées sous 18em ; mesuré dans Chromium à 320 et 390 px avec police de 32 px : page de 320 et 390 px
+- Nouveau contrôle 1 (auditeur-telephone, 935df7b1c35ff3ec) : réussi. Chrome émulé, preuves/auditeur-telephone/rejeu2/rejeu.log : à 320 et 390 px, police 16 et 32 px, largeur de page égale à l'écran ; lignes empilées, tableau toujours lu comme tableau (arbre.log)
+
+## D29, mineur, C6 : auditeur-telephone → developpeur
+- Constat : index.html après réservation réussie ou coupure réseau, le focus clavier retombe sur body (le bouton est désactivé pendant l'envoi)
+- Preuve : preuves/auditeur-telephone/rejeu/rejeu.log, lignes « double appui » et « hors reseau »
+- Correction proposée : rendre le focus au message ou au bouton après la réponse (tabindex=-1 sur #etat puis focus()), ou aria-disabled au lieu de disabled
+- Essai 1 (developpeur, 935df7b1c35ff3ec) : focus porté sur le message après la réponse (sauf champ fautif, qui le reçoit) ; joué au clavier dans Chromium après succès, coupure non rejouée
+- Nouveau contrôle 1 (auditeur-telephone, 935df7b1c35ff3ec) : réussi. rejeu2/rejeu.log : après réussite, coupure réseau (Entrée et appui) et reprise, focus sur le message #etat, visible à l'écran ; Tab suivant va au lien
+
+## D30, mineur, C3 : verificateur → developpeur
+- Constat : un nom fait du seul caractère invisible U+3164 est accepté (201)
+- Preuve : POST avec nom U+3164, constaté une fois
+- Correction proposée : refuser les noms sans lettre visible
+- Décision (PDG) : laissé pour après l ouverture. Raison : il faut coller ce caractère exprès, l atelier peut retirer l inscription ; passe de finition déjà faite

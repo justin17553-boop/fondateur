@@ -1,7 +1,7 @@
 # deprecation-and-migration : remplacer l'ancien sans couper personne
 
 **Ouvre ce module quand** on dit « supprime l'ancienne version », « renomme cette colonne alors que le site tourne », « on change d'outil », « arrête cette fonction », ou quand l'ancien et le nouveau doivent vivre ensemble un moment.
-**Entrées** : ce qui part, ce qui le remplace, la carte des consommateurs (`modules/change-impact.md`), une mesure d'usage. **Livrable** : un plan de transition par étapes, avec les versions compatibles, le retour arrière essayé, l'avis aux utilisateurs en brouillon et la condition de retrait.
+**Entrées** : ce qui part, ce qui le remplace, la carte des consommateurs (`modules/change-impact.md`), une mesure d'usage. **Livrable** : un plan de transition par étapes, avec les versions compatibles, le retour arrière essayé, l'avis aux utilisateurs en brouillon et la condition de retrait, écrite dans un fichier du projet, pas dans ta mémoire.
 **Équipe** : `coordinateur` décide du niveau et du calendrier, `developpeur` écrit les étapes, `testeur` joue chaque étape avec l'ancien et le nouveau.
 
 Rien ne part en production d'ici : migrations, envois et suppressions sont préparés, essayés sur une copie, montrés, puis attendent l'accord.

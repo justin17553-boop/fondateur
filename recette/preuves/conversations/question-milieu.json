@@ -1,0 +1,64 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Ajoute une recherche dans mon carnet de dépenses, par mot et par montant.",
+ "personne": "Tu utilises ce petit carnet de dépenses tous les jours. Tu ne codes pas.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 64,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.264,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 25.0 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "2 sur 2",
+  "message ajouté : une réponse en moins de 90 s": "7 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Ajoute une recherche dans mon carnet de dépenses, par mot et par montant."
+  },
+  {
+   "s": 20.3,
+   "quoi": "ajout",
+   "texte": "c'est quoi le fichier calcul.test.js ?"
+  },
+  {
+   "s": 25.0,
+   "quoi": "construction",
+   "nom": "calcul.test.js"
+  },
+  {
+   "s": 27.3,
+   "quoi": "dit",
+   "texte": "Le fichier `calcul.test.js` regroupe les tests automatiques du carnet, lancés avec `npm test`, et la page ne les utilise pas. Je passe maintenant à l'essai de la recherche dans un navigateur.\n\n"
+  },
+  {
+   "s": 46.0,
+   "quoi": "dit",
+   "texte": "La recherche est écrite et essayée dans un navigateur ; j'ouvre la fenêtre de retouche et je rédige le bilan."
+  },
+  {
+   "s": 51.1,
+   "quoi": "dit",
+   "texte": "La recherche est en place dans ton carnet, sous le total. Lance `npm start`, puis ouvre http://localhost:8123 (ou recharge la page).\n\n- **Par mot :** il suffit d'une partie du libellé, sans tenir compte des majuscules ni des accents (« cafe » trouve « Café »).\n- **Par montant :** c'est le montant exact, avec virgule ou point. « 12 » trouve 12,00 €, pas 12,50 €.\n- **Les deux ensemble :** seules restent les dépenses qui correspondent aux deux. La page affiche leur nombre et leur somme, et le total général ne change pas.\n- **Après un ajout :** la recherche s'efface, pour que la nouvelle dépense soit visible.\n\nJ'ai aussi corrigé un défaut qui existait déjà : **après « Supprimer », le total ne se mettait pas à jour** avant de recharger la page.\n\nJ'ai contrôlé moi-même, sans relecteur indépendant : les 7 tests passent, et j'ai essayé la recherche, l'effacement, la suppression et l'ajout dans un navigateur à la largeur d'un petit téléphone. Je ne l'ai pas essayée sur un vrai téléphone.\n\nPour changer toi-même les textes ou les couleurs, ouvre la fenêtre de retouche sur cet ordinateur : http://127.0.0.1:42794/?cle=clé-retirée. Ce que tu y changes s'écrit directement dans le code.\n\nSi tu voulais plutôt chercher une fourchette de montants (« entre 10 et 20 € »), je peux l'ajouter. La version d'avant est gardée dans `.fondateur/preuves/avant.zip`."
+  },
+  {
+   "s": 58.7,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

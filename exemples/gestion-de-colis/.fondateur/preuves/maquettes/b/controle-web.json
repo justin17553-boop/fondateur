@@ -1,0 +1,117 @@
+{
+  "cible": "b.html",
+  "date": "2027-01-01T03:58:55.330Z",
+  "largeurs": [
+    390,
+    1280
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « A1 7 Inès Blanc Alice Henry Inès Faure + 4 », le lecteur d'écran dit « Case A1, 7 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « A2 7 Marc Mercier Hugo Fontaine Marc Leroy + 4 », le lecteur d'écran dit « Case A2, 7 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « A3 6 Nora Blanc Léa Henry Nora Morel + 3 », le lecteur d'écran dit « Case A3, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « A4 5 Yanis Perrin Théo Mercier Yanis Fontaine + 2 », le lecteur d'écran dit « Case A4, 5 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « B1 6 Inès Blanc Alice Henry Alice Garcia + 3 », le lecteur d'écran dit « Case B1, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « B2 6 Hugo Perrin Marc Mercier Hugo Fontaine + 3 », le lecteur d'écran dit « Case B2, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « B3 7 Léa Blanc Nora Henry Léa Faure + 4 », le lecteur d'écran dit « Case B3, 7 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « B4 6 Yanis Perrin Théo Fontaine Yanis Leroy + 3 », le lecteur d'écran dit « Case B4, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « C1 5 Inès Henry Alice Faure Inès Morel + 2 », le lecteur d'écran dit « Case C1, 5 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « C2 6 Émile Roux Hugo Perrin Hugo Leroy + 3 », le lecteur d'écran dit « Case C2, 6 colis, un en retard »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « C3 6 Léa Blanc Nora Henry Léa Faure + 3 », le lecteur d'écran dit « Case C3, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « C4 7 Karim Benali Théo Perrin Yanis Mercier + 4 », le lecteur d'écran dit « Case C4, 7 colis, un en retard »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « D1 7 Alice Blanc Inès Henry Alice Faure + 4 », le lecteur d'écran dit « Case D1, 7 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « D2 5 Marc Perrin Hugo Mercier Marc Fontaine + 2 », le lecteur d'écran dit « Case D2, 5 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « D3 5 Nora Faure Léa Morel Nora Garcia + 2 », le lecteur d'écran dit « Case D3, 5 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « D4 6 Théo Perrin Yanis Mercier Théo Leroy + 3 », le lecteur d'écran dit « Case D4, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « E1 6 Alice Blanc Inès Faure Alice Morel + 3 », le lecteur d'écran dit « Case E1, 6 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « E2 7 Marc Perrin Hugo Mercier Lucas Bernard + 4 », le lecteur d'écran dit « Case E2, 7 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « E3 5 Nora Blanc Léa Henry Nora Faure + 2 », le lecteur d'écran dit « Case E3, 5 colis »",
+      "largeur": 390
+    },
+    {
+      "regle": "nom accessible",
+      "detail": "on lit « E4 5 Théo Mercier Yanis Fontaine Théo Leroy + 2 », le lecteur d'écran dit « Case E4, 5 colis »",
+      "largeur": 390
+    }
+  ],
+  "infos": [
+    "contenu fermé ou masqué à 390, 1280 px, non contrôlé, à ouvrir et à juger : <section#arrivee> Destinataire Dans quelle case ? (le chif",
+    "contenu fermé ou masqué à 390 px, non contrôlé, à ouvrir et à juger : <ul> Inès BlancAlice HenryInès Faure+ 4 ; <ul> Marc MercierHugo FontaineMarc Leroy+ 4 ; <ul> Nora BlancLéa HenryNora Morel+ 3 ; <ul> Yanis PerrinThéo MercierYanis Fontaine+ ; <ul> Inès BlancAlice HenryAlice Garcia+ 3 ; et 15 autre(s)",
+    "clavier à 1280 px : 24 arrêt(s) de tabulation pour 24 contrôle(s) visible(s)"
+  ]
+}

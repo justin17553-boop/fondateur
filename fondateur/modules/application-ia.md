@@ -4,7 +4,7 @@
 **Entrées** : ce que l'utilisateur final demandera, les textes de référence, le fournisseur choisi ou à choisir, un budget. **Livrable** : la fonction, son jeu d'exemples, un tableau de résultats rejouable, le coût par demande et le comportement en panne.
 **Équipe** : `developpeur` construit et mesure, `casseur` essaie de la faire dérailler, `securite` relit ce qu'elle peut lire et faire.
 
-Un skill du fournisseur est listé dans la session : charge-le, les noms de modèles, prix et paramètres changent plus vite que ta mémoire. Aucun fournisseur choisi : propose-en deux avec le prix lu à la source, l'utilisateur tranche.
+Un skill du fournisseur est listé dans la session : charge-le, les noms de modèles, prix et paramètres changent plus vite que ta mémoire. Aucun fournisseur choisi : propose-en deux avec le prix lu à la source, l'utilisateur tranche, en même temps que le plan pour un produit à créer.
 
 ## 1. En faut-il une ?
 

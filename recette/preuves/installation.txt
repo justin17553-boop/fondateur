@@ -1,5 +1,5 @@
-Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc  fondateur-1.1.1.zip
-Paquet : f1fd6cc9a88fe4ac649abcb05bede1392d3835b9ac22b09ebd3dac75747d14bf  fondateur-1.1.1-application.zip
+Paquet : 0d2dd9ff0e2bfcba6cb1e9eca5f6a5dcbdba8b297ef1bffb9c336599a4816b98  fondateur-1.2.0.zip
+Paquet : e1b011caf5ca3253e57ce28aa2933ea8d264a79026036bd7976c8fe490e532b8  fondateur-1.2.0-application.zip
 2.1.358 (Claude Code)
 
 == Format
@@ -11,13 +11,14 @@ ZIP de l'application : mêmes fichiers, 1 SKILL.md, 1 manifeste
 ZIP de l'application, mode strict : réussi | √ Validation passed
 
 == Installation, configuration vierge
-dossier skills/ personnel : skill ['fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
-catalogue : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
-essai sur une session, --plugin-dir : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
-dossier .claude/skills/ d'un projet : skill ['fondateur'], 0 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
-ZIP de l'application, --plugin-dir : skill ['fondateur:fondateur'], 20 agent(s) sur 20, autres plug-ins [], serveurs MCP 0
+dossier skills/ personnel : skill ['fondateur'], 21 agent(s) sur 21, autres plug-ins [], serveurs MCP 0
+catalogue : skill ['fondateur:fondateur'], 21 agent(s) sur 21, autres plug-ins [], serveurs MCP 0
+essai sur une session, --plugin-dir : skill ['fondateur:fondateur'], 21 agent(s) sur 21, autres plug-ins [], serveurs MCP 0
+dossier .claude/skills/ d'un projet : skill ['fondateur'], 0 agent(s) sur 21, autres plug-ins [], serveurs MCP 0
+ZIP de l'application, --plugin-dir : skill ['fondateur:fondateur'], 21 agent(s) sur 21, autres plug-ins [], serveurs MCP 0
 
 == Outils réellement accordés à chaque agent
+aiguilleur : Bash, Read, SendMessage
 analyste : Bash, Edit, Read, SendMessage, WebFetch, WebSearch, Write
 auditeur-telephone : Bash, Read, SendMessage
 casseur : Bash, Read, SendMessage

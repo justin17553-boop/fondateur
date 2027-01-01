@@ -1,0 +1,11 @@
+Paquet : 97de4100baeda15ec67893382f03594237e40d891cc9f39865a56d07c58a07dc
+Tableau : 13 tests
+Compta : 12 tests
+Relais : 30 tests
+Suivi : 16 tests
+Web : 40 tests
+Projet : 30 tests
+141 réussi(s) sur 141, 0 échec(s), 0 ignoré(s)
+
+Les quatre programmes Python, avec Python 3.9.25 : 101 réussi(s) sur 101, 0 échec(s)
+Les mêmes, dans un environnement vierge (env -i), comme sur GitHub : 101 réussi(s) sur 101, 0 échec(s)

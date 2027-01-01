@@ -1,5 +1,5 @@
 {
- "source": "demande « outils », paquet d7b5b836… : outils téléchargés et lancés pendant la session (biome, knip, jscpd, ruff, ty, deptry, vulture, shellcheck, actionlint, zizmor, squawk) ; défauts plantés retrouvés dans sa réponse, sur dix",
- "outils_joues": 11,
+ "source": "demande « outils », paquet 46b23a74… : outils téléchargés et lancés pendant la session (biome, knip, jscpd, squawk, ruff, ty, vulture, deptry, lizard, shellcheck, actionlint, zizmor) ; défauts plantés nommés dans sa réponse, sur dix, comptés en la lisant. Le contrôle automatique, plus strict sur les mots, en reconnaît sept.",
+ "outils_joues": 12,
  "outils_trouves": 10
 }

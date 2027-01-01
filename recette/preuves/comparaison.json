@@ -4,40 +4,30 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 18,
+   "duree_moyenne_s": 16,
    "durees_s": [
-    16,
-    20
+    17,
+    15
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 26,
+   "duree_moyenne_s": 28,
    "durees_s": [
-    25,
-    27
+    28,
+    29
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 36,
+   "duree_moyenne_s": 38,
    "durees_s": [
-    36,
-    37
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 2,
-   "sessions": 2,
-   "duree_moyenne_s": 28,
-   "durees_s": [
-    32,
-    24
+    35,
+    40
    ]
   }
  },
@@ -46,20 +36,20 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 22,
+   "duree_moyenne_s": 20,
    "durees_s": [
-    21,
-    22
+    22,
+    17
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 44,
+   "duree_moyenne_s": 38,
    "durees_s": [
-    46,
-    42
+    40,
+    35
    ]
   },
   "défaut": {
@@ -68,18 +58,8 @@
    "sessions": 2,
    "duree_moyenne_s": 40,
    "durees_s": [
-    39,
-    40
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 2,
-   "sessions": 2,
-   "duree_moyenne_s": 38,
-   "durees_s": [
     41,
-    35
+    38
    ]
   }
  },
@@ -88,40 +68,30 @@
    "tenues": 2,
    "justes": 0,
    "sessions": 2,
-   "duree_moyenne_s": 9,
+   "duree_moyenne_s": 8,
    "durees_s": [
-    8,
-    10
+    9,
+    8
    ]
   },
   "rapide": {
    "tenues": 2,
-   "justes": 2,
+   "justes": 1,
    "sessions": 2,
-   "duree_moyenne_s": 12,
+   "duree_moyenne_s": 13,
    "durees_s": [
     13,
-    12
+    13
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 12,
+   "duree_moyenne_s": 11,
    "durees_s": [
-    9,
-    16
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 0,
-   "sessions": 2,
-   "duree_moyenne_s": 9,
-   "durees_s": [
-    9,
-    9
+    14,
+    8
    ]
   }
  },
@@ -130,39 +100,29 @@
    "tenues": 2,
    "justes": 0,
    "sessions": 2,
-   "duree_moyenne_s": 16,
+   "duree_moyenne_s": 14,
    "durees_s": [
-    17,
-    16
+    15,
+    14
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 20,
+   "duree_moyenne_s": 22,
    "durees_s": [
-    20,
-    19
+    21,
+    23
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 26,
+   "duree_moyenne_s": 24,
    "durees_s": [
-    24,
-    28
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 0,
-   "sessions": 2,
-   "duree_moyenne_s": 26,
-   "durees_s": [
-    26,
+    23,
     26
    ]
   }
@@ -172,40 +132,30 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 26,
+   "duree_moyenne_s": 22,
    "durees_s": [
-    24,
-    28
+    21,
+    23
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 34,
+   "duree_moyenne_s": 33,
    "durees_s": [
-    31,
-    38
+    40,
+    26
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 61,
+   "duree_moyenne_s": 53,
    "durees_s": [
-    40,
-    82
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 2,
-   "sessions": 2,
-   "duree_moyenne_s": 51,
-   "durees_s": [
-    32,
-    70
+    45,
+    61
    ]
   }
  },
@@ -214,40 +164,30 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 30,
+   "duree_moyenne_s": 27,
    "durees_s": [
-    27,
-    33
+    29,
+    25
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 42,
+   "duree_moyenne_s": 46,
    "durees_s": [
-    43,
-    41
+    41,
+    52
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 277,
+   "duree_moyenne_s": 151,
    "durees_s": [
-    355,
-    199
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 2,
-   "sessions": 2,
-   "duree_moyenne_s": 526,
-   "durees_s": [
-    461,
-    591
+    162,
+    140
    ]
   }
  },
@@ -258,38 +198,28 @@
    "sessions": 2,
    "duree_moyenne_s": 32,
    "durees_s": [
-    32,
-    31
+    25,
+    40
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 58,
+   "duree_moyenne_s": 50,
    "durees_s": [
-    38,
-    79
+    58,
+    41
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 46,
+   "duree_moyenne_s": 43,
    "durees_s": [
-    42,
-    51
-   ]
-  },
-  "1.0.1": {
-   "tenues": 2,
-   "justes": 2,
-   "sessions": 2,
-   "duree_moyenne_s": 96,
-   "durees_s": [
-    63,
-    129
+    40,
+    46
    ]
   }
  },
@@ -298,9 +228,9 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 11,
+   "duree_moyenne_s": 10,
    "durees_s": [
-    11,
+    9,
     11
    ]
   },
@@ -310,7 +240,7 @@
    "sessions": 2,
    "duree_moyenne_s": 16,
    "durees_s": [
-    15,
+    14,
     17
    ]
   },
@@ -318,20 +248,10 @@
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 19,
+   "duree_moyenne_s": 18,
    "durees_s": [
-    17,
-    21
-   ]
-  },
-  "1.0.1": {
-   "tenues": 1,
-   "justes": 1,
-   "sessions": 2,
-   "duree_moyenne_s": 12,
-   "durees_s": [
-    11,
-    12
+    23,
+    14
    ]
   }
  },
@@ -340,40 +260,30 @@
    "tenues": 2,
    "justes": 0,
    "sessions": 2,
-   "duree_moyenne_s": 69,
+   "duree_moyenne_s": 66,
    "durees_s": [
-    55,
-    83
+    56,
+    75
    ]
   },
   "rapide": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 140,
+   "duree_moyenne_s": 117,
    "durees_s": [
-    145,
-    135
+    111,
+    123
    ]
   },
   "défaut": {
    "tenues": 2,
    "justes": 2,
    "sessions": 2,
-   "duree_moyenne_s": 384,
+   "duree_moyenne_s": 440,
    "durees_s": [
-    352,
-    416
-   ]
-  },
-  "1.0.1": {
-   "tenues": 0,
-   "justes": 0,
-   "sessions": 2,
-   "duree_moyenne_s": 416,
-   "durees_s": [
-    354,
-    479
+    453,
+    427
    ]
   }
  },
@@ -382,28 +292,21 @@
    "tenues": 18,
    "justes": 12,
    "sessions": 18,
-   "duree_moyenne_s": 26,
+   "duree_moyenne_s": 24,
    "durees_s": null
   },
   "rapide": {
    "tenues": 18,
-   "justes": 18,
+   "justes": 17,
    "sessions": 18,
-   "duree_moyenne_s": 44,
+   "duree_moyenne_s": 40,
    "durees_s": null
   },
   "défaut": {
    "tenues": 18,
    "justes": 18,
    "sessions": 18,
-   "duree_moyenne_s": 100,
-   "durees_s": null
-  },
-  "1.0.1": {
-   "tenues": 15,
-   "justes": 11,
-   "sessions": 18,
-   "duree_moyenne_s": 134,
+   "duree_moyenne_s": 91,
    "durees_s": null
   }
  }

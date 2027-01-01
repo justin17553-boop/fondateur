@@ -23,7 +23,7 @@ def controler(cible):
     autres = [re.sub(r"^\d+ px : ", "", i) for i in j["infos"] if i != clavier]
     return "\n".join([f"{len(j['defauts'])} défaut(s) à {', '.join(map(str, j['largeurs']))} px et au zoom {j['zoom']} ; axe-core {j['axe']} ; {clavier}",
                       *[f"    défaut {d['regle']} : {d['detail']}" for d in j["defauts"]], *[f"    à juger : {i}" for i in dict.fromkeys(autres)]])
-def pages(n): return [p for p in sorted((T / n / "projet").rglob("*.html")) if not {".fondateur", "node_modules", ".claude", "site-avant", "office-tourisme.html"} & set(p.parts)]  # les deux derniers : fichiers de départ
+def pages(n): return [p for p in sorted((T / n / "projet").rglob("*.html")) if not {".fondateur", "node_modules", ".claude", "maquettes", "site-avant", "office-tourisme.html"} & set(p.parts)]  # les deux derniers : fichiers de départ
 def resume_tests(s):
     m = re.search(r"# tests (\d+)[\s\S]*?# pass (\d+)[\s\S]*?# fail (\d+)", s) or re.search(r"ℹ tests (\d+)[\s\S]*?ℹ pass (\d+)[\s\S]*?ℹ fail (\d+)", s)
     if m: return f"{m[2]} réussi(s) sur {m[1]}, {m[3]} échec(s)"

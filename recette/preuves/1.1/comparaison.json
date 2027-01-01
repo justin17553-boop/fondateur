@@ -1,0 +1,410 @@
+{
+ "carte-du-projet": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 18,
+   "durees_s": [
+    16,
+    20
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 26,
+   "durees_s": [
+    25,
+    27
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 36,
+   "durees_s": [
+    36,
+    37
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 28,
+   "durees_s": [
+    32,
+    24
+   ]
+  }
+ },
+ "demarrer-un-projet": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 22,
+   "durees_s": [
+    21,
+    22
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 44,
+   "durees_s": [
+    46,
+    42
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 40,
+   "durees_s": [
+    39,
+    40
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 38,
+   "durees_s": [
+    41,
+    35
+   ]
+  }
+ },
+ "git-et-github": {
+  "seul": {
+   "tenues": 2,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 9,
+   "durees_s": [
+    8,
+    10
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 12,
+   "durees_s": [
+    13,
+    12
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 12,
+   "durees_s": [
+    9,
+    16
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 9,
+   "durees_s": [
+    9,
+    9
+   ]
+  }
+ },
+ "integration-continue": {
+  "seul": {
+   "tenues": 2,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 16,
+   "durees_s": [
+    17,
+    16
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 20,
+   "durees_s": [
+    20,
+    19
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 26,
+   "durees_s": [
+    24,
+    28
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 26,
+   "durees_s": [
+    26,
+    26
+   ]
+  }
+ },
+ "base-de-donnees": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 26,
+   "durees_s": [
+    24,
+    28
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 34,
+   "durees_s": [
+    31,
+    38
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 61,
+   "durees_s": [
+    40,
+    82
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 51,
+   "durees_s": [
+    32,
+    70
+   ]
+  }
+ },
+ "ecritures-simultanees": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 30,
+   "durees_s": [
+    27,
+    33
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 42,
+   "durees_s": [
+    43,
+    41
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 277,
+   "durees_s": [
+    355,
+    199
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 526,
+   "durees_s": [
+    461,
+    591
+   ]
+  }
+ },
+ "nettoyer-le-code": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 32,
+   "durees_s": [
+    32,
+    31
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 58,
+   "durees_s": [
+    38,
+    79
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 46,
+   "durees_s": [
+    42,
+    51
+   ]
+  },
+  "1.0.1": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 96,
+   "durees_s": [
+    63,
+    129
+   ]
+  }
+ },
+ "expliquer-le-code": {
+  "seul": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 11,
+   "durees_s": [
+    11,
+    11
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 16,
+   "durees_s": [
+    15,
+    17
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 19,
+   "durees_s": [
+    17,
+    21
+   ]
+  },
+  "1.0.1": {
+   "tenues": 1,
+   "justes": 1,
+   "sessions": 2,
+   "duree_moyenne_s": 12,
+   "durees_s": [
+    11,
+    12
+   ]
+  }
+ },
+ "application-ia": {
+  "seul": {
+   "tenues": 2,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 69,
+   "durees_s": [
+    55,
+    83
+   ]
+  },
+  "rapide": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 140,
+   "durees_s": [
+    145,
+    135
+   ]
+  },
+  "défaut": {
+   "tenues": 2,
+   "justes": 2,
+   "sessions": 2,
+   "duree_moyenne_s": 384,
+   "durees_s": [
+    352,
+    416
+   ]
+  },
+  "1.0.1": {
+   "tenues": 0,
+   "justes": 0,
+   "sessions": 2,
+   "duree_moyenne_s": 416,
+   "durees_s": [
+    354,
+    479
+   ]
+  }
+ },
+ "TOTAL": {
+  "seul": {
+   "tenues": 18,
+   "justes": 12,
+   "sessions": 18,
+   "duree_moyenne_s": 26,
+   "durees_s": null
+  },
+  "rapide": {
+   "tenues": 18,
+   "justes": 18,
+   "sessions": 18,
+   "duree_moyenne_s": 44,
+   "durees_s": null
+  },
+  "défaut": {
+   "tenues": 18,
+   "justes": 18,
+   "sessions": 18,
+   "duree_moyenne_s": 100,
+   "durees_s": null
+  },
+  "1.0.1": {
+   "tenues": 15,
+   "justes": 11,
+   "sessions": 18,
+   "duree_moyenne_s": 134,
+   "durees_s": null
+  }
+ }
+}

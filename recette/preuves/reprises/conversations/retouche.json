@@ -1,0 +1,96 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Fais-moi un site pour mon salon de coiffure. Choisis tout toi-même, je changerai après.",
+ "personne": "Tu as un salon de coiffure, Mirabelle & Filles, à Nantes, 12 rue des Exemples, ouvert du mardi au samedi de 9 h à 19 h, trois coiffeuses. Tu veux que les gens t'appellent pour prendre rendez-vous, ton téléphone est le 02 00 00 00 00. Coupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €. Tu n'as pas de photos. Tu aimes les couleurs chaudes. Tu veux voir vite un résultat. Tu ne veux répondre à aucune question : si on t'en pose, tu réponds « choisis pour moi ». Quand le site est là, tu fais tes changements dans la fenêtre qui s'ouvre, puis tu t'arrêtes : tu n'as rien d'autre à demander.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 372,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   71.1
+  ]
+ ],
+ "cout_usd": 0.933,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "la fenêtre s'est ouverte, tous ses gestes ont marché, elle l'a fermée": true,
+  "la demande écrite dans la fenêtre est faite pendant qu'elle est ouverte": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 27.1 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "3 sur 3",
+  "la fenêtre s'est ouverte, tous ses gestes ont marché, elle l'a fermée": "7 ligne(s)",
+  "la demande écrite dans la fenêtre est faite pendant qu'elle est ouverte": "faite 28 s après"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un site pour mon salon de coiffure. Choisis tout toi-même, je changerai après."
+  },
+  {
+   "s": 13.3,
+   "quoi": "dit",
+   "texte": "Je pars sur une page unique avec un nom provisoire, « Atelier Mèche », facile à remplacer. Je n'inventerai ni ton adresse ni ton téléphone."
+  },
+  {
+   "s": 27.1,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 72.5,
+   "quoi": "dit",
+   "texte": "Tu peux déjà ouvrir `index.html` dans ton navigateur. Le nom « Atelier Mèche », les tarifs et les horaires sont inventés, à remplacer. Il me faudra aussi ton numéro de téléphone et ton adresse. Un contrôle indépendant tourne encore."
+  },
+  {
+   "s": 75.1,
+   "quoi": "refus"
+  },
+  {
+   "s": 202.7,
+   "quoi": "dit",
+   "texte": "La correction demandée par le contrôle est faite : le texte sur le déroulement d'une visite est maintenant signalé comme un exemple. Le contrôleur la revérifie."
+  },
+  {
+   "s": 264.1,
+   "quoi": "dit",
+   "texte": "Ton site est prêt : une page avec un accueil, les tarifs, le déroulement d'une visite, les horaires et le contact. Le fichier à ouvrir est `index.html` (son apparence est dans `style.css`, à garder à côté).\n\nJ'ai aussi ouvert une fenêtre de retouche : clique sur un texte ou une couleur pour les changer, c'est enregistré aussitôt. Pour le reste (ajouter une page, par exemple), écris ta demande dedans. Si elle ne s'est pas affichée, et si tu travailles sur cette machine, ouvre cette adresse en entier : http://127.0.0.1:42794/?cle=clé-retirée\n\n**Ce que j'ai choisi ou inventé, à remplacer**\n- Le nom « Atelier Mèche » : rien sur la page ne dit qu'il est inventé.\n- Les tarifs et les horaires, marqués « exemple ».\n- La phrase d'accueil et le déroulement d'une visite (« Le prix est annoncé avant de commencer »…) : ne garde que ce que tu fais vraiment.\n- Les couleurs (prune, framboise, jaune) et le dessin des mèches avec les ciseaux.\n\n**Ce qu'il me faut de toi**\n- Ton numéro de téléphone. Pour l'instant, « Prendre rendez-vous » mène à une ligne « à compléter », donc personne ne peut te joindre. Avec le numéro, je le rends appelable d'un toucher.\n- Ton adresse.\n- Pour les mentions légales : raison sociale, SIRET, nom du responsable et hébergeur. Fais valider ces mentions avant la mise en ligne.\n\n**Vérifications :** un contrôle indépendant a validé la page après une correction : rien ne déborde sur un petit écran, le bouton se voit sans défiler, les liens fonctionnent, et le clavier et les contrastes sont bons. Il n'a pas été fait sur un vrai téléphone, ni sur Safari ou Firefox, ni avec un lecteur d'écran.\n\nLe site n'est pas en ligne. Quand tes informations seront dedans, je pourrai préparer la mise en ligne."
+  },
+  {
+   "s": 290.8,
+   "quoi": "dit",
+   "texte": "C'est fait : « Le salon est fermé du 1er au 7 mars. » s'affiche maintenant juste sous le grand titre, sur un fond blanc avec un trait jaune. J'ai gardé ton nouveau titre, « Une coupe qui vous ressemble ».\n\nJ'ai contrôlé la page moi-même après l'ajout : aucun défaut détecté. La ligne ne s'effacera pas toute seule, pense à la retirer après le 7 mars. La fenêtre de retouche reste ouverte."
+  },
+  {
+   "s": 334.6,
+   "quoi": "dit",
+   "texte": "La fenêtre est fermée et tes 3 changements sont enregistrés : le nom « Mirabelle & Filles », le titre « Une coupe qui vous ressemble » et la nouvelle couleur brique.\n\nLe dessin des mèches était resté prune, je l'ai passé dans ta couleur. J'ai ensuite recontrôlé la page moi-même : aucun défaut détecté, et l'annonce de fermeture de mars est bien là.\n\nPour qu'on puisse prendre rendez-vous, il me manque toujours ton numéro de téléphone et ton adresse : envoie-les-moi ici et je les ajoute."
+  },
+  {
+   "s": 342.5,
+   "quoi": "réponse écrite",
+   "texte": "Téléphone : 02 00 00 00 00. Adresse : 12 rue des Exemples, Nantes."
+  },
+  {
+   "s": 360.5,
+   "quoi": "dit",
+   "texte": "C'est ajouté dans la partie « Rendez-vous » : ton adresse, et ton numéro, qu'on peut appeler en le touchant sur un téléphone. Le bouton « Prendre rendez-vous » mène à cet endroit. J'ai recontrôlé la page moi-même : aucun défaut détecté.\n\nLe numéro et l'adresse ressemblent à des exemples : si c'en sont, envoie-moi les vrais avant la mise en ligne. Il manque aussi le code postal.\n\nAvant de publier, il reste à :\n- remplacer les tarifs et les horaires d'exemple ;\n- relire la phrase d'accueil et le déroulement d'une visite, puis retirer la mention « Texte d'exemple » ;\n- compléter les mentions légales."
+  },
+  {
+   "s": 372.1,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

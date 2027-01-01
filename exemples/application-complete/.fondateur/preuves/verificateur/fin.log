@@ -1,0 +1,31 @@
+encre/fond 14.74
+encre/surface 15.94
+encre/fane 12.60
+douce/fond 6.78
+douce/surface 7.33
+douce/fane 5.79
+douce/inactif 5.95
+surface/vert 7.92
+vert/fond 7.33
+vert/fane 6.26
+surface/bett 8.48
+bett/fond 7.84
+err/surface 7.46
+err/fond 6.90
+ligne/surface 4.19
+ligne/fond 3.88
+ligne/fane 3.31
+/ largeur 320 à compléter 2 liens magasins 0
+/app/ largeur 320 à compléter 0 liens magasins 0
+/app/#ma-commande largeur 320 à compléter 0 liens magasins 0
+/gestion largeur 320 à compléter 0 liens magasins 0
+/confidentialite.html largeur 320 à compléter 6 liens magasins 0
+/mentions.html largeur 320 à compléter 13 liens magasins 0
+/assistance.html largeur 320 à compléter 1 liens magasins 0
+lien confidentialité depuis appli http://localhost:45923/confidentialite.html Confidentialité
+  focus ["mdp","solid","3px"]
+  focus ["Vendredi suivant","solid","3px"]
+  focus ["Annuler","solid","3px"]
+Echap : dialogue 0 focus ["Annuler","solid","3px"]
+  focus ["Oui, annuler","solid","3px"]
+annulation clavier ok

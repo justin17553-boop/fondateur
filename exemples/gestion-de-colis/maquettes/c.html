@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le numéro</title>
+<meta name="description" content="Chaque carton porte un gros numéro au feutre : on cherche le nom, on va au numéro. On perd le rangement par étagère, et il faut un feutre sous la main.">
+<style>
+:root{
+ --kraft:#bd8f57; --kraft-fonce:#a67a45; --etiquette:#fffdf6; --encre:#1c140c; --encre-douce:#55452f;
+ --tampon:#a5170d; --vert:#175c35; --focus:#0a2472;
+ --titre:Rockwell,"Roboto Slab","Zilla Slab","DejaVu Serif",Georgia,serif;
+ --texte:"American Typewriter","Courier Prime","Nimbus Mono PS","Courier New",monospace;
+ --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--kraft) repeating-linear-gradient(90deg,transparent 0 5px,rgba(70,40,10,.07) 5px 6px);color:var(--encre);font:700 16px/1.4 var(--texte);min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+header{background:var(--encre);color:var(--etiquette)}
+.barre{max-width:1200px;margin:auto;display:flex;align-items:center;gap:var(--e2);padding:var(--e2) var(--e3)}
+.barre b{font:900 18px var(--titre);margin-right:auto}
+.barre b small{display:block;font:400 12px var(--texte)}
+nav{display:flex;gap:var(--e1)}
+nav button{background:none;color:var(--etiquette);border:2px solid var(--etiquette);border-radius:4px;padding:0 var(--e3);font:900 15px var(--titre)}
+nav button[aria-current=page]{background:var(--etiquette);color:var(--encre)}
+header :focus-visible{outline-color:#ffd45c}
+main{max-width:1200px;margin:auto;padding:var(--e4) var(--e3) var(--e6)}
+h1{font:900 30px/1.1 var(--titre);margin:0 0 var(--e3)}
+h2{font:900 24px/1.15 var(--titre);margin:0}
+label{display:block;font:900 16px var(--titre);margin-bottom:var(--e1)}
+input{width:100%;min-height:60px;background:var(--etiquette);border:3px solid var(--encre);border-radius:4px;padding:var(--e2) var(--e3);font-size:22px}
+input::placeholder{color:var(--encre-douce);font-size:18px}
+.num{display:inline-flex;gap:.04em;height:1em;line-height:1;vertical-align:top}
+.num svg{height:1em;width:.6em;overflow:visible;fill:none;stroke:var(--encre);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.ligne{display:flex;justify-content:space-between;align-items:center;gap:var(--e2);margin:var(--e3) 0;flex-wrap:wrap}
+.filtre{background:var(--etiquette);color:var(--tampon);border:3px solid var(--tampon);border-radius:4px;padding:0 var(--e3);font:900 15px var(--titre)}
+.filtre[aria-pressed=true]{background:var(--tampon);color:var(--etiquette)}
+.mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:var(--e2)}
+.carton{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--e2);background:var(--etiquette);border:0;border-bottom:5px solid var(--kraft-fonce);border-radius:3px;padding:var(--e3) var(--e1) var(--e2);min-width:0;text-align:center}
+.carton .num{font-size:52px}
+.carton span.nom{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.carton.retard{box-shadow:inset 0 0 0 4px var(--tampon)}
+.marque{color:var(--tampon);font:900 13px var(--titre);text-transform:uppercase}
+.choix{display:grid;gap:var(--e3)}
+.choix .carton{flex-direction:row;text-align:left;gap:var(--e4);padding:var(--e4);min-height:132px}
+.choix .carton>.num{font-size:92px;min-width:64px;justify-content:center}
+.choix .carton span.nom{display:block;font:900 22px/1.2 var(--titre)}
+.choix .carton>span:not(.num){min-width:0}
+.choix small{display:block;font-size:15px;color:var(--encre-douce)}
+.choix .carton[aria-current=true]{outline:5px solid var(--encre)}
+.fiche,.vide{position:relative;background:var(--etiquette);border-radius:6px;padding:var(--e5) var(--e4) var(--e4);text-align:center;box-shadow:0 6px 0 var(--kraft-fonce)}
+.fiche::before{content:"";position:absolute;top:10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--kraft);border:3px solid var(--encre)}
+.fiche .geant{font-size:190px;margin:var(--e5) 0 var(--e4);justify-content:center}
+.fiche .geant.long{font-size:150px}
+.fiche h2{overflow-wrap:anywhere}
+.fiche p{margin:var(--e2) 0}
+.principal{display:block;width:100%;min-height:64px;background:var(--encre);color:var(--etiquette);border:0;border-radius:4px;margin-top:var(--e4);padding:var(--e2);font:900 22px var(--titre)}
+.second{background:none;border:2px solid var(--encre);border-radius:4px;padding:0 var(--e4);margin-top:var(--e3)}
+.tampon{display:inline-block;color:var(--vert);border:6px double var(--vert);border-radius:8px;padding:var(--e1) var(--e5);font:900 44px var(--titre);text-transform:uppercase;transform:rotate(-8deg);animation:frappe .22s ease-out}
+.fait .geant{opacity:.35}
+@keyframes frappe{from{transform:rotate(-8deg) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tampon{animation:none}}
+.vide{border:3px dashed var(--encre);box-shadow:none;padding:var(--e5) var(--e4)}
+.retour{background:var(--etiquette);border:2px solid var(--encre);border-radius:4px;padding:0 var(--e4);margin-bottom:var(--e3)}
+.arrivee{display:grid;gap:var(--e4)}
+.arrivee .fiche{padding:var(--e6) var(--e3) var(--e3)}
+.arrivee .geant{font-size:128px;margin:var(--e3) 0 var(--e1)}
+.puces{display:flex;flex-wrap:wrap;gap:var(--e2);margin-top:var(--e2)}
+.puces button{background:var(--etiquette);border:2px solid var(--encre);border-radius:22px;padding:0 var(--e3);font-size:14px}
+.puces button[aria-pressed=true]{background:var(--encre);color:var(--etiquette)}
+fieldset{border:0;padding:0;margin:var(--e4) 0 0;min-width:0}
+legend{font:900 16px var(--titre);padding:0}
+.principal:disabled{background:var(--encre-douce);cursor:not-allowed}
+.note{background:var(--vert);color:var(--etiquette);border-radius:4px;padding:var(--e2) var(--e3);display:flex;align-items:center;gap:var(--e3);justify-content:space-between;margin-bottom:var(--e3)}
+.note button{background:none;color:inherit;border:2px solid;border-radius:4px}
+@media (max-width:419px){.barre b{font-size:15px}.barre b small{font-size:11px}nav button{padding:0 var(--e2);font-size:14px}}
+@media (min-width:900px){
+ h1{font-size:40px}
+ main{padding:var(--e6) var(--e5)}
+ .trouver{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:var(--e6);align-items:start}
+ #cote{position:sticky;top:var(--e5)}
+ .retour{display:none}
+ .arrivee{grid-template-columns:420px minmax(0,560px);gap:var(--e6);justify-content:center;align-items:start}
+ .arrivee .geant{font-size:200px;margin:var(--e6) 0}
+}
+@media (max-width:899px){
+ #cote .attente{display:none}
+ .trouver.ouvert #recherche{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="barre">
+ <b>Les colis<small>Exemples</small></b>
+ <nav aria-label="Écrans">
+  <button id="n-trouver" aria-current="page">Retrouver</button>
+  <button id="n-arrivee">Noter une arrivée</button>
+ </nav>
+</div></header>
+<main>
+ <section id="e-trouver" class="trouver">
+  <div id="recherche">
+   <h1>Quel carton ?</h1>
+   <label for="q">Numéro ou nom</label>
+   <input id="q" type="search" autocomplete="off" placeholder="47 ou Martin" data-geste="1" data-saisie="Martin">
+   <div class="ligne"><span id="compte" role="status"></span><button class="filtre" id="f-retard" aria-pressed="false"></button></div>
+   <div id="resultats"></div>
+  </div>
+  <div id="cote" aria-live="polite"></div>
+ </section>
+ <section id="e-arrivee" hidden>
+  <h1>Un colis arrive</h1>
+  <div id="note" aria-live="polite"></div>
+  <form class="arrivee" id="form" autocomplete="off">
+   <div class="fiche"><h2>Écrivez au feutre</h2><div id="prochain"></div><p>puis posez le carton à la suite.</p></div>
+   <div>
+    <label for="nom">Nom du destinataire</label>
+    <input id="nom" autocapitalize="words">
+    <div class="puces" id="suggestions"></div>
+    <fieldset><legend>Transporteur (facultatif)</legend><div class="puces" id="transporteurs"></div></fieldset>
+    <button class="principal" id="enregistrer"></button>
+   </div>
+  </form>
+ </section>
+</main>
+<script>
+const colis=[
+ {nom:"Julie Martin",place:"B3",transporteur:"Colissimo",jours:2,suivi:"4821"},
+ {nom:"Paul Martin",place:"D1",transporteur:"Chronopost",jours:0,suivi:"0937"},
+ {nom:"Marie-Charlotte de La Rochefoucauld-Delaunay",place:"A2",transporteur:"UPS",jours:1,suivi:"7714"},
+ {nom:"Karim Benali",place:"C4",transporteur:"DHL",jours:23,suivi:"1150"},
+ {nom:"Sophie Nguyen",place:"A1",transporteur:"Colissimo",jours:0,suivi:"6602"},
+ {nom:"Lucas Bernard",place:"E2",transporteur:"Mondial Relay",jours:4,suivi:"3389"},
+ {nom:"Fatou Diallo",place:"B1",transporteur:"Amazon",jours:0,suivi:"5246"},
+ {nom:"Émile Roux",place:"C2",transporteur:"GLS",jours:16,suivi:"9013"}
+];
+const P=["Alice","Hugo","Nora","Théo","Inès","Marc","Léa","Yanis"],N=["Petit","Moreau","Garcia","Leroy","Faure","Mercier","Blanc","Girard","Chevalier","Robin","Morel","Fontaine","Henry","Perrin"];
+for(let i=0;i<112;i++) colis.push({nom:P[i%8]+" "+N[i%14],place:"ABCDE"[i%5]+(1+i%4),transporteur:["Colissimo","Chronopost","UPS","DHL","Amazon"][i%5],jours:i%7,suivi:String(1000+(i*73)%9000)});
+colis.forEach((c,i)=>c.num=i+1);
+
+// chiffres tracés « au feutre », identiques sur tous les appareils
+const TRACES=["M31 8C14 7 9 28 9 52s7 41 22 40 21-20 21-43S45 9 27 10","M14 27C23 22 30 15 35 8C34 35 33 64 33 92","M11 27C15 4 50 3 50 27C50 47 24 68 10 90c14-3 28-2 43-1","M12 15C28 2 50 8 48 27C46 42 34 47 24 49c17-2 29 8 28 22-2 22-27 27-43 16","M39 9C29 30 18 48 7 66c16 1 32 0 48-3M41 36c-1 18-1 37-2 56","M49 10c-11 2-22 1-32 1L13 47c18-12 41-4 39 19-2 26-29 32-43 21","M45 9C24 20 10 45 10 66c0 18 10 27 23 26s20-11 19-24-11-21-23-19-17 10-18 17","M9 13c15-2 29-1 43-3C39 35 28 62 23 92","M31 48C17 43 13 34 14 25C16 4 47 4 47 26c0 13-14 19-25 26C7 61 6 90 30 91s30-27 13-37c-4-3-8-4-12-6","M49 28C46 4 13 5 11 30s28 32 38 4M50 18c-1 24-3 49-7 74"];
+const num=(n,cl="")=>`<span class="num ${cl}" role="img" aria-label="numéro ${n}">${[...String(n)].map(d=>`<svg viewBox="0 0 60 100" aria-hidden="true"><path d="${TRACES[d]}"/></svg>`).join("")}</span>`;
+
+const $=id=>document.getElementById(id);
+const html=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plat=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const retard=c=>c.jours>14;
+const attente=c=>c.jours===0?"arrivé aujourd'hui":`attend depuis ${c.jours} jour${c.jours>1?"s":""}`;
+const s=n=>n>1?"s":"";
+let choisi=null, seulRetard=false, transporteur="", dernier=null;
+
+function carton(c,grand){
+ const julie=c.num===1?' data-geste="2"':"";
+ const infos=grand
+  ?`<span><span class="nom">${html(c.nom)}</span><small>${[c.transporteur,c.suivi&&"suivi …"+c.suivi].filter(Boolean).join(", ")}</small><small>${attente(c)}</small>${retard(c)?'<span class="marque">En retard</span>':""}</span>`
+  :`<span class="nom">${html(c.nom)}</span>${retard(c)?`<span class="marque">Retard ${c.jours} j</span>`:""}`;
+ return `<button class="carton${retard(c)?" retard":""}" data-num="${c.num}" aria-current="${choisi===c}"${julie}>${num(c.num)}${infos}</button>`;
+}
+
+function afficher(){
+ const q=$("q").value.trim(), stock=colis.filter(c=>!c.remis);
+ let liste=stock;
+ if(/^\d+$/.test(q)) liste=stock.filter(c=>c.num===+q);
+ else if(q) liste=stock.filter(c=>plat(c.nom).includes(plat(q)));
+ if(seulRetard) liste=liste.filter(retard);
+ const grand=(q||seulRetard)&&liste.length<=6;
+ const nbRetard=stock.filter(retard).length;
+ $("compte").textContent=q||seulRetard?`${liste.length} carton${s(liste.length)} trouvé${s(liste.length)}`:`${stock.length} cartons en attente, rangés par numéro`;
+ $("f-retard").textContent=seulRetard?"Voir tout":`${nbRetard} en retard`;
+ $("f-retard").setAttribute("aria-pressed",seulRetard);
+ $("f-retard").hidden=!nbRetard&&!seulRetard;
+
+ if(liste.length) $("resultats").innerHTML=`<div class="${grand?"choix":"mur"}">${liste.map(c=>carton(c,grand)).join("")}</div>`;
+ else if(/^\d+$/.test(q)) $("resultats").innerHTML=`<div class="vide"><h2>Pas de carton n° ${q} en attente.</h2><p>Vérifiez le numéro ou cherchez le nom.</p></div>`;
+ else $("resultats").innerHTML=`<div class="vide"><h2>Aucun carton pour « ${html(q)} »${seulRetard?" en retard":""}.</h2>${q&&!seulRetard?`<button class="principal" id="creer">Noter une arrivée à ce nom</button>`:""}</div>`;
+
+ const c=choisi;
+ $("e-trouver").classList.toggle("ouvert",!!c);
+ $("cote").innerHTML=!c
+  ?`<div class="vide attente"><h2>Le numéro s'affiche ici.</h2><p>Tapez-le, ou cherchez un nom puis touchez le bon carton.</p></div>`
+  :`<button class="retour" data-action="fermer">Retour aux cartons</button>
+   <div class="fiche${c.remis?" fait":""}">
+    ${c.remis?"":"<p>Allez au carton</p>"}
+    ${num(c.num,"geant"+(c.num>99?" long":""))}
+    <h2>${html(c.nom)}</h2>
+    <p>${[c.transporteur,c.suivi&&"suivi …"+c.suivi].filter(Boolean).join(", ")}</p>
+    ${c.remis
+     ?`<div data-geste="fin" role="status"><div class="tampon">Remis</div><p>Carton n° ${c.num} remis à ${html(c.nom)}.</p></div><button class="second" data-action="annuler">Annuler la remise</button>`
+     :`<p>${attente(c)}</p>${retard(c)?'<p class="marque">En retard : plus de 14 jours</p>':""}<button class="principal" data-action="remettre" data-geste="3">Remis</button>`}
+   </div>`;
+ arrivee();
+}
+
+function arrivee(){
+ const n=colis.length+1, saisi=$("nom").value.trim();
+ $("prochain").innerHTML=num(n,"geant");
+ const noms=saisi?[...new Set(colis.map(c=>c.nom))].filter(x=>x!==saisi&&plat(x).includes(plat(saisi))).slice(0,3):[];
+ $("suggestions").innerHTML=noms.map(x=>`<button type="button" data-nom="${html(x)}">${html(x)}</button>`).join("");
+ $("transporteurs").innerHTML=["Colissimo","Chronopost","UPS","DHL","Amazon","GLS","Mondial Relay"].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===transporteur}">${t}</button>`).join("");
+ $("enregistrer").disabled=!saisi;
+ $("enregistrer").textContent=saisi?`C'est écrit : enregistrer le n° ${n}`:"Saisissez un nom";
+ $("note").innerHTML=dernier?`<div class="note"><span>N° ${dernier.num} noté pour ${html(dernier.nom)}. Au suivant.</span><button type="button" data-action="defaire">Annuler</button></div>`:"";
+}
+
+function ecran(nom){
+ for(const e of ["trouver","arrivee"]){
+  $("e-"+e).hidden=e!==nom;
+  e===nom?$("n-"+e).setAttribute("aria-current","page"):$("n-"+e).removeAttribute("aria-current");
+ }
+ if(nom==="arrivee") $("nom").focus(); else {dernier=null;afficher();}
+ scrollTo(0,0);
+}
+
+$("n-trouver").onclick=()=>ecran("trouver");
+$("n-arrivee").onclick=()=>ecran("arrivee");
+$("q").oninput=()=>{choisi=null;afficher();};
+$("f-retard").onclick=()=>{seulRetard=!seulRetard;choisi=null;afficher();};
+$("nom").oninput=arrivee;
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ const nom=$("nom").value.trim();
+ if(!nom) return;
+ dernier={nom,transporteur,jours:0,suivi:"",num:colis.length+1};
+ colis.push(dernier);
+ $("nom").value="";transporteur="";
+ afficher();$("nom").focus();
+};
+document.querySelector("main").onclick=e=>{
+ const b=e.target.closest("button");
+ if(!b) return;
+ const d=b.dataset;
+ if(d.num){choisi=colis[d.num-1];afficher();if(innerWidth<900)scrollTo(0,0);}
+ else if(d.action==="remettre"){choisi.remis=true;afficher();}
+ else if(d.action==="annuler"){choisi.remis=false;afficher();}
+ else if(d.action==="fermer"){if(choisi.remis)$("q").value="";choisi=null;afficher();}
+ else if(d.action==="defaire"){colis.pop();$("nom").value=dernier.nom;transporteur=dernier.transporteur;dernier=null;afficher();}
+ else if(d.nom){$("nom").value=d.nom;arrivee();$("nom").focus();}
+ else if("t" in d){transporteur=transporteur===d.t?"":d.t;arrivee();}
+ else if(b.id==="creer"){$("nom").value=$("q").value.trim();$("q").value="";arrivee();ecran("arrivee");}
+};
+afficher();
+</script>
+</body>
+</html>

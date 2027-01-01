@@ -1,0 +1,57 @@
+// Gestion dans Chromium à 320 px : node --input-type=module - < ce fichier, depuis la racine du projet.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+const racine = resolve('.');
+const { creerServeur } = await import(racine + '/server/app.js');
+const { ouvrirBase } = await import(racine + '/server/base.js');
+const { chromium } = createRequire(racine + '/x.js')(join(execFileSync('npm', ['root', '-g']).toString().trim(), 'playwright'));
+const dossier = mkdtempSync(join(tmpdir(), 'd11-'));
+const db = ouvrirBase(join(dossier, 'b.sqlite'));
+let maintenant = new Date('2027-01-04T10:00:00+01:00');
+const serveur = creerServeur({ db, motDePasse: 'essai-fictif-d11-ecran', site: racine + '/site', application: racine + '/app/dist', horloge: () => maintenant, journal: () => {} });
+await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
+const url = `http://127.0.0.1:${serveur.address().port}`;
+const navigateur = await chromium.launch();
+try {
+  const envoi = (prenom, telephone, vendredi) => fetch(url + '/api/commandes', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ prenom, telephone, petits: 1, grands: 0, lieu: 'ferme', vendredi, cle: crypto.randomUUID() }) });
+  assert.equal((await envoi('Passee', '0600000201', '2027-01-08')).status, 201);
+  maintenant = new Date('2027-01-11T10:00:00+01:00');
+  assert.equal((await envoi('Avenir', '0600000202', '2027-01-15')).status, 201);
+  const page = await navigateur.newPage({ viewport: { width: 320, height: 640 } });
+  page.setDefaultTimeout(5000);
+  const erreurs = [];
+  page.on('pageerror', (e) => erreurs.push(e.message));
+  await page.clock.setFixedTime(maintenant);
+  await page.goto(url + '/gestion');
+  await page.locator('#mdp').fill('essai-fictif-d11-ecran');
+  await page.locator('#ouvrir').click();
+  await page.getByRole('button', { name: 'Annuler la commande de Avenir' }).click();
+  assert.equal(await page.locator('#confirmer').innerText(), 'Oui, annuler');
+  assert.equal(await page.locator('#garder').innerText(), 'Garder la commande');
+  await page.locator('#garder').click();
+  await page.locator('#autre').selectOption('2027-01-08');
+  const bouton = page.getByRole('button', { name: 'Effacer les coordonnées de Passee' });
+  assert.equal(await bouton.innerText(), 'Effacer les coordonnées');
+  await bouton.click();
+  assert.match(await page.locator('#confirmation-titre').innerText(), /^Effacer les coordonnées de Passee/);
+  assert.equal(await page.locator('#confirmer').innerText(), 'Effacer les coordonnées');
+  const large = () => page.evaluate(() => document.documentElement.scrollWidth);
+  assert.ok(await large() <= 320);
+  await page.screenshot({ path: racine + '/.fondateur/preuves/developpeur/d11-confirmation-320.png' });
+  await page.locator('#confirmer').click();
+  await page.getByText('Coordonnées effacées.').waitFor();
+  const texte = (await page.locator('#contenu-liste').innerText()).replace(/\s+/g, ' ');
+  assert.match(texte, /1 panier sur 40.*14 € à encaisser.*Coordonnées effacées/);
+  assert.equal(await page.getByRole('button', { name: /Effacer|Annuler la/ }).count(), 0);
+  assert.ok(await large() <= 320);
+  await page.screenshot({ path: racine + '/.fondateur/preuves/developpeur/d11-liste-320.png', fullPage: true });
+  assert.deepEqual(erreurs, []);
+  console.log('D11 écran : réussi');
+} finally {
+  await navigateur.close(); serveur.closeAllConnections(); serveur.close(); db.close(); rmSync(dossier, { recursive: true, force: true });
+}

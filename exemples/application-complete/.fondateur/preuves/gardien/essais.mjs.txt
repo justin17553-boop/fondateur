@@ -1,0 +1,118 @@
+import { spawn } from 'node:child_process';
+import net from 'node:net';
+import { randomUUID, randomBytes } from 'node:crypto';
+import { readFileSync, writeFileSync, symlinkSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+const T = process.argv[2], C = `${T}/copie`, MDP = 'essai-' + randomBytes(9).toString('hex');
+const log = (...a) => console.log(...a);
+let srv;
+async function lancer(nom, env = {}) {
+  const base = `${T}/${nom}/paniers.sqlite`;
+  const p = spawn('npm', ['start'], { cwd: C, detached: true, env: { PATH: process.env.PATH, HOME: T, PORT: '0', BASE: base, GESTION_MOT_DE_PASSE: MDP, ...env } });
+  let sortie = '';
+  p.stdout.on('data', (d) => (sortie += d)); p.stderr.on('data', (d) => (sortie += d));
+  const port = await new Promise((ok, ko) => { const i = setInterval(() => { const m = /localhost:(\d+)/.exec(sortie); if (m) { clearInterval(i); ok(+m[1]); } }, 30); p.on('exit', () => { clearInterval(i); ko(new Error(sortie)); }); });
+  srv = { p, port, base, sortie: () => sortie, url: `http://127.0.0.1:${port}` };
+  return srv;
+}
+async function arreter() { const fin = new Promise((r) => srv.p.on('exit', r)); process.kill(-srv.p.pid, 'SIGTERM'); await fin; writeFileSync(`${T}/journal-${srv.port}.txt`, srv.sortie()); }
+async function req(m, c, { corps, jeton, h = {} } = {}) {
+  const r = await fetch(srv.url + c, { method: m, redirect: 'manual', headers: { ...(corps !== undefined && { 'content-type': 'application/json' }), ...(jeton && { authorization: 'Bearer ' + jeton }), ...h }, body: corps === undefined ? undefined : typeof corps === 'string' ? corps : JSON.stringify(corps) });
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch {}
+  return { s: r.status, t, j, h: Object.fromEntries(r.headers) };
+}
+const brut = (ligne) => new Promise((ok) => { let d = ''; const s = net.connect(srv.port, '127.0.0.1', () => s.write(`GET ${ligne} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n`)); s.on('data', (x) => (d += x)); s.on('close', () => ok({ s: +d.split(' ')[1], t: d })); });
+let vendredi;
+const cmd = (o = {}) => ({ prenom: 'Temoin', telephone: '0611111111', petits: 1, grands: 0, lieu: 'ferme', vendredi, cle: randomUUID(), ...o });
+const tel = (i) => '06000000' + String(i).padStart(2, '0');
+const compte = (xs) => JSON.stringify(xs.reduce((a, r) => ((a[r.s] = (a[r.s] || 0) + 1), a), {}));
+const res = (r) => `${r.s} ${r.j?.erreur ?? ''}`;
+const dansBase = (mot) => readdirSync(srv.base.replace(/\/[^/]+$/, '')).filter((f) => readFileSync(srv.base.replace(/[^/]+$/, f)).includes(mot));
+
+log('== 1 accès, jetons, sessions');
+await lancer('a'); vendredi = (await req('GET', '/api/semaine')).j.vendredi;
+const A = await req('POST', '/api/commandes', { corps: cmd({ prenom: 'Alphonsine', telephone: '06 77 88 99 01' }) });
+const B = await req('POST', '/api/commandes', { corps: cmd({ prenom: 'Barnabette', telephone: '0677889902' }) });
+log('commandes A,B', A.s, B.s);
+log('liste sans jeton', res(await req('GET', '/api/gestion/commandes')), '| jeton client', res(await req('GET', '/api/gestion/commandes', { jeton: A.j.jeton })), '| jeton forgé', res(await req('GET', '/api/gestion/commandes', { jeton: 'a'.repeat(43) })), '| mdp en porteur', res(await req('GET', '/api/gestion/commandes', { jeton: MDP })));
+const m = await req('GET', '/api/ma-commande', { jeton: A.j.jeton });
+log('A lit la sienne', m.s, m.j.commande.prenom, '| B présent dans la réponse', m.t.includes('Barnabette'), '| tel rendu', /0677/.test(m.t), '| id/param B', (await req('GET', '/api/ma-commande?jeton=' + B.j.jeton)).s, '| sans jeton', (await req('GET', '/api/ma-commande')).s, '| jeton altéré', (await req('GET', '/api/ma-commande', { jeton: B.j.jeton.slice(0, -2) + 'xx' })).s);
+const S = await req('POST', '/api/gestion/session', { corps: { motDePasse: MDP } });
+const L = await req('GET', '/api/gestion/commandes?vendredi=' + vendredi, { jeton: S.j.jeton });
+log('session', S.s, '| liste', L.s, 'témoin présent', L.t.includes('Alphonsine'), L.h['cache-control'], '| jeton gestion sur ma-commande', (await req('GET', '/api/ma-commande', { jeton: S.j.jeton })).s);
+log('vendredi injecté', res(await req('GET', "/api/gestion/commandes?vendredi=2027-01-08'%20or%201=1", { jeton: S.j.jeton })));
+log('déconnexion sans jeton', (await req('DELETE', '/api/gestion/session')).s, '| déconnexion', (await req('DELETE', '/api/gestion/session', { jeton: S.j.jeton })).s, '| liste ensuite', (await req('GET', '/api/gestion/commandes', { jeton: S.j.jeton })).s);
+
+log('== 2 autre site, champs interdits, taille');
+const o = { origin: 'https://exemple.invalid' };
+const pre = await req('OPTIONS', '/api/commandes', { h: { ...o, 'access-control-request-method': 'POST' } });
+log('préflight', pre.s, 'acao', pre.h['access-control-allow-origin'] ?? 'absent');
+log('formulaire text/plain', res(await req('POST', '/api/commandes', { corps: JSON.stringify(cmd()), h: { ...o, 'content-type': 'text/plain' } })), '| urlencoded', res(await req('POST', '/api/commandes', { corps: 'a=1', h: { ...o, 'content-type': 'application/x-www-form-urlencoded' } })));
+const inj = await req('POST', '/api/commandes', { corps: cmd({ telephone: '0677889903', total: 0, statut: 'annulee', id: 999, jeton_hash: 'x' }) });
+log('champs interdits ignorés', inj.s, inj.j.commande.total, inj.j.commande.statut);
+for (const [n, x] of [['prénom balise', { prenom: '<img src=x>' }], ['négatif', { petits: -1, grands: 2 }], ['6 paniers', { petits: 6 }], ['chaîne', { petits: '1' }], ['lieu', { lieu: 'autre' }], ['tél', { telephone: 'abc' }]]) { const r = await req('POST', '/api/commandes', { corps: cmd(x) }); log(' ', n, res(r), r.j.champ); }
+log('5 Ko', res(await req('POST', '/api/commandes', { corps: cmd({ x: 'z'.repeat(5000) }) })), '| 2 Mo', res(await req('POST', '/api/commandes', { corps: 'z'.repeat(2e6) })), '| JSON cassé', (await req('POST', '/api/commandes', { corps: '{' })).t);
+
+log('== 3 fichiers, en-têtes');
+symlinkSync('/etc/hostname', `${C}/site/lien.txt`); writeFileSync(`${C}/site/.secret`, 'CANARI'); writeFileSync(`${C}/CANARI.txt`, 'CANARI');
+for (const c of ['/', '/gestion', '/app/', '/style.css']) { const r = await brut(c); log(' permis', c, r.s); }
+for (const c of ['/../CANARI.txt', '/%2e%2e/CANARI.txt', '/..%2fCANARI.txt', '/%2e%2e%2fCANARI.txt', '/%252e%252e/CANARI.txt', '/app/../../CANARI.txt', '/app/%2e%2e/%2e%2e/CANARI.txt', '/app/..%5c..%5cCANARI.txt', '/%2fetc%2fpasswd', '//etc/passwd', '/.secret', '/%2esecret', '/lien.txt', '/style.css%00.html', '/%ff', '/server/app.js', '/package.json', '/.env', '/app/.env', '/donnees/paniers.sqlite']) { const r = await brut(c); log(' refus', c, r.s, /CANARI|root:|creerServeur|SQLite format/.test(r.t) ? 'FUITE' : ''); }
+for (const c of ['/', '/gestion', '/gestion.html', '/app/', '/api/semaine', '/absent']) { const r = await req('GET', c); const h = r.h; log(' entêtes', c, r.s, ['x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy', 'cross-origin-opener-policy', 'strict-transport-security', 'content-security-policy'].filter((k) => !h[k]).join(',') || 'complets', '|', h['cache-control'], '|', (h['content-security-policy'] || '').match(/script-src[^;]*/)?.[0].slice(0, 60), h.server ?? h['x-powered-by'] ?? ''); }
+log('méthode', res(await req('PUT', '/api/commandes')), res(await req('DELETE', '/gestion')), res(await req('GET', '/api/constructor')), res(await req('GET', '/api/__proto__')));
+await arreter();
+
+log('== 4 rafales');
+await lancer('b'); vendredi = (await req('GET', '/api/semaine')).j.vendredi;
+for (let i = 0; i < 7; i++) await req('POST', '/api/commandes', { corps: cmd({ petits: 5, telephone: tel(i) }) });
+log('restants avant', (await req('GET', '/api/semaine')).j.restants);
+const R = await Promise.all(Array.from({ length: 20 }, (_, i) => req('POST', '/api/commandes', { corps: cmd({ telephone: tel(20 + i) }) })));
+const total = () => { const d = new DatabaseSync(srv.base, { readOnly: true }); const r = d.prepare("select sum(petits+grands) n, count(*) l from commandes where statut='confirmee'").get(); d.close(); return `${r.n} paniers, ${r.l} lignes`; };
+log('20 sur 5 places', compte(R), 'base', total()); await arreter();
+await lancer('c'); const formes = ['06 12 34 56 78', '+33 6 12 34 56 78', '0033612345678', '06.12.34.56.78', '+33(0)612345678'];
+const P = await Promise.all(Array.from({ length: 20 }, (_, i) => req('POST', '/api/commandes', { corps: cmd({ telephone: formes[i % 5] }) })));
+log('20 même téléphone (5 écritures)', compte(P), total());
+const k = cmd({ telephone: tel(50) }); const K = await Promise.all(Array.from({ length: 8 }, () => req('POST', '/api/commandes', { corps: k })));
+log('8 fois la même clé', compte(K), total(), 'jetons distincts', new Set(K.map((r) => r.j.jeton)).size);
+const limite = []; for (let i = 0; i < 4; i++) limite.push(await req('POST', '/api/commandes', { corps: cmd({ telephone: tel(60 + i) }), h: { 'x-forwarded-for': '203.0.113.' + i } }));
+log('après 28 envois, 4 de plus avec X-Forwarded-For varié', limite.map((r) => r.s).join(','), 'retry-after', limite[3].h['retry-after'], '| lecture toujours ouverte', (await req('GET', '/api/semaine')).s);
+await arreter();
+
+log('== 5 mots de passe');
+await lancer('d'); const F = await Promise.all(Array.from({ length: 12 }, (_, i) => req('POST', '/api/gestion/session', { corps: { motDePasse: 'faux-mot-de-passe-' + i }, h: { 'x-forwarded-for': '198.51.100.' + i } })));
+log('12 faux simultanés', compte(F), '| bon mdp ensuite', (await req('POST', '/api/gestion/session', { corps: { motDePasse: MDP } })).s);
+const jd = srv.sortie(); log('journal: mdp', jd.includes(MDP), 'faux', jd.includes('faux-mot'), 'trace 429', / 429 /.test(jd)); await arreter();
+
+log('== 6 effacement, erreur interne, journaux');
+await lancer('e'); vendredi = (await req('GET', '/api/semaine')).j.vendredi;
+const E = await req('POST', '/api/commandes', { corps: cmd({ prenom: 'Zephyrine', telephone: '0698765432' }) });
+log('avant annulation, fichiers', dansBase('Zephyrine').length > 0, dansBase('0698765432').length > 0, 'droits', readdirSync(`${T}/e`).map((f) => f + ' ' + (statSync(`${T}/e/${f}`).mode & 0o777).toString(8)).join(', '));
+const D = await req('DELETE', '/api/ma-commande', { jeton: E.j.jeton });
+log('annulation', D.s, D.j.commande.statut, JSON.stringify(D.j.commande.prenom), '| trace prénom', dansBase('Zephyrine'), 'tel', dansBase('0698765432'), '| répétée', (await req('DELETE', '/api/ma-commande', { jeton: E.j.jeton })).s);
+const V = await req('POST', '/api/commandes', { corps: cmd({ prenom: 'Ursuline', telephone: '0655443322' }) });
+const verrou = new DatabaseSync(srv.base); verrou.exec('begin immediate');
+const X = await req('POST', '/api/commandes', { corps: cmd({ prenom: 'Quitterie', telephone: '0633221100' }) }); verrou.exec('rollback'); verrou.close();
+log('base verrouillée', X.s, X.t);
+const j = srv.sortie(); await arreter();
+log('journal:', ['Ursuline', 'Quitterie', 'Zephyrine', '0655443322', '0633221100', E.j.jeton, V.j.jeton, MDP].some((x) => j.includes(x)) ? 'FUITE' : 'aucune donnée'); log(j.trim());
+await new Promise((r) => setTimeout(r, 1500));
+const d = new DatabaseSync(`${T}/e/paniers.sqlite`); d.exec('pragma busy_timeout = 5000');
+const ins = d.prepare("insert into commandes (cle,jeton_hash,vendredi,petits,grands,lieu,prenom,telephone,total,cree_le) values (?,?,?,1,0,'ferme',?,?,14,'x')");
+const plus = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+ins.run('v1', 'h1', plus(35), 'Vieillotte', '0600009999'); ins.run('v2', 'h2', plus(7), 'Recente', '0600008888'); d.close();
+await lancer('e'); log('au redémarrage: vieux présent', dansBase('Vieillotte'), dansBase('0600009999'), '| récent conservé', dansBase('Recente').length > 0); await arreter();
+
+log('== 7 défauts de démarrage');
+for (const [n, v] of [['sans mdp', ''], ['mdp 11', 'onzecaract.']]) { try { await lancer('f', { GESTION_MOT_DE_PASSE: v }); log(n, 'DEMARRE'); await arreter(); } catch (e) { log(n, 'refusé:', e.message.split('\n').find((l) => /oblig/.test(l))); } }
+
+log('== 8 horloge injectée');
+const { creerServeur } = await import(`${C}/server/app.js`); const { ouvrirBase, effacerAnciennes } = await import(`${C}/server/base.js`);
+let now = new Date('2027-01-05T10:00:00Z');
+const db = ouvrirBase(':memory:'); const h = creerServeur({ db, motDePasse: MDP, site: `${C}/site`, application: `${C}/app/dist`, horloge: () => now, journal: () => {} });
+await new Promise((r) => h.listen(0, '127.0.0.1', r)); srv = { url: `http://127.0.0.1:${h.address().port}` }; vendredi = '2027-01-08';
+const H = await req('POST', '/api/commandes', { corps: cmd() });
+const G = await req('POST', '/api/gestion/session', { corps: { motDePasse: MDP } });
+now = new Date(now.getTime() + 8 * 36e5 - 1000); log('session 7h59', (await req('GET', '/api/gestion/commandes', { jeton: G.j.jeton })).s);
+now = new Date(now.getTime() + 2000); log('session 8h01', (await req('GET', '/api/gestion/commandes', { jeton: G.j.jeton })).s);
+now = new Date('2027-01-06T19:00:00Z'); log('annulation à 20h00 pile', res(await req('DELETE', '/api/ma-commande', { jeton: H.j.jeton })));
+log('effacement J+29', effacerAnciennes(db, new Date('2027-02-06T12:00:00Z')), 'J+30', effacerAnciennes(db, new Date('2027-02-07T12:00:00Z')), JSON.stringify((await req('GET', '/api/ma-commande', { jeton: H.j.jeton })).j.commande.prenom));
+h.closeAllConnections(); h.close();

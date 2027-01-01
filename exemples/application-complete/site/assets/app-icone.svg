@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Fond plein sans transparence ni coins arrondis : les magasins découpent eux-mêmes. Le dessin tient dans les 66 % centraux. -->
+  <rect width="1024" height="1024" fill="#1F5C3A"/>
+  <path d="M496 420C420 378 360 292 382 220c86 12 142 94 130 200Z" fill="#DCE9CF"/>
+  <path d="M528 420c-4-108 58-192 158-184 10 90-58 162-158 184Z" fill="#A9CB8B"/>
+  <path d="M512 390c126 0 208 72 208 166 0 112-110 188-178 216l-30 74-30-74c-68-28-178-104-178-216 0-94 82-166 208-166Z" fill="#B8326F"/>
+  <rect x="236" y="590" width="552" height="66" rx="14" fill="#F4F7F1"/>
+  <rect x="262" y="698" width="500" height="66" rx="14" fill="#F4F7F1"/>
+</svg>

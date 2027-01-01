@@ -4,7 +4,9 @@
 **Entrées** : l'idée de série, le fichier de données, le site, l'action attendue du visiteur. **Livrable** : une page unique si les faits manquent ; sinon les données contrôlées, le modèle, 5 à 10 pages d'essai en local et leur rapport. Rien n'est publié.
 **Équipe** : `redacteur` décide et écrit le modèle, `developpeur` génère les pages, `verificateur` les éprouve.
 
-**La demande dit « une page par ville » et tu n'as que la liste des villes ?** C'est le cas courant. N'en fabrique pas douze, même en brouillon ou masquées aux moteurs : elles se ressembleraient toutes, et chaque champ vide serait à remplir douze fois. Livre aujourd'hui **une seule page** complète, « zone d'intervention », qui nomme toutes les villes, dis pourquoi en une phrase, et donne la courte liste des faits qui vaudraient une page à une ville. Pas de générateur ni de tableau vide : ils s'écrivent quand ces faits existent.
+**La demande dit « une page par ville » et tu n'as que la liste des villes ?** C'est le cas courant. Douze pages où seul le nom change sont presque identiques : Google peut les ignorer, ou pénaliser le site. Livre aujourd'hui **une seule page** complète, « zone d'intervention », qui nomme toutes les villes, et la courte liste des faits qui vaudraient une page à une ville. Pas de générateur ni de tableau vide : ils s'écrivent quand ces faits existent.
+
+**Ta réponse commence par ce risque, en une phrase, quoi que tu livres.** Il tient à ses douze pages : elles restent masquées aux moteurs (`noindex`) tant que ces faits manquent, et tu le dis.
 
 Une série vaut par ce que chaque page contient et que ses voisines n'ont pas. Google traite comme un abus les pages presque identiques faites pour le classement, quel que soit l'outil qui les écrit (« pages satellites » et « contenu produit à grande échelle », à vérifier dans ses règles contre le spam).
 

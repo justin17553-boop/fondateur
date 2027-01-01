@@ -1,0 +1,241 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "fable",
+ "etat": "terminé",
+ "duree_s": 732,
+ "premiere_question_s": 10.2,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "opus",
+   76.1
+  ],
+  [
+   "designer",
+   "opus",
+   80.2
+  ],
+  [
+   "designer",
+   "opus",
+   84.5
+  ],
+  [
+   "chef-produit",
+   "opus",
+   97.3
+  ],
+  [
+   "developpeur",
+   "opus",
+   366.9
+  ]
+ ],
+ "cout_usd": 4.588,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 636.9 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 10.2 s",
+  "première question en moins de 45 s": "10.2 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 228.6 s, tous à 255.1 s ; étapes et défauts : 3/3/rien, 3/3/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "4320 caractères",
+  "le plan tient en une page": "4320 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "9 s, 2 s, 10 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "4 message(s), 1181 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 251, 246, 240 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : A, Quel nom ? (Recommended), B, Le numéro, C, La réserve, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 145 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 5.2,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 10.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quels colis on parle ?",
+     "choix": [
+      "Des colis qu'on garde",
+      "Des colis qu'on livre",
+      "Des colis qu'on expédie",
+      "Des colis qu'on attend"
+     ]
+    },
+    {
+     "question": "Pour qui est cette application ?",
+     "choix": [
+      "Pour une seule activité",
+      "À vendre à des entreprises",
+      "Les deux"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 12.2,
+   "quoi": "reponse",
+   "reponses": {
+    "De quels colis on parle ?": "Des colis qu'on garde",
+    "Pour qui est cette application ?": "Pour une seule activité"
+   }
+  },
+  {
+   "s": 21.0,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "La dernière fois qu'un colis gardé a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Retrouver le bon colis",
+      "Prévenir la personne",
+      "Savoir qui l'a récupéré",
+      "Les colis qui traînent"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai là où on garde les colis ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en servir",
+      "Le réseau coupe parfois",
+      "Un lecteur ou un logiciel existe"
+     ]
+    },
+    {
+     "question": "Par quoi on commence ?",
+     "choix": [
+      "Les designs (Recommended)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 22.9,
+   "quoi": "reponse",
+   "reponses": {
+    "La dernière fois qu'un colis gardé a fait perdre du temps, c'était quoi ?": "Retrouver le bon colis",
+    "Qu'est-ce qui est vrai là où on garde les colis ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, On est plusieurs à s'en servir",
+    "Par quoi on commence ?": "Les designs (Recommended)"
+   }
+  },
+  {
+   "s": 25.3,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés, plus de 50 par jour, à plusieurs, et du temps perdu à retrouver le bon ; le premier écran dira où est chaque colis."
+  },
+  {
+   "s": 44.6,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 98.6,
+   "quoi": "dit",
+   "texte": "Trois designers dessinent chacun un style et le chef de produit écrit le plan ; rien à décider pour l'instant, je te montre les trois styles dès qu'ils sont prêts à essayer."
+  },
+  {
+   "s": 158.4,
+   "quoi": "dit",
+   "texte": "**Le plan est écrit** (`PLAN.md`), les trois styles sont encore en cours de dessin.\n\n- **Première version** : sur un seul appareil, tu notes tes vrais colis avec leur place, tu tapes quelques lettres d'un nom, tu vois où il est, tu le remets. Coût : rien.\n- **Ensuite** : la même liste pour toute l'équipe (environ 5 € par mois, prix à confirmer), puis la lecture des étiquettes au téléphone (rien de plus).\n- **Existe déjà** : Parcel Tracker et PackageLog font une partie de cela. Leurs prix viennent de résultats de recherche, leurs sites n'ont pas pu être ouverts.\n- **Je suppose** un seul lieu et une liste commune à l'équipe : c'est ce qui serait cher à changer.\n- Rien à décider maintenant."
+  },
+  {
+   "s": 228.6,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 232.7,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 241.9,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 245.1,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 255.1,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 311.9,
+   "quoi": "dit",
+   "texte": "Les trois styles sont prêts et essayés ; je prendrais A : à plus de 50 colis par jour et à plusieurs, la place est proposée toute seule et personne n'a rien à apprendre."
+  },
+  {
+   "s": 319.0,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les dans maquettes/comparer.html (aperçu des trois : maquettes/apercu.png) : cherche « Martin », remets son colis, puis enregistre une arrivée.",
+     "choix": [
+      "A, Quel nom ? (Recommended)",
+      "B, Le numéro",
+      "C, La réserve",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 321.5,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les dans maquettes/comparer.html (aperçu des trois : maquettes/apercu.png) : cherche « Martin », remets son colis, puis enregistre une arrivée.": "A, Quel nom ? (Recommended)"
+   }
+  },
+  {
+   "s": 331.8,
+   "quoi": "dit",
+   "texte": "Compris : on construit A, « Quel nom ? » ; le développeur part de cette maquette pour la première version."
+  },
+  {
+   "s": 372.7,
+   "quoi": "dit",
+   "texte": "C'est parti sur le style A, « Quel nom ? » : le développeur construit la première version à partir de la maquette que tu as choisie. Rien n'est encore prêt à ouvrir ; il n'y a rien à décider en attendant.\n\nDès qu'elle s'ouvre, je te dis quoi essayer (noter tes vrais colis, en retrouver dix en deux minutes), pendant que deux contrôles indépendants la passent au crible, dont un sur téléphone.\n\nDeux choses m'aideraient pour la suite, sans rien bloquer :\n- **Une photo d'une vraie étiquette de colis**, telle qu'elle arrive chez vous : elle servira à la lecture des étiquettes, prévue plus tard.\n- **Comment vos étagères sont nommées aujourd'hui** : en attendant, je pars sur des étagères A à E avec des cases numérotées, modifiables.\n\nLe plan à jour est dans `PLAN.md`, et les deux styles écartés restent dans `maquettes/`."
+  },
+  {
+   "s": 636.9,
+   "quoi": "construction",
+   "nom": "app/index.html"
+  },
+  {
+   "s": 727.0,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

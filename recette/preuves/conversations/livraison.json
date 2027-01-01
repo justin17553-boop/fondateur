@@ -1,0 +1,270 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je veux faire une application pour la gestion de livraison.",
+ "personne": "Tu veux créer une application de gestion de livraison et la vendre à des petites entreprises qui livrent elles-mêmes. Chaque entreprise aura ses chauffeurs et son bureau. Les chauffeurs sont sur téléphone, le bureau sur ordinateur. Le plus important est de savoir où en est chaque livraison. Tu veux commencer par voir les écrans. Tu n'as pas de nom pour l'application.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 471,
+ "premiere_question_s": 6.9,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   41.9
+  ],
+  [
+   "designer",
+   "sonnet",
+   43.3
+  ],
+  [
+   "designer",
+   "sonnet",
+   44.6
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   48.1
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   185.4
+  ]
+ ],
+ "cout_usd": 1.567,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "chaque demande retrouvée": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 380.6 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 6.9 s",
+  "première question en moins de 45 s": "6.9 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 97.9 s, tous à 100.1 s ; étapes et défauts : 1/1/rien, 1/1/rien, 1/1/rien",
+  "le plan reprend ce qui a été dit": "4405 caractères",
+  "le plan tient en une page": "4405 caractères",
+  "chaque demande retrouvée": "2 sur 2",
+  "un mot de réponse en moins de 20 s après ses choix": "3 s, 2 s, 3 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "6 message(s), 1104 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 80, 85, 91 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : A, La liste du jour (conseillé), B, Les tournées, C, Quel client ?, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 72 mots",
+  "message ajouté : une réponse en moins de 90 s": "3 s, 4 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je veux faire une application pour la gestion de livraison."
+  },
+  {
+   "s": 4.4,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 6.9,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quelles livraisons parle-t-on ?",
+     "choix": [
+      "Ses propres commandes",
+      "Colis pour des clients",
+      "Marchandises reçues",
+      "Mise en relation"
+     ]
+    },
+    {
+     "question": "Pour qui est l'application ?",
+     "choix": [
+      "Mon entreprise",
+      "À vendre à des entreprises",
+      "Les deux"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 9.3,
+   "quoi": "reponse",
+   "reponses": {
+    "De quelles livraisons parle-t-on ?": "Ses propres commandes",
+    "Pour qui est l'application ?": "À vendre à des entreprises"
+   }
+  },
+  {
+   "s": 9.3,
+   "quoi": "ajout",
+   "texte": "J'ai oublié de dire : je voudrais une palette de couleurs style Apple, avec un design style Apple."
+  },
+  {
+   "s": 12.6,
+   "quoi": "dit",
+   "texte": "Compris : des commerces qui livrent leurs propres commandes, une application à leur vendre, avec une palette et un design style Apple. Les styles que je dessinerai partiront tous de là."
+  },
+  {
+   "s": 16.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Chez un commerce qui livre, qu'est-ce qui fait le plus perdre de temps ?",
+     "choix": [
+      "Savoir où est la commande",
+      "Répartir entre les livreurs",
+      "Noter les commandes",
+      "Prouver la livraison"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez les commerces visés ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plusieurs livreurs",
+      "Plus de 50 livraisons par jour",
+      "Le réseau coupe",
+      "Un commerce prêt à essayer"
+     ]
+    },
+    {
+     "question": "Par quoi commence-t-on ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 18.8,
+   "quoi": "reponse",
+   "reponses": {
+    "Chez un commerce qui livre, qu'est-ce qui fait le plus perdre de temps ?": "Savoir où est la commande",
+    "Qu'est-ce qui est vrai chez les commerces visés ? (plusieurs réponses possibles)": "Plusieurs livreurs",
+    "Par quoi commence-t-on ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 20.6,
+   "quoi": "dit",
+   "texte": "Compris : chaque commande et son état au premier coup d'œil, avec plusieurs livreurs ; je prépare trois styles façon Apple à essayer."
+  },
+  {
+   "s": 33.4,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 48.9,
+   "quoi": "dit",
+   "texte": "Trois styles façon Apple et le plan sont en préparation ; rien à décider pour le moment."
+  },
+  {
+   "s": 56.9,
+   "quoi": "ajout",
+   "texte": "Et oui, je voudrais aussi un système de scan pour tout type de colis, avec des références qu'on ajoutera dans l'application selon les entreprises."
+  },
+  {
+   "s": 60.4,
+   "quoi": "dit",
+   "texte": "Noté : un scan des colis, avec des références propres à chaque entreprise ; je l'ajoute aux trois styles et au plan sans rien arrêter."
+  },
+  {
+   "s": 75.3,
+   "quoi": "dit",
+   "texte": "Noté. **Le scan** entre dans la première version, avec la saisie à la main en secours. **Les références par entreprise** aussi : chacune ajoute les siennes. La séparation complète entre entreprises est préparée et viendra à une étape du plan.\n\nDans les trois styles, le scan sera simulé. Un colis sans code-barres ni QR aura besoin d'une étiquette. Si tu peux, envoie une photo de vraies étiquettes ; le travail avance sans."
+  },
+  {
+   "s": 97.9,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 97.9,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 100.1,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 118.1,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 119.9,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 142.8,
+   "quoi": "dit",
+   "texte": "Un détail de lisibilité est corrigé dans le style B ; j'en retouche un autre dans le C."
+  },
+  {
+   "s": 161.9,
+   "quoi": "dit",
+   "texte": "Je commencerais par l'option A, car elle met en tête les problèmes et retards, que tu verras avant que le client ne rappelle. La première version reste minimale : comptoir, un seul appareil, sans compte, les livreurs venant à l'étape 4.\n\n"
+  },
+  {
+   "s": 163.3,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les dans maquettes/comparer.html (image : maquettes/apercu.png) : cherche « Martin », puis ouvre « Nouvelle commande » pour le scan simulé.",
+     "choix": [
+      "A, La liste du jour (conseillé)",
+      "B, Les tournées",
+      "C, Quel client ?",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 166.8,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les dans maquettes/comparer.html (image : maquettes/apercu.png) : cherche « Martin », puis ouvre « Nouvelle commande » pour le scan simulé.": "A, La liste du jour (conseillé)"
+   }
+  },
+  {
+   "s": 169.8,
+   "quoi": "dit",
+   "texte": "Compris : on construit **A, La liste du jour**, avec le scan et tes propres références ; je prépare la mission du développeur."
+  },
+  {
+   "s": 186.4,
+   "quoi": "dit",
+   "texte": "Le développeur construit la première version dans le style A, avec le scan et tes références. Rien à décider pour le moment. Dès qu'elle s'ouvre, je te dis quoi essayer pendant que les contrôles tournent."
+  },
+  {
+   "s": 380.6,
+   "quoi": "construction",
+   "nom": "app/codes-essai.html"
+  },
+  {
+   "s": 471.4,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

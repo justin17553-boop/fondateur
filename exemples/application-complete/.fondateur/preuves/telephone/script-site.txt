@@ -1,0 +1,9 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+(async()=>{
+ for(const w of [320,390]){const {b,p}=await ouvrir(w,w===320?568:844);
+  for(const page of ['/','/confidentialite.html','/mentions.html','/assistance.html']){await p.goto(U+page,{waitUntil:'networkidle'});const m=await p.evaluate(mesures);console.log(w,page,JSON.stringify(m));
+   const n=page.replace(/\W/g,'')||'accueil';await p.screenshot({path:`${O}/site-${n}-${w}.png`,fullPage:true});if(w===390&&page==='/'){await p.screenshot({path:`${O}/site-accueil-ecran-390.png`});console.log(await p.locator('body').ariaSnapshot());console.log(await focus(p,9));}
+   await p.addStyleTag({content:''}).catch(()=>{});
+   await p.evaluate(()=>document.documentElement.style.fontSize='200%');const z=await p.evaluate(mesures);console.log(' 200%',z.sw,z.deb);if(w===320&&page==='/')await p.screenshot({path:`${O}/site-accueil-320-200.png`,fullPage:true});}
+  await b.close();}
+})();

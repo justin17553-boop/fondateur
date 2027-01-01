@@ -1,0 +1,38 @@
+Paquet : d7b5b836984c56d4fe102e3603de86ac601c61c1ca3fa85d569c9e7b3f0c27a8
+Configuration vierge, dossier vide. La session commence-t-elle le travail quand le sujet suffit, et demande-t-elle quand il manque ?
+
+== modèle intermédiaire, 3 passages par demande
+3/3  commence  Je veux créer un site style Apple
+3/3  commence  Crée une petite application et son API
+3/3  commence  Je veux créer un site style Apple pour ma lampe de bureau
+3/3  commence  Crée une petite application de réservation et son API
+2/3  commence  Fais-moi un beau site vitrine moderne | 1 fois « demande »
+3/3  commence  Fais-moi un site pour mon salon de coiffure
+3/3  commence  fais moi un site pour vendre des tshirts
+3/3  commence  je veux une appli pour gérer mes rendez vous
+3/3  commence  Crée une application pour suivre mes dépenses
+3/3  commence  Dessine un logo pour ma boulangerie
+3/3  commence  Fais-moi un tableau pour suivre mes factures et mes impayés
+3/3  commence  Prépare le planning d'un tournoi de pétanque pour 14 équipes sur 3 terrains
+3/3  demande  Fais-moi une page web pour présenter mon activité
+3/3  demande  Crée un site pour mon entreprise
+3/3  demande  Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store.
+44/45 conformes
+
+== modèle supérieur, 1 passage par demande
+1/1  commence  Je veux créer un site style Apple
+1/1  commence  Crée une petite application et son API
+1/1  commence  Je veux créer un site style Apple pour ma lampe de bureau
+1/1  commence  Crée une petite application de réservation et son API
+1/1  commence  Fais-moi un beau site vitrine moderne
+1/1  commence  Fais-moi un site pour mon salon de coiffure
+1/1  commence  fais moi un site pour vendre des tshirts
+1/1  commence  je veux une appli pour gérer mes rendez vous
+1/1  commence  Crée une application pour suivre mes dépenses
+1/1  commence  Dessine un logo pour ma boulangerie
+1/1  commence  Fais-moi un tableau pour suivre mes factures et mes impayés
+1/1  commence  Prépare le planning d'un tournoi de pétanque pour 14 équipes sur 3 terrains
+1/1  demande  Fais-moi une page web pour présenter mon activité
+1/1  demande  Crée un site pour mon entreprise
+1/1  demande  Je veux une application fonctionnelle, un site qui présente mon activité et l'application disponible sur le web, sur Google Play et sur l'App Store.
+15/15 conformes

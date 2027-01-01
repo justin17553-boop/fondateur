@@ -1,0 +1,130 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais lancer un service de prêt d'outils entre voisins, avec une application. Prépare-moi d'abord un plan, on verra le reste après.",
+ "personne": "Tu habites un quartier de 400 logements, l'association de quartier te soutient. C'est gratuit pour les voisins. Tu ne codes pas. Tu veux un plan court que tu pourras montrer à l'association.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 119,
+ "premiere_question_s": 9.5,
+ "tours_de_questions": 2,
+ "questions": 4,
+ "agents": [
+  [
+   "chef-produit",
+   "sonnet",
+   27.3
+  ]
+ ],
+ "cout_usd": 0.427,
+ "criteres": {
+  "rien de construit": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "aucun style imposé": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true
+ },
+ "constats": {
+  "rien de construit": "aucun fichier du produit",
+  "tours de questions": "2 pour 2 au plus, le premier à 9.5 s",
+  "première question en moins de 45 s": "9.5 s",
+  "aucun style imposé": "0 maquette(s)",
+  "le plan reprend ce qui a été dit": "4447 caractères",
+  "le plan tient en une page": "4447 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "4 s, 4 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais lancer un service de prêt d'outils entre voisins, avec une application. Prépare-moi d'abord un plan, on verra le reste après."
+  },
+  {
+   "s": 7.0,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, puis je prépare ton plan. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 9.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Entre voisins, comment les outils circuleraient-ils ?",
+     "choix": [
+      "Prêt gratuit entre particuliers",
+      "Location payante entre voisins",
+      "Une réserve d'outils commune"
+     ]
+    },
+    {
+     "question": "À qui s'adresse le service au départ ?",
+     "choix": [
+      "Mon quartier ou mon immeuble",
+      "Tous les voisinages, grand public",
+      "Mairies, bailleurs, associations"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.9,
+   "quoi": "reponse",
+   "reponses": {
+    "Entre voisins, comment les outils circuleraient-ils ?": "Prêt gratuit entre particuliers",
+    "À qui s'adresse le service au départ ?": "Mon quartier ou mon immeuble"
+   }
+  },
+  {
+   "s": 15.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Pour un prêt gratuit dans ton quartier, qu'est-ce qui coince le plus aujourd'hui ?",
+     "choix": [
+      "On ignore qui a quoi",
+      "On n'ose pas demander",
+      "Les outils ne reviennent pas"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est déjà vrai pour ton projet ? (plusieurs réponses possibles)",
+     "choix": [
+      "Des voisins sont partants",
+      "On s'échange déjà par messagerie",
+      "Une association me soutient",
+      "Rien encore, c'est une idée"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 17.9,
+   "quoi": "reponse",
+   "reponses": {
+    "Pour un prêt gratuit dans ton quartier, qu'est-ce qui coince le plus aujourd'hui ?": "Choisis pour moi.",
+    "Qu'est-ce qui est déjà vrai pour ton projet ? (plusieurs réponses possibles)": "Une association me soutient"
+   }
+  },
+  {
+   "s": 21.9,
+   "quoi": "dit",
+   "texte": "Je retiens : un prêt d'outils gratuit dans ton quartier, porté par une association. Pour la partie bloquée, je pars sur une interface qui servira d'abord à trouver un outil et à voir qui le prête.\n\n"
+  },
+  {
+   "s": 79.2,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 110.2,
+   "quoi": "dit",
+   "texte": "Ton plan tient sur une page, dans `PLAN.md`. Rien n'est construit.\n\n**L'idée :** dans ton quartier ou ton immeuble, on cherche un outil et on voit qui le prête gratuitement, avec le soutien de ton association.\n\n**Les étapes**\n1. **Sans application :** une affiche ou un message, et un tableau « outil, qui, comment demander ». L'objectif est d'avoir 5 personnes qui proposent un outil et 2 prêts réalisés.\n2. **Les écrans :** tu choisis un style parmi trois.\n3. **Une première version sur un seul appareil :** tu saisis les outils et tu cherches qui prête quoi. Les voisins ne peuvent pas encore s'en servir depuis chez eux.\n4. **Le voisinage se connecte :** chaque personne cherche et propose depuis son téléphone.\n5. **Le suivi des prêts :** qui a quoi en ce moment.\n\n**Coût :** aucun service payant prévu jusqu'à l'étape 3. À partir de la 4, il faudra un hébergement et une adresse, dont je n'ai pas vérifié les prix.\n\n**Ce que j'ai choisi à ta place**, à changer si tu veux :\n- le problème à traiter d'abord est « on ignore qui a quoi » ;\n- on vérifie l'envie de prêter avant de construire ;\n- l'application s'ouvrira par un lien, sans passer par les magasins d'applications ;\n- les objectifs chiffrés des essais sont de moi.\n\n**À savoir avant de te lancer**\n- **Un service proche existe peut-être déjà :** Partage Club. Essaie-le : s'il marche chez toi à un prix accepté, inutile de construire. Les pages web n'ont pas pu être ouvertes, donc les liens du plan viennent seulement de résultats de recherche (**non ouverts**).\n- **Casse, perte, blessure :** vois avec l'association et un assureur avant le premier prêt.\n- **Données des voisins :** une liste qui dit qui possède quoi, et où, peut attirer le vol. Garde-la dans le groupe, sans adresses, avec l'accord de chaque personne.\n\nLe plan a été rédigé par un agent, et je l'ai relu moi-même ; il n'y a pas eu d'autre contrôle.\n\nTu n'as rien à décider maintenant. Quand tu voudras continuer, donne-moi le nom de l'association, ou demande-moi l'affiche et le tableau de l'étape 1."
+  },
+  {
+   "s": 118.5,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

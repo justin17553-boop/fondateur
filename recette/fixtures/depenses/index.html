@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon carnet de dépenses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Mon carnet de dépenses</h1>
+  <form id="ajout">
+    <label>Quoi <input id="quoi" name="quoi" required></label>
+    <label>Montant <input id="montant" name="montant" inputmode="decimal" required></label>
+    <label>Date <input id="jour" name="jour" type="date"></label>
+    <button>Ajouter</button>
+  </form>
+  <p>Total : <strong id="total">0 €</strong></p>
+  <ul id="liste"></ul>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

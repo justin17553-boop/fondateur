@@ -1,0 +1,38 @@
+const {chromium}=require('playwright');
+const [U,P]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch();const errs=[];
+const pg=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();pg.on('pageerror',e=>errs.push(String(e)));
+await pg.goto(U+'/app/');await pg.getByText('paniers restants').first().waitFor();
+// clavier seul
+const stops=[];const foc=()=>pg.evaluate(()=>(document.activeElement.getAttribute('aria-label')||document.activeElement.innerText||document.activeElement.id||document.activeElement.tagName).slice(0,30).replace(/\n/g,' '));
+const tabTo=async re=>{for(let i=0;i<30;i++){await pg.keyboard.press('Tab');const f=await foc();stops.push(f);if(re.test(f))return;}throw new Error('introuvable '+re+stops)};
+await tabTo(/Ajouter un petit/);await pg.keyboard.press('Enter');await pg.keyboard.press('Space');
+await tabTo(/ferme/);await pg.keyboard.press('ArrowDown');console.log('radio',await foc());
+await tabTo(/Prénom/);await pg.keyboard.type('Clavier '+'Abcdefghij'.repeat(3)+'Z');await tabTo(/Téléphone/);await pg.keyboard.type('+41791234567');await pg.keyboard.press('Enter');
+await pg.getByText('Commande confirmée').waitFor();console.log('arrêts',stops.join(' / '));
+await pg.screenshot({path:P+'/app-confirmation-1440.png'});
+console.log(await pg.getByRole('main').ariaSnapshot());
+// gestion : long prénom à 320, annulation par la maraîchère
+const g=await (await b.newContext({viewport:{width:320,height:640}})).newPage();g.on('pageerror',e=>errs.push(String(e)));
+await g.goto(U+'/gestion');await g.getByLabel(/Mot de passe/).first().fill('essai-verif-phrase-42');await g.keyboard.press('Enter');await g.locator('#suivant').click();await g.getByText('+41791234567').waitFor();
+await g.screenshot({path:P+'/gestion-long-320.png',fullPage:true});console.log('débordement gestion',await g.evaluate(()=>document.documentElement.scrollWidth));
+await g.getByRole('button',{name:/Annuler la commande de Clavier/}).click();await g.getByRole('dialog').waitFor();console.log('dlg',await g.getByRole('dialog').ariaSnapshot(),'focus',await g.evaluate(()=>document.activeElement.innerText));
+await g.screenshot({path:P+'/gestion-dialogue-320.png'});
+await g.getByRole('button',{name:'Oui, annuler'}).click();await g.getByText(/annulée\./).waitFor();console.log('gestion annule ok');
+// coté cliente apres annulation par la maraichere
+await pg.reload();await pg.getByText(/a été annulée/).waitFor();console.log('cliente voit annulation');
+// hors ligne
+await pg.goto(U+'/app/#commander');await pg.getByText('paniers restants').first().waitFor();
+await pg.getByRole('button',{name:'Ajouter un grand panier'}).click();await pg.getByRole('radio',{name:/ferme/}).click();await pg.getByLabel('Prénom').fill('Coupure');await pg.getByLabel('Téléphone').fill('0655555555');
+await pg.route('**/api/commandes',async r=>{await r.fetch();await r.abort()});
+await pg.getByRole('button',{name:/obligation/}).click();await pg.getByText('pas reçu de réponse').waitFor();await pg.screenshot({path:P+'/app-coupure-1440.png'});
+await pg.unroute('**/api/commandes');await pg.getByRole('button',{name:/Réessayer avec/}).click();await pg.getByText('Commande confirmée').waitFor();console.log('réponse perdue puis réessai ok');
+const s=await (await fetch(U+'/api/semaine')).json();console.log('restants (attendu 39)',s.restants);
+// complet
+const m=await (await b.newContext({viewport:{width:390,height:844}})).newPage();
+for(let i=0;i<8;i++){const q=i<7?5:4;await fetch(U+'/api/commandes',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prenom:'Plein',telephone:'067000000'+i,petits:q,grands:0,lieu:'ferme',vendredi:s.vendredi,cle:require('crypto').randomUUID()})})}
+await m.goto(U+'/app/');await m.getByText('Complet pour ce vendredi').first().waitFor();await m.screenshot({path:P+'/app-complet-390.png'});
+await m.goto(U+'/');await m.getByText('Complet pour ce vendredi').waitFor();await m.locator('#semaine').screenshot({path:P+'/site-complet-390.png'});
+// zoom 200 % (viewport CSS 720x450)
+const z=await (await b.newContext({viewport:{width:195,height:422},deviceScaleFactor:2})).newPage();await z.goto(U+'/app/');await z.getByText('Complet pour').first().waitFor();console.log('195px scrollWidth',await z.evaluate(()=>document.documentElement.scrollWidth));
+console.log('erreurs',errs);await b.close()})().catch(e=>{console.error(e.message);process.exit(1)});

@@ -4,7 +4,7 @@
 **Entrées** : la demande, les critères, la version exacte et son état de départ, les preuves déjà jouées. **Livrable** : un dossier de relecture d'une page, puis des constats classés et un verdict.
 **Équipe** : le PDG (la session principale) prépare le dossier et décide des suites, `relecteur` lit sans avoir rien produit, `verificateur` joue les constats bloquants.
 
-Le relecteur juge le travail, pas tes intentions. Donne-lui des faits et des questions, jamais l'historique de la conversation ni ton avis sur la qualité.
+Le relecteur juge le travail, pas tes intentions. Donne-lui des faits et des questions : la demande, les réponses de la personne, le plan accepté. Jamais le reste de la conversation ni ton avis sur la qualité.
 
 ## 1. Quand demander, et à qui
 

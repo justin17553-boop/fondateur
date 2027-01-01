@@ -1,31 +1,56 @@
 #!/usr/bin/env python3
-"""Ce qu'une correction de dernière minute oblige à rejouer. Le paquet a changé après la recette : quelles sessions ont lu un des fichiers changés ?
+"""Ce qu'une correction de dernière minute oblige à rejouer. Le paquet a changé après la recette : quelles sessions ont reçu un passage corrigé, ou lancé un programme corrigé ?
   equivalence.py <dossier de recette> <ancien.zip> <nouveau.zip> [séries…] [--projets N] [--depots] [--json FICHIER]
-Une session qui n'a ouvert aucun fichier changé a reçu exactement les mêmes consignes : son résultat vaut pour les deux paquets.
-Lecture d'après les appels d'outils des transcriptions, agents compris. Un motif large (modules/*.md, dossier entier) compte pour tous les fichiers qu'il couvre.
+Une session qui n'en a reçu aucun a travaillé avec exactement les mêmes consignes : son résultat vaut pour les deux paquets.
+Lecture d'après les résultats d'outils des transcriptions, agents compris : on y cherche les lignes changées, leur voisine d'avant et celle d'après.
+Un programme Python dont seuls les commentaires et la documentation ont changé se comporte pareil : l'avoir lancé ne compte pas, l'avoir lu compte.
 Pour projet.py, un programme, on compare en plus ses sorties, ancienne et nouvelle version, sur les projets produits (N par série, tous par défaut) : carte, impact, outils,
 et les contrôles complets, tests du projet compris, sur une copie de chacun. Avec --depots, chaque projet est d'abord copié dans un dépôt git neuf, avec un fichier
 modifié et un fichier ajouté : de quoi éprouver tout ce que projet.py demande à git."""
-import json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import difflib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 def ecarts(a, b):
     x, y = zipfile.ZipFile(a), zipfile.ZipFile(b); return sorted(n for n in set(x.namelist()) | set(y.namelist()) if not n.endswith("/") and (n not in x.namelist() or n not in y.namelist() or x.read(n) != y.read(n)))
 
-def lus(f, changes):
-    """Fichiers changés que cette session a ouverts. Un nom seulement cité dans un message ou un fichier écrit n'est pas une lecture."""
+def passages(a, b, changes):
+    """Ce qui a changé dans chaque fichier, ligne par ligne, avec la ligne d'avant et celle d'après : qui a reçu l'une d'elles aurait reçu la correction."""
+    x, y = zipfile.ZipFile(a), zipfile.ZipFile(b); d = {}
+    for c in changes:
+        if c not in x.namelist() or c not in y.namelist(): d[c] = None; continue  # fichier ajouté ou retiré : son nom suffit
+        u, v = (z.read(c).decode("utf-8", "replace").splitlines() for z in (x, y)); d[c] = set()
+        for t, i, j, _, _ in difflib.SequenceMatcher(None, u, v, autojunk=False).get_opcodes():
+            if t != "equal": d[c] |= {l.strip()[:60] for l in u[max(0, i - 1):j + 1] if len(l.strip()) > 40}
+    return d
+
+def memes_programmes(a, b, changes):
+    """Programmes Python identiques, instruction pour instruction et ligne pour ligne, une fois ôtés les commentaires et la documentation."""
+    x, y = zipfile.ZipFile(a), zipfile.ZipFile(b)
+    def pareils(p, q):
+        if any(getattr(p, k, None) != getattr(q, k, None) for k in ("co_code", "co_names", "co_varnames", "co_freevars", "co_linetable", "co_exceptiontable")) or len(p.co_consts) != len(q.co_consts): return False
+        return all(pareils(i, j) if hasattr(i, "co_code") and hasattr(j, "co_code") else type(i) is type(j) and i == j for i, j in zip(p.co_consts, q.co_consts))
+    return [c for c in changes if c.endswith(".py") and c in x.namelist() and c in y.namelist() and pareils(*(compile(z.read(c), "programme", "exec", optimize=2) for z in (x, y)))]
+
+def lus(f, changes, muets=()):
+    """Fichiers changés dont cette session, agents compris, a reçu un passage corrigé, ou programmes corrigés qu'elle a lancés. Un nom vu dans une liste de fichiers ne compte pas."""
+    def textes(c):
+        if isinstance(c, str): yield c
+        for x in c if isinstance(c, list) else []:
+            if isinstance(x, dict): yield from textes(x.get("text"))
     vus = set()
     for l in open(f, encoding="utf-8", errors="replace"):
-        if '"tool_use"' not in l: continue
+        if '"tool_use"' not in l and '"tool_result"' not in l: continue
         try: e = json.loads(l)
         except ValueError: continue
-        for b in (e.get("message") or {}).get("content") or []:
-            if not isinstance(b, dict) or b.get("type") != "tool_use" or b["name"] not in ("Bash", "Read", "Grep", "Glob"): continue
-            t = json.dumps(b["input"], ensure_ascii=False)
-            for c in changes:
-                court = c.split("/", 1)[1]; nom = c.rsplit("/", 1)[-1]; dossier = court.rsplit("/", 1)[0] if "/" in court else ""
-                if (c if nom in ("README.md", "SKILL.md", "LICENSE") else nom) in t: vus.add(court)
-                elif dossier and re.search(r"fondateur[^\s\"']*/" + dossier + r"/?(?:\*|\\?[\"']|\s|\\|$|\{)", t) and (b["name"] in ("Grep", "Glob") or re.search(r"\b(?:cat|head|tail|sed|grep|rg|awk|for|cp)\b", t)): vus.add(court)
+        m = e.get("message"); m = m.get("content") if isinstance(m, dict) else None
+        for b in m if isinstance(m, list) else []:
+            if not isinstance(b, dict): continue
+            recu = "\n".join(textes(b.get("content"))) if b.get("type") == "tool_result" else ""; lance = b["input"].get("command") or "" if b.get("type") == "tool_use" and b.get("name") == "Bash" else ""
+            for c, v in changes.items():
+                court, nom = c.split("/", 1)[1], c.rsplit("/", 1)[-1]
+                if v is None: touche = nom in recu or nom in json.dumps(b.get("input", ""), ensure_ascii=False)
+                else: touche = any(x in recu for x in v) or (c.endswith((".py", ".mjs", ".js")) and c not in muets and re.search(re.escape(nom) + r"[\"']?\s+[\w./$\"'-]", lance))
+                if touche: vus.add(court)
     return vus
 
 def en_depot(p, d):
@@ -72,11 +97,13 @@ def main():
     borne = int(opt["--projets"]) if "--projets" in opt else None
     G, A, B, series = Path(a[0]), a[1], a[2], a[3:]; changes = ecarts(A, B); series = series or sorted(p.name for p in G.iterdir() if p.is_dir() and list(p.glob("*.jsonl")))
     print(f"{len(changes)} fichiers changés : " + ", ".join(c.split("/", 1)[1] for c in changes))
-    S = {f"{s}/{f.stem}": lus(f, changes) for s in series for f in sorted((G / s).glob("*.jsonl"))}
+    P = passages(A, B, changes); muets = memes_programmes(A, B, changes)
+    if muets: print("même programme, commentaires mis à part : " + ", ".join(c.split("/", 1)[1] for c in muets))
+    S = {f"{s}/{f.stem}": lus(f, P, muets) for s in series for f in sorted((G / s).glob("*.jsonl"))}
     rien = [s for s, v in S.items() if not v]; script = [s for s, v in S.items() if v == {"scripts/projet.py"}]; autres = {s: v for s, v in S.items() if v - {"scripts/projet.py"}}
-    print(f"{len(S)} sessions : {len(rien)} n'ont ouvert aucun fichier changé, {len(script)} n'ont utilisé que projet.py, {len(autres)} ont lu un autre fichier changé, donc à rejouer")
+    print(f"{len(S)} sessions : {len(rien)} n'ont reçu aucun passage corrigé, {len(script)} n'ont utilisé que projet.py, {len(autres)} en ont reçu un, ou ont lancé un programme corrigé, donc à rejouer")
     for s, v in autres.items(): print(f"  à rejouer : {s} ({', '.join(sorted(v))})")
-    j = {"changes": [c.split("/", 1)[1] for c in changes], "sessions": {s: sorted(v) for s, v in S.items()}, "projet": None}; ko = []
+    j = {"changes": [c.split("/", 1)[1] for c in changes], "memes_programmes": [c.split("/", 1)[1] for c in muets], "sessions": {s: sorted(v) for s, v in S.items()}, "projet": None}; ko = []
     if script or autres:
         with tempfile.TemporaryDirectory() as t:
             for nom, z in (("a", A), ("b", B)): zipfile.ZipFile(z).extractall(Path(t) / nom)

@@ -22,7 +22,7 @@ Lis le message d'échec. « Attendu 4 310,00, obtenu 4 550,00 » tranche. « Mod
 
 ## 3. Déplacer le défaut d'un cran
 
-Le test doit aussi attraper les cousins proches. Sur la copie, une à la fois : inverse une comparaison (`<` en `<=`), enlève une condition, oublie un signe, renvoie une valeur vide, saute la dernière ligne, change l'arrondi. Compte :
+Le test doit aussi attraper les cousins proches. Sur la copie, une à la fois : inverse une comparaison (`<` en `<=`), enlève une condition, oublie un signe, renvoie une valeur vide, saute la dernière ligne, change l'arrondi. Cinq à dix altérations, sur ce qui coûterait le plus cher, avec les seuls tests concernés ; la suite entière ne tourne qu'une fois, à la fin. Compte :
 
 `<n> altérations essayées, <m> détectées`
 

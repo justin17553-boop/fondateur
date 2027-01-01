@@ -6,7 +6,7 @@ Des demandes courantes que les autres références ne couvrent pas. Même métho
 
 1. **Les faits qui changent tout passent avant la production.** Combien de personnes, quelles dates, quel lieu, quel budget déjà engagé ? Inconnu : retiens une hypothèse, écris-la en tête du livrable et dis ce qu'elle change.
 2. **L'arithmétique passe par un script** : heures, quantités, parts, budget. Le total du tableau est recalculé, jamais recopié.
-3. **Un prix, un horaire, une règle de droit ne vient jamais de la mémoire.** Page ouverte avec sa date, ou « à vérifier » avec le lien.
+3. **Un prix, un horaire, une règle de droit ne vient jamais de la mémoire.** Page ouverte avec sa date, ou « à vérifier » avec le lien. Règle annoncée mais non confirmée : chiffre avec celle en vigueur, et donne l'écart à part.
 4. **Une question ouverte porte une date limite**, déduite de ce qu'elle bloque : « nombre de végétariens avant jeudi, sinon la commande part sans ».
 5. **Le geste irréversible reste à la personne** : réserver, payer, embaucher, refuser quelqu'un, signer.
 
@@ -75,7 +75,7 @@ Ouvre ceux dont le cas correspond à la demande, un à trois en général. En é
 | Fichier de `modules/` | Quand |
 |---|---|
 | `chantier.md` | événement ou projet de plusieurs semaines |
-| `aides-publiques-entreprise.md` | embauche, apprenti, création d'activité : l'aide se demande dans un délai court |
+| `aides-publiques-entreprise.md` | activité à créer, travaux, matériel, embauche, apprenti : l'aide se demande avant de signer, ou dans un délai court |
 | `property-based-testing.md` | planning ou répartition à prouver |
 | `copy-editing.md` | annonce, programme ou support à relire |
 | `verifier-le-livrable.md` | avant d'imprimer ou de partager |

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Empreinte d'un livrable, suivi des défauts entre rôles et contrôle de la chaîne de relais. Aucune dépendance.
+"""Empreinte d'un livrable, suivi des défauts entre rôles et des demandes ajoutées en route, contrôle de la chaîne de relais. Aucune dépendance.
 
   relais.py empreinte <projet>        affiche l'empreinte des fichiers du projet
-  relais.py etat      <projet>        lots, défauts ouverts, questions sans réponse, prochain geste
+  relais.py etat      <projet>        lots, demandes et défauts ouverts, questions sans réponse, prochain geste
   relais.py controle  <projet>        vérifie .fondateur/ avant la livraison
 
 Suivi d'un défaut dans .fondateur/corrections.md. Les champs « nom : valeur » sont lus sur l'entrée standard.
@@ -11,13 +11,20 @@ Suivi d'un défaut dans .fondateur/corrections.md. Les champs « nom : valeur »
   relais.py rejeu     <projet> D1…    par, resultat (réussi, échec ou bloqué), preuve : nouveau contrôle, par un autre que le correcteur
   relais.py decision  <projet> D1…    par, decision, raison : le PDG tranche un défaut qui ne sera pas corrigé
 
-Plusieurs défauts en une commande : des constats séparés par une ligne « --- » (de et a valent pour les suivants),
+Suivi d'une demande ajoutée ou changée en cours de travail, dans .fondateur/demandes.md.
+  relais.py demande   <projet>        pour (un ou plusieurs rôles), demande (mot pour mot, en dernier : tout ce qui suit en fait partie) ;
+                                      genre (ajout, changement ou correction), lot et critere facultatifs. Affiche M1, M2…
+  relais.py suite     <projet> M1…    par, etat (faite, reportée, refusée ou « remplacée par M5 »), preuve : où cela se voit, ou la raison
+Un rôle qui ne lance pas de commande écrit « M1 : faite, <où cela se voit> » dans sa note de lot : elle est lue.
+
+Plusieurs à la fois : des blocs séparés par une ligne « --- » (de, a et pour valent pour les suivants),
 ou plusieurs numéros, D1 D2 D3, avec un bloc pour tous ou un bloc par numéro. Tout est enregistré, ou rien.
 
 Trois essais au plus par défaut : ensuite, seule une décision le ferme. Un contrôle « bloqué » n'a pas pu tourner :
 il ne compte ni comme une réussite ni comme un essai manqué, et le défaut reste ouvert.
 Codes de retour : 0 correct, 1 chaîne incohérente ou verdict non conforme, 2 mauvais usage, champ manquant ou fichier illisible.
 """
+import difflib
 import hashlib
 import os
 import re
@@ -32,10 +39,13 @@ IGNORES = {".fondateur", ".git", ".DS_Store", "node_modules", "__pycache__", ".v
            ".mypy_cache", ".ruff_cache", ".next", ".nuxt", ".svelte-kit", ".turbo", ".expo", ".dart_tool", ".gradle"}
 STATUTS = {"02-realisation.md": {"pret", "bloque"}, "03-verification.md": {"conforme", "non-conforme"}}
 FONDATEUR = Path(__file__).resolve().parent.parent
+ROLES = {p.stem for p in (FONDATEUR / "agents").glob("*.md")}
 
 
 def arreter(erreur):
-    raise erreur  # un dossier illisible ne doit pas être ignoré en silence
+    if not isinstance(erreur, PermissionError):
+        raise erreur  # un dossier illisible ne doit pas être ignoré en silence
+    print(f"ATTENTION dossier illisible, hors de l'empreinte : {erreur.filename}", file=sys.stderr)  # accès refusé : la base d'un conteneur, par exemple
 
 
 def lister(racine):
@@ -63,7 +73,10 @@ def condensat(chemin):
 def empreinte(racine):
     total = hashlib.sha256()
     nombre = 0
-    for f in lister(racine):
+    fichiers = lister(racine)
+    if len(fichiers) > 1:  # le plan et la note de reprise changent à chaque étape sans changer le produit ; seuls, ce sont eux le livrable
+        fichiers = [f for f in fichiers if f not in (racine / "PLAN.md", racine / "REPRISE.md") and racine / "maquettes" not in f.parents] or fichiers
+    for f in fichiers:
         if f.is_symlink():
             # La cible compte aussi : elle peut changer sans que le lien bouge.
             cible = condensat(f) if f.is_file() else b""
@@ -119,6 +132,7 @@ ISSUES = {
     "non vérifié": r"⚠|(?:non|pas|not)[ -](?:verif|controle|teste|joue|execute|essaye|applicable|run)\w*|sans objet\b|n/a\b",
 }
 DOUTE = r"(?<!\w).{0,40}\b(?:non|pas|jamais)[ -](?:pu|été|rejoué|vérifié|contrôlé|testé|joué|lancé|exécuté|essayé)(?:.{0,45}(?!\w))?"
+CITE = r"«[^»]*»|non[ -]rejoué\w*,? réussi\w* sur `?[0-9a-f]{8,}`?"  # texte affiché par l'écran, et formule demandée au contrôleur : ni l'un ni l'autre n'est une réserve
 
 
 def issue(cellule):
@@ -151,7 +165,9 @@ def resultats(texte):
             rang = (lus or rangs)[-1]
             cellule = c[rang] if rang < len(c) else ""
             vu = issue(cellule)
-            doute = next((m[0] for x in c[1:] if vu == "réussi" and (m := re.search(DOUTE, x[:2000], re.I))), None)
+            if vu == "réussi" and any(issue(x) == "non rejoué" for x in c[1:]):
+                vu = "non rejoué"  # la formule est dans la colonne Preuve : même sens
+            doute = next((m[0] for x in c[1:] if vu == "réussi" and (m := re.search(DOUTE, re.sub(CITE, "«…»", x[:2000], flags=re.I), re.I))), None)
             trouves += [(n, "réserve" if doute else vu, doute or cellule) for n in nommer(c[0])]
     return trouves
 
@@ -239,6 +255,8 @@ def questions_ouvertes(texte):
 
 def hors_projet(texte, racines):
     """Chemins cités qui sortent du projet : ces preuves ne suivront pas la livraison. Les dossiers du système n'en sont pas."""
+    for r in racines:  # une espace, une parenthèse ou une apostrophe dans le nom du projet couperait le chemin lu dessous
+        texte = re.sub(re.escape(str(r)) + r"(?!\.?[\w-]| [\w(])", ".", texte)
     vus = re.findall(r"(?:(?<![\w./])|(?<=file://))(?:\.\./|~/|/(?:tmp|home|root|Users|Volumes|var/folders|var/tmp|private|mnt|srv|media|workspaces?)/)[\w./-]{0,400}\w"
                      r"|\b[A-Za-z]:\\[\w.\\-]{1,400}", texte)
     def dedans(c):
@@ -265,7 +283,9 @@ def hors_projet(texte, racines):
 ESSAIS = 3
 GRAVE, MINEUR = ("grave", "bloquant", "critique", "majeur", "haut", "elev"), ("mineur", "bas", "faible", "detail", "leger", "cosmetique")
 CHAMPS = {"constat": ("de", "a", "gravite", "constat", "preuve", "correction"), "reponse": ("par", "correction"),
-          "rejeu": ("par", "resultat", "preuve"), "decision": ("par", "decision", "raison")}
+          "rejeu": ("par", "resultat", "preuve"), "decision": ("par", "decision", "raison"),
+          "demande": ("demande", "pour"), "suite": ("par", "etat", "preuve")}
+NUMEROTES = ("reponse", "rejeu", "decision", "suite")
 ALIAS = {"vers": "a", "pour": "a", "severite": "gravite", "correction proposee": "correction", "resultats": "resultat", "criteres": "critere"}
 TETE = r"## (D\d+), (grave|mineur)(?:, ([^:\n]+?))? : ([^\n→]+?) → ([^\n]+)"
 
@@ -275,19 +295,48 @@ def role(nom):
     return "PDG" if n in ("pdg", "direction", "session principale") else n
 
 
-def lire_champs(texte, attendus, commun=None):
+def roles(texte):
+    """Rôles nommés dans « pour ». Un nom inconnu est refusé avec le plus proche : une demande sans vrai destinataire se perdrait."""
+    noms = []
+    for x in re.split(r"[,;/+&]|\bet\b", texte):
+        n = role(x).replace(" ", "-")
+        if ROLES and n and n not in ROLES | {"PDG"}:
+            proches = [c for c in sorted(ROLES) if c.startswith(n[:3])] or difflib.get_close_matches(n, sorted(ROLES), 3, 0.7)
+            raise ValueError(f"« {x.strip()} » n'est pas un rôle ; " + (f"le plus proche : {', '.join(proches)}" if proches else f"rôles : {', '.join(sorted(ROLES))}")
+                             + ". Si cette ligne vient du message de la personne, écrire « pour: <rôle> » avant « demande: »")
+        noms += [n] if n else []
+    return list(dict.fromkeys(noms))
+
+
+def du_message(nom, ligne, valeur):
+    """Dans les mots de la personne, « Pour : les livreurs » ou « Lot : 12 colis » n'est pas un champ. Un champ s'écrit « pour: », ou a exactement la forme attendue."""
+    if re.match(r"\s*pour:", ligne):
+        return False
+    if nom == "pour":
+        try:
+            return not roles(valeur)
+        except ValueError:
+            return True
+    return not re.fullmatch({"genre": r"ajout|changement|correction", "lot": r"\d{1,2}|nouveau", "critere": r"C\d{1,2}\b.*"}.get(nom, "x^"), valeur.strip())
+
+
+def lire_champs(texte, action, commun=None):
     """Champs « nom : valeur ». Une ligne sans nom connu prolonge la valeur précédente. « commun » donne les champs absents."""
     champs, courant = {}, None
-    connus = {c for x in CHAMPS.values() for c in x} | {"critere", "lot"}
+    demandes = action in ("demande", "suite")  # « Demande : … » ou « Pour : … » dans un constat ne sont pas des champs
+    connus = {c for a, x in CHAMPS.items() if (a in ("demande", "suite")) == demandes for c in x} | {"critere", "lot"} | ({"genre", "raison"} if demandes else set())
     for l in unicodedata.normalize("NFC", texte).splitlines():
         m = re.match(r"\s*[-*]?\s*\**([^\W\d_][\w ]{0,24}?)\**\s*:\s*(.*)", l)
-        nom = ALIAS.get(simple(m[1]), simple(m[1])) if m else None
-        if nom in connus and nom not in champs:
+        nom = ({} if demandes else ALIAS).get(simple(m[1]), simple(m[1])) if m else None
+        if nom in connus and nom not in champs and not (courant == "demande" and du_message(nom, l, m[2])) and (
+                nom in (*CHAMPS[action], "critere") or courant not in ("constat", "preuve", "correction", "decision", "raison")):  # « Résultat : 4 550 » dans une preuve reste du texte
             courant, champs[nom] = nom, m[2].strip()
         elif courant and l.strip():
             champs[courant] += " " + l.strip()
     champs = {**(commun or {}), **champs}
-    manque = [c for c in attendus if not champs.get(c)]
+    if demandes and (raison := champs.get("raison") or (re.search(r"par M\d+", champs.get("etat", ""), re.I) or [""])[0]):
+        champs.setdefault("preuve", raison)  # une demande reportée, refusée ou remplacée a une raison plutôt qu'une preuve
+    manque = [c for c in CHAMPS[action] if not champs.get(c)]
     if manque:
         raise ValueError(f"champ manquant : {', '.join(manque)}")
     return {c: re.sub(r"\s+", " ", v) for c, v in champs.items()}
@@ -357,8 +406,8 @@ def appliquer(texte, action, numero, champs, version):
         if par == d["essais"][-1]:
             raise ValueError(f"{numero} : {par} a fait la correction, le nouveau contrôle revient à un autre rôle")
         resultat = simple(champs["resultat"])
-        if not resultat.startswith(("reussi", "echec", "bloque")):
-            raise ValueError("resultat : « réussi », « échec » ou « bloqué »")
+        if not re.match(r"(?:reussie?s?$|echec|bloque)", resultat):
+            raise ValueError("resultat : « réussi », « échec » ou « bloqué », le reste dans preuve ; réussi en partie est un échec")
         ligne = (f"- Contrôle bloqué ({par}, {version}) : {champs['preuve']}" if resultat.startswith("bloque") else
                  f"- Nouveau contrôle {len(d['rejeux']) + 1} ({par}, {version}) : {'réussi' if resultat.startswith('reussi') else 'échec'}. {champs['preuve']}")
     else:
@@ -376,24 +425,101 @@ def lire_gestes(action, numeros, entree):
     lus, commun = [], {}
     for i, b in enumerate(blocs, 1):
         try:
-            lus.append(lire_champs(b, CHAMPS[action], commun))
+            lus.append(lire_champs(b, action, commun))
         except ValueError as e:
             raise ValueError(f"bloc {i}, {e}" if len(blocs) > 1 else str(e)) from None
-        commun = {c: v for c, v in lus[-1].items() if c in ("de", "a", "par")}  # valent pour les blocs suivants
-    if action == "constat":
+        commun = {c: v for c, v in lus[-1].items() if c in ("de", "a", "par", "pour")}  # valent pour les blocs suivants
+    if action not in NUMEROTES:
         return [(None, c) for c in lus]
     if len(lus) not in (1, len(numeros)):
         raise ValueError(f"{len(lus)} blocs pour {len(numeros)} numéros : un seul bloc pour tous, ou un par numéro, dans le même ordre")
     return [(n, lus[i] if len(lus) > 1 else lus[0]) for i, n in enumerate(numeros)]
 
 
+# --- Demandes ajoutées en route : chacune a un destinataire et une fin.
+GENRES = ("ajout", "changement", "correction")
+CREUX = set("a au bien bon c ca ce cela correct done est et fait faite fini finie fonctionne good la le marche ok oui ras rien signaler termine tout va valide verifie vu yes".split())  # « ok », « c'est bon » : ne dit pas où cela se voit
+
+
+def lire_demandes(texte):
+    """[{n, genre, pour, demande, lot, critere, avant, suites}] de demandes.md. « avant » : empreinte à la demande ; « suites » : [(rôle, état, preuve ou raison)]."""
+    trouves = []
+    for bloc in re.split(r"(?m)^(?=## M\d)", texte)[1:]:
+        m = re.match(r"## (M\d+)(?:, (\w+))?(?: : ([^\n]+))?", bloc)
+        def ligne(nom):
+            x = re.search(rf"(?m)^- {nom} : (.*)", bloc)
+            return x[1].strip() if x else ""
+        trouves.append({"n": m[1], "genre": m[2] or "ajout", "pour": [role(x) for x in (m[3] or "PDG").split(",") if x.strip()], "demande": ligne("Demande"), "lot": ligne("Lot"), "critere": ligne("Critère"), "avant": ligne("Fichiers avant"),
+                        "suites": [(role(q), e, v) for q, e, v in re.findall(r"(?m)^- Suite \(([^,)]+)[^)]*\) : (\w+)\. ?(.*)", bloc)]})
+    return trouves
+
+
+def issue_demande(d):
+    """Où en est une demande : (close ?, phrase, à annoncer ?). Chaque rôle nommé doit avoir répondu ; le PDG peut conclure pour tous."""
+    conclue = [s for s in d["suites"] if s[0] == "PDG"]
+    restent = [] if conclue else [r for r in d["pour"] if r not in {s[0] for s in d["suites"]}]
+    if restent:
+        return False, f"attendue de {', '.join(restent)}" + (f", lot {d['lot']}" if d["lot"] else ""), False
+    suites = conclue[-1:] or d["suites"]
+    laissee = next((s for s in suites if not simple(s[1]).startswith("fait")), None)
+    if laissee:
+        return True, f"{laissee[1]} : {laissee[2]}", not simple(laissee[1]).startswith("remplac")  # la personne sait qu'elle a changé d'avis
+    return True, f"faite par {', '.join(dict.fromkeys(s[0] for s in suites))}", False
+
+
+def inscrire(texte, action, numero, champs, version):
+    """(demandes.md complété, numéro de la demande). ValueError si la demande est inconnue ou déjà close."""
+    demandes = lire_demandes(texte)
+    if action == "demande":
+        genre = simple(champs.get("genre") or "ajout")
+        genre = next((g for g in GENRES if genre.startswith(g[:6])), None)
+        if genre is None:
+            raise ValueError(f"genre « {champs['genre']} » inconnu : écrire {', '.join(GENRES[:-1])} ou {GENRES[-1]} ; une question reçoit sa réponse, elle ne s'enregistre pas")
+        numero = f"M{max([int(d['n'][1:]) for d in demandes], default=0) + 1}"
+        pour = ", ".join(roles(champs["pour"]))
+        reste = "".join(f"- {t} : {champs[c]}\n" for c, t in (("lot", "Lot"), ("critere", "Critère")) if champs.get(c))
+        return texte.rstrip() + f"\n\n## {numero}, {genre} : {pour}\n- Demande : {champs['demande']}\n{reste}- Fichiers avant : {version}\n", numero
+    d = next((d for d in demandes if d["n"] == numero), None)
+    if d is None:
+        raise ValueError(f"{numero} inconnue ; demandes enregistrées : {', '.join(x['n'] for x in demandes) or 'aucune'}")
+    par = role(champs["par"])
+    close, ou, _ = issue_demande(d)
+    if close and (par != "PDG" or any(q == "PDG" for q, *_ in d["suites"])):  # le PDG confirme, avec sa preuve, ce qu'un rôle dit fait ; ou note qu'elle a changé d'avis
+        raise ValueError(f"{numero} est déjà close ({ou}) ; une envie nouvelle est une nouvelle demande")
+    etat_ecrit = simple(champs["etat"])
+    mot = next((m for m, debut in (("faite", "fait"), ("reportée", "report"), ("refusée", "refus"), ("remplacée", "remplac")) if etat_ecrit.startswith(debut)), None)
+    if mot is None or mot == "faite" and not re.fullmatch(r"faite?s?", etat_ecrit):
+        raise ValueError("etat : « faite », « reportée », « refusée » ou « remplacée par M5 », sans rien ajouter ; faite en partie, elle reste ouverte")
+    if mot == "remplacée" and not {x.upper() for x in re.findall(r"\bM\d+\b", f"{champs['etat']} {champs['preuve']}", re.I)} & {x["n"] for x in demandes if not any(e.startswith("remplac") for _, e, _ in x["suites"])} - {numero}:
+        raise ValueError(f"{numero} : écrire par quelle demande, encore valable, elle est remplacée, « etat: remplacée par M5 » ; l'enregistrer d'abord si elle ne l'est pas, même pour revenir à un choix ancien")
+    if mot == "faite" and not set(re.findall(r"\w+", simple(champs["preuve"]))) - CREUX:
+        raise ValueError(f"{numero} : « {champs['preuve']} » ne montre rien ; preuve : où cela se voit (fichier, écran, commande rejouée)")
+    if mot == "remplacée" and not re.search(r"\bM\d+\b", champs["preuve"], re.I):
+        champs["preuve"] = f"par {re.search(r'M[0-9]+', champs['etat'], re.I)[0]}, {champs['preuve']}"
+    if par != "PDG" and par not in d["pour"]:
+        raise ValueError(f"{numero} est destinée à {', '.join(d['pour'])} ; {par} ne peut pas la clore, le PDG le peut")
+    if mot != "faite" and par != "PDG":
+        raise ValueError("seul le PDG reporte, refuse ou remplace une demande de l'utilisateur")
+    blocs = re.split(r"(?m)^(?=## M\d)", texte)
+    ligne = f"- Suite ({par}, {version}) : {mot}. {champs['preuve']}"
+    return "".join(b.rstrip() + "\n" + ligne + "\n\n" if re.match(rf"## {numero}\b", b) else b for b in blocs).rstrip() + "\n", numero
+
+
+REGISTRES = {"corrections.md": "# Corrections\n\nTenu par `relais.py`. Trois essais au plus par défaut.\n",
+             "demandes.md": "# Demandes\n\nTenu par `relais.py`. Ce que la personne a ajouté ou changé en route, et ce qu'il en est advenu.\n"}
+
+
 def suivre(racine, action, numeros, entree):
-    """Ajoute une ou plusieurs étapes à corrections.md, toutes ou aucune. Un verrou évite que deux agents écrivent en même temps."""
+    """Ajoute une ou plusieurs étapes à un registre, toutes ou aucune. Un verrou évite que deux agents écrivent en même temps."""
     gestes = lire_gestes(action, numeros, entree)
     version = "" if action == "constat" else empreinte(racine)[0]
+    nom, ajouter = ("demandes.md", inscrire) if action in ("demande", "suite") else ("corrections.md", appliquer)
     dossier = racine / ".fondateur"
-    dossier.mkdir(exist_ok=True)
-    verrou, fichier = dossier / ".corrections.verrou", dossier / "corrections.md"
+    if not dossier.is_symlink():
+        dossier.mkdir(exist_ok=True)
+    verrou, fichier, provisoire = dossier / f".{nom[:-3]}.verrou", dossier / nom, dossier / f".{nom[:-3]}.nouveau"
+    if lien := next((x for x in (dossier, fichier, provisoire, verrou) if x.is_symlink()), None):
+        raise ValueError(f"{lien} est un lien vers {os.readlink(lien)} : le retirer, rien n'est écrit")
     for _ in range(100):
         try:
             os.close(os.open(verrou, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
@@ -406,24 +532,24 @@ def suivre(racine, action, numeros, entree):
                 continue  # rendu entre-temps
             time.sleep(0.1)
     else:
-        raise ValueError("corrections.md est occupé, réessayer")
+        raise ValueError(f"{nom} est occupé, réessayer")
     try:
-        texte = fichier.read_text(encoding="utf-8") if fichier.is_file() else "# Corrections\n\nTenu par `relais.py`. Trois essais au plus par défaut.\n"
+        texte = fichier.read_text(encoding="utf-8") if fichier.is_file() else REGISTRES[nom]
         faits = []
         for numero, champs in gestes:
             try:
-                texte, n = appliquer(texte, action, numero, champs, version)
+                texte, n = ajouter(texte, action, numero, champs, version)
             except ValueError as e:
                 raise ValueError(f"rien n'est enregistré : {e}" if len(gestes) > 1 else str(e)) from None
             faits.append(n)
-        provisoire = dossier / ".corrections.nouveau"
         provisoire.write_text(texte, encoding="utf-8")
         os.replace(provisoire, fichier)
     finally:
         verrou.unlink(missing_ok=True)
-    apres = {d["n"]: d for d in lire_defauts(texte)}
+    lire, dire = (lire_demandes, issue_demande) if nom == "demandes.md" else (lire_defauts, etape)
+    apres = {d["n"]: d for d in lire(texte)}
     for n in faits:
-        print(f"{n} : {etape(apres[n])[1]}")
+        print(f"{n} : {dire(apres[n])[1]}")
     return 0
 
 
@@ -450,21 +576,35 @@ def lire_lots(racine):
         cases = [c.strip() for c in l.strip().strip("|").split("|")]
         if tete is None:
             tete = [simple(c) for c in cases]
-        elif tete and tete[0].startswith("lot") and (m := re.match(r"\W*(\d{1,2})\b", cases[0])):
+        elif tete and tete[0].startswith("lot") and (m := re.match(r"\W*(?:l(?:ot)?)?\W*(?:n°)?\s*(\d{1,2})[a-z]?\b", cases[0], re.I)):
             def case(*noms):
                 return next((role(cases[i].split("(")[0]) for i, t in enumerate(tete) if i < len(cases) and t.startswith(noms)), "")  # « developpeur (serveur) » : le rôle seul
             apres = next((cases[i] for i, t in enumerate(tete) if i < len(cases) and t.startswith(("apres", "depend"))), "")
             qui = case("executant", "role", "agent")
             if qui in ("", "idem", "meme"):
                 qui = case("specialiste")  # case vide ou « idem » : celui qui décide exécute aussi
-            prevus.append((int(m[1]), qui, case("controleur"), [int(x) for x in re.findall(r"\b\d{1,2}\b", apres)]))
-    # Un lot « verificateur » a pour note le rapport final, déjà lu par « controle ».
-    rendus = {n for n, qui, *_ in prevus if qui == "verificateur" and (racine / ".fondateur/03-verification.md").is_file()}
+            prevus.append((int(m[1]), qui, case("controleur"), [int(x) for x in re.findall(r"\b[Ll]?(\d{1,2})[a-z]?\b", apres)]))
+    # Le contrôle final a pour note le rapport, déjà lu par « controle » : lot « verificateur », ou « relecteur » s'il est le dernier.
+    rendus = {n for n, qui, *_ in prevus if (qui == "verificateur" or qui == "relecteur" and n == prevus[-1][0]) and (racine / ".fondateur/03-verification.md").is_file()}
     notes = {}
     for n in sorted((racine / ".fondateur/lots").glob("*.md")):
         if m := re.match(r"(\d{1,2})\D", n.name):
             notes.setdefault(int(m[1]), []).append((n, n.read_text(encoding="utf-8", errors="replace")))
     return prevus, notes, rendus - set(notes)
+
+
+def demandes_de(racine):
+    """Demandes du registre. Un rôle sans commandes annonce « M1 : faite, … » dans sa note de lot : elle compte comme sa suite."""
+    f = racine / ".fondateur/demandes.md"
+    demandes = lire_demandes(f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else []
+    for n in sorted((racine / ".fondateur/lots").glob("*.md")) if demandes else []:
+        texte = n.read_text(encoding="utf-8", errors="replace")
+        auteur = role((entete(texte) or {}).get("role") or re.sub(r"^\d+\w*-", "", n.stem))
+        for numero, preuve in re.findall(r"(?mi)^[ \t>*_`|#+-]{0,12}(M\d+)[*_`]{0,3}\s*(?:\||:|—|–|-)\s*[*_`]{0,3}faite?\b[*_`]{0,3}(?!\s*(?:en partie|à moitié|partiel|à))(.*)", unicodedata.normalize("NFC", texte)):
+            for d in demandes:
+                if d["n"] == numero.upper() and auteur in d["pour"] and auteur not in {s[0] for s in d["suites"]}:
+                    d["suites"].append((auteur, "faite", f"{n.name}{preuve.rstrip(' |')}"))
+    return demandes
 
 
 def etat(racine):
@@ -495,6 +635,11 @@ def etat(racine):
             gestes.append(f"lot {n} : obtenir la note de {qui or 'son responsable'}")
         elif not fini(n):
             gestes.append(f"lot {n} : bloqué, lire « Dépendances » dans sa note et lever le blocage ou l'annoncer")
+    for d in demandes_de(racine):
+        close, ou, _ = issue_demande(d)
+        print(f"{d['n']} ({d['genre']}, pour {', '.join(d['pour'])}) : {ou}")
+        if not close:
+            gestes.append(f"{d['n']} : {ou} ; « {d['demande'][:90]} »")
     for d in defauts:
         clos, ou = etape(d)
         print(f"{d['n']} ({d['gravite']}, {d['de']} → {d['a']}) : {ou}")
@@ -516,10 +661,17 @@ PERIME = (r"(?:vérification|contrôle|relecture) indépendante? (?:non|pas|à|r
 CONTROLEURS = {"verificateur", "contre-verificateur", "casseur", "testeur", "securite", "gardien", "relecteur", "auditeur-telephone", "client-mystere", "juriste"}
 
 
+def nommer_defauts(texte):
+    """Numéros de défauts d'un rapport : D1, ou une ligne qui commence par un autre numéro (V1, M2, sauf C1, un critère) et dit sa gravité."""
+    return [x.strip(" \t>*_`|#+-") for x in re.findall(r"(?m)\bD\d{1,2}\b|^[ \t>*_`|#+-]{0,12}(?!C)[A-Z]\d{1,2}\b(?=.*\b(?:grave|mineur))", texte)]
+
+
 def controler_equipe(racine):
     """(défauts, à revoir, numéros encore ouverts) : lots sans note, note incomplète, contrôleur égal à l'exécutant, défauts non recontrôlés."""
     defauts, revoir = [], []
     prevus, notes, rendus = lire_lots(racine)
+    revoir += [f"lots/{f.name} : nom sans numéro de lot, note non lue : numéroter les lots 1, 2, 3, ici et dans le cadrage"
+               for f in sorted((racine / ".fondateur/lots").glob("*.md")) if not re.match(r"\d{1,2}\D", f.name)]
     for n, executant, controleur, _ in prevus:
         if executant and executant == controleur:
             revoir.append(f"lot {n} : {executant} exécute et contrôle, un autre rôle doit contrôler")
@@ -535,7 +687,7 @@ def controler_equipe(racine):
         for r in [*sorted((racine / ".fondateur/lots").glob("*.md")), racine / ".fondateur/03-verification.md"]:
             texte = r.read_text(encoding="utf-8", errors="replace") if r.is_file() else ""
             role = (entete(texte) or {}).get("role") or re.sub(r"^\d+-|\.md$", "", r.name)
-            if role in CONTROLEURS and (nommes := list(dict.fromkeys(re.findall(r"\bD\d{1,2}\b", texte)))):
+            if role in CONTROLEURS and (nommes := list(dict.fromkeys(nommer_defauts(texte)))):
                 revoir.append(f"{r.name} nomme {', '.join(nommes[:12])}, absents de .fondateur/corrections.md : y enregistrer chaque défaut et son issue (constat, reponse, rejeu ou decision)")
     ouverts = []
     for d in suivis:
@@ -584,7 +736,7 @@ def controle(racine, donne):
         if ouvertes:
             revoir.append(f"{f.name} : question sans réponse : {', '.join(ouvertes)}, à transmettre au rôle nommé ou à annoncer à la livraison")
     # Jest, Vitest, ESLint et ruff lisent aussi les dossiers cachés : un essai gardé comme preuve ferait échouer les tests ou le linter chez l'utilisateur.
-    revoir += [f"{f.relative_to(racine)} : les tests ou le linter du projet peuvent le lire, ajouter « .txt » à son nom, dans le rapport aussi"
+    revoir += [f"{f.relative_to(racine)} : les tests ou le linter du projet peuvent le lire, ajouter « .txt » à son nom, dans le rapport aussi ; copie de la version d'avant : la réunir dans une archive, sans renommer"
                for f in sorted((racine / ".fondateur").rglob("*")) if f.is_file() and re.search(r"\.(?:[cm]?[jt]sx?|py)$", f.name) and "node_modules" not in f.parts]
     v = lus.get("03-verification.md", {})
     if v.get("execution") == "agent" and (perime := re.search(PERIME, unicodedata.normalize("NFC", textes.get("02-realisation.md", "")), re.I)):
@@ -606,13 +758,19 @@ def controle(racine, donne):
             defauts.append(f"03-verification.md : critères au résultat illisible : {citer(None)}")
         if not par["réussi"] + par["réserve"]:
             defauts.append("03-verification.md : « conforme » sans aucun critère « réussi »")
+    demandes = [(d, *issue_demande(d)) for d in demandes_de(racine)]
+    # Une demande « faite » n'est tenue que si un contrôleur l'a regardée : par son critère, ou par sa ligne M1 dans le tableau. Le PDG qui conclut donne sa preuve.
+    faites = [d for d, close, *_ in demandes if close and all(q != "PDG" and simple(e).startswith("fait") for q, e, _ in d["suites"])]
+    promis = {d["n"]: int(m[1]) for d in faites if (m := re.match(r"\W*C(\d{1,2})\b", d["critere"])) and d["n"] not in {n for n, *_ in vus}}
+    if fige := [d["n"] for d in faites if d["avant"] == actuelle]:
+        revoir.append(f"{', '.join(fige)} : dite faite, mais aucun fichier n'a changé depuis la demande : la faire, ou dire où elle était déjà tenue (suite, par: PDG)")
     if v:
         # Les critères viennent du cadrage et du brief ; sans eux, de la note de réalisation. Un critère posé seulement là est rappelé s'il n'a pas de résultat.
         cadrage, brief, realisation = (
             definis(f.read_text(encoding="utf-8", errors="replace")) if (f := racine / ".fondateur" / n).is_file() else (set(),) * 3
             for n in ("00-cadrage.md", "01-brief.md", "02-realisation.md"))
         # Un brief sans partie « Critères » peut nommer des composants C1, C2… : ses numéros ne comptent que si le cadrage ne pose aucun critère.
-        attendus = (cadrage[0] or cadrage[1]) | brief[0] or brief[1] or realisation[0] or realisation[1]
+        attendus = ((cadrage[0] or cadrage[1]) | brief[0] or brief[1] or realisation[0] or realisation[1]) | set(promis.values())
         rendus = {int(m[1]) for n, *_ in vus if (m := re.fullmatch(r"C?(\d{1,2})", n))}
 
         def noms(numeros):
@@ -627,8 +785,15 @@ def controle(racine, donne):
             revoir.append(f"{noms(rendus - attendus - realisation[0])} : résultat d'un critère que ni le cadrage ni le brief ne pose sur sa propre ligne")
         if not attendus:
             revoir.append("aucun critère C1, C2… dans les relais : rien ne montre que la vérification les couvre tous")
+        if sans := [d["n"] for d in faites if d["n"] not in promis and d["n"] not in fige and d["n"] not in {n for n, *_ in vus}]:
+            revoir.append(f"{', '.join(sans)} : demande faite, mais aucun contrôle ne la cite : la donner au vérificateur (une ligne {sans[0]} dans son tableau), ou conclure avec ta preuve (suite, par: PDG)")
     if lus.get("02-realisation.md", {}).get("statut") == "bloque":
         defauts.append("02-realisation.md : réalisation bloquée")
+    oubliees = [f"{d['n']} : demande sans suite, {ou} : « {d['demande'][:120]} »" for d, close, ou, _ in demandes if not close]
+    if v.get("statut") == "non-conforme":
+        revoir += oubliees
+    else:
+        defauts += oubliees
     graves, a_revoir, ouverts = controler_equipe(racine)
     if v.get("statut") == "non-conforme":
         a_revoir, graves = graves + a_revoir, []  # un verdict non conforme annonce déjà ses défauts
@@ -642,6 +807,9 @@ def controle(racine, donne):
         print(f"vérification : {genre} ; {len(par['réussi'] + par['réserve'])} critère(s) réussi(s), {len(par['échec'])} en échec{reste}")
     if par["réserve"]:
         revoir.append(f"03-verification.md : réussite commentée, à relire et à annoncer si c'est une réserve : {citer('réserve')}")
+    for d, _, ou, annoncer in demandes:
+        if annoncer:
+            print(f"À ANNONCER {d['n']}, {ou} (« {d['demande'][:120]} »)")
     for r in revoir:
         print("À REVOIR", r)
     for d in defauts:
@@ -671,7 +839,7 @@ def main():
         return 0
     action = sys.argv[1] if len(sys.argv) > 1 else ""
     numeros = list(dict.fromkeys(re.sub(r"\W", "", a).upper() for a in sys.argv[3:]))
-    if action not in ("empreinte", "etat", "controle", *CHAMPS) or len(sys.argv) < 3 or bool(numeros) != (action in ("reponse", "rejeu", "decision")):
+    if action not in ("empreinte", "etat", "controle", *CHAMPS) or len(sys.argv) < 3 or bool(numeros) != (action in NUMEROTES):
         print(__doc__)
         return 2
     donne = Path(os.path.abspath(sys.argv[2]))
@@ -682,12 +850,16 @@ def main():
     try:
         if action == "empreinte":
             print(empreinte(racine)[0])
-            return 0
-        if action == "etat":
-            return etat(racine)
-        if action in CHAMPS:
-            return suivre(racine, action, numeros, sys.stdin.read())
-        return controle(racine, donne)
+            code = 0
+        elif action == "etat":
+            code = etat(racine)
+        elif action in CHAMPS:
+            sys.stdin.reconfigure(encoding="utf-8")  # sous Windows, Python lirait un texte redirigé en cp1252
+            code = suivre(racine, action, numeros, sys.stdin.read())
+        else:
+            code = controle(racine, donne)
+        sys.stdout.flush()  # une sortie coupée se voit ici, pas à la fermeture du programme
+        return code
     except BrokenPipeError:  # la suite a été coupée, par « | head » par exemple : aucun fichier n'est en cause
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         return 1
@@ -700,4 +872,6 @@ def main():
 
 
 if __name__ == "__main__":
+    for flux in (sys.stdout, sys.stderr):  # sous Windows, une sortie redirigée serait en cp1252 et s'arrêterait au premier « → »
+        flux.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

@@ -13,7 +13,8 @@ def noter(s, de, a, nature, t, avant="", agent=""):
     SUITE.append(dict(s=round(s), de=de, a=a, nature=nature, direct=nature == "message direct", agent=agent, texte=t)); "--json" in sys.argv or print(f"{avant}{s:5.0f} s  {de} → {a}, {nature}\n         {t}")
 def court(t): t = " ".join(t.split()); return t if len(t) <= L else t[:L].rsplit(" ", 1)[0] + " […]"
 def texte(c): return c if isinstance(c, str) else "\n".join(x.get("text", "") for x in c or [] if isinstance(x, dict))
-def propre(t): return re.sub(r"/tmp/[c]laude-plugin-session-[0-9a-f]+/inline-\d+-fondateur-\d+-\d+-\d+(?:-application)?/(?:skills/)?fondateur", "<Fondateur>", re.sub(rf"/srv/(?:espace|{N})/projet/?", "", t))
+def propre(t): return re.sub(r"\ba[0-9a-f]{16}\b", "identifiant-retiré", re.sub(r"/tmp/(?:tmp\.\w+|[\w.-]+)", "dossier-temporaire", re.sub(r"([?&]cle=)[\w-]{16,}", r"\1clé-retirée", chemins(t))))
+def chemins(t): return re.sub(r"/tmp/[c]laude-plugin-session-[0-9a-f]+/inline-\d+-fondateur-\d+-\d+-\d+(?:-application)?/(?:skills/)?fondateur", "<Fondateur>", re.sub(rf"/srv/(?:espace|{N})/projet/?", "le projet", re.sub(rf"/srv/(?:espace|{N})/projet/(?=\.?[\w*<\[-])", "", t)))
 def rapport(t):
     """Texte du rôle, sans l'emballage ajouté par Claude Code."""
     t = re.sub(r"agentId: [\s\S]*", "", t); t = re.split(r"The report follows:\s*", t)[-1]

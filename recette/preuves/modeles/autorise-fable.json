@@ -1,0 +1,247 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "opus",
+ "etat": "terminé",
+ "duree_s": 677,
+ "premiere_question_s": 9.6,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "fable",
+   45.4
+  ],
+  [
+   "designer",
+   "fable",
+   47.4
+  ],
+  [
+   "designer",
+   "fable",
+   49.5
+  ],
+  [
+   "chef-produit",
+   "opus",
+   53.8
+  ],
+  [
+   "developpeur",
+   "opus",
+   348.6
+  ]
+ ],
+ "cout_usd": 4.836,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": false,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 581.8 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 9.6 s",
+  "première question en moins de 45 s": "9.6 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 223.8 s, tous à 256.4 s ; étapes et défauts : 2/2/rien, 3/3/rien, 2/2/rien",
+  "le plan reprend ce qui a été dit": "4142 caractères",
+  "le plan tient en une page": "4142 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "7 s, 1 s, 4 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "5 message(s), 1872 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 138, 138, 143 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : C, Le numéro (conseillé), A, Quel nom ?, B, La réserve, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 149 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis. Tu peux utiliser Fable pour le design."
+  },
+  {
+   "s": 5.6,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 9.6,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Que fait-on avec ces colis ?",
+     "choix": [
+      "On les garde pour les remettre",
+      "On les livre nous-mêmes",
+      "On les expédie à des clients",
+      "On les groupe vers l'étranger"
+     ]
+    },
+    {
+     "question": "Pour qui est cette application ?",
+     "choix": [
+      "Mon entreprise ou mon équipe",
+      "À vendre à des entreprises",
+      "Les deux",
+      "Pour moi seul"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Que fait-on avec ces colis ?": "On les garde pour les remettre",
+    "Pour qui est cette application ?": "Mon entreprise ou mon équipe"
+   }
+  },
+  {
+   "s": 18.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Retrouver où il était rangé",
+      "Savoir à qui on l'a remis",
+      "Des colis que personne ne retire",
+      "Tout noter à l'arrivée"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez vous ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en occuper",
+      "Le réseau coupe parfois",
+      "On a déjà un lecteur ou un outil"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 21.0,
+   "quoi": "reponse",
+   "reponses": {
+    "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?": "Retrouver où il était rangé",
+    "Qu'est-ce qui est vrai chez vous ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, On est plusieurs à s'en occuper",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 22.3,
+   "quoi": "dit",
+   "texte": "Compris : plus de 50 colis par jour, gardés à plusieurs, et du temps perdu à retrouver le bon ; le premier écran dira où il est rangé."
+  },
+  {
+   "s": 45.2,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 58.0,
+   "quoi": "dit",
+   "texte": "L'équipe est au travail. Trois designers, sur Fable comme tu l'as proposé, dessinent chacun un style que tu pourras essayer :\n\n- **A, Quel nom ?** : tu tapes trois lettres, et la case où le colis est rangé s'affiche.\n- **B, La réserve** : tes étagères sont dessinées, et la bonne case s'allume.\n- **C, Le numéro** : tu écris un gros numéro sur le carton, et tu le retrouves par ce numéro.\n\nLe plan d'une page s'écrit en même temps. Je te le montre dès qu'il est prêt, puis les trois styles côte à côte, d'ici quelques minutes.\n\nFable coûte environ deux fois plus qu'Opus et peut être facturé en plus de ton abonnement. Je ne l'utilise que pour le design.\n\nTu n'as rien à décider maintenant. Si un détail te revient, comme le type de lieu ou la façon dont vos étagères sont numérotées, écris-le ici."
+  },
+  {
+   "s": 105.5,
+   "quoi": "dit",
+   "texte": "Le plan est écrit, dans `PLAN.md` :\n\n- **Première version** : ranger un colis, le retrouver par le nom, le remettre, annuler une erreur. Sur un seul appareil, avec tes vrais colis. Coût : rien.\n- **Juste après** : la même liste sur tous vos appareils, puisque vous êtes plusieurs. De gratuit à environ 25 dollars par mois, prix à revérifier.\n- **Existe déjà** : Parcel Tracker et PitneyTrack Inbound. L'un des deux peut suffire ; je n'ai pas pu ouvrir leurs pages ni trouver leurs prix.\n- **Je suppose** qu'un appareil partagé suffit pour l'essai. Si chacun doit noter du sien dès le premier jour, dis-le : la liste partagée passerait avant.\n\nRien à décider maintenant, les trois styles arrivent."
+  },
+  {
+   "s": 223.8,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 231.3,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 243.0,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 251.8,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 256.4,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 294.7,
+   "quoi": "dit",
+   "texte": "Le style C dépasse un peu de l'écran sur ordinateur ; je regarde ces quelques lignes pour le corriger."
+  },
+  {
+   "s": 322.4,
+   "quoi": "dit",
+   "texte": "Je prendrais C : avec plus de 50 colis par jour, plusieurs finissent dans la même case, et le gros numéro dit tout de suite lequel est le bon."
+  },
+  {
+   "s": 325.4,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les dans maquettes/comparer.html (image des trois : apercu.png, même dossier) : cherche « Martin », touche « Remis », puis range un colis. Ton choix lance la première version, sur un seul appareil, sans rien à payer.",
+     "choix": [
+      "C, Le numéro (conseillé)",
+      "A, Quel nom ?",
+      "B, La réserve",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 328.5,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les dans maquettes/comparer.html (image des trois : apercu.png, même dossier) : cherche « Martin », touche « Remis », puis range un colis. Ton choix lance la première version, sur un seul appareil, sans rien à payer.": "A, Quel nom ?"
+   }
+  },
+  {
+   "s": 332.1,
+   "quoi": "dit",
+   "texte": "C'est noté : A, « Quel nom ? ». Je lance la construction de la première version à partir de cette maquette."
+  },
+  {
+   "s": 351.1,
+   "quoi": "dit",
+   "texte": "La première version est en construction, dans le style A, « Quel nom ? ». Tu pourras y ranger tes vrais colis, les retrouver par le nom, les marquer remis et annuler une erreur.\n\nJe te dis quoi ouvrir dès qu'elle marche, et deux contrôles tourneront pendant que tu l'essaies : un sur le parcours complet, l'autre sur l'usage au téléphone.\n\nTu n'as rien à faire d'ici là. Si tes places ne s'appellent pas « A à F, cases 1 à 8 », donne-moi leurs vrais noms et je les mettrai dedans."
+  },
+  {
+   "s": 581.8,
+   "quoi": "construction",
+   "nom": "app/index.html"
+  },
+  {
+   "s": 672.0,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

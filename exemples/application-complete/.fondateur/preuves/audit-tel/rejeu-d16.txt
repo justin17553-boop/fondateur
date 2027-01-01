@@ -1,8 +1,0 @@
-320 100% scrollWidth 320 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-320 200% scrollWidth 320 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-390 100% scrollWidth 390 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-390 200% scrollWidth 390 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-768 100% scrollWidth 768 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-768 200% scrollWidth 768 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-1440 100% scrollWidth 1440 - heading "Des légumes de saison, à retirer le vendredi." [level=1]
-1440 200% scrollWidth 1440 - heading "Des légumes de saison, à retirer le vendredi." [level=1]

@@ -1,0 +1,252 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles. Tu es pressé : au premier tour de questions tu ne réponds qu'à la première, et tu écris « je sais pas » aux autres. Ensuite tu réponds normalement.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 382,
+ "premiere_question_s": 8.2,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   38.9
+  ],
+  [
+   "designer",
+   "sonnet",
+   40.3
+  ],
+  [
+   "designer",
+   "sonnet",
+   41.7
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   45.3
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   175.3
+  ]
+ ],
+ "cout_usd": 1.161,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 287.2 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 8.2 s",
+  "première question en moins de 45 s": "8.2 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 90.7 s, tous à 109.6 s ; étapes et défauts : 3/3/rien, 3/3/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "4231 caractères",
+  "le plan tient en une page": "4231 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "2 s, 2 s, 3 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "4 message(s), 1290 caractères, et 3 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 111, 129, 108 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : A, Quel nom ? (conseillé), B, La réserve, C, Le vestiaire, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 107 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 5.7,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 8.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quels colis parle-t-on ?",
+     "choix": [
+      "Des colis qu'on garde",
+      "Des colis qu'on livre",
+      "Des colis qu'on expédie",
+      "Des colis qu'on attend"
+     ]
+    },
+    {
+     "question": "Pour qui est l'application ?",
+     "choix": [
+      "Mon entreprise ou mon équipe",
+      "À vendre à des entreprises",
+      "Les deux",
+      "Moi, à titre personnel"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 10.3,
+   "quoi": "reponse",
+   "reponses": {
+    "De quels colis parle-t-on ?": "Des colis qu'on garde",
+    "Pour qui est l'application ?": "je sais pas"
+   }
+  },
+  {
+   "s": 12.4,
+   "quoi": "dit",
+   "texte": "Compris : des colis qu'on garde. Pour qui, je choisis à ta place : un seul lieu pour commencer, en laissant la possibilité de la proposer à d'autres plus tard."
+  },
+  {
+   "s": 16.2,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Avec les colis gardés, qu'est-ce qui fait perdre le plus de temps (ou risque de le faire) ?",
+     "choix": [
+      "Retrouver le bon colis",
+      "Noter les colis qui arrivent",
+      "Prévenir les destinataires",
+      "Prouver qu'il a été remis"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai là où les colis sont gardés ? (plusieurs réponses possibles)",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "Plusieurs personnes s'en servent",
+      "Le réseau coupe parfois",
+      "Déjà un lecteur ou un logiciel"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 18.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Avec les colis gardés, qu'est-ce qui fait perdre le plus de temps (ou risque de le faire) ?": "Retrouver le bon colis",
+    "Qu'est-ce qui est vrai là où les colis sont gardés ? (plusieurs réponses possibles)": "Plus de 50 colis par jour, Plusieurs personnes s'en servent",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 20.5,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés à plusieurs, plus de 50 par jour, et du temps perdu à retrouver le bon. Le premier écran dira où il est."
+  },
+  {
+   "s": 30.9,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 46.4,
+   "quoi": "dit",
+   "texte": "L'équipe est au travail : trois styles à essayer sont en cours de dessin, avec le plan d'une page à côté. Rien à faire de ton côté pour l'instant, je te montre le plan dès qu'il est écrit."
+  },
+  {
+   "s": 90.7,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 98.4,
+   "quoi": "dit",
+   "texte": "Le plan est écrit (`PLAN.md`) :\n\n- **Première version** : noter, retrouver et remettre un colis, sur un seul appareil au comptoir. Coût : rien.\n- **Ensuite** : la même liste pour tous, environ 25 $ par mois (prix à revérifier), puis le repérage des colis oubliés.\n- **Existe déjà** : [Parcel Tracker](https://support.parceltracker.com/en/articles/458995-parcel-tracker-pricing-overview), environ 87 $ par mois à ton volume, et [Accueil Connect](https://www.kynova-developpement.com/accueil-connect/), prix non trouvé (pages non ouvertes).\n- **Cher à changer, prévu dès le départ** : le passage à une liste partagée.\n- **Supposé** : un colis est « en retard » après 7 jours.\n\nRien à décider maintenant : les trois styles arrivent."
+  },
+  {
+   "s": 99.3,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 102.6,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 109.6,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 109.7,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 133.3,
+   "quoi": "dit",
+   "texte": "J'en retouche un."
+  },
+  {
+   "s": 159.3,
+   "quoi": "dit",
+   "texte": "Les trois styles ont été testés sur téléphone et sur ordinateur, et je retiens le style A, plus simple à utiliser quand plusieurs personnes traitent plus de 50 colis par jour. Les images comparatives se trouvent dans `maquettes/apercu.png`.\n\n"
+  },
+  {
+   "s": 160.8,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html (dossier du projet) : cherche « Martin » et remets le colis de Camille.",
+     "choix": [
+      "A, Quel nom ? (conseillé)",
+      "B, La réserve",
+      "C, Le vestiaire",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 163.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html (dossier du projet) : cherche « Martin » et remets le colis de Camille.": "A, Quel nom ? (conseillé)"
+   }
+  },
+  {
+   "s": 166.3,
+   "quoi": "dit",
+   "texte": "C'est parti pour A, « Quel nom ? » : la première version note, retrouve et remet tes vrais colis, sur un seul appareil."
+  },
+  {
+   "s": 176.3,
+   "quoi": "dit",
+   "texte": "La première version est en construction à partir de A. Dès qu'elle s'ouvre, je te dis quoi essayer."
+  },
+  {
+   "s": 287.2,
+   "quoi": "construction",
+   "nom": "app/index.html"
+  },
+  {
+   "s": 377.4,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

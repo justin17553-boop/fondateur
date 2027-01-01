@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const [base] = process.argv.slice(2);
+const n = await chromium.launch();
+for (const w of [320, 360, 390]) {
+  const p = await n.newPage({ viewport: { width: w, height: 800 } });
+  await p.goto(base + '/');
+  const m = await p.locator('.marque').boundingBox(), b = await p.locator('.tete .bouton').boundingBox();
+  console.log(w, 'nom', Math.round(m.width), 'bouton', Math.round(b.width), b.y < m.y + m.height ? 'une ligne' : 'deux lignes');
+}
+await n.close();

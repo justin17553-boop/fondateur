@@ -1,0 +1,299 @@
+{
+ "paquet": "e860071b8e1dca31e80613309a821faae3604b2db63c137713840109338925e1",
+ "demande": "Fais-moi un site pour mon salon de coiffure",
+ "personne": "Tu as un salon de coiffure, Atelier Mirabelle, à Nantes, 12 rue des Exemples, ouvert du mardi au samedi de 9 h à 19 h, trois coiffeuses. Tu veux que les gens t'appellent pour prendre rendez-vous, ton téléphone est le 02 00 00 00 00. Coupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €. Tu n'as pas de photos. Tu aimes les couleurs chaudes. Tu veux voir vite un résultat.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 718,
+ "premiere_question_s": 9.0,
+ "tours_de_questions": 2,
+ "questions": 5,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   32.5
+  ],
+  [
+   "designer",
+   "sonnet",
+   33.6
+  ],
+  [
+   "designer",
+   "sonnet",
+   34.8
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   37.6
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   123.0
+  ],
+  [
+   "verificateur",
+   "sonnet",
+   256.7
+  ],
+  [
+   "auditeur-telephone",
+   "sonnet",
+   258.9
+  ]
+ ],
+ "cout_usd": 3.357,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan tient en une page": true,
+  "chaque demande retrouvée": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "2 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 195.7 s",
+  "tours de questions": "2 pour 3 au plus, le premier à 9.0 s",
+  "première question en moins de 45 s": "9.0 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 70.0 s, tous à 75.0 s ; étapes et défauts : 3/3/rien, 3/1/rien, 3/3/rien",
+  "le plan tient en une page": "3006 caractères",
+  "chaque demande retrouvée": "2 sur 2",
+  "un mot de réponse en moins de 20 s après ses choix": "2 s, 5 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "4 message(s), 1149 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 97, 85, 85 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "4 + 1 question(s) par carte ; devant les styles : A, Clair et simple (conseillé), B, La carte, C, La journée, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 99 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Fais-moi un site pour mon salon de coiffure"
+  },
+  {
+   "s": 5.0,
+   "quoi": "dit",
+   "texte": "Quelques questions, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 9.0,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Sur le site de ton salon, que doit faire un visiteur en premier ?",
+     "choix": [
+      "T'appeler",
+      "Réserver en ligne",
+      "Venir sans rendez-vous",
+      "Voir ton travail"
+     ]
+    },
+    {
+     "question": "Ton salon, c'est plutôt quoi ?",
+     "choix": [
+      "Mixte",
+      "Surtout femmes",
+      "Barbier / hommes"
+     ]
+    },
+    {
+     "question": "Qu'as-tu déjà sous la main ? (plusieurs réponses possibles)",
+     "choix": [
+      "Des photos",
+      "Un logo",
+      "La liste des prix",
+      "Un outil de réservation"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le site directement",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.1,
+   "quoi": "reponse",
+   "reponses": {
+    "Sur le site de ton salon, que doit faire un visiteur en premier ?": "T'appeler",
+    "Ton salon, c'est plutôt quoi ?": "Mixte",
+    "Qu'as-tu déjà sous la main ? (plusieurs réponses possibles)": "La liste des prix",
+    "Par quoi veux-tu commencer ?": "Les designs (conseillé)"
+   }
+  },
+  {
+   "s": 13.2,
+   "quoi": "dit",
+   "texte": "Compris : un salon mixte, un site qui donne d'abord envie de t'appeler, avec ta liste des prix, et trois styles à essayer avant de construire."
+  },
+  {
+   "s": 32.5,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 39.5,
+   "quoi": "dit",
+   "texte": "Trois styles et le plan sont en préparation. Rien à décider pour l'instant : je te montre les trois dès qu'ils sont prêts et essayés.\n\nEn attendant, tu peux m'envoyer ta liste des prix (texte ou photo), avec le nom du salon, le numéro, l'adresse et les horaires. Les maquettes utilisent des exemples à la place."
+  },
+  {
+   "s": 70.0,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 72.3,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 72.7,
+   "quoi": "dit",
+   "texte": "Le plan est prêt, dans `PLAN.md` :\n\n- **D'abord :** ton client voit si c'est ouvert, trouve un prix, puis t'appelle.\n- **Ensuite :** tes vraies informations, puis la mise en ligne avec ton accord. Sans réservation.\n- **Coût :** rien pour les styles et l'essai. L'adresse et l'hébergement seront probablement à payer, prix non vérifiés.\n- **Existe déjà :** une fiche Google, à vérifier pour ton salon, et Planity, plutôt pour réserver.\n- **Supposé :** l'adresse internet portera le nom de ton salon. Elle est coûteuse à changer ensuite.\n\nRien à décider maintenant, les trois styles se dessinent."
+  },
+  {
+   "s": 74.0,
+   "quoi": "dit",
+   "texte": "1 style prêt sur 3."
+  },
+  {
+   "s": 75.0,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 76.6,
+   "quoi": "dit",
+   "texte": "2 styles prêts sur 3."
+  },
+  {
+   "s": 101.9,
+   "quoi": "dit",
+   "texte": "Je prendrais A : tu veux qu'on t'appelle, et c'est là que le bouton d'appel a le moins de concurrence."
+  },
+  {
+   "s": 103.7,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Ouvre maquettes/comparer.html (aperçu : maquettes/apercu.png), puis cherche le prix d'une coupe enfant et appuie sur « Appeler ».",
+     "choix": [
+      "A, Clair et simple (conseillé)",
+      "B, La carte",
+      "C, La journée",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 107.0,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Ouvre maquettes/comparer.html (aperçu : maquettes/apercu.png), puis cherche le prix d'une coupe enfant et appuie sur « Appeler ».": "C, La journée"
+   }
+  },
+  {
+   "s": 112.1,
+   "quoi": "dit",
+   "texte": "C, La journée : c'est noté, on construit celle-là, avec les horaires au premier regard."
+  },
+  {
+   "s": 124.6,
+   "quoi": "dit",
+   "texte": "Le site se construit en partant du style C. Je te dirai quoi ouvrir dès la première version.\n\nTu n'as rien à faire pour l'instant. Quand tu veux, envoie-moi :\n\n- le nom du salon, le numéro et l'adresse ;\n- tes horaires et ta liste des prix (texte ou photo) ;\n- si tu ouvres les jours fériés (sans réponse, le site les affichera fermés)."
+  },
+  {
+   "s": 195.7,
+   "quoi": "construction",
+   "nom": "site/index.html"
+  },
+  {
+   "s": 262.9,
+   "quoi": "dit",
+   "texte": "Tu peux déjà essayer ton site : ouvre `site/index.html` (un double-clic suffit). Cherche le prix d'une coupe enfant, puis appuie sur « Appeler ». La page suit l'heure de Paris, et affiche fermé les jours fériés, donc aujourd'hui 1er janvier.\n\nDeux contrôles tournent encore, dont un sur l'usage au téléphone. Il n'a pas été essayé sur un vrai téléphone, et rien n'est en ligne.\n\nIl me faut le nom du salon, le numéro, l'adresse, tes horaires et tes prix. Dis-moi aussi :\n\n- **Fermes-tu à midi ?** Pour l'instant le site ne sait gérer qu'une plage par jour.\n- **As-tu des congés prévus ?** Il ne les gère pas encore et afficherait « ouvert »."
+  },
+  {
+   "s": 394.6,
+   "quoi": "dit",
+   "texte": "Le contrôle téléphone est terminé : les critères qu'il a regardés sont tenus, avec quelques défauts mineurs, surtout quand le texte est fortement agrandi. J'attends le second contrôle pour tout corriger en une fois."
+  },
+  {
+   "s": 404.2,
+   "quoi": "dit",
+   "texte": "Les deux contrôles n'ont rien trouvé de grave. Je fais corriger les petits défauts en une seule passe."
+  },
+  {
+   "s": 412.7,
+   "quoi": "dit",
+   "texte": "La correction est en cours. Je la fais recontrôler avant de te la donner pour de bon."
+  },
+  {
+   "s": 544.4,
+   "quoi": "dit",
+   "texte": "Les corrections sont faites, les deux contrôles les revérifient. Nouveauté visible : « Salon de coiffure mixte » apparaît sous le nom."
+  },
+  {
+   "s": 587.6,
+   "quoi": "dit",
+   "texte": "Il reste un détail d'affichage, dans le mode à couleurs forcées (surtout Windows). Je le fais corriger dès que l'autre contrôle a fini, pour ne pas modifier la page pendant qu'il la vérifie."
+  },
+  {
+   "s": 637.6,
+   "quoi": "dit",
+   "texte": "Ton site est prêt à essayer, dans le style « La journée » : ouvre `site/index.html` d'un double-clic. Il montre si le salon est ouvert, tes prix par Femme, Homme et Enfant, et un bouton « Appeler ».\n\n**Pour changer toi-même les textes et les couleurs**, la fenêtre de retouche est ouverte à cette adresse, sur cet ordinateur seulement : http://127.0.0.1:42794/?cle=clé-retirée\nCe que tu y changes est enregistré dans le site, et tu peux aussi m'y écrire une demande.\n\n**Vérifié** par deux contrôles indépendants, dans un navigateur simulant un téléphone et un ordinateur : l'état ouvert ou fermé à différentes heures, le trajet jusqu'à « Appeler » et la lisibilité. Rien de grave. Il n'a pas été essayé sur un vrai téléphone, sur Safari, ni avec un lecteur d'écran.\n\n**Avant de le montrer à tes clients**\n- Les prix et les horaires sont **des exemples**.\n- Le site ne connaît **ni la coupure de midi ni les congés** : il afficherait « Ouvert » à tort.\n- Les jours fériés sont affichés fermés. Ceux propres à l'Alsace-Moselle et à l'outre-mer manquent.\n- Un petit défaut reste dans le mode « couleurs forcées », surtout sous Windows : une heure devient presque illisible.\n\n**Ce qu'il me faut**\n1. Le nom du salon, le numéro et l'adresse. Sans numéro, le bouton n'appelle pas.\n2. Tes horaires, avec la coupure de midi s'il y en a une, et tes congés prévus.\n3. Ta liste des prix, en texte ou en photo.\n4. Ouvres-tu les jours fériés ?\n\nRien n'est en ligne. Quand tes informations seront dedans, je pourrai préparer la mise en ligne et les mentions légales. Je ne publierai rien sans ton accord."
+  },
+  {
+   "s": 646.1,
+   "quoi": "réponse écrite",
+   "texte": "Atelier Mirabelle, 12 rue des Exemples à Nantes, tél 02 00 00 00 00.\nOuvert du mardi au samedi, 9h à 19h.\nCoupe femme 38 €, coupe homme 24 €, couleur à partir de 55 €."
+  },
+  {
+   "s": 672.8,
+   "quoi": "dit",
+   "texte": "Tes informations sont dans le site ; je vérifie maintenant l'écran des prix et le bouton d'appel."
+  },
+  {
+   "s": 680.6,
+   "quoi": "dit",
+   "texte": "C'est dans le site : Atelier Mirabelle, ton adresse, ton numéro, ouvert du mardi au samedi de 9h à 19h, et tes trois prix. Le bouton « Appeler le salon » compose maintenant le 02 00 00 00 00. Recharge la page pour le voir.\n\n**Mes choix, à confirmer**\n- **Couleur :** j'ai mis « à partir de 55 € » côté Femme. Si elle vaut aussi pour les hommes, je l'ajoute.\n- **Enfants :** tu n'as pas donné de prix, j'ai donc retiré l'onglet et tous les prix d'exemple. Si tu coiffes les enfants, envoie-moi le tarif.\n- **Jours fériés :** le site les affiche fermés. Aujourd'hui, il annonce donc une réouverture demain à 9h.\n\nJ'ai vérifié moi-même, sans nouveau contrôle indépendant : les prix, le lien d'appel et l'affichage sur petit écran.\n\n**Avant la mise en ligne**\n- « 12 rue des Exemples » et « 02 00 00 00 00 » ressemblent à des valeurs d'essai. Si c'est le cas, envoie-moi les vraies.\n- Fermes-tu à midi, ou as-tu des congés prévus ? Le site ne les gère pas encore et afficherait « Ouvert »."
+  },
+  {
+   "s": 688.7,
+   "quoi": "réponse écrite",
+   "texte": "La couleur à partir de 55 €, laisse-la côté femme. Pas de tarif enfant à ajouter. L'adresse et le numéro sont bons, garde-les. Pas de coupure le midi, et pas de congés à mettre."
+  },
+  {
+   "s": 694.0,
+   "quoi": "dit",
+   "texte": "C'est noté, rien à changer dans le site : la couleur reste côté femme, sans tarif enfant, avec la même adresse et le même numéro, sans coupure à midi ni congés.\n\nIl reste une seule question : **ouvres-tu les jours fériés ?** Pour l'instant le site les affiche fermés.\n\nLa suite, quand tu veux, c'est la mise en ligne pour que tes clients y accèdent. Je peux la préparer avec les mentions légales : il me faudra ton nom ou celui de ta société et ton numéro SIRET. Je ne publierai rien et n'achèterai aucune adresse internet sans ton accord."
+  },
+  {
+   "s": 701.6,
+   "quoi": "réponse écrite",
+   "texte": "Non, fermé les jours fériés, laisse comme ça. La mise en ligne, pas pour l'instant."
+  },
+  {
+   "s": 705.2,
+   "quoi": "dit",
+   "texte": "Très bien : le site reste fermé les jours fériés, comme il l'affiche déjà, et rien n'est mis en ligne.\n\nIl est dans `site/index.html`, à ouvrir d'un double-clic. Quand tu voudras le mettre en ligne, ou changer un prix ou un horaire, dis-le-moi."
+  },
+  {
+   "s": 712.7,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Améliore mon carnet de dépenses : ajoute une recherche et un total par mois.",
+ "personne": "Tu utilises ce petit carnet de dépenses tous les jours. Tu ne codes pas. Il est dans le dossier ouvert.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 390,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   82.2
+  ]
+ ],
+ "cout_usd": 1.284,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 42.0 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "7 sur 7",
+  "message ajouté : une réponse en moins de 90 s": "26 s, 24 s, 20 s, 18 s, 14 s, 12 s, 8 s, 6 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Améliore mon carnet de dépenses : ajoute une recherche et un total par mois."
+  },
+  {
+   "s": 21.5,
+   "quoi": "ajout",
+   "texte": "ah et une catégorie par dépense"
+  },
+  {
+   "s": 23.5,
+   "quoi": "ajout",
+   "texte": "un export CSV aussi"
+  },
+  {
+   "s": 27.9,
+   "quoi": "ajout",
+   "texte": "le bouton supprimer en rouge"
+  },
+  {
+   "s": 29.9,
+   "quoi": "ajout",
+   "texte": "au fait mes données elles sont où ?"
+  },
+  {
+   "s": 33.9,
+   "quoi": "ajout",
+   "texte": "un thème sombre"
+  },
+  {
+   "s": 35.9,
+   "quoi": "ajout",
+   "texte": "en fait non, pas le bouton en rouge, laisse-le comme il est"
+  },
+  {
+   "s": 39.9,
+   "quoi": "ajout",
+   "texte": "demande une confirmation avant de supprimer"
+  },
+  {
+   "s": 42.0,
+   "quoi": "construction",
+   "nom": "calcul.test.js"
+  },
+  {
+   "s": 42.0,
+   "quoi": "ajout",
+   "texte": "et laisse tomber l'export CSV"
+  },
+  {
+   "s": 47.6,
+   "quoi": "dit",
+   "texte": "Tes données restent dans le stockage local de ton navigateur pour `localhost:8123`, donc rien ne part ailleurs, mais effacer les données de navigation les supprimerait. J'ajoute maintenant les catégories, le thème sombre et la confirmation avant suppression, sans le CSV ni le bouton rouge.\n\n"
+  },
+  {
+   "s": 84.1,
+   "quoi": "dit",
+   "texte": "Tu peux déjà essayer : `npm start`, puis http://localhost:8123 (recharge la page si elle était ouverte).\n\n- **En place :** la recherche, le total par mois, la catégorie facultative, le thème sombre (il suit le réglage de ton appareil) et la confirmation avant suppression.\n- **Laissé de côté, à ta demande :** l'export CSV et le bouton rouge.\n- **Tes données :** elles restent dans ce navigateur, sur cet appareil.\n\nUn contrôle indépendant tourne encore ; je te donne son résultat dès qu'il arrive."
+  },
+  {
+   "s": 168.6,
+   "quoi": "dit",
+   "texte": "Le contrôle a trouvé un vrai défaut : une année tapée avec 5 chiffres vide la liste. Je le corrige, avec l'alignement des boutons."
+  },
+  {
+   "s": 177.1,
+   "quoi": "dit",
+   "texte": "J'ai corrigé les deux défauts : l'année à 5 chiffres ne vide plus la liste et le bouton Supprimer reste à droite. Mes tests passent, et le contrôleur rejoue maintenant ces cas ; recharge la page avant de continuer à essayer."
+  },
+  {
+   "s": 245.9,
+   "quoi": "dit",
+   "texte": "Il reste deux petits défauts venus de ma correction (dates coupées en fort zoom, « Sans date » mal placé) : je les règle."
+  },
+  {
+   "s": 251.6,
+   "quoi": "dit",
+   "texte": "J'ai corrigé les deux derniers points ; mes tests passent et le contrôleur fait son dernier passage."
+  },
+  {
+   "s": 306.9,
+   "quoi": "dit",
+   "texte": "J'ai corrigé l'affichage des montants en fort zoom ; le contrôleur le rejoue."
+  },
+  {
+   "s": 377.3,
+   "quoi": "dit",
+   "texte": "Ton carnet a maintenant la recherche et le total par mois, et un contrôle indépendant l'a jugé conforme après correction des défauts trouvés. Lance `npm start`, puis ouvre http://localhost:8123 (recharge la page si elle était déjà ouverte).\n\n**Ce qui a changé**\n- **Recherche :** par libellé ou par catégorie, sans tenir compte des majuscules ni des accents.\n- **Totaux :** un par mois, le plus récent en haut, les dépenses sans date à la fin. Pendant une recherche, le total du mois ne compte que les dépenses trouvées.\n- **Catégorie :** facultative ; tes anciennes dépenses restent affichées sans catégorie.\n- **Thème sombre :** il suit le réglage de ton appareil.\n- **Suppression :** elle demande maintenant confirmation, et le total se met à jour (avant, il gardait l'ancien montant).\n- **Présentation :** les montants s'écrivent « 15,50 € » et les dépenses sont classées par date.\n- **Laissés de côté, à ta demande :** l'export CSV et le bouton rouge.\n\n**Tes données** sont dans le stockage de ton navigateur, pour l'adresse `localhost:8123`. La page ne les envoie nulle part. Un autre navigateur ou appareil ne les voit pas, et effacer les données de navigation les supprime.\n\n**À savoir**\n- Un montant tapé « 12,50 € », avec le signe €, n'ajoute rien et n'affiche aucun message ; c'était déjà le cas avant. Tape `12,50`. Je peux faire accepter le €.\n- Vérifie l'année quand tu tapes une date : une faute de frappe peut donner une année comme 0270, acceptée sans alerte.\n- Les essais ont été faits avec des dépenses fictives dans Chromium, pas sur un vrai téléphone, ni dans Safari ou Firefox, ni avec un lecteur d'écran.\n\n**Pour retoucher toi-même les textes ou les couleurs**, une fenêtre est lancée. Elle ne s'est pas ouverte seule ; cette adresse ne marche que sur l'ordinateur où je travaille : http://127.0.0.1:42794/?cle=clé-retirée\n\nTes dépenses n'y apparaissent pas, car l'adresse est différente. Tes changements y sont enregistrés directement dans les fichiers.\n\nLa version d'avant est gardée dans `.fondateur/preuves/avant.zip`."
+  },
+  {
+   "s": 384.8,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

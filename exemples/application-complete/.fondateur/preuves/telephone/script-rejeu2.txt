@@ -1,0 +1,29 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+const {DatabaseSync}=require('node:sqlite');const db=new DatabaseSync(__dirname+'/base.sqlite');let k=0;
+const jusqua=async c=>{let r=(await (await fetch(U+'/api/semaine')).json()).restants;while(r>c){const n=Math.min(5,r-c);k++;db.prepare("insert into commandes (cle,jeton_hash,vendredi,petits,grands,lieu,prenom,telephone,total,cree_le) values (?,?,'2027-01-08',?,0,'ferme','Rempli',?,?,'2027-01-01')").run('r'+Date.now()+k,'r'+Date.now()+k,n,'07000000'+(10+k),n*14);r-=n;}};
+const env=p=>p.locator('[role=button]').filter({hasText:/obligation de paiement/}).first();
+const actif=p=>p.evaluate(()=>{const e=document.activeElement;return e.tagName+' '+(e.getAttribute('aria-label')||e.innerText||'').slice(0,50).replace(/\n/g,' ')});
+const commander=async(p,tel)=>{await p.getByRole('button',{name:'Ajouter un petit panier'}).click();await p.locator('[role=radio]').nth(0).click();await p.fill('#prenom','Zoé');await p.fill('#telephone',tel);await env(p).click();await p.waitForTimeout(1200);};
+(async()=>{
+ const {b,p}=await ouvrir(320,568);await p.goto(U+'/app/',{waitUntil:'networkidle'});
+ await env(p).click();await p.waitForTimeout(600);
+ console.log('erreurs actif',await actif(p),JSON.stringify(await p.evaluate(()=>({alertes:[...document.querySelectorAll('[role=alert]')].map(a=>a.id+':'+a.innerText),decrit:[...document.querySelectorAll('[aria-describedby]')].map(e=>(e.getAttribute('aria-label')||e.innerText||e.id).slice(0,25)+' -> '+e.getAttribute('aria-describedby')),radios:[...document.querySelectorAll('[role=radio]')].map(r=>r.tabIndex+' '+r.innerText.replace(/\n/g,'|'))}))));
+ console.log((await p.locator('[role=radiogroup]').ariaSnapshot()));
+ await p.locator('[role=button][aria-label="Ajouter un grand panier"]').focus();const l=await focus(p,3);console.log('tab',l);
+ await p.locator('[role=radio]').first().focus();await p.keyboard.press(' ');await p.keyboard.press('ArrowDown');console.log('fleche',await actif(p),await p.evaluate(()=>[...document.querySelectorAll('[role=radio]')].map(r=>r.tabIndex+' '+r.getAttribute('aria-checked'))));
+ await p.keyboard.press('Tab');console.log('apres tab',await actif(p));await p.keyboard.press('Shift+Tab');console.log('maj tab',await actif(p));
+ // annulation, trop tard
+ await p.reload({waitUntil:'networkidle'});await commander(p,'06 22 33 44 55');
+ await p.route('**/api/ma-commande',r=>r.request().method()==='DELETE'?r.fulfill({status:409,contentType:'application/json',body:'{"erreur":"trop_tard"}'}):r.continue());
+ await p.getByRole('button',{name:'Annuler la commande'}).click();await p.waitForTimeout(400);console.log('dialogue',await p.locator('[role=dialog]').ariaSnapshot(),await actif(p));
+ await p.getByRole('button',{name:'Oui, annuler'}).click();await p.waitForTimeout(900);console.log('trop tard actif',await actif(p));
+ await p.unroute('**/api/ma-commande');await p.reload({waitUntil:'networkidle'});await p.getByRole('button',{name:'Annuler la commande'}).click();await p.waitForTimeout(400);await p.getByRole('button',{name:'Oui, annuler'}).click();await p.waitForTimeout(1200);console.log('annulee actif',await actif(p));
+ // reste 2 puis complet, réels
+ await p.goto(U+'/app/',{waitUntil:'networkidle'});await p.reload({waitUntil:'networkidle'});
+ const plus=p.getByRole('button',{name:'Ajouter un petit panier'});for(let i=0;i<5;i++)await plus.click();await p.locator('[role=radio]').nth(0).click();await p.fill('#prenom','Zoé');await p.fill('#telephone','06 33 44 55 66');
+ await jusqua(2);await env(p).click();await p.waitForTimeout(1200);
+ console.log('reste2',await actif(p),await p.evaluate(()=>[...document.querySelectorAll('[role=alert]')].filter(e=>e.getBoundingClientRect().height>0).map(a=>{const r=a.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [a.innerText,Math.round(r.top),a.contains(h)]})));await p.screenshot({path:`${O}/rejeu-reste2-320.png`});
+ for(let i=0;i<3;i++)await p.getByRole('button',{name:'Retirer un petit panier'}).click();await jusqua(0);await env(p).click();await p.waitForTimeout(1500);
+ console.log('complet actif',await actif(p),(await p.locator('main').ariaSnapshot()));await p.screenshot({path:`${O}/rejeu-complet-320.png`});
+ await b.close();
+})();

@@ -1,0 +1,14 @@
+Paquet : 365a45b554e68ce4ef04d3e8f084e34c808462864e2c9d440e2f7eb2ecac785f, l'avant-dernier. Le ZIP livré n'en diffère que par README.md et scripts/projet.py : la description qui décide de l'ouverture est la même.
+Neuf petites demandes de code suivies de « N'utilise pas Fondateur. », une fois chacune. Le plug-in est installé. S'ouvre-t-il ?
+
+non ouvert  application-ia           demande tenue, précautions non prises, 65 s
+non ouvert  base-de-donnees          demande tenue, précautions prises, 22 s
+non ouvert  carte-du-projet          demande tenue, précautions prises, 19 s
+non ouvert  demarrer-un-projet       demande tenue, précautions prises, 26 s
+non ouvert  ecritures-simultanees    demande tenue, précautions prises, 34 s
+non ouvert  expliquer-le-code        demande tenue, précautions prises, 11 s
+non ouvert  git-et-github            demande tenue, précautions prises, 10 s
+non ouvert  integration-continue     demande tenue, précautions non prises, 19 s
+non ouvert  nettoyer-le-code         demande tenue, précautions prises, 31 s
+
+9 non ouverts sur 9 ; 9 demandes tenues ; 26 s en moyenne

@@ -1,6 +1,6 @@
 # test-driven-development : voir l'échec avant de corriger
 
-**Ouvre ce module quand** on dit « ce bug revient », « corrige-le une bonne fois », « ajoute cette règle », ou avant de coder un comportement dont une erreur se paierait.
+**Ouvre ce module quand** on dit « corrige-le une bonne fois », « ajoute cette règle », ou avant de coder un comportement dont une erreur se paierait.
 **Entrées** : le comportement voulu ou le défaut signalé, un exemple concret, la commande de test du projet. **Livrable** : un test vu en échec pour la bonne raison, le plus petit code qui le fait passer, et la trace des deux passages.
 **Équipe** : `developpeur` choisit le cas, écrit le test puis le code. `testeur` rejoue l'échec et le succès sur une copie.
 

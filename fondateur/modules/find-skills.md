@@ -24,7 +24,7 @@ Arrête-toi au premier niveau qui suffit, et note ce que tu as regardé à chacu
 1. **Fondateur** : les noms des fichiers de `modules/`, puis `references/catalogue.md`.
 2. **La session** : la liste des skills annoncés, quel que soit leur préfixe. Compare les descriptions à ton besoin, pas les noms.
 3. **Le disque** : un skill posé dans `.claude/skills/`, dans le projet ou chez l'utilisateur, mais absent de la liste. Lis seulement.
-4. **Les sources déjà étudiées** : `references/extensions.md`, puis `SOURCES.md` pour les adresses et les versions.
+4. **Les sources déjà étudiées** : `references/extensions.md`, puis `SOURCES.md` pour l'adresse, le commit et la licence. Cite ce qui y convient, même en partie, avec sa limite : son texte a déjà été lu.
 5. **Le public** : la documentation de l'éditeur de l'outil, ses dépôts officiels, puis une recherche générale et les annuaires de skills.
 
 ## 3. Chercher dehors sans rien laisser échapper

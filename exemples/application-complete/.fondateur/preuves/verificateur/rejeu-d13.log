@@ -1,0 +1,12 @@
+vide 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+vide 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+vide 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+reste1 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+reste1 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+reste1 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+complet 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+complet 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+complet 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+appli Les 40 paniers sont réservés. Les commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.
+hôtes [ 'localhost:44547' ] erreurs []
+API muette visible false

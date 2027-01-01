@@ -46,6 +46,14 @@ table.outils { font-size: 8.3pt; line-height: 1.25; margin-top: 3mm } table.outi
 .sommaire a { display: flex; justify-content: space-between; gap: 4mm; color: inherit; text-decoration: none; padding: .85mm 0; border-bottom: .25mm solid var(--trait) } .sommaire b { font-family: Bricolage }
 
 /* Captures d'une vraie session */
-.vues { display: grid; grid-template-columns: 1882fr 578fr 578fr; gap: 5mm; margin-top: 4mm }
+.resultat { display: grid; grid-template-columns: 103mm 1fr; gap: 6mm; margin-top: 4mm; align-items: start } .resultat img { display: block; width: 100%; border-radius: 2mm } .resultat h3:first-child { margin-top: 0 }
+.page p + .schema { margin-top: 3.5mm }
+.vues { display: grid; grid-template-columns: 1598fr 462fr 462fr 563fr; gap: 4mm; margin-top: 4mm }
 .vues img { display: block; width: 100%; border: .3mm solid var(--trait); border-radius: 1.6mm } .vues figcaption { font-size: 9pt; color: var(--gris); margin-top: 1mm }
 table.vitesse td:not(:first-child), table.vitesse th:not(:first-child) { width: 34mm } table.vitesse td:not(:first-child) { font-weight: 650 }
+
+/* Dans le guide, les trois styles sont coupés à mi-hauteur : le haut de l'écran suffit à les distinguer */
+.page .creation figure img { height: 400px; object-fit: cover; object-position: top }
+.page .creation { gap: 18px 22px }
+.fenetre { margin: 0 }
+.fenetre img { display: block; width: 100%; border: .3mm solid var(--trait, #d5dae1); border-radius: 2mm } .fenetre figcaption { font-size: 9pt; color: var(--gris); margin-top: 1.5mm }

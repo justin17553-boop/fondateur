@@ -1,0 +1,69 @@
+const {chromium}=require('playwright');const uuid=require('crypto').randomUUID;
+const [U,P]=process.argv.slice(2);const out=(k,v)=>console.log(k,v===undefined?'':JSON.stringify(v));
+const post=(o)=>fetch(U+'/api/commandes',{method:'POST',headers:{'content-type':'application/json','x-forwarded-for':'10.0.'+Math.floor(Math.random()*250)+'.'+Math.floor(Math.random()*250)},body:JSON.stringify({prenom:'Essai',telephone:'0611111111',petits:1,grands:0,lieu:'ferme',vendredi:'2027-01-08',cle:uuid(),...o})}).then(async r=>[r.status,await r.json()]);
+const has=async(pg,t)=>{try{await pg.getByText(t).first().waitFor({timeout:4000});return 'ok'}catch{return 'ABSENT'}};
+// contraste des textes affichés
+const contraste=pg=>pg.evaluate(()=>{const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);const L=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+let min=99,qui='';for(const e of document.querySelectorAll('body *')){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(!r.width||getComputedStyle(e).visibility==='hidden')continue;let b=e,bg;while(b){const c=rgb(getComputedStyle(b).backgroundColor);if(c.length&&(c[3]===undefined||c[3]>0)){bg=c;break}b=b.parentElement}bg=bg||[244,247,241];const a=L(rgb(getComputedStyle(e).color)),z=L(bg);const k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(k<min){min=k;qui=e.textContent.trim().slice(0,30)}}return [+min.toFixed(2),qui]});
+(async()=>{const b=await chromium.launch();
+const neuf=async(o={})=>{const c=await b.newContext({viewport:{width:390,height:844},...o});const p=await c.newPage();p.on('pageerror',e=>out('ERR',String(e)));return p};
+const remplir=async(p,n=1)=>{for(let i=0;i<n;i++)await p.getByRole('button',{name:'Ajouter un petit panier'}).click();await p.getByRole('radio',{name:/ferme/}).click();await p.getByLabel('Prénom').fill('Etat');await p.getByLabel('Téléphone').fill('0688888888')};
+const env=p=>p.getByRole('button',{name:/obligation de paiement|Envoi en cours/});
+// C4
+await post({petits:5,telephone:'0600000001'});for(let i=2;i<8;i++)await post({petits:5,telephone:'060000000'+i});
+let s=await(await fetch(U+'/api/semaine')).json();out('restants avant C4',s.restants);
+const r=await Promise.all(Array.from({length:20},(_,i)=>post({telephone:'07000000'+String(10+i)})));
+out('C4 statuts',r.map(x=>x[0]).join(''));out('C4 restants après',(await(await fetch(U+'/api/semaine')).json()).restants);
+// C15
+let p=await neuf();await p.goto(U+'/');await p.locator('#restants').waitFor();out('C15 site',[await p.locator('#casier > span').count(),await p.locator('#casier .prise').count(),await p.locator('#restants').innerText()]);
+await p.route('**/api/semaine',r=>r.abort());await p.reload();await p.waitForTimeout(500);out('C15 site API muette : section visible',await p.locator('#semaine').isVisible());
+// C14
+await p.unroute('**/api/semaine');await p.reload();for(const[n,l]of[['h1',p.locator('h1')],['bouton',p.getByRole('link',{name:'Commander un panier'})],['visuel',p.locator('figure img')]]){const bb=await l.boundingBox();out('C14 '+n,[Math.round(bb.y),Math.round(bb.y+bb.height)])}
+{const se=await(await fetch(U+'/api/gestion/session',{method:'POST',headers:{'content-type':'application/json'},body:'{"motDePasse":"essai-verif-phrase-42"}'})).json();const h={authorization:'Bearer '+se.jeton};for(const c of (await(await fetch(U+'/api/gestion/commandes?vendredi=2027-01-08',{headers:h})).json()).commandes)await fetch(U+'/api/gestion/commandes/'+c.id,{method:'DELETE',headers:h})}
+// états Commander
+p=await neuf();await p.route('**/api/semaine',async r=>{await new Promise(z=>setTimeout(z,2000));r.continue().catch(()=>{})});await p.goto(U+'/app/');out('chargement',await has(p,'Chargement de la semaine'));out('chargement pas de chiffre',await p.getByText(/restants/).count());await p.screenshot({path:P+'/etat-chargement.png'});
+p=await neuf();await p.route('**/api/semaine',r=>r.abort());await p.goto(U+'/app/');out('erreur chargement',await has(p,'Impossible de joindre le serveur'));out('casier absent (texte restants)',await p.getByText(/restants/).count());await p.unroute('**/api/semaine');await p.getByRole('button',{name:'Réessayer'}).click();out('après Réessayer',await has(p,'paniers restants sur 40').catch(()=>0));
+p=await neuf();await p.goto(U+'/app/');await has(p,'Vos paniers');await env(p).click();for(const t of ['Choisissez au moins un panier','Choisissez un lieu de retrait','Indiquez votre prénom','Indiquez un numéro de téléphone valide'])out('saisie '+t,await has(p,t));out('contraste erreurs',await contraste(p));
+// envoi + autres refus simulés
+p=await neuf();await p.goto(U+'/app/');await has(p,'Vos paniers');await remplir(p);
+let posts=0;await p.route('**/api/commandes',async r=>{posts++;await new Promise(z=>setTimeout(z,1500));r.fulfill({status:429,contentType:'application/json',body:'{"erreur":"trop_de_demandes"}'})});
+await env(p).click();out('envoi',await has(p,'Envoi en cours'));await env(p).click({force:true});out('429',await has(p,'Trop d’essais rapprochés'));out('posts',posts);
+for(const[n,body,t]of[['500 avec message','{"erreur":"interne","message":"Message témoin."}','Message témoin'],['500 sans message','{}','Un problème est survenu']]){await p.unroute('**/api/commandes');await p.route('**/api/commandes',r=>r.fulfill({status:500,contentType:'application/json',body}));await env(p).click();out(n,await has(p,t));out('  bouton',await env(p).innerText())}
+// semaine_changee
+await p.unroute('**/api/commandes');let n=0;await p.route('**/api/commandes',r=>{n++;r.fulfill({status:409,contentType:'application/json',body:'{"erreur":"semaine_changee"}'})});const vraie=await(await fetch(U+'/api/semaine')).json();await p.route('**/api/semaine',r=>r.fulfill({contentType:'application/json',body:JSON.stringify({...vraie,vendredi:'2027-01-15',limite:'2027-01-13T20:00:00+01:00'})}));
+await env(p).click();out('semaine_changee',await has(p,'Vérifiez, puis confirmez'));out('  bouton',await env(p).innerText());out('  renvois auto',n);out('  saisie gardée',await p.getByLabel('Prénom').inputValue());await p.screenshot({path:P+'/etat-semaine-changee.png'});
+// stock et complet à l'envoi
+p=await neuf();const s2=await(await fetch(U+'/api/semaine')).json();
+// libère 5 places puis en reprend 3
+const ses=await(await fetch(U+'/api/gestion/session',{method:'POST',headers:{'content-type':'application/json'},body:'{"motDePasse":"essai-verif-phrase-42"}'})).json();const H={authorization:'Bearer '+ses.jeton};
+const liste=async()=>(await(await fetch(U+'/api/gestion/commandes?vendredi=2027-01-08',{headers:H})).json()).commandes;
+for(let i=1;i<9;i++)await post({petits:i<8?5:0+3,telephone:'065100000'+i});const gros=(await liste()).find(c=>c.petits===5);await fetch(U+'/api/gestion/commandes/'+gros.id,{method:'DELETE',headers:H});out('restants préparés',(await(await fetch(U+'/api/semaine')).json()).restants);
+await p.goto(U+'/app/');await has(p,'Vos paniers');await remplir(p,3);out('stock libre 5 restants',await p.getByText(/restants sur/).innerText());
+{const q=(await(await fetch(U+'/api/semaine')).json()).restants;await post({petits:q-2,telephone:'0699999999'})}await env(p).click();out('complet à l’envoi',await has(p,'Il ne reste que 2 paniers'));out('  saisie gardée',await p.getByLabel('Prénom').inputValue());await p.screenshot({path:P+'/etat-reste-2.png'});
+await p.getByRole('button',{name:'Retirer un petit panier'}).click();out('stock bloqué',await has(p,'Il reste 2 paniers cette semaine'));
+// Ma commande
+p=await neuf();await p.goto(U+'/app/#ma-commande');out('aucune',await has(p,'Aucune commande pour l’instant'));out('  action',await p.getByRole('button',{name:'Commander un panier'}).count());
+await p.goto(U+'/app/');await has(p,'Vos paniers');await remplir(p);await env(p).click();out('confirmée',await has(p,'Commande confirmée, Etat.'));out('contraste confirmation',await contraste(p));
+const jet=await p.evaluate(()=>localStorage.getItem('lysande.commandes'));
+const recharge=async()=>{await p.goto('about:blank');await p.goto(U+'/app/#ma-commande')};
+await p.route('**/api/ma-commande',async r=>{await new Promise(z=>setTimeout(z,1500));r.continue().catch(()=>{})});await recharge();out('chargement ma commande',await has(p,'Chargement de votre commande'));await p.unroute('**/api/ma-commande');
+await p.route('**/api/ma-commande',r=>r.abort());await recharge();out('erreur réseau',await has(p,'Impossible d’afficher votre commande. Elle reste'));out('  jeton gardé',(await p.evaluate(()=>localStorage.getItem('lysande.commandes')))===jet);await p.unroute('**/api/ma-commande');await p.getByRole('button',{name:'Réessayer'}).click();out('  après Réessayer',await has(p,'à payer sur place'));
+const ann=()=>p.getByRole('button',{name:'Annuler la commande'});
+await p.route('**/api/ma-commande',async r=>{if(r.request().method()!=='DELETE')return r.continue().catch(()=>{});await new Promise(z=>setTimeout(z,1500));r.abort()});await ann().click();await p.getByRole('button',{name:'Oui, annuler'}).click();out('annulation en cours',await has(p,'Annulation…'));out('échec annulation',await has(p,'L’annulation n’a pas été confirmée'));out('  réessayer',await p.getByRole('button',{name:'Réessayer'}).count());
+await p.unroute('**/api/ma-commande');await p.route('**/api/ma-commande',r=>r.request().method()==='DELETE'?r.fulfill({status:409,contentType:'application/json',body:'{"erreur":"trop_tard"}'}):r.continue().catch(()=>{}));await p.getByRole('button',{name:'Réessayer'}).click();out('trop_tard',await has(p,'Il n’est plus possible d’annuler'));out('  bouton retiré',await ann().count());await p.unroute('**/api/ma-commande');
+await recharge();await has(p,'à payer');
+await p.clock.setFixedTime(new Date('2027-01-06T20:00:00+01:00'));await recharge();out('après limite phrase',await has(p,'la limite était le mercredi 6'));out('  bouton',await ann().count());out('  lien Assistance',await p.getByRole('link',{name:'Assistance'}).count());await p.screenshot({path:P+'/etat-apres-limite.png'});out('contraste après limite',await contraste(p));
+await p.clock.setFixedTime(new Date('2027-01-09T10:00:00+01:00'));await recharge();out('après le vendredi : carte',await p.waitForTimeout(800).then(()=>p.getByTestId('etiquette').count()));
+await p.clock.setFixedTime(new Date('2027-01-02T10:00:00+01:00'));await p.evaluate(()=>localStorage.setItem('lysande.commandes','["'+'A'.repeat(43)+'"]'));await recharge();out('introuvable',await has(p,'Cette commande n’est plus disponible'));out('  jeton oublié',await p.evaluate(()=>localStorage.getItem('lysande.commandes')));out('  action',await p.getByRole('button',{name:'Commander un panier'}).count());
+// C20
+for(const route of ['/app/','/app/#ma-commande']){p=await neuf({viewport:{width:320,height:640}});await p.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>document.documentElement.style.fontSize='32px'));await p.goto(U+route);await p.waitForTimeout(1500);
+out('C20 '+route+' scrollWidth',await p.evaluate(()=>document.documentElement.scrollWidth));
+const cib=await p.evaluate(()=>[...document.querySelectorAll('a[href],button,[role=button],[role=radio],[role=link],input')].map(e=>{const r=e.getBoundingClientRect();return r.width?[(e.getAttribute('aria-label')||e.innerText||e.id).slice(0,25),Math.round(r.width),Math.round(r.height)]:null}).filter(x=>x&&(x[1]<44||x[2]<44)));out('  cibles <44',cib);
+const els=p.locator('input:visible, [role=radio]:visible, [role=button]:visible, button:visible');const N=await els.count();let caches=[];for(let i=0;i<N;i++){const e=els.nth(i);await e.evaluate(x=>x.scrollIntoView({block:'nearest'}));const ok=await e.evaluate(x=>{const r=x.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return x===h||x.contains(h)});if(!ok)caches.push(await e.evaluate(x=>x.getAttribute('aria-label')||x.innerText||x.id))}out('  éléments '+N+' recouverts',caches);
+await p.screenshot({path:P+'/c20'+(route.includes('ma')?'-commande':'-commander')+'.png'})}
+// C19
+p=await neuf();await p.goto(U+'/gestion');await p.getByLabel(/Mot de passe/).first().fill('essai-verif-phrase-42');await p.keyboard.press('Enter');await p.locator('#suivant').click();await has(p,'Essai');out('contraste gestion',await contraste(p));out('tel liens',await p.locator('a[href^="tel:"]').first().evaluate(a=>[a.getAttribute('href'),a.getBoundingClientRect().height]));
+await p.route('**/api/gestion/commandes**',r=>r.abort());await p.getByRole('button',{name:'Actualiser'}).click();out('gestion hors ligne',await has(p,'Impossible de joindre'));out('  noms restants',await p.getByText('Essai').count());await p.unroute('**/api/gestion/commandes**');await p.getByRole('button',{name:'Réessayer'}).click();await has(p,'Essai');
+await p.route('**/api/gestion/commandes**',r=>r.fulfill({status:401,contentType:'application/json',body:'{}'}));await p.getByRole('button',{name:'Actualiser'}).click();out('401',await has(p,'Votre session a expiré'));out('  DOM contient Essai/tel',await p.evaluate(()=>/Essai|tel:/.test(document.body.innerHTML)));await p.unroute('**/api/gestion/commandes**');
+await p.getByLabel(/Mot de passe/).first().fill('essai-verif-phrase-42');await p.keyboard.press('Enter');await p.locator('#suivant').click();await has(p,'Essai');await p.getByRole('button',{name:'Se déconnecter'}).click();await p.waitForTimeout(500);out('déconnexion : DOM',await p.evaluate(()=>/Essai|tel:/.test(document.body.innerHTML)));out('  sessionStorage',await p.evaluate(()=>sessionStorage.length));await p.goBack().catch(()=>{});
+await b.close()})().catch(e=>{console.error(e.message);process.exit(1)});

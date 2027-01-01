@@ -1,0 +1,26 @@
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+const P = '';
+const { creerServeur } = await import(P + '/server/app.js');
+const { ouvrirBase } = await import(P + '/server/base.js');
+const { chromium } = createRequire(import.meta.url)('playwright');
+const db = ouvrirBase(join(mkdtempSync(join(tmpdir(), 'd13-')), 'b.sqlite'));
+const serveur = creerServeur({ db, motDePasse: 'essai-local-d13-xx', site: P + '/site', application: P + '/app/dist', horloge: () => new Date('2027-01-04T10:00:00+01:00'), journal: () => {} });
+await new Promise((r) => serveur.listen(0, r));
+const nav = await chromium.launch();
+const page = await nav.newPage({ viewport: { width: 390, height: 844 } });
+const base = 'http://localhost:' + serveur.address().port;
+for (const [restants, attendu] of [[0, /Complet pour ce vendredi Les commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h\./], [40, /40 paniers restants sur 40 Commande jusqu’au mercredi 6 janvier à 20 h/]]) {
+  if (restants === 0) for (let i = 0; i < 8; i++) db.prepare("insert into commandes (cle, jeton_hash, vendredi, petits, grands, lieu, prenom, telephone, total, cree_le) values (?, ?, '2027-01-08', 5, 0, 'ferme', 'Essai', ?, 70, '2027-01-04')").run('c' + i, 'j' + i, '060000000' + i);
+  else db.prepare('delete from commandes').run();
+  await page.goto(base + '/');
+  await page.locator('#semaine').waitFor();
+  const t = (await page.locator('#semaine').innerText()).replace(/\s+/g, ' ');
+  console.log(t); assert.match(t, attendu);
+  if (restants === 0) await page.locator('#semaine').screenshot({ path: process.argv[2] + '/d13-complet-390.png' });
+}
+console.log('OK D13');
+await nav.close(); serveur.close(); serveur.closeAllConnections();

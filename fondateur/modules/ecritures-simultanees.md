@@ -43,6 +43,8 @@ Paiement, e-mail, transporteur : ils ne s'annulent pas avec la transaction, et l
 
 **Événements reçus.** Ils arrivent deux fois, et dans le désordre. Vérifie la signature sur le corps brut, enregistre l'identifiant de l'événement avec `unique` **dans la même transaction** que son effet, puis réponds 200. Un « payé » reçu après un « remboursé » ne rouvre rien : la condition d'état s'en charge.
 
+**Suivre un état** (colis, réparation, dossier, prêt). L'écran envoie un événement, avec une clé créée sur l'appareil, son heure et son auteur ; le serveur vérifie la transition et calcule l'état. Événement et état s'écrivent dans la même transaction. On n'efface pas : une erreur se corrige par un nouvel événement. Une preuve de remise (nom, signature, photo) ne garde que ce qui sert, réduite, sans position cachée dans le fichier, avec une durée fixée avec `juriste`.
+
 **Côté écran**, un bouton désactivé après l'appui évite des doublons, mais ne protège rien : retour arrière, second onglet et réseau qui coupe passent à côté. Le navigateur envoie une clé créée à l'ouverture du formulaire.
 
 ## 4. La rafale

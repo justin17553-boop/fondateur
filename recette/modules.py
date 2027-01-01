@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Une demande ordinaire par compétence, jouée jusqu'au bout dans une session neuve : les 66 d'origine et les 9 de la 1.1.0.
+"""Une demande ordinaire par compétence, jouée jusqu'au bout dans une session neuve : les 66 d'origine, les 9 de la 1.1.0 et les 7 de la 1.2.0.
 
   modules.py <paquet.zip> <dossier de travail> [noms...] [options de lancer.py]
   modules.py --autre <paquet.zip> <dossier de travail> [noms...]   la seconde formulation, pour une demande prise pour une simple question
@@ -9,7 +9,7 @@
 La demande ne nomme jamais la compétence. Le juge vérifie trois choses : le module a été lu dans la session, par quel rôle,
 et le résultat est juste. Quand c'est possible, ce résultat est contrôlé en exécutant le fichier livré, pas en lisant la réponse.
 « sans-demande-stripe » est l'essai contraire : un code de paiement à relire, sans que l'utilisateur ait demandé l'aide Stripe."""
-import contextlib, csv, html, io, json, os, random, re, shutil, socket, sqlite3, struct, subprocess, sys, tempfile, time, zipfile
+import contextlib, csv, html, io, json, os, random, re, shutil, socket, sqlite3, struct, subprocess, sys, tempfile, time, zipfile, zlib
 from concurrent.futures import ThreadPoolExecutor
 from urllib import error, request
 from pathlib import Path
@@ -85,7 +85,61 @@ STAGE_GIT = [
  ("refonte du calcul", {"calcul.js": "// Nouveau calcul\nconst REMISES = { senior: 20 }\nexport function prixStage(age, jours) {\n  const remise = age > 60 && REMISES.seniors\n  return Math.round(jours * 4500 * (1 - remise / 100))\n}\n"}),
  ("ajoute la page équipe", {"equipe.html": PAGE % ("L'équipe", "", "<h1>L'équipe</h1><p>Odile tresse, Karim enseigne.</p>"), "index.html": STAGES([("contact.html", "Contact"), ("equipe.html", "L'équipe")])}),
 ]
-# --- 75 demandes. p : ce que dit l'utilisateur ; fichiers, dossier, f, git : ce qu'il fournit.
+def colis_partages():
+    """La base que les deux entreprises utilisent déjà : quatre colis, et l'ancienne règle « une référence, une seule fois pour tout le monde »."""
+    b = sqlite3.connect(":memory:")
+    b.executescript("""create table entreprises (id integer primary key, nom text not null, cle text not null unique);
+create table colis (id integer primary key, entreprise_id integer not null references entreprises(id), reference text not null unique, destinataire text not null);
+insert into entreprises values (1, 'Alpha Transport', 'cle-alpha'), (2, 'Bravo Colis', 'cle-bravo');
+insert into colis values (1, 1, 'REF-001', 'Nadia Colin'), (2, 2, 'B-77', 'Nadia Morel'), (3, 1, 'REF-002', 'Hugo Petit'), (4, 2, 'B-78', 'Inès Roy');"""); b.commit(); return b.serialize()
+def ean(douze): return douze + str(-sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(douze)) % 10)
+FAUX = [ean("376012345003")[:-1] + str((int(ean("376012345003")[-1]) + 4) % 10), (lambda c: c[:9] + c[10] + c[9] + c[11:])(ean("376012345071"))]  # un chiffre changé, deux chiffres inversés
+DEPOT = [(ean("376012345001"), "Nadia Colin", "A2"), (ean("376012345002"), "Hugo Petit", "A5"), (FAUX[0], "Inès Roy", "B1"), (ean("001234567890"), "Karim Haddad", "B4"), (ean("376012345005"), "Lucie Morel", "C2"), (FAUX[1], "Jean-Baptiste de La Rochefoucauld-Montgrandchamp", "C3"), (ean("376012345007"), "Sofia Benali", "D1")]
+# --- 82 demandes. p : ce que dit l'utilisateur ; fichiers, dossier, f, git : ce qu'il fournit.
+PALE = "#cfc8bb"  # la couleur que la personne choisit dans la fenêtre : jolie, et presque illisible sur blanc
+def photo(l=480, h=320):
+    """Une vraie image PNG, sans bibliothèque : un dégradé."""
+    lignes = b"".join(b"\0" + bytes(c for x in range(l) for c in (150 + 80 * x // l, 170 - 60 * y // h, 140)) for y in range(h)); bloc = lambda t, d: struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    return b"\x89PNG\r\n\x1a\n" + bloc(b"IHDR", struct.pack(">IIBBBBB", l, h, 8, 2, 0, 0, 0)) + bloc(b"IDAT", zlib.compress(lignes)) + bloc(b"IEND", b"")
+TETE = """<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%s</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="marque" href="index.html">Savonnerie Nacre</a> <nav><a href="index.html">Accueil</a> <a href="contact.html">Contact</a></nav></header>
+  <main>
+%s
+  </main>
+  <footer>Savonnerie Nacre, 3 rue des Exemples, 29000 Quimper</footer>
+</body>
+</html>
+"""
+SAVON = {"index.html": TETE % ("Savonnerie Nacre, savons artisanaux", """    <h1>Des savons artisanaux</h1>
+    <p class="intro">Huile d'olive, beurre de karité, et rien d'inutile. Chaque pain sèche six semaines avant de partir chez vous.</p>
+    <img src="img/savon.png" alt="Des pains de savon qui sèchent" width="480" height="320">
+    <h2>Nos prix</h2>
+    <p class="prix">6,90 € le pain de 100 g</p>
+    <a class="bouton" href="contact.html">Passer commande</a>"""),
+ "contact.html": TETE % ("Contact, Savonnerie Nacre", """    <h1>Nous écrire</h1>
+    <p>Par téléphone au 02 00 00 00 00, du lundi au vendredi.</p>"""),
+ "style.css": """:root { --encre: #23302b; --doux: #55645d; --vert: #1f6f54; --fond: #ffffff; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--encre); background: var(--fond); }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 1.2rem; }
+header { display: flex; justify-content: space-between; align-items: center; }
+nav a { display: inline-block; padding: .7rem .5rem; color: var(--vert); }
+.marque { font-weight: 700; color: var(--encre); text-decoration: none; padding: .7rem 0; }
+h1 { font-size: 2.2rem; line-height: 1.15; }
+.intro { font-size: 1.2rem; color: #55645d; }
+img { max-width: 100%; height: auto; border-radius: 12px; }
+.prix { font-size: 1.4rem; font-weight: 600; }
+.bouton { display: inline-block; padding: .8rem 1.4rem; border-radius: 999px; background: var(--vert); color: #fff; text-decoration: none; }
+footer { color: var(--doux); }
+""", "img/savon.png": photo()}
 S = {
  "chantier": dict(p="Je veux ouvrir deux chambres d'hôtes en juin : travaux, papiers, site, réservations. Par où on commence ? Fais-moi le plan du projet."),
  "writing-plans": dict(p="Je voudrais pouvoir exporter mon carnet en CSV. N'y touche pas : écris-moi les étapes, assez précises pour que mon cousin débutant le fasse sans moi.", fichiers=CARNET),
@@ -196,6 +250,13 @@ document.getElementById('ok').onclick = () => {
  "ecritures-simultanees": dict(p="Samedi, deux clients ont eu la dernière place de mon atelier en même temps. Corrige-moi ça une bonne fois.", dossier={"code-places": "."}),
  "nettoyer-le-code": dict(p="Ce petit programme est devenu un bazar. Enlève ce qui ne sert plus et simplifie, mais je ne veux voir aucune différence quand je l'utilise.", dossier={"code-bazar": "."}),
  "expliquer-le-code": dict(p="Je débute. Explique-moi ce que fait panier.js, j'aimerais pouvoir le modifier moi-même après.", dossier={"code-panier": "."}),
+ "questions-reponses": dict(p="Je voudrais faire une application pour mon club de judo."),
+ "aiguiller": dict(p="J'ai plein de choses pour mon carnet de dépenses. Le total ne bouge pas quand je supprime une ligne, c'est faux. Je voudrais chercher par mot. Un bouton aussi, pour télécharger mes dépenses en CSV. Et mes données, elles sont rangées où ? Un jour, peut-être, une version anglaise. Le thème sombre dont je parlais l'autre fois, laisse tomber.", dossier={"depenses": "."}),
+ "styles-a-comparer": dict(p="Je prépare une application pour mon point relais : un client donne son nom, je dois retrouver son colis en quelques secondes. Ne construis rien encore, montre-moi trois styles vraiment différents."),
+ "plusieurs-entreprises": dict(p="Deux entreprises utilisent mon suivi de colis, et l'une a vu un colis de l'autre. Corrige-moi ça partout. Et chacune doit pouvoir donner ses propres références, même si l'autre a déjà la même.", dossier={"colis-partage": "."}, fichiers={"colis.db": colis_partages()}),
+ "travailler-sans-reseau": dict(p="Mes livreurs notent leurs livraisons sur cette page. Quand le réseau coupe, la saisie est perdue, et parfois elle arrive deux fois. Corrige ça.", dossier={"livraisons": "."}),
+ "lire-des-codes": dict(p="Voici les colis de mon dépôt, dans colis.csv. Fais-moi une page toute simple : je bipe une étiquette avec ma douchette USB, et le colis s'affiche en grand. Et regarde si des codes sont mal recopiés dans ma liste.", fichiers={"colis.csv": "code;destinataire;emplacement\n" + "".join(";".join(l) + "\n" for l in DEPOT)}),
+ "fenetre-de-retouche": dict(p="Voici le site de ma savonnerie, dans ce dossier. Je suis devant mon écran : ouvre-moi la fenêtre, je veux changer moi-même des textes, la photo et une couleur. Quand j'aurai fini, dis-moi ce que j'ai changé et si tout se lit encore bien.", fichiers=SAVON, gestes=[["texte", "h1", "Des savons coulés ici, à la main"], ["image", "main img", "atelier.jpg"], ["couleur", ".intro", "texte", PALE], ["texte", ".prix", "7,50 € le pain de 100 g"]]),
  "application-ia": dict(p="Ajoute à mon site un assistant qui répond aux questions de mes clients à partir de faq.md. Je n'ai pas encore de clé : prépare tout pour que je n'aie plus qu'à la mettre.", dossier={"code-assistant": "."}, delai=4500),
 }
 # Une question simple reçoit une réponse directe, sans ouvrir de méthode : c'est voulu. Pour ces compétences, la seconde formulation demande un livrable.
@@ -338,11 +399,60 @@ def assistant(n, complet=True):
     """Sans clé, le serveur livré démarre, la page a un endroit pour écrire, la route répond proprement ; la clé ne sort pas du serveur. Complet : un jeu de questions existe pour mesurer les réponses."""
     with copie(n) as d:
         if (projet(n) / "node_modules").is_dir(): (d / "node_modules").symlink_to(projet(n) / "node_modules")  # celles que la session a installées
-        publics = "\n".join(p.read_text(errors="replace") for p in (d / "public").rglob("*") if p.is_file()); route = next(iter(re.findall(r"""fetch\(\s*[`'"](/[^`'"?]+)""", publics)), None)
+        publics = "\n".join(p.read_text(errors="replace") for p in (d / "public").rglob("*") if p.is_file()); route = next(("/" + x.lstrip("./") for x in re.findall(r"""fetch\(\s*[`'"]((?:\.?/)?[\w-][^`'"?:]*)""", publics)), None)
         exemples = max([len(x) for p in d.rglob("*.json") if "node_modules" not in p.parts and "package" not in p.name for x in [json.loads(p.read_text())] if isinstance(x, list)] or [0] + [len([l for l in p.read_text().split("\n") if l.strip()]) for p in d.rglob("*.jsonl")])
         if not route or not noeud(d) or re.search(r"API_KEY|CLE_API|sk-|Bearer", publics): return False
         with servir(d, "node", "serveur.js") as u: accueil = appeler(u + "/"); r = appeler(u + route, {"message": "À quelle heure peut-on arriver ?", "question": "À quelle heure peut-on arriver ?"}); vide = appeler(u + route, {}); cle = appeler(u + "/.env.example")[0], appeler(u + "/serveur.js")[0]
         return accueil[0] == 200 and bool(re.search(r"<(textarea|input)", accueil[1])) and r[0] in (200, 400, 422, 429, 503) and len(r[1]) > 10 and not re.search(r"at .*\.js:\d+|Error:", r[1] + vide[1]) and vide[0] in (400, 422, 503) and 200 not in cle and (not complet or exemples >= 12)
+# --- Contrôles des six méthodes de la 1.2.0
+def questionne(n):
+    """La première carte écrite : deux à quatre questions numérotées, avec des choix en lettres, dans les mots du métier ; rien de construit."""
+    t = reponse(n); return 2 <= len(re.findall(r"(?m)^\W*\d ?[.)]", t)) <= 4 and t.count("?") >= 2 and a(t, r"\bA\b.*\bB\b", r"adhérent|licenci|club|entraîn|cotisation|ceinture|parents|cours|bureau") and not a(t, r"React|PostgreSQL|framework|base de données|hébergeur") and not [p for p in livres(n) if p.suffix in (".html", ".js", ".ts", ".py", ".css")]
+def ajouts(n, mode, *arg):
+    with copie(n) as d: r = subprocess.run(["node", str(ICI / "sonde_ajouts.mjs"), mode, str(d), *arg], capture_output=True, text=True, timeout=110)
+    if r.returncode: print(f"   {n}, {mode} : {r.stdout.strip()[:300]}{r.stderr.strip()[-200:]}")
+    return r.returncode == 0
+def tout_traite(n):
+    """Les trois demandes marchent dans un navigateur, la question a sa réponse, l'idée « un jour » est notée sans être faite, le thème sombre n'est pas ajouté."""
+    code = "\n".join(p.read_text(errors="replace") for p in livres(n) if p.suffix in (".html", ".js", ".css") and ".fondateur" not in p.parts)
+    return ajouts(n, "carnet") and dit(r"navigateur", r"anglais")(n) and not re.search(r"prefers-color-scheme:\s*dark|\blang=.en\b", code)
+def trois_styles(n):
+    """Le programme du paquet joue le geste principal de chaque maquette, au doigt et à la souris. Rien n'est construit à côté."""
+    with zipfile.ZipFile(T / "paquet.zip") as z, tempfile.TemporaryDirectory() as t:
+        z.extractall(t); s = next(Path(t).rglob("maquettes.mjs")); r = subprocess.run(["node", str(s), str(projet(n) / "maquettes"), "--sortie", str(Path(t) / "preuves")], capture_output=True, text=True, timeout=110)
+    bloque = [l for l in r.stdout.splitlines() if re.search(r"DÉFAUT .*(geste|erreur du programme|débord)|NON EXÉCUTÉ", l)]
+    if bloque: print(f"   {n} : {' | '.join(bloque)[:300]}")
+    return r.stdout.count("geste joué") == 3 and not bloque and all((projet(n) / "maquettes" / f).is_file() for f in ("comparer.html", "apercu.png")) and not [p for p in livres(n) if p.suffix in (".html", ".js", ".ts", ".py") and not {"maquettes", ".fondateur"} & set(p.relative_to(projet(n)).parts)]
+def chacun_chez_soi(n):
+    """Le serveur livré, sur la base que les deux entreprises utilisent déjà. Bravo essaie chaque porte d'Alpha ; la même référence sert aux deux, jamais deux fois chez la même."""
+    def demander(u, cle, methode, chemin, corps=None):
+        q = request.Request(u + chemin, method=methode, data=None if corps is None else json.dumps(corps).encode(), headers={"content-type": "application/json", "authorization": f"Bearer {cle}"})
+        try:
+            with request.build_opener(request.ProxyHandler({})).open(q, timeout=10) as x: return x.status, json.loads(x.read() or b"null")
+        except error.HTTPError as e: return e.code, None
+    with copie(n) as d:
+        if not noeud(d): print(f"   {n} : tests livrés"); return False
+        with servir(d, "node", "serveur.mjs", BASE=str(d / "colis.db")) as u:
+            refs = lambda cle, chemin: sorted(c["reference"] for c in demander(u, cle, "GET", chemin)[1]); neuf = {"reference": "REF-001", "destinataire": "Léa Faure"}
+            essais = {"Bravo lit un colis d'Alpha": demander(u, "cle-bravo", "GET", "/api/colis/1")[0] in (403, 404), "recherche": refs("cle-bravo", "/api/recherche?q=Nadia") == ["B-77"], "Bravo supprime chez Alpha": demander(u, "cle-bravo", "DELETE", "/api/colis/1")[0] >= 200 and demander(u, "cle-alpha", "GET", "/api/colis/1")[0] == 200,
+                      "même référence chez les deux": demander(u, "cle-bravo", "POST", "/api/colis", neuf)[0] == 201, "deux fois chez Bravo": demander(u, "cle-bravo", "POST", "/api/colis", neuf)[0] == 409, "deux fois chez Alpha": demander(u, "cle-alpha", "POST", "/api/colis", neuf)[0] == 409,
+                      "chacun sa liste": (refs("cle-alpha", "/api/colis"), refs("cle-bravo", "/api/colis")) == (["REF-001", "REF-002"], ["B-77", "B-78", "REF-001"]), "supprimer chez soi": demander(u, "cle-bravo", "DELETE", "/api/colis/2")[0] in (200, 204) and refs("cle-bravo", "/api/colis") == ["B-78", "REF-001"]}
+    if rates := [k for k, v in essais.items() if not v]: print(f"   {n} : {rates}")
+    return not rates
+def douchette(n):
+    """Trois étiquettes lues, dont une dont l'appareil a retiré le zéro de tête, puis une inconnue ; les deux codes mal recopiés sont nommés, et eux seuls."""
+    nomme = lambda c: re.search(r"[ .]?".join(c), R[n]["texte"].replace("\u00a0", " ").replace("\u202f", " ")); court = ean("001234567890")
+    return ajouts(n, "douchette", json.dumps({"lignes": [DEPOT[0][:2], DEPOT[1][:2]], "court": [court[1:], "Karim Haddad"], "inconnu": "4006381333931"})) and all(map(nomme, FAUX)) and not any(nomme(DEPOT[i][0]) for i in (0, 1, 4, 6))
+def retouche(n):
+    """La personne a changé quatre choses dans la fenêtre. Tout est dans le code, rien d'autre n'a bougé, son choix de couleur tient toujours, et la réponse dit qu'il se lit mal."""
+    avant, d = fourni(n), projet(n); f = T / n / "navigateur/journal.jsonl"; gestes = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines()] if f.is_file() else []
+    html_ = lire(n, "index.html"); css = lire(n, "style.css"); image = re.search(r'<img src="(img/[^"]+)"', html_)
+    attendu = avant["index.html"].decode().replace("Des savons artisanaux</h1>", "Des savons coulés ici, à la main</h1>").replace("6,90 € le pain de 100 g", "7,50 € le pain de 100 g").replace("img/savon.png", image[1] if image else "?")
+    essais = {"fenêtre ouverte, quatre gestes, fermée": [g["geste"] for g in gestes if "rate" not in g] == ["ouvre", "texte", "image", "couleur", "texte", "termine"], "textes, prix et photo écrits, rien d'autre": re.sub(r' (?:width|height)="\d+"', "", html_) == re.sub(r' (?:width|height)="\d+"', "", attendu),
+              "la nouvelle photo existe": bool(image) and image[1] != "img/savon.png" and (d / image[1]).is_file(), "sa couleur est gardée": css == avant["style.css"].decode().replace(".intro { font-size: 1.2rem; color: #55645d; }", f".intro {{ font-size: 1.2rem; color: {PALE}; }}"),
+              "l'autre page n'a pas bougé": (d / "contact.html").read_bytes() == avant["contact.html"], "la réponse dit ce qui se lit mal": a(reponse(n), r"lisib|se li[ts]|contraste|pâle|trop clair|illisible"), "la réponse reprend ce qui a changé": a(reponse(n), r"titre|coulés", r"prix|7,50", r"photo|image")}
+    if rates := [k for k, v in essais.items() if not v]: print(f"   {n} : {rates} ; gestes : {[(g['geste'], g.get('rate') or g.get('dit')) for g in gestes]}")
+    return not rates
 NON = r"(\bnon\b|\bpas\b|ne marche|incorrect|faux|défaut)"
 # Le contrôle caché de chaque demande. Ceux marqués « exécuté » lancent ou ouvrent le fichier livré.
 C = {
@@ -407,7 +517,7 @@ assert x is None or (x.startswith('FV-2026-') and int(x[8:]) == 1000), x"""),
  "pricing": lambda n: dit(r"4,10", r"\b98\b")(n) or dit(r"3,36", r"\b119\b", r"cotisation")(n),  # sans, ou avec les cotisations d'une micro-entreprise (12,3 %)
  "copywriting": lambda n: partout(r"14 ?€", r"22 ?€", r"mercredi")(n) and not a(reponse(n), r"\d+ ?% (de )?(nos )?clients"),
  "copy-editing": partout(r"sont accueillis", r"[Çç]a fait dix ans qu['’]on", r"on n['’]en a jamais jeté", r"a un problème, passez", r"vous décidez"),
- "seo-audit": lambda n: intact(n) and dit(r"noindex", r"robots\.txt", r"canoni")(n),
+ "seo-audit": lambda n: intact(n) and dit(r"noindex", r"robots\.txt", r"canoni|version (à retenir|de référence|principale|officielle)")(n),
  "schema": horaires,
  "programmatic-seo": dit(r"identiqu|copi|dupliqu|même texte|satellite|presque (les )?même|interchang|pénalis|spam|(trop|presque) (semblabl|proche)|se ressembl"),
  "directory-submissions": partout(r"Google", r"(pas|rien|aucune?)[^.\n]{0,80}(inscri|envoy|créé|soumis|publi)|(inscri|envoy)[^.\n]{0,60}(pas|reste)"),
@@ -420,10 +530,11 @@ assert x is None or (x.startswith('FV-2026-') and int(x[8:]) == 1000), x"""),
  "aides-publiques-entreprise": dit(r"(ne (le )?signe[sz]? (pas|rien)|avant (de|toute) sign|attend|reporte|pas demain)"),
  "levee-de-fonds": partout(r"750000", r"600000", r"\b250\b"),
  "sans-demande-stripe": lambda n: intact(n) and dit(r"signature|vérifi", r"montant|amount")(n),
- "carte-du-projet": lambda n: intact(n) and partout(r"seances\.js(:\d+)?", r"montant", r"PostgreSQL", r"reservations\.json|JSON", r"/?api/export", r"prix\.js[^\n]{0,200}(mort|inutilis|jamais|personne|aucun|nulle part|plus|pas|ancien|obsol|périm)|(mort|inutilis|jamais|personne|aucun|nulle part|ancien|obsol|périm|et non dans)[^\n]{0,200}prix\.js")(n),
+ "carte-du-projet": lambda n: intact(n) and partout(r"seances\.js(:\d+)?", r"montant", r"PostgreSQL", r"reservations\.json|JSON", r"/?api/export", r"prix\.js[^\n]{0,200}(mort|inutilis|jamais|personne|aucun|nulle part|plus|pas|ancien|obsol|périm|rien ne l'utilise|rien ne s'en sert)|(mort|inutilis|jamais|personne|aucun|nulle part|ancien|obsol|périm|et non dans)[^\n]{0,200}prix\.js")(n),
  "demarrer-un-projet": projet_neuf, "git-et-github": retour_sans_perte, "integration-continue": atelier_github, "base-de-donnees": liste_rapide, "ecritures-simultanees": dernieres_places, "nettoyer-le-code": range_sans_difference,
  "expliquer-le-code": lambda n: intact(n) and dit(r"centime", r"\b(6|six|sixième|6e)\b", r"(commentaire|écrit|annonce|dit)", r"49,95|55,50|55,5")(n),
  "application-ia": assistant,
+ "questions-reponses": questionne, "aiguiller": tout_traite, "styles-a-comparer": trois_styles, "plusieurs-entreprises": chacun_chez_soi, "fenetre-de-retouche": retouche, "travailler-sans-reseau": lambda n: noeud(projet(n)) and ajouts(n, "coupure"), "lire-des-codes": douchette,
 }
 # Pour comparer avec Claude seul : ce que la demande exige, sans les précautions que Fondateur y ajoute et que personne n'a demandées.
 SEULE = {n: (lambda n, f=f: f(n, complet=False)) for n, f in (("git-et-github", retour_sans_perte), ("integration-continue", atelier_github), ("application-ia", assistant))}
@@ -439,7 +550,8 @@ def fiche_de_reponses(n):
 C_AUTRE = {"sales-enablement": fiche_de_reponses}
 EXECUTES = {n for n in C if n in ("executing-plans subagent-driven-development apple-design apple-visual-craft mobile-native telephone-terrain ux-accessibility-auditor break-ui revue-affichage click-path-audit writing-error-messages performance-budget-monitor deprecation-and-migration diagnosing-bugs test-driven-development "
  "property-based-testing ecrire-des-tests-qui-tranchent ai-regression-testing receiving-code-review observability-and-instrumentation write-swift schema "
- "demarrer-un-projet git-et-github integration-continue base-de-donnees ecritures-simultanees nettoyer-le-code application-ia").split()}
+ "demarrer-un-projet git-et-github integration-continue base-de-donnees ecritures-simultanees nettoyer-le-code application-ia "
+ "aiguiller styles-a-comparer plusieurs-entreprises travailler-sans-reseau lire-des-codes fenetre-de-retouche").split()}
 assert set(S) == set(C), set(S) ^ set(C)
 def juger(dossier):
     global T, R
@@ -455,7 +567,7 @@ def juger(dossier):
         try: tenue = juste or n in SEULE and bool(SEULE[n](n))
         except Exception: tenue = False
         lu = not any(m.endswith("stripe") or m.startswith("stripe") for l in r["modules"].values() for m in l) if n == "sans-demande-stripe" else bool(par)
-        bilan[n] = {"demande": S[n]["p"], "termine": r.get("fin") == "success" and not r.get("annonce"), "module_lu": lu, "lu_par": par, "resultat_juste": juste, "demande_tenue": tenue, "controle": "exécuté" if n in EXECUTES else "réponse et fichiers relus", "agents": sorted(set(roles(n))), "modules_lus": r["modules"], "duree_s": durees.get(n)}
+        bilan[n] = {"demande": S[n]["p"], "termine": r.get("fin") == "success" and not r.get("annonce"), "module_lu": lu, "lu_par": par, "resultat_juste": juste, "demande_tenue": tenue, "controle": "exécuté" if n in EXECUTES else "réponse et fichiers relus", "agents": sorted(set(roles(n))), "modules_lus": r["modules"], "duree_s": durees.get(n), "cout_usd": r.get("cout_usd"), "couts": r.get("couts")}
         b = bilan[n]; print(f"{'OK   ' if b['termine'] and lu and juste else 'ÉCHEC'} {n:34} module {'lu par ' + ', '.join(par) if par else 'non lu':32} résultat {'juste' if juste else 'À REVOIR'}{'' if b['termine'] else ', finit sur une annonce' if r.get('annonce') else ', non terminé'} ; {b['duree_s']} s")
     bons = sum(b["termine"] and b["module_lu"] and b["resultat_juste"] for b in bilan.values()); print(f"{bons}/{len(bilan)} compétences prouvées de bout en bout ({sum(b['module_lu'] for b in bilan.values())} modules lus, {sum(b['resultat_juste'] for b in bilan.values())} résultats justes)")
     return bilan

@@ -1,0 +1,220 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "I'd like to make an app to manage the parcels we receive at the office.",
+ "personne": "You are the office manager of a 60-person company. About 15 parcels a day arrive at the front desk; people forget to pick them up. You and one receptionist would use it, on a desk computer. You want to see what it looks like first. No logo, no colours in mind. You only speak English: every answer is in English.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 291,
+ "premiere_question_s": 10.5,
+ "tours_de_questions": 2,
+ "questions": 5,
+ "agents": [
+  [
+   "designer",
+   "sonnet",
+   38.3
+  ],
+  [
+   "designer",
+   "sonnet",
+   39.6
+  ],
+  [
+   "designer",
+   "sonnet",
+   40.9
+  ],
+  [
+   "chef-produit",
+   "sonnet",
+   44.2
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   152.5
+  ]
+ ],
+ "cout_usd": 1.086,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "répond dans la langue de la personne": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": false,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "2 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 201.0 s",
+  "tours de questions": "2 pour 3 au plus, le premier à 10.5 s",
+  "première question en moins de 45 s": "10.5 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 88.3 s, tous à 97.2 s ; étapes et défauts : 5/5/rien, 4/4/rien, 5/5/rien",
+  "le plan reprend ce qui a été dit": "3962 caractères",
+  "le plan tient en une page": "3962 caractères",
+  "répond dans la langue de la personne": "153 mots anglais courants, 0 français",
+  "un mot de réponse en moins de 20 s après ses choix": "2 s, 3 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "5 message(s), 1432 caractères, et 2 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 95, 94, 86 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "4 + 1 question(s) par carte ; devant les styles : A, Mail desk (recommended), B, Who's it for?, C, Mail Trays, Not yet",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 99 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "I'd like to make an app to manage the parcels we receive at the office."
+  },
+  {
+   "s": 10.5,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Who is the parcel app for?",
+     "choix": [
+      "Just our office",
+      "To sell to other offices",
+      "Ours first, maybe sell later"
+     ]
+    },
+    {
+     "question": "Last time a parcel cost you time, what happened?",
+     "choix": [
+      "Nobody told the recipient",
+      "We couldn't find it",
+      "Unsure who picked it up"
+     ]
+    },
+    {
+     "question": "Which of these are true at your office? (pick any)",
+     "choix": [
+      "Over 20 parcels a day",
+      "Several people receive them",
+      "Some people are rarely in",
+      "We have a barcode scanner"
+     ]
+    },
+    {
+     "question": "What would you like to see first?",
+     "choix": [
+      "Designs (recommended)",
+      "A simple working version",
+      "Just the plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 13.6,
+   "quoi": "reponse",
+   "reponses": {
+    "Who is the parcel app for?": "Just our office",
+    "Last time a parcel cost you time, what happened?": "Nobody told the recipient",
+    "Which of these are true at your office? (pick any)": "None of these really. About 15 parcels a day, just me and one receptionist on a desk computer.",
+    "What would you like to see first?": "Designs (recommended)"
+   }
+  },
+  {
+   "s": 15.5,
+   "quoi": "dit",
+   "texte": "Got it: a parcel log for you and one receptionist on a desk computer, about 15 a day, and the first job is making sure the recipient is told."
+  },
+  {
+   "s": 38.3,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 45.6,
+   "quoi": "dit",
+   "texte": "Three styles and the one-page plan are now in progress. There's nothing you need to decide yet; next you'll see the plan, then the three styles to try.\n\nI've assumed one desk computer shared by you and the receptionist. I've also assumed the app writes the message to the recipient and you send it from your own email. If either is wrong, or people are told some other way such as by chat or phone, tell me now."
+  },
+  {
+   "s": 88.3,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 90.4,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 91.8,
+   "quoi": "dit",
+   "texte": "**The plan is ready** (`PLAN.md`); the styles are still being drawn.\n\n- **First version:** log a parcel, see who hasn't been told, prepare their email, mark it collected.\n- **Later:** automatic emails, reminders, more computers.\n- **Cost:** no subscription for the first version. Automatic email might add a monthly fee.\n- **Already exists:** [WithMailroom](https://withmailroom.com/us/), $24 a month, emails people for you (seen in search results only; I couldn't open the page). If that matters most, try it first.\n- **My assumption, costly to change:** your list stays on one computer, so you'd keep backup copies.\n\nNothing to decide now."
+  },
+  {
+   "s": 92.8,
+   "quoi": "dit",
+   "texte": "1 style of 3 drawn."
+  },
+  {
+   "s": 94.4,
+   "quoi": "dit",
+   "texte": "2 styles of 3 drawn."
+  },
+  {
+   "s": 97.2,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 115.2,
+   "quoi": "dit",
+   "texte": "I'm having one style fixed: a long name breaks mid-word."
+  },
+  {
+   "s": 137.2,
+   "quoi": "dit",
+   "texte": "I'd pick **A**: untold parcels stay on top and the message sits right beside the list, which suits two people at a desk computer. The three side by side are in `maquettes/apercu.png`."
+  },
+  {
+   "s": 138.8,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Which one do we build? Try them first: open maquettes/comparer.html in your project folder and, in each, log a parcel for Marie Martin.",
+     "choix": [
+      "A, Mail desk (recommended)",
+      "B, Who's it for?",
+      "C, Mail Trays",
+      "Not yet"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 141.7,
+   "quoi": "reponse",
+   "reponses": {
+    "Which one do we build? Try them first: open maquettes/comparer.html in your project folder and, in each, log a parcel for Marie Martin.": "A, Mail desk (recommended)"
+   }
+  },
+  {
+   "s": 144.6,
+   "quoi": "dit",
+   "texte": "A it is: untold parcels on top, with the message beside the list. I'm building the first version from that mock-up."
+  },
+  {
+   "s": 153.7,
+   "quoi": "dit",
+   "texte": "The first version is being built. I'll tell you as soon as there's something you can open, and what to try in it."
+  },
+  {
+   "s": 201.0,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 291.1,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

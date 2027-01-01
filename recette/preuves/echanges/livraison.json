@@ -1,0 +1,155 @@
+[
+ {
+  "s": 41,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "designer#1",
+  "texte": "dessine la maquette A. Lis maquettes/consigne.md (lettre A ; lis aussi B et C pour t'en écarter) et les sections 2 et 3 de <Fondateur>/modules/styles-a-comparer.md, et suis-les. Skills : aucun, liste relue. Livrable unique : maquettes/a.html. Pas de note de lot. Réponse en cinq lignes."
+ },
+ {
+  "s": 43,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "designer#2",
+  "texte": "dessine la maquette B. Lis maquettes/consigne.md (lettre B ; lis aussi A et C pour t'en écarter) et les sections 2 et 3 de <Fondateur>/modules/styles-a-comparer.md, et suis-les. Skills : aucun, liste relue. Livrable unique : maquettes/b.html. Pas de note de lot. Réponse en cinq lignes."
+ },
+ {
+  "s": 44,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "designer#3",
+  "texte": "dessine la maquette C. Lis maquettes/consigne.md (lettre C ; lis aussi A et B pour t'en écarter) et les sections 2 et 3 de <Fondateur>/modules/styles-a-comparer.md, et suis-les. Skills : aucun, liste relue. Livrable unique : maquettes/c.html. Pas de note de lot. Réponse en cinq lignes."
+ },
+ {
+  "s": 47,
+  "de": "PDG",
+  "a": "chef-produit",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "chef-produit#1",
+  "texte": "complète le plan du produit dans PLAN.md (ne l'écrase pas, garde ses lignes « Par toi »), au format de la section 4 de <Fondateur>/modules/questions-reponses.md (4 500 signes au plus, en français, « tu », sans mot de développeur). Lis aussi maquettes/consigne.md. Demande, mot pour mot : « Je veux faire une application pour la gestion de livraison. » Réponses : « Ses propres commandes » ; « À vendre à des entreprises » ; ce qui coince « Savoir où est la commande » ; « Plusieurs livreurs » ; « Les designs (conseillé) » ; ajout : « J'ai oublié de dire : je voudrais une palette de couleurs style Apple, avec un design style Apple. » Première version : petite et vraie, un appareil, sans compte ni serveur ; dis clairement ce qu'elle ne peut pas faire ainsi (les livreurs ne mettent pas à jour depuis leur propre téléphone) et à quelle étape cela arrive ; prépare la séparation par entreprise sans […]"
+ },
+ {
+  "s": 69,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "designer#1",
+  "texte": "Ajout de la personne : scan des colis et références par entreprise. Relis la fin de maquettes/consigne.md (« Ajout de la personne ») et applique-la à ta maquette a.html. Le reste de ta mission ne change pas."
+ },
+ {
+  "s": 70,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "designer#2",
+  "texte": "Ajout de la personne : scan des colis et références par entreprise. Relis la fin de maquettes/consigne.md (« Ajout de la personne ») et applique-la à ta maquette b.html. Le reste de ta mission ne change pas."
+ },
+ {
+  "s": 71,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "designer#3",
+  "texte": "Ajout de la personne : scan des colis et références par entreprise. Relis la fin de maquettes/consigne.md (« Ajout de la personne ») et applique-la à ta maquette c.html. Le reste de ta mission ne change pas."
+ },
+ {
+  "s": 73,
+  "de": "PDG",
+  "a": "chef-produit",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "chef-produit#1",
+  "texte": "Ajout de la personne à mettre dans PLAN.md, mot pour mot : « je voudrais aussi un système de scan pour tout type de colis, avec des références qu'on ajoutera dans l'application selon les entreprises. » Le scan (caméra, saisie à la main en secours) et l'ajout des références entrent dans la première version ; la séparation entre entreprises reste préparée, avec son étape. Dis en mots simples qu'un colis sans code demandera une étiquette, que la caméra d'une page web exige une adresse sécurisée (donc ce que cela implique pour essayer sur téléphone et le coût éventuel), et demande une photo de vraies étiquettes sous « Il me manque ». Module : <Fondateur>/modules/lire-des-codes.md."
+ },
+ {
+  "s": 116,
+  "de": "designer",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "designer#1",
+  "texte": "**La liste du jour** : `maquettes/a.html`. Idée : les commandes à régler en tête, on touche Martin et la réponse monte (à côté de la liste sur ordinateur). Scan ajouté : références FLR visibles et cherchables, « Scanner le colis » simulé qui remplit FLR-0108, saisie à la main possible. On y perd la vue d'ensemble de ce que porte chaque livreur. Relue dans le code seulement, pas essayée à l'écran : le contrôle reste à passer."
+ },
+ {
+  "s": 119,
+  "de": "designer",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "designer#3",
+  "texte": "Maquette C prête : `maquettes/c.html`, « Quel client ? ». Son idée : une seule grande question ; le nom ou la référence du colis fait apparaître l'état en très grand, avec une frise des étapes. Ce qu'on y perd : la vue d'ensemble, les retards ne se voient pas sans chercher ou ouvrir la liste. Ajout appliqué : références FLR-0101 à 0107, et sur « Nouvelle commande » un scan marqué « simulation » qui remplit FLR-0108, avec saisie à la main. Code relu seulement, non essayé dans un navigateur : le contrôle reste à faire."
+ },
+ {
+  "s": 123,
+  "de": "designer",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "designer#2",
+  "texte": "Maquette B, « Les tournées » : `maquettes/b.html`. Idée : une colonne (ordinateur) ou une rangée (téléphone) par livreur, avec heures en grand et avancement ; on touche la commande de Martin et la réponse s'affiche. Ajout intégré : références FLR-0101 à 0107 visibles, recherche par référence ou nom, scan simulé qui remplit FLR-0108, saisie à la main conservée. Ce qu'on y perd : c'est dense, on repère un nom à l'œil ou en le tapant, et sur téléphone il faut faire défiler pour voir tous les livreurs. Relue dans le code seulement, sans essai dans un navigateur."
+ },
+ {
+  "s": 130,
+  "de": "chef-produit",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "chef-produit#1",
+  "texte": "**Première version :** au comptoir, sur un appareil, sans compte : commandes, livreurs, états, recherche par client, et références scannées ou tapées. Un colis sans code demande une étiquette pour être scanné. **Suite :** essai en commerce, livreurs sur leur téléphone (étape 4), puis vente. **Coûts :** scanner au téléphone exige une mise en ligne sécurisée, avec accord ; tous les prix sont non vérifiés. **Existant :** [Shipday](https://shipday.com/pricing), [Dishop Fleet](https://www.appvizer.fr/operations/livraison/dishop-fleet). **Choix cher à changer :** une référence désigne un colis, pas un produit ; je propose de garder cela. **Maquettes :** la consigne oublie le scan. Fichiers dans `le projet` : `PLAN.md`, `.fondateur/00-cadrage.md`, `.fondateur/lots/1-chef-produit.md`."
+ },
+ {
+  "s": 138,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "designer#2",
+  "texte": "Un défaut à corriger dans maquettes/b.html : à 390 px, l'indication « Référence du colis ou nom » de input#cherche a un contraste de 3,69:1 (il faut 4,5:1). Éclaircis-la, rien d'autre. Réponse en une ligne."
+ },
+ {
+  "s": 140,
+  "de": "designer",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "designer#2",
+  "texte": "Contraste corrigé dans `maquettes/b.html` : l'indication de recherche est en `#aeaeb2`, plein opacité, sur `#1c1c1e` (environ 7,7:1, estimé, à confirmer par le script)."
+ },
+ {
+  "s": 140,
+  "de": "PDG",
+  "a": "designer",
+  "nature": "même agent repris",
+  "direct": false,
+  "agent": "designer#3",
+  "texte": "Un défaut à corriger dans maquettes/c.html : le champ de recherche rempli montre deux croix (la croix bleue du navigateur et la tienne). Garde une seule, la tienne, rien d'autre. Réponse en une ligne."
+ },
+ {
+  "s": 143,
+  "de": "designer",
+  "a": "PDG",
+  "nature": "rapport",
+  "direct": false,
+  "agent": "designer#3",
+  "texte": "Corrigé dans `maquettes/c.html` : la croix du navigateur est masquée, seule la mienne reste (non essayé dans un navigateur)."
+ },
+ {
+  "s": 185,
+  "de": "PDG",
+  "a": "developpeur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "developpeur#1",
+  "texte": "construis la première version de l'application de livraison dans le style choisi. Lot 2, rôle developpeur."
+ }
+]

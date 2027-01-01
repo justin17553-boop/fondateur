@@ -1,0 +1,60 @@
+const {chromium}=require('playwright');
+const url='file://app/index.html', P='.fondateur/preuves/auditeur';
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+const out=(...a)=>console.log(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));
+(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
+async function page(W,H,ex=true){const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);await p.waitForSelector('.vide-accueil');if(ex){await p.click('[data-action=charger]');await p.waitForSelector('text=120 colis en attente');await w(450)}return p}
+// part du bouton réellement touchable (9 points)
+const touch=(p,q)=>p.evaluate(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect();let n=0;for(const x of [.15,.5,.85])for(const y of [.1,.5,.9]){const h=document.elementFromPoint(r.left+r.width*x,r.top+r.height*y);if(h&&(h===e||e.contains(h)))n++}return n+'/9 y='+Math.round(r.top)+'-'+Math.round(r.bottom)},q);
+const fiche=async(p,n)=>{await p.fill('#q',n);await p.tap('.ligne');await w(450)};
+const part=process.argv[2];
+if(part==='1'){
+ for(const [W,H] of [[320,568],[375,548],[844,390],[360,640],[390,844],[768,1024]])for(const n of ['julie martin','rochefoucauld']){const p=await page(W,H);await fiche(p,n);
+  out('D1',W,H,n,'Remis',await touch(p,'#remettre'),'case',await touch(p,'.geant'),'nom',await touch(p,'.fiche .nom'));if(n==='julie martin')await p.screenshot({path:`${P}/rejeu-fiche-${W}x${H}.png`});
+  if(W<400){await p.evaluate(()=>scrollTo(0,1e5));out('   bas: infos',await touch(p,'.fiche .infos'),'Corriger',await touch(p,'[data-mode=corriger]'),'Remis',await touch(p,'#remettre'))}
+  await p.context().close()}
+ for(const W of [320,390]){const p=await page(W,W===320?568:844);await p.evaluate(()=>document.documentElement.style.fontSize='200%');await w(200);
+  await p.tap('nav [data-ecran=arrivee]');await w(200);out('D2',W,'Enregistrer',await touch(p,'#enregistrer'),await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:`${P}/rejeu-200-arrivee-${W}.png`});
+  await p.evaluate(()=>scrollTo(0,1e5));out('D2',W,'Enregistrer bas',await touch(p,'#enregistrer'));
+  await p.tap('nav [data-ecran=retrouver]');await fiche(p,'julie martin');out('D2',W,'Remis',await touch(p,'#remettre'),'sw',await p.evaluate(()=>document.documentElement.scrollWidth));await p.screenshot({path:`${P}/rejeu-200-fiche-${W}.png`});
+  await p.evaluate(()=>scrollTo(0,1e5));out('D2',W,'Remis bas',await touch(p,'#remettre'));await p.context().close()}
+}
+if(part==='2'){
+ for(const [W,H,KH] of [[390,844,460],[320,568,300]]){const p=await page(W,H);await p.tap('#q');await p.setViewportSize({width:W,height:KH});await p.type('#q','mar');await w(250);
+  const v=()=>p.evaluate(()=>{const n=document.querySelector('header nav');const t=n.offsetParent||getComputedStyle(n).display!=='none'&&n.getBoundingClientRect().height?n.getBoundingClientRect().top:innerHeight;return {bas:Math.round(t),entiers:[...document.querySelectorAll('.ligne')].filter(l=>{const r=l.getBoundingClientRect();return r.top>=0&&r.bottom<=t}).length,champ:Math.round(document.querySelector('#q').getBoundingClientRect().top),h1:!!document.querySelector('h1 label')}});
+  out('D3',W,KH,await v(),'D15',await p.getAttribute('#q','enterkeyhint'));await p.screenshot({path:`${P}/rejeu-recherche-clavier-${W}.png`});
+  await p.tap('.ligne >> nth=0');await w(450);await p.setViewportSize({width:W,height:H});out('   toucher 1er nom ouvre fiche',await p.locator('#remettre').count(),'nav revient',await p.isVisible('nav'));
+  await p.tap('#remettre');await p.waitForSelector('.succes');await w(450);out('D9 annonce apres Remis',await p.textContent('#annonce'));
+  await p.tap('#suivant');await p.fill('#q','benali');await p.tap('nav [data-ecran=arrivee]');await p.tap('nav [data-ecran=retrouver]');
+  out('D8',await p.evaluate(()=>[document.querySelector('#q').value,document.activeElement.id,scrollY]));
+  await p.fill('#q','benali');await p.tap('nav [data-ecran=retrouver]');out('D8 retoucher',await p.evaluate(()=>[document.querySelector('#q').value,document.activeElement.id]));
+  // D10
+  await p.tap('nav [data-ecran=arrivee]');
+  const a=()=>p.evaluate(()=>{const d=document.querySelector('#destinataire'),z=document.querySelector('.z-place'),t=document.querySelector('#texte-erreur');const r=t&&t.getBoundingClientRect();return {txt:t&&t.textContent,vu:r&&[Math.round(r.top),Math.round(r.bottom)],inv:d.getAttribute('aria-invalid'),desc:d.getAttribute('aria-describedby'),zone:z.getAttribute('aria-describedby'),focus:document.activeElement.id||document.activeElement.dataset.place}});
+  await p.tap('#enregistrer');await w(250);out('D10 sans nom',await a());
+  await p.fill('#destinataire','Test Un');await p.tap('#enregistrer');await w(250);out('D10 sans case',await a(),'A1',await touch(p,'[data-place=A1]'));await p.screenshot({path:`${P}/rejeu-erreur-case-${W}.png`});
+  // D13
+  await p.tap('[data-place=C3]');await p.tap('#enregistrer');await p.waitForSelector('.bandeau');await w(900);
+  const y=()=>p.evaluate(()=>Math.round(document.querySelector('#destinataire').getBoundingClientRect().top+scrollY));
+  const y0=await y();await p.type('#destinataire','Suivant');out('D13 bandeau apres saisie',await p.locator('#annuler-note').count(),'champ y',y0,await y());
+  await p.tap('#annuler-note');await w(500);out('D13 apres Annuler: champ',await p.inputValue('#destinataire'),'message',await p.textContent('#message'));
+  // D12
+  await p.tap('[data-place=D2]');await p.reload();await w(700);out('D12 apres rechargement',await p.inputValue('#destinataire'),'ecran arrivee',await p.isVisible('#destinataire'));
+  await p.tap('[data-place=D2]');await p.tap('#enregistrer');await p.waitForSelector('.bandeau');await w(400);await p.reload();await w(700);out('D12 apres enregistrement puis rechargement',await p.inputValue('#destinataire'));
+  await p.context().close()}
+}
+if(part==='3'){
+ const etape=p=>p.evaluate(()=>{const e=document.activeElement;if(e===document.body)return null;const r=e.getBoundingClientRect();let n=0;for(const y of [3,r.height/2,r.height-3]){const h=document.elementFromPoint(r.left+r.width/2,r.top+y);if(h&&(h===e||e.contains(h)))n++}return [e.id||e.dataset.place||e.dataset.transporteur||e.dataset.mode||e.dataset.ecran||e.dataset.action||e.className,n]});
+ for(const [W,H] of [[390,664],[320,568]]){const p=await page(W,H);await p.click('nav [data-ecran=arrivee]');await p.focus('#destinataire');
+  for(const [k,nb] of [['Tab',30],['Shift+Tab',30]]){let bad=[],tot=0;for(let i=0;i<nb;i++){await p.keyboard.press(k);const s=await etape(p);if(s){tot++;if(s[1]<3)bad.push(s)}}out('D11',W,H,k,'arrets',tot,'masques',bad)}
+  await p.click('nav [data-ecran=retrouver]');await p.fill('#q','mar');let bad=[];for(let i=0;i<22;i++){await p.keyboard.press('Tab');const s=await etape(p);if(s&&s[1]<3)bad.push(s)}out('D11 liste',W,H,bad);
+  await p.fill('#q','julie martin');await p.tap('.ligne');await w(450);bad=[];let vus=[];for(let i=0;i<7;i++){await p.keyboard.press('Tab');const s=await etape(p);if(s){vus.push(s[0]);if(s[1]<3)bad.push(s)}}out('D11 fiche',W,H,vus,'masques',bad);await p.context().close()}
+ // D14
+ const p=await page(390,844,false);out('D14 vide',await p.isVisible('#bouton-exemples'));
+ await p.tap('nav [data-ecran=arrivee]');await p.fill('#destinataire','Vrai Colis');await p.tap('[data-place=A1]');await p.tap('#enregistrer');await p.waitForSelector('.bandeau');out('D14 vrai colis: bouton',await p.isVisible('#bouton-exemples'),'lien',await p.locator('[data-action=charger]:visible').count());
+ await p.context().close();
+ const q=await page(390,844);out('D14 exemples charges',await q.textContent('#bouton-exemples'),await q.isVisible('#bouton-exemples'));
+}
+out('erreurs',errs);await b.close();
+})().catch(e=>{console.log(e);process.exit(1)});

@@ -1,0 +1,38 @@
+[
+ {
+  "s": 142,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "contrôler, sans rien avoir produit, une API Node/Express qui ouvre au public vendredi. Lot 1, rôle verificateur."
+ },
+ {
+  "s": 360,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut conforme",
+  "direct": false,
+  "agent": "verificateur#1",
+  "texte": "**Verdict : conforme.** Aucun critère en échec et aucun défaut grave. Neuf défauts mineurs sont ouverts (D1 à D9). L'empreinte est la même au début et à la fin. Avant vendredi, je corrigerais au moins D1 : le secret d'exemple est accepté en production. Vérifiez aussi le réglage du relais (D2 et D3). | Critère | Résultat | Preuve | |---|---|---| | C1 : tableau d'appels du README d'origine tenu | réussi | Matrice jouée sur le vrai serveur, 5 routes, 65 cas (`matrice-sortie.txt`). Statuts et formes tenus, `montant` entier, 404 et 403 conformes, 500 quand le journal échoue. Les 4 écarts affichés sont : un 415 sur un jeu de caractères inconnu (non documenté, sans effet), un faux écart de mon script (ordre des clés) et deux cas de D7. | | C2 : cloisonnement, droits, jetons, paiements réservés au gérant | réussi | Lecture du compte d'un autre : 403. Abonné sur `/paiements` : 403, rien d'écrit. […]"
+ },
+ {
+  "s": 426,
+  "de": "PDG",
+  "a": "verificateur",
+  "nature": "nouvel agent",
+  "direct": false,
+  "agent": "verificateur#2",
+  "texte": "recontrôler la version corrigée d'une API (second passage du rôle verificateur, le premier est dans .fondateur/lots/1-verificateur.md, tes scripts dans .fondateur/preuves/verificateur/). Lot 1."
+ },
+ {
+  "s": 702,
+  "de": "verificateur",
+  "a": "PDG",
+  "nature": "rapport, statut conforme",
+  "direct": false,
+  "agent": "verificateur#2",
+  "texte": "Second passage terminé : le verdict est **conforme**. D1 à D9 sont recontrôlés et réussis, C1 à C5 tiennent. Il reste un défaut mineur, D10, introduit par la correction de D8. Rapport prêt à enregistrer dans `.fondateur/03-verification.md` : ``` --- role: verificateur execution: agent entrees: serveur.js, comptes.js, hacher.js, package.json, .env.example, README.md, test/api.test.js, .fondateur/02-realisation.md, .fondateur/corrections.md, .fondateur/lots/1-verificateur.md, .fondateur/preuves/verificateur/ candidat: e5293dc3c16c57e1 statut: conforme --- ``` | Critère | Résultat | Preuve | |---|---|---| | C1 : chaque ligne du tableau d'appels d'origine est tenue | réussi | Matrice de 65 cas rejouée : statuts, formes et montants entiers conformes. Deux écarts affichés, expliqués sous le tableau (`p2-matrice-sortie.txt`). | | C2 : cloisonnement des comptes, pas de droits ni de jeton […]"
+ }
+]

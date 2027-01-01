@@ -1,0 +1,12 @@
+/ 200 text/html; charset=utf-8
+/gestion 200 text/html; charset=utf-8
+/confidentialite.html 200 text/html; charset=utf-8
+/mentions.html 200 text/html; charset=utf-8
+/assistance.html 200 text/html; charset=utf-8
+/style.css 200 text/css; charset=utf-8
+/commun.js 200 text/javascript; charset=utf-8
+/accueil.js 200 text/javascript; charset=utf-8
+/gestion.js 200 text/javascript; charset=utf-8
+/assets/app-icone.svg 200 image/svg+xml
+/assets/logo.svg 200 image/svg+xml
+/assets/visuel.svg 200 image/svg+xml

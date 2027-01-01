@@ -204,4 +204,6 @@ def main():
 
 
 if __name__ == "__main__":
+    for flux in (sys.stdout, sys.stderr):  # sous Windows, une sortie redirigée serait en cp1252
+        flux.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

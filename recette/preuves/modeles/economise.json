@@ -1,0 +1,195 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux commencer par voir à quoi ça ressemble. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "opus",
+ "etat": "terminé",
+ "duree_s": 206,
+ "premiere_question_s": 10.1,
+ "tours_de_questions": 3,
+ "questions": 6,
+ "agents": [],
+ "cout_usd": 0.989,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "styles dessinés et essayés": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true,
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": true,
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": true,
+  "cinq questions au plus avant les styles, puis une seule": true,
+  "messages courts : 180 mots au plus avant de construire": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "3 réponse(s) avant le premier fichier, 2 attendue(s) ; premier fichier à 183.6 s",
+  "tours de questions": "3 pour 3 au plus, le premier à 10.1 s",
+  "première question en moins de 45 s": "10.1 s",
+  "styles dessinés et essayés": "3 style(s), le premier à 98.0 s, tous à 98.0 s ; étapes et défauts : 3/3/rien, 3/3/rien, 3/3/rien",
+  "le plan reprend ce qui a été dit": "2063 caractères",
+  "le plan tient en une page": "2063 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "6 s, 3 s, 10 s",
+  "attente calme : quatre messages au plus avant les styles, deux de plus par message ajouté, trois s'il passe par l'aiguilleur": "2 message(s), 277 caractères, et 0 ligne(s) d'avancement",
+  "la carte des styles se suffit : où les essayer, et ce qui distingue chacun": "page nommée ; 148, 110, 106 caractères par style",
+  "cinq questions au plus avant les styles, puis une seule": "2 + 3 + 1 question(s) par carte ; devant les styles : C, Le vestiaire (conseillé), A, Quel nom ?, B, La réserve, Pas encore",
+  "messages courts : 180 mots au plus avant de construire": "le plus long : 27 mots"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis. Économise, je fais attention à ma consommation."
+  },
+  {
+   "s": 7.0,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et je m'y mets, en équipe réduite pour ménager ta consommation. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 10.1,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Les colis, on en fait quoi surtout ?",
+     "choix": [
+      "On les garde pour quelqu'un",
+      "On les livre",
+      "On les expédie",
+      "On suit ceux qu'on attend"
+     ]
+    },
+    {
+     "question": "L'application, c'est pour qui ?",
+     "choix": [
+      "Pour mon usage ou mon entreprise",
+      "À vendre à des entreprises",
+      "Les deux"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 11.8,
+   "quoi": "reponse",
+   "reponses": {
+    "Les colis, on en fait quoi surtout ?": "On les garde pour quelqu'un",
+    "L'application, c'est pour qui ?": "Pour mon usage ou mon entreprise"
+   }
+  },
+  {
+   "s": 17.7,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Retrouver où il était rangé",
+      "Noter les colis à l'arrivée",
+      "Savoir qui l'a récupéré",
+      "Des colis jamais récupérés"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ?",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en occuper",
+      "Le réseau coupe parfois",
+      "On a déjà un lecteur ou un logiciel"
+     ]
+    },
+    {
+     "question": "Par quoi on commence ?",
+     "choix": [
+      "Le code (conseillé)",
+      "Les designs",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 20.8,
+   "quoi": "reponse",
+   "reponses": {
+    "La dernière fois qu'un colis gardé t'a fait perdre du temps, c'était quoi ?": "Retrouver où il était rangé",
+    "Qu'est-ce qui est vrai chez toi ?": "Plus de 50 colis par jour, On est plusieurs à s'en occuper",
+    "Par quoi on commence ?": "Les designs"
+   }
+  },
+  {
+   "s": 24.1,
+   "quoi": "dit",
+   "texte": "Plus de 50 colis par jour, et le premier écran indiquera où chaque colis est rangé. Je dessine moi-même les trois styles, sans lancer d'agents, pour économiser.\n\n"
+  },
+  {
+   "s": 98.0,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 98.0,
+   "quoi": "fichier",
+   "nom": "maquettes/b.html"
+  },
+  {
+   "s": 98.0,
+   "quoi": "fichier",
+   "nom": "maquettes/a.html"
+  },
+  {
+   "s": 98.0,
+   "quoi": "fichier",
+   "nom": "maquettes/c.html"
+  },
+  {
+   "s": 114.4,
+   "quoi": "dit",
+   "texte": "Les trois styles marchent. Je prendrais C : à plus de 50 colis par jour, plus d'étagère à choisir à chaque arrivée."
+  },
+  {
+   "s": 117.0,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html : cherche « Martin », remets le colis, puis note une arrivée. (Images seules : maquettes/apercu.png)",
+     "choix": [
+      "C, Le vestiaire (conseillé)",
+      "A, Quel nom ?",
+      "B, La réserve",
+      "Pas encore"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 120.1,
+   "quoi": "reponse",
+   "reponses": {
+    "Lequel on construit ? Essaie-les en ouvrant maquettes/comparer.html : cherche « Martin », remets le colis, puis note une arrivée. (Images seules : maquettes/apercu.png)": "A, Quel nom ?"
+   }
+  },
+  {
+   "s": 129.7,
+   "quoi": "dit",
+   "texte": "Noté : style A. Je construis la première version directement à partir de cette maquette."
+  },
+  {
+   "s": 183.6,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 199.2,
+   "quoi": "dit",
+   "texte": "La première version de ton application marche, dans le style A. Ouvre `index.html` dans un navigateur : rien à installer, rien à payer.\n\n**Pour l'essayer**\n1. Dans **Réglages**, touche « Charger dix exemples », puis cherche « Martin » dans **Retrouver** : la case s'affiche, touche « Colis remis ».\n2. Retire les exemples, écris les noms de tes vrais emplacements (pour l'instant, A1 à D4), puis note dix vrais colis.\n3. Si tu retrouves les dix en deux minutes, c'est la bonne.\n\n**Ce qu'elle fait aussi**\n- Tu peux corriger un colis ou annuler une remise faite par erreur.\n- Elle dit si un colis a déjà été remis, et quand.\n- Elle signale les colis gardés depuis 10 jours ou plus quand tu les cherches. Ce délai est mon choix.\n\n**À savoir**\n- **Pas encore de partage entre vous :** la liste reste dans un seul navigateur, sur un seul appareil. Comme vous êtes plusieurs, c'est la prochaine étape.\n- **Fais des copies de secours :** effacer les données du navigateur efface la liste. Le bouton est dans Réglages.\n- **Noms de vraies personnes :** ils sont enregistrés sans mot de passe, donc utilise un appareil que seule ton équipe ouvre.\n\n**Vérifications :** j'ai rejoué tous ces gestes automatiquement, en taille téléphone et ordinateur, et la recherche reste immédiate avec 5 000 colis. Je n'ai essayé ni un vrai téléphone, ni le téléchargement et la reprise d'une copie. Par économie, j'ai tout fait et contrôlé moi-même, sans second avis, et je n'ai pas cherché si un logiciel existant te suffirait.\n\n**La suite, au choix**\n- **A. Tu l'essaies quelques jours (conseillé) :** ça ne consomme rien, et on ne construira ensuite que ce qui te manque vraiment.\n- **B. La même liste sur plusieurs appareils :** c'est un plus gros travail, avec des comptes et un hébergement, sans doute payant.\n- **C. Je cherche d'abord un logiciel existant :** c'est une petite recherche, utile avant de te lancer dans B.\n\nTout est noté dans `PLAN.md` pour reprendre plus tard."
+  },
+  {
+   "s": 205.2,
+   "quoi": "arrêt",
+   "texte": "le plan est accepté et la construction a commencé"
+  }
+ ]
+}

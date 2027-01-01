@@ -1,0 +1,20 @@
+vide 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+vide 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+vide 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n40 paniers restants sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":0,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+reste1 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+reste1 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+reste1 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\n1 panier restant sur 40\n\nCommande jusqu’au mercredi 6 janvier à 20 h","cases":40,"prises":39,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+complet 320 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":320,"magasins":0,"visuelY":571,"boutonY":426}
+complet 390 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":390,"magasins":0,"visuelY":459,"boutonY":314}
+complet 1440 {"texte":"Cette semaine\n\nRetrait le vendredi 8 janvier\n\nComplet pour ce vendredi\n\nLes commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.","cases":40,"prises":40,"scroll":1440,"magasins":0,"visuelY":122,"boutonY":462}
+appli Les 40 paniers sont réservés. Les commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h.
+/ liens magasins 0
+/app/ liens magasins 0
+/app/#ma-commande liens magasins 0
+/gestion liens magasins 0
+/confidentialite.html liens magasins 0
+/mentions.html liens magasins 0
+/assistance.html liens magasins 0
+faits Les légumes de saison, le vendredi, à Saint-Aubry-les-Prés Je suis maraîchère et je vous prépare des paniers de légumes de saison. Vous commandez en ligne, vous retirez le vendredi, vous payez sur place. Commander un panier Sans compte : un prénom et un téléphone suffisent. Dessin d’illustration : la composition change avec la saison. Cette semaine Retrait le vendredi 8 janvier Complet pour ce vendredi Les commandes pour le vendredi suivant ouvrent le mercredi 6 janvier à 20 h. Deux paniers Petit panier 14 € Grand panier 22 € Légumes de saison. Paiement au retrait. Comment ça marche Commandez avant le mercredi à 20 h. Après, votre commande vaut pour le vendredi suivant. Choisissez votre lieu de retrait. Venez le vendredi et payez sur place. Un empêchement ? Vous pouvez annuler jusqu’au mercredi 20 h. Il y a 40 paniers par semaine au plus, et 5 au plus par téléphone et par vendredi. Où retirer votre panier À la ferme Le vendredi de 16 h à 19 h [à compléter : adresse de la ferme] Au café Le Zinc Vert Le vendredi de 17 h à 20 h [à compléter : adresse du café] L’application Commandez depuis votre navigateur, sans rien installer. Ouvrir l’application Google Play et App Store : pas encore disponible.
+hôtes [ 'localhost:36045' ] erreurs []
+API muette visible false

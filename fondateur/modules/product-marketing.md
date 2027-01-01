@@ -7,7 +7,7 @@
 ## 1. Retrouver ou créer la fiche
 
 1. Cherche `contexte-produit.md` dans le projet. Elle existe : lis-la, annonce sa version et son dernier changement, ne touche qu'aux rubriques concernées.
-2. Sinon, préremplis-la avec l'existant, puis pose trois questions au plus : pour qui, quel problème, quelle preuve. Sans réponse, avance avec des lignes `supposé`.
+2. Sinon, préremplis-la avec l'existant, `PLAN.md` compris, puis pose trois questions au plus sur ce qui manque encore : pour qui, quel problème, quelle preuve. Produit en cours de création, ou pas de réponse : n'interroge pas, avance avec des lignes `supposé`.
 3. Plusieurs marques : une fiche par marque, chacune dans son dossier.
 4. Elle contient des informations internes : range-la à la racine du projet, ou dans `interne/` si la racine est mise en ligne. Elle ne se publie jamais.
 

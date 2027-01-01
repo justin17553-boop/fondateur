@@ -1,0 +1,16 @@
+const {ouvrir,mesures,focus,O,U}=require('./lib');
+(async()=>{
+ for(const w of [320,390]){const {b,c,p}=await ouvrir(w,w===320?568:844);
+  await p.goto(U+'/gestion');console.log(w,'login',JSON.stringify(await p.evaluate(mesures)));
+  if(w===320){await p.fill('#mdp','mauvais');await p.click('#ouvrir');await p.waitForTimeout(500);console.log(await p.locator('main').ariaSnapshot());await p.screenshot({path:`${O}/gestion-refus-${w}.png`});}
+  await p.fill('#mdp','essai-audit-telephone-1');await p.press('#mdp','Enter');await p.waitForSelector('.resume');
+  console.log(w,'liste',JSON.stringify(await p.evaluate(mesures)));await p.screenshot({path:`${O}/gestion-liste-${w}.png`,fullPage:true});
+  if(w===390){console.log(await p.locator('main').ariaSnapshot());await p.focus('#titre-liste');console.log(await focus(p,11));
+   await p.click('#suivant');await p.waitForTimeout(600);await p.screenshot({path:`${O}/gestion-suivant-${w}.png`,fullPage:true});}
+  await p.evaluate(()=>document.documentElement.style.fontSize='200%');const z=await p.evaluate(mesures);console.log(w,' 200%',z.sw,z.deb);await p.screenshot({path:`${O}/gestion-200-${w}.png`,fullPage:true});
+  await p.evaluate(()=>document.documentElement.style.fontSize='');
+  await c.setOffline(true);await p.click('#actualiser');await p.waitForTimeout(700);console.log('hors ligne',await p.locator('main').ariaSnapshot(), await p.evaluate(()=>document.activeElement.id));await p.screenshot({path:`${O}/gestion-horsligne-${w}.png`});
+  await c.setOffline(false);await p.click('#reessayer');await p.waitForTimeout(700);
+  await p.evaluate(()=>sessionStorage.setItem('gestion','x'.repeat(43)));await p.click('#actualiser');await p.waitForTimeout(700);console.log('401',await p.locator('main').ariaSnapshot(), await p.evaluate(()=>document.activeElement.id));
+  await b.close();}
+})();

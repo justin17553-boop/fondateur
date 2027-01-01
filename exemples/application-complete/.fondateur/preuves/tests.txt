@@ -1,407 +1,293 @@
-$ …/bin/npm test
-code 1
+$ npm test
+code 0
 
 
 > paniers-de-lysande@1.0.0 test
-> node --disable-warning=ExperimentalWarning --test "server/test/*.test.mjs" "app/test/*.test.mjs"
+> node --disable-warning=ExperimentalWarning --test "server/tests/*.test.js"
 
 TAP version 13
-# Subtest: parcours : commander, voir dans la liste de la maraîchère, annuler de chaque côté
-ok 1 - parcours : commander, voir dans la liste de la maraîchère, annuler de chaque côté
+# Subtest: semaine : la forme du contrat
+ok 1 - semaine : la forme du contrat
   ---
-  duration_ms: 1488.339284
+  duration_ms: 78.880371
   type: 'test'
   ...
-# Subtest: panne : réponse perdue puis nouvel essai, une seule commande
-ok 2 - panne : réponse perdue puis nouvel essai, une seule commande
+# Subtest: commander puis revoir sa commande ; rien d’autre que prénom et téléphone n’est gardé
+ok 2 - commander puis revoir sa commande ; rien d’autre que prénom et téléphone n’est gardé
   ---
-  duration_ms: 172.993498
+  duration_ms: 80.758066
   type: 'test'
   ...
-# Subtest: limite : envoyé après mercredi 20 h, rien n'est enregistré avant un second geste
-ok 3 - limite : envoyé après mercredi 20 h, rien n'est enregistré avant un second geste
+# Subtest: même clé dix fois en même temps : une seule ligne, la même réponse
+ok 3 - même clé dix fois en même temps : une seule ligne, la même réponse
   ---
-  duration_ms: 181.393698
+  duration_ms: 76.457257
   type: 'test'
   ...
-# Subtest: envois simultanés d'un même numéro : 4 paniers au plus
-ok 4 - envois simultanés d'un même numéro : 4 paniers au plus
+# Subtest: C4 : 20 demandes ensemble quand il reste 5 paniers
+ok 4 - C4 : 20 demandes ensemble quand il reste 5 paniers
   ---
-  duration_ms: 372.012813
+  duration_ms: 118.195702
   type: 'test'
   ...
-# Subtest: nouvelle commande une semaine après une réponse perdue : pas de « c'est noté » pour l'ancienne
-not ok 5 - nouvelle commande une semaine après une réponse perdue : pas de « c'est noté » pour l'ancienne
+# Subtest: complet indique ce qui reste ; la base refuse aussi une écriture directe
+ok 5 - complet indique ce qui reste ; la base refuse aussi une écriture directe
   ---
-  duration_ms: 310.143147
-  type: 'test'
-  location: 'app/test/bout-en-bout.test.mjs:97:1'
-  failureType: 'testCodeFailure'
-  error: "confirmation du 2027-01-08 affichée, rien d'enregistré pour le 2027-01-15"
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected: true
-  actual: false
-  operator: '=='
-  stack: |-
-    TestContext.<anonymous> (app/test/bout-en-bout.test.mjs:106:10)
-    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    async Test.run (node:internal/test_runner/test:1054:7)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
-  ...
-# Subtest: deux onglets : la commande du second est enregistrée, pas remplacée par celle du premier
-not ok 6 - deux onglets : la commande du second est enregistrée, pas remplacée par celle du premier
-  ---
-  duration_ms: 144.89151
-  type: 'test'
-  location: 'app/test/bout-en-bout.test.mjs:110:1'
-  failureType: 'testCodeFailure'
-  error: |-
-    Expected values to be strictly deep-equal:
-    + actual - expected
-    
-      [
-        [
-          0,
-          1,
-          'ferme'
-        ],
-    -   [
-    -     2,
-    -     0,
-    -     'cafe'
-    -   ]
-      ]
-    
-  code: 'ERR_ASSERTION'
-  name: 'AssertionError'
-  expected:
-    0:
-      0: 0
-      1: 1
-      2: 'ferme'
-    1:
-      0: 2
-      1: 0
-      2: 'cafe'
-  actual:
-    0:
-      0: 0
-      1: 1
-      2: 'ferme'
-  operator: 'deepStrictEqual'
-  stack: |-
-    TestContext.<anonymous> (app/test/bout-en-bout.test.mjs:119:10)
-    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-    async Test.run (node:internal/test_runner/test:1054:7)
-    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
-  ...
-# Subtest: dates de retrait lues sans décalage de fuseau
-ok 7 - dates de retrait lues sans décalage de fuseau
-  ---
-  duration_ms: 1.058893
+  duration_ms: 122.974044
   type: 'test'
   ...
-# Subtest: la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
-ok 8 - la limite du serveur est dite à l’heure de Paris, été comme hiver (R2)
+# Subtest: C3 : la limite change le vendredi visé, et l’ancien formulaire est prévenu
+ok 6 - C3 : la limite change le vendredi visé, et l’ancien formulaire est prévenu
   ---
-  duration_ms: 0.528361
+  duration_ms: 38.180221
   type: 'test'
   ...
-# Subtest: rappel le vendredi à 14 h de Paris, absent ensuite
-ok 9 - rappel le vendredi à 14 h de Paris, absent ensuite
+# Subtest: C3 et C6 : annulation avant la limite, effacement immédiat, répétable ; refus ensuite
+ok 7 - C3 et C6 : annulation avant la limite, effacement immédiat, répétable ; refus ensuite
   ---
-  duration_ms: 0.160864
+  duration_ms: 42.943937
   type: 'test'
   ...
-# Subtest: montants, paniers et horaires
-ok 10 - montants, paniers et horaires
+# Subtest: C6 : prénom et téléphone effacés 30 jours après le retrait, pas avant
+ok 8 - C6 : prénom et téléphone effacés 30 jours après le retrait, pas avant
   ---
-  duration_ms: 0.20564
+  duration_ms: 24.782096
   type: 'test'
   ...
-# Subtest: quantités : 4 au plus, et pas plus que le nombre libre
-ok 11 - quantités : 4 au plus, et pas plus que le nombre libre
+# Subtest: saisies refusées avec le bon champ, sans écriture
+ok 9 - saisies refusées avec le bon champ, sans écriture
   ---
-  duration_ms: 0.217136
+  duration_ms: 73.07069
   type: 'test'
   ...
-# Subtest: saisie : ordre des erreurs, et numéro jugé comme par le serveur
-ok 12 - saisie : ordre des erreurs, et numéro jugé comme par le serveur
+# Subtest: demandes illisibles, trop grandes, mauvaise méthode, jeton inconnu
+ok 10 - demandes illisibles, trop grandes, mauvaise méthode, jeton inconnu
   ---
-  duration_ms: 26.436463
+  duration_ms: 76.948407
   type: 'test'
   ...
-# Subtest: libellé juridique du bouton
-ok 13 - libellé juridique du bouton
+# Subtest: la base se rouvre : données et jetons conservés
+ok 11 - la base se rouvre : données et jetons conservés
   ---
-  duration_ms: 0.190783
+  duration_ms: 79.499821
   type: 'test'
   ...
-# Subtest: API : refus, erreur du serveur et coupure sont distingués
-ok 14 - API : refus, erreur du serveur et coupure sont distingués
+# Subtest: D1 : un vendredi qui a des commandes reste atteignable, même fermé après coup ou passé
+ok 12 - D1 : un vendredi qui a des commandes reste atteignable, même fermé après coup ou passé
   ---
-  duration_ms: 69.757606
+  duration_ms: 145.423925
   type: 'test'
   ...
-# Subtest: plafond par connexion : le message dit d’appeler, sans annoncer de durée
-ok 15 - plafond par connexion : le message dit d’appeler, sans annoncer de durée
+# Subtest: D1 : sans fermeture ni commande, ce vendredi et le suivant
+ok 13 - D1 : sans fermeture ni commande, ce vendredi et le suivant
   ---
-  duration_ms: 18.398376
+  duration_ms: 31.809374
   type: 'test'
   ...
-# Subtest: une coupure garde la clé ; seul un 201 la change
-ok 16 - une coupure garde la clé ; seul un 201 la change
+# Subtest: D3 : un numéro en +33 doit avoir exactement 9 chiffres après l’indicatif
+ok 14 - D3 : un numéro en +33 doit avoir exactement 9 chiffres après l’indicatif
   ---
-  duration_ms: 1.117703
+  duration_ms: 48.966079
   type: 'test'
   ...
-# Subtest: un refus garde la clé et ne laisse rien en attente
-ok 17 - un refus garde la clé et ne laisse rien en attente
+# Subtest: D4 : sans relais de confiance, X-Forwarded-For ne contourne pas la limite
+ok 15 - D4 : sans relais de confiance, X-Forwarded-For ne contourne pas la limite
   ---
-  duration_ms: 0.245104
+  duration_ms: 24.717564
   type: 'test'
   ...
-# Subtest: une clé en attente depuis plus d’une semaine est abandonnée
-ok 18 - une clé en attente depuis plus d’une semaine est abandonnée
+# Subtest: D4 : derrière un relais de confiance, chaque client a sa limite (dernière adresse ajoutée)
+ok 16 - D4 : derrière un relais de confiance, chaque client a sa limite (dernière adresse ajoutée)
   ---
-  duration_ms: 0.158853
+  duration_ms: 19.598333
   type: 'test'
   ...
-# Subtest: l’appareil ne garde ni prénom ni téléphone
-ok 19 - l’appareil ne garde ni prénom ni téléphone
+# Subtest: D4 : PROXY_DE_CONFIANCE vaut false par défaut et refuse une valeur inconnue
+ok 17 - D4 : PROXY_DE_CONFIANCE vaut false par défaut et refuse une valeur inconnue
   ---
-  duration_ms: 0.238079
+  duration_ms: 0.564554
   type: 'test'
   ...
-# Subtest: appareil qui ne peut rien garder : la confirmation le dit
-ok 20 - appareil qui ne peut rien garder : la confirmation le dit
+# Subtest: D5 : la gestion annule une commande, même après la limite : place libérée, coordonnées effacées
+ok 18 - D5 : la gestion annule une commande, même après la limite : place libérée, coordonnées effacées
   ---
-  duration_ms: 18.037241
+  duration_ms: 54.368863
   type: 'test'
   ...
-# Subtest: actualiser : hors réseau, annulation par la maraîchère, péremption
-ok 21 - actualiser : hors réseau, annulation par la maraîchère, péremption
+# Subtest: D6 : les adresses dont la fenêtre est passée sortent de la mémoire
+ok 19 - D6 : les adresses dont la fenêtre est passée sortent de la mémoire
   ---
-  duration_ms: 1.653052
+  duration_ms: 0.305274
   type: 'test'
   ...
-# Subtest: annuler : réussite, trop tard, sans réponse
-ok 22 - annuler : réussite, trop tard, sans réponse
+# Subtest: C5 : liste avec le mot de passe, refusée sans lui ; déconnexion et expiration
+ok 20 - C5 : liste avec le mot de passe, refusée sans lui ; déconnexion et expiration
   ---
-  duration_ms: 0.258368
+  duration_ms: 183.983702
   type: 'test'
   ...
-# Subtest: C1 : voir la semaine, commander, relire, annuler
-ok 23 - C1 : voir la semaine, commander, relire, annuler
+# Subtest: connexion limitée après des échecs, puis rouverte
+ok 21 - connexion limitée après des échecs, puis rouverte
   ---
-  duration_ms: 506.59073
+  duration_ms: 106.823972
   type: 'test'
   ...
-# Subtest: R12 et C5 : sans le bon secret, rien ; aucune réponse publique ne porte prénom ni téléphone
-ok 24 - R12 et C5 : sans le bon secret, rien ; aucune réponse publique ne porte prénom ni téléphone
+# Subtest: commandes limitées par adresse
+ok 22 - commandes limitées par adresse
   ---
-  duration_ms: 642.993534
+  duration_ms: 40.438786
   type: 'test'
   ...
-# Subtest: R3 : la date affichée n'est plus la bonne : refus sans enregistrement
-ok 25 - R3 : la date affichée n'est plus la bonne : refus sans enregistrement
+# Subtest: journal : ni prénom, ni téléphone, ni jeton, ni mot de passe, ni adresse demandée
+ok 23 - journal : ni prénom, ni téléphone, ni jeton, ni mot de passe, ni adresse demandée
   ---
-  duration_ms: 195.627438
+  duration_ms: 30.853193
   type: 'test'
   ...
-# Subtest: R4 : une commande entre en entier ou pas du tout
-ok 26 - R4 : une commande entre en entier ou pas du tout
+# Subtest: site, gestion, application et repli ; en-têtes de sécurité
+ok 24 - site, gestion, application et repli ; en-têtes de sécurité
   ---
-  duration_ms: 595.161226
+  duration_ms: 71.424599
   type: 'test'
   ...
-# Subtest: R6 : 4 paniers par numéro et par vendredi, quelle que soit l'écriture du numéro
-ok 27 - R6 : 4 paniers par numéro et par vendredi, quelle que soit l'écriture du numéro
+# Subtest: les fichiers de site/assets/ sont servis
+ok 25 - les fichiers de site/assets/ sont servis
   ---
-  duration_ms: 320.136978
+  duration_ms: 46.961459
   type: 'test'
   ...
-# Subtest: R7 : un envoi répété crée une seule commande, même après la limite
-ok 28 - R7 : un envoi répété crée une seule commande, même après la limite
+# Subtest: aucune sortie de dossier, même par lien symbolique
+ok 26 - aucune sortie de dossier, même par lien symbolique
   ---
-  duration_ms: 194.927049
+  duration_ms: 48.565599
   type: 'test'
   ...
-# Subtest: R8 : annulation jusqu'au mercredi 20 h, les places se libèrent
-ok 29 - R8 : annulation jusqu'au mercredi 20 h, les places se libèrent
+# Subtest: 5 paniers par téléphone et par vendredi, quelle que soit l’écriture du numéro
+ok 27 - 5 paniers par téléphone et par vendredi, quelle que soit l’écriture du numéro
   ---
-  duration_ms: 433.515004
+  duration_ms: 205.990396
   type: 'test'
   ...
-# Subtest: R9 : une annulation efface aussitôt prénom et téléphone, jusque dans le fichier
-ok 30 - R9 : une annulation efface aussitôt prénom et téléphone, jusque dans le fichier
+# Subtest: 20 demandes ensemble avec le même téléphone : 5 paniers, pas un de plus
+ok 28 - 20 demandes ensemble avec le même téléphone : 5 paniers, pas un de plus
   ---
-  duration_ms: 305.119136
+  duration_ms: 166.489709
   type: 'test'
   ...
-# Subtest: R11 : effacement le samedi 0 h, lignes anonymes gardées
-ok 31 - R11 : effacement le samedi 0 h, lignes anonymes gardées
+# Subtest: l’effacement à 30 jours passe même avec beaucoup de commandes le même vendredi
+ok 29 - l’effacement à 30 jours passe même avec beaucoup de commandes le même vendredi
   ---
-  duration_ms: 106.853102
+  duration_ms: 49.31108
   type: 'test'
   ...
-# Subtest: R11 : un serveur arrêté efface au redémarrage
-ok 32 - R11 : un serveur arrêté efface au redémarrage
+# Subtest: FERMETURES : la semaine et la commande passent au vendredi ouvert suivant
+ok 30 - FERMETURES : la semaine et la commande passent au vendredi ouvert suivant
   ---
-  duration_ms: 91.653172
+  duration_ms: 17.643078
   type: 'test'
   ...
-# Subtest: C4 : seuls prénom et téléphone sont enregistrés comme données de la personne
-ok 33 - C4 : seuls prénom et téléphone sont enregistrés comme données de la personne
+# Subtest: FERMETURES : liste lue depuis le réglage, vide par défaut, faute de frappe refusée
+ok 31 - FERMETURES : liste lue depuis le réglage, vide par défaut, faute de frappe refusée
   ---
-  duration_ms: 25.572424
+  duration_ms: 0.978287
   type: 'test'
   ...
-# Subtest: saisies refusées : un code, un champ, rien d'enregistré
-ok 34 - saisies refusées : un code, un champ, rien d'enregistré
+# Subtest: parcours : commander, relire, voir en gestion, annuler, ne plus voir
+ok 32 - parcours : commander, relire, voir en gestion, annuler, ne plus voir
   ---
-  duration_ms: 208.810419
+  duration_ms: 128.895251
   type: 'test'
   ...
-# Subtest: la base elle-même refuse le 41e panier et le 5e d'un numéro
-ok 35 - la base elle-même refuse le 41e panier et le 5e d'un numéro
+# Subtest: le vendredi même : la gestion montre le retrait du jour, les nouvelles commandes vont au suivant
+ok 33 - le vendredi même : la gestion montre le retrait du jour, les nouvelles commandes vont au suivant
   ---
-  duration_ms: 292.973751
+  duration_ms: 64.471697
   type: 'test'
   ...
-# Subtest: C5 : la liste exige le mot de passe ; cookie protégé ; déconnexion
-ok 36 - C5 : la liste exige le mot de passe ; cookie protégé ; déconnexion
+# Subtest: 20:00:00 pile, changements d’heure et d’année : commande et annulation basculent ensemble
+ok 34 - 20:00:00 pile, changements d’heure et d’année : commande et annulation basculent ensemble
   ---
-  duration_ms: 646.818566
+  duration_ms: 103.949444
   type: 'test'
   ...
-# Subtest: la session expire après 12 heures
-ok 37 - la session expire après 12 heures
+# Subtest: fermetures : à cheval sur l’année, et décidées après le mercredi 20 h
+ok 35 - fermetures : à cheval sur l’année, et décidées après le mercredi 20 h
   ---
-  duration_ms: 262.620988
+  duration_ms: 19.298026
   type: 'test'
   ...
-# Subtest: liste : par lieu, triée par prénom, sommes, semaine suivante, annulation
-ok 38 - liste : par lieu, triée par prénom, sommes, semaine suivante, annulation
+# Subtest: panne : base verrouillée, réponse claire sans écriture ; le même envoi passe ensuite
+ok 36 - panne : base verrouillée, réponse claire sans écriture ; le même envoi passe ensuite
   ---
-  duration_ms: 330.264879
+  duration_ms: 5024.921088
   type: 'test'
   ...
-# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
-# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
-# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
-# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
-# 2027-01-04T09:00:00.000Z refus 401 MOT_DE_PASSE_FAUX (gestion)
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (gestion)
-# Subtest: 5 mots de passe faux par quart d'heure, même en rafale
-ok 39 - 5 mots de passe faux par quart d'heure, même en rafale
+# Subtest: panne : application non construite, /app/ répond 404 et l’API reste disponible
+ok 37 - panne : application non construite, /app/ répond 404 et l’API reste disponible
   ---
-  duration_ms: 548.834943
+  duration_ms: 9.114333
   type: 'test'
   ...
-# Subtest: une autre origine ne peut pas agir sur la gestion
-ok 40 - une autre origine ne peut pas agir sur la gestion
+# Subtest: fermetures : sans paramètre, la gestion ouvre sur le prochain vendredi à retirer, pas sur un vendredi fermé
+ok 38 - fermetures : sans paramètre, la gestion ouvre sur le prochain vendredi à retirer, pas sur un vendredi fermé
   ---
-  duration_ms: 133.098493
+  duration_ms: 11.443967
   type: 'test'
   ...
-# Subtest: sans mot de passe configuré, la gestion est fermée ; un mot de passe court arrête le démarrage
-ok 41 - sans mot de passe configuré, la gestion est fermée ; un mot de passe court arrête le démarrage
+# Subtest: hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
+ok 39 - hiver : mercredi 19 h 59 min 59 s vise le vendredi de la semaine
   ---
-  duration_ms: 27.283039
+  duration_ms: 1.174261
   type: 'test'
   ...
-# Subtest: les refus de connexion et les blocages laissent une ligne au journal, sans donnée de la personne
-ok 42 - les refus de connexion et les blocages laissent une ligne au journal, sans donnée de la personne
+# Subtest: hiver : mercredi 20:00:00 vise le vendredi suivant
+ok 40 - hiver : mercredi 20:00:00 vise le vendredi suivant
   ---
-  duration_ms: 468.773026
+  duration_ms: 0.203504
   type: 'test'
   ...
-# Subtest: R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
-ok 43 - R5 : 39 pris, 20 envois de 1 en même temps sur deux processus : 1 accepté, total 40
+# Subtest: été : la limite suit l’heure de Paris (UTC+2), pas UTC
+ok 41 - été : la limite suit l’heure de Paris (UTC+2), pas UTC
   ---
-  duration_ms: 2247.969667
+  duration_ms: 0.292815
   type: 'test'
   ...
-# Subtest: l'outil d'horloge démarre à la date demandée ; le serveur normal ignore toute date passée en variable
-ok 44 - l'outil d'horloge démarre à la date demandée ; le serveur normal ignore toute date passée en variable
+# Subtest: jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
+ok 42 - jeudi à dimanche visent le vendredi suivant ; lundi celui de la semaine
   ---
-  duration_ms: 1061.53555
+  duration_ms: 0.298611
   type: 'test'
   ...
-# Subtest: R1 : à 20 h 00 min 00 s le mercredi, on passe au vendredi suivant
-ok 45 - R1 : à 20 h 00 min 00 s le mercredi, on passe au vendredi suivant
+# Subtest: le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
+ok 43 - le jour est celui de Paris : dimanche 23 h 30 UTC est déjà lundi
   ---
-  duration_ms: 1.068264
+  duration_ms: 0.163396
   type: 'test'
   ...
-# Subtest: R2 : la limite reste à 20 h à Paris lors des changements d'heure
-ok 46 - R2 : la limite reste à 20 h à Paris lors des changements d'heure
+# Subtest: la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
+ok 44 - la limite porte le décalage d’hiver ou d’été, y compris aux semaines de changement d’heure
   ---
-  duration_ms: 0.29066
+  duration_ms: 0.153372
   type: 'test'
   ...
-# Subtest: R10 : la liste montre le premier vendredi égal ou postérieur à aujourd'hui
-ok 47 - R10 : la liste montre le premier vendredi égal ou postérieur à aujourd'hui
+# Subtest: semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
+ok 45 - semaine en cours de la gestion : le prochain vendredi, aujourd’hui compris
   ---
-  duration_ms: 0.166402
+  duration_ms: 0.110631
   type: 'test'
   ...
-# Subtest: site, application, gestion et en-têtes
-ok 48 - site, application, gestion et en-têtes
+# Subtest: dates : ajout de jours à travers les années, vendredi réel seulement
+ok 46 - dates : ajout de jours à travers les années, vendredi réel seulement
   ---
-  duration_ms: 776.997963
+  duration_ms: 0.257914
   type: 'test'
   ...
-# Subtest: rien hors des trois dossiers : traversée, fichiers cachés, liens, base
-ok 49 - rien hors des trois dossiers : traversée, fichiers cachés, liens, base
-  ---
-  duration_ms: 277.480323
-  type: 'test'
-  ...
-# Subtest: dossiers absents : 404, l'API répond
-ok 50 - dossiers absents : 404, l'API répond
-  ---
-  duration_ms: 76.546843
-  type: 'test'
-  ...
-# Subtest: CORS : fermé par défaut, ouvert aux seules origines nommées
-ok 51 - CORS : fermé par défaut, ouvert aux seules origines nommées
-  ---
-  duration_ms: 110.309938
-  type: 'test'
-  ...
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
-# Subtest: 20 tentatives de commande par heure et par adresse ; réglable ; derrière un relais
-ok 52 - 20 tentatives de commande par heure et par adresse ; réglable ; derrière un relais
-  ---
-  duration_ms: 801.268686
-  type: 'test'
-  ...
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_PANIERS (commande)
-# 2027-01-13T18:59:59.000Z refus 429 TROP_DE_PANIERS (commande)
-# Subtest: 12 paniers acceptés par adresse et par vendredi ; refus et répétitions non comptés
-ok 53 - 12 paniers acceptés par adresse et par vendredi ; refus et répétitions non comptés
-  ---
-  duration_ms: 237.533272
-  type: 'test'
-  ...
-# 2027-01-04T09:00:00.000Z refus 429 TROP_DE_TENTATIVES (commande)
-# Subtest: des envois illisibles sont eux aussi arrêtés par la limite de tentatives
-ok 54 - des envois illisibles sont eux aussi arrêtés par la limite de tentatives
-  ---
-  duration_ms: 40.428559
-  type: 'test'
-  ...
-1..54
-# tests 54
+1..46
+# tests 46
 # suites 0
-# pass 52
-# fail 2
+# pass 46
+# fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 7463.765188
+# duration_ms 6356.431276

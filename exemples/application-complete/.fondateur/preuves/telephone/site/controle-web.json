@@ -1,0 +1,15 @@
+{
+  "cible": "http://localhost:46457/",
+  "date": "2027-01-01T04:08:25.531Z",
+  "largeurs": [
+    320,
+    390,
+    768
+  ],
+  "zoom": "200 % (640 px)",
+  "axe": "absent, règles axe non jouées",
+  "defauts": [],
+  "infos": [
+    "clavier à 768 px : 8 arrêt(s) de tabulation pour 8 contrôle(s) visible(s)"
+  ]
+}

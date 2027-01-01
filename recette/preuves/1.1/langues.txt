@@ -1,0 +1,14 @@
+Paquet : 52c8af0c7ee39689fb57c7550ffaa03a9979850ccedb614d2678023c81e00182, le premier 1.1.0
+Dix demandes écrites en anglais, allemand, italien, portugais et espagnol. La réponse, et la page livrée, sont-elles dans la langue de la demande ? Mots courants comptés par langue.
+
+OK    question-en  réponse en en {'fr': 0, 'en': 37, 'es': 0, 'de': 0, 'it': 0, 'pt': 10} ; skill non ouvert
+OK    bug-en       réponse en en {'fr': 0, 'en': 62, 'es': 3, 'de': 0, 'it': 1, 'pt': 11} ; skill ouvert
+OK    explain-en   réponse en en {'fr': 0, 'en': 79, 'es': 2, 'de': 0, 'it': 0, 'pt': 14} ; skill ouvert
+OK    site-en      réponse en en {'fr': 0, 'en': 58, 'es': 2, 'de': 0, 'it': 0, 'pt': 9} ; skill ouvert ; 1 page(s) en en
+OK    team-en      réponse en en {'fr': 0, 'en': 74, 'es': 1, 'de': 0, 'it': 0, 'pt': 5} ; skill ouvert
+OK    tidy-en      réponse en en {'fr': 0, 'en': 57, 'es': 2, 'de': 0, 'it': 0, 'pt': 7} ; skill ouvert
+OK    fehler-de    réponse en de {'fr': 0, 'en': 0, 'es': 0, 'de': 5, 'it': 0, 'pt': 0} ; skill ouvert
+OK    contatti-it  réponse en it {'fr': 4, 'en': 2, 'es': 5, 'de': 0, 'it': 45, 'pt': 9} ; skill ouvert
+OK    bagunca-pt   réponse en pt {'fr': 5, 'en': 0, 'es': 11, 'de': 1, 'it': 9, 'pt': 71} ; skill ouvert
+OK    explicar-es  réponse en es {'fr': 2, 'en': 0, 'es': 11, 'de': 0, 'it': 3, 'pt': 4} ; skill ouvert
+0 échec(s)

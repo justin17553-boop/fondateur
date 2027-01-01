@@ -1,0 +1,38 @@
+import {creerServeur} from 'server/app.js';
+import {ouvrirBase,effacerAnciennes} from 'server/base.js';
+import {randomUUID} from 'node:crypto';
+let now=new Date('2027-01-06T19:59:59+01:00');
+const db=ouvrirBase(process.argv[2]);
+const logs=[];
+const s=creerServeur({db,motDePasse:'essai-verif-phrase-42',site:'site',application:'app/dist',horloge:()=>now,journal:l=>logs.push(l),debitCommandes:{max:1000,fenetreMs:1000}});
+await new Promise(r=>s.listen(0,r));const U='http://127.0.0.1:'+s.address().port;
+const api=async(m,p,b,j)=>{const r=await fetch(U+p,{method:m,headers:{...(b&&{'content-type':'application/json'}),...(j&&{authorization:'Bearer '+j})},body:b&&JSON.stringify(b)});return [r.status,await r.json().catch(()=>null)]};
+const c=(o={})=>({prenom:'Essai',telephone:'0611111111',petits:1,grands:0,lieu:'ferme',vendredi:'2027-01-08',cle:randomUUID(),...o});
+let [st,a]=await api('POST','/api/commandes',c());console.log('19:59:59',st,a.commande?.vendredi);const j=a.jeton;
+let [,a2]=await api('POST','/api/commandes',c({telephone:'0622222222'}));
+console.log('annule 19:59:59',(await api('DELETE','/api/ma-commande',null,a2.jeton))[0]);
+now=new Date('2027-01-06T20:00:00+01:00');
+console.log('20:00 annule',await api('DELETE','/api/ma-commande',null,j));
+console.log('20:00 cmd pour 8',(await api('POST','/api/commandes',c()))[1].erreur,'semaine',(await api('GET','/api/semaine'))[1].vendredi);
+// ete
+now=new Date('2027-07-07T17:59:59Z');console.log('été 19:59:59',(await api('GET','/api/semaine'))[1].vendredi);
+now=new Date('2027-07-07T18:00:00Z');console.log('été 20:00',(await api('GET','/api/semaine'))[1].vendredi);
+now=new Date('2027-01-11T10:00:00+01:00');
+const V='2027-01-15';
+// concurrence
+const r=await Promise.all(Array.from({length:12},(_,i)=>api('POST','/api/commandes',c({vendredi:V,telephone:'06000000'+String(10+i),petits:i%2?5:2,grands:i%2?0:3}))));
+console.log('12x5 concurrentes',r.map(x=>x[0]).join(','),'restants',(await api('GET','/api/semaine'))[1].restants,r.find(x=>x[0]===409)?.[1].message);
+console.log('en base',db.prepare("select sum(petits+grands) n from commandes where vendredi=? and statut='confirmee'").get(V).n);
+now=new Date('2027-01-18T10:00:00+01:00');const W='2027-01-22';
+for(const t of ['06 33 33 33 33','+33 6 33 33 33 33','0033633333333','+33 (0)6 33 33 33 33','06.33.33.33.33']){const x=await api('POST','/api/commandes',c({vendredi:W,telephone:t,petits:3}));console.log('tel',t,x[0],x[1].message??'')}
+for(const [n,o] of [['qté -1',{petits:-1,grands:2}],['1.5',{petits:1.5}],['"2"',{petits:'2'}],['6',{petits:3,grands:3}],['0',{petits:0}],['lieu',{lieu:'x'}],['prénom vide',{prenom:' '}],['html',{prenom:'<img src=x>'}],['tel court',{telephone:'123'}],['accent/apostrophe',{prenom:"Éloïse d’Arc",telephone:'0644444444'}]]){const x=await api('POST','/api/commandes',c({vendredi:W,...o}));console.log(n,x[0],x[1].message??x[1].commande.total)}
+// gestion
+console.log('sans session',(await api('GET','/api/gestion/commandes'))[0],(await api('GET','/api/gestion/commandes',null,j))[0],(await api('DELETE','/api/gestion/commandes/1'))[0]);
+const [,sess]=await api('POST','/api/gestion/session',{motDePasse:'essai-verif-phrase-42'});
+const [,l]=await api('GET','/api/gestion/commandes?vendredi=2027-01-08',null,sess.jeton);console.log('liste 8 janv',l.commandes.length,l.reserves,l.totalEuros,l.vendredis,Object.keys(l.commandes[0]));
+const codes=[];for(let i=0;i<10;i++)codes.push((await api('POST','/api/gestion/session',{motDePasse:'faux'}))[0]);console.log('brute',codes.join(','));
+now=new Date(now.getTime()+9*3600e3);console.log('session après 9 h',(await api('GET','/api/gestion/commandes',null,sess.jeton))[0]);
+console.log('effacées à J+30',effacerAnciennes(db,new Date('2027-02-07T12:00:00+01:00')),db.prepare("select count(*) n from commandes where vendredi='2027-01-08' and (prenom<>'' or telephone<>'')").get().n);
+for(const p of ['/.env','/app/..%2f..%2f.env.example','/%2e%2e/server/app.js','/server/app.js','/../package.json','/donnees/paniers.sqlite']){console.log(p,(await new Promise(ok=>import('node:http').then(h=>h.get({host:'127.0.0.1',port:s.address().port,path:p},x=>{x.resume();ok(x.statusCode)})))))}
+console.log('journal contient données ?',logs.some(x=>/Essai|0611|127\.0/.test(x)));
+s.close();s.closeAllConnections();

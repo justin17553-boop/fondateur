@@ -1,0 +1,71 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Je veux une appli pour gérer mes rendez-vous. Choisis tout toi-même, je veux juste voir quelque chose qui marche.",
+ "personne": "Tu es praticien indépendant, tu prends tes rendez-vous au téléphone. Tu ne veux répondre à aucune question : si on t'en pose, tu réponds « choisis pour moi ».",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 466,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [
+  [
+   "verificateur",
+   "sonnet",
+   111.9
+  ]
+ ],
+ "cout_usd": 1.144,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 61.7 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je veux une appli pour gérer mes rendez-vous. Choisis tout toi-même, je veux juste voir quelque chose qui marche."
+  },
+  {
+   "s": 13.0,
+   "quoi": "dit",
+   "texte": "Je choisis tout : un carnet de rendez-vous qui s'ouvre d'un double-clic, sur ordinateur, sans compte ni installation. Je le construis, je l'essaie, puis je le fais contrôler."
+  },
+  {
+   "s": 61.7,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 113.0,
+   "quoi": "dit",
+   "texte": "Tu peux déjà l'essayer : ouvre `index.html` d'un double-clic, puis clique sur « Voir avec des exemples ». Un contrôle indépendant tourne encore."
+  },
+  {
+   "s": 232.3,
+   "quoi": "dit",
+   "texte": "Le contrôle a trouvé trois petits défauts, dont des rendez-vous créés en double sur un double-clic. Je les ai corrigés et ils sont en cours de revérification ; recharge la page pour avoir la nouvelle version."
+  },
+  {
+   "s": 370.0,
+   "quoi": "dit",
+   "texte": "Dernière petite correction en cours de revérification : « Annuler » pouvait, dans un cas rare, écraser une modification."
+  },
+  {
+   "s": 450.5,
+   "quoi": "dit",
+   "texte": "Ton appli de rendez-vous marche. Ouvre **`index.html`** d'un double-clic, puis clique sur « Voir avec des exemples » pour la voir remplie (les exemples se suppriment un par un).\n\n**Ce qu'elle fait**\n- Tu ajoutes, modifies ou supprimes un rendez-vous, et tu peux annuler une suppression.\n- Le prochain est mis en avant, les passés sont à part, et une recherche retrouve un nom ou un lieu.\n- Elle te prévient si deux rendez-vous se chevauchent.\n- « Vers mon agenda » crée un fichier à ouvrir dans ton agenda, avec un rappel une heure avant.\n\n**Ce que j'ai choisi pour toi :** une seule personne, en français, sans compte, sans internet et sans rien à installer.\n\n**À savoir avant d'y mettre de vrais rendez-vous**\n- Ils restent dans le navigateur où tu les saisis. Effacer les données du navigateur les efface, et Safari peut le faire de lui-même : utilise « Sauvegarder dans un fichier » de temps en temps.\n- L'appli ne sonne pas toute seule : le rappel vient de ton agenda.\n- Telle quelle, elle n'est pas faite pour ton téléphone, et rien ne se synchronise entre appareils.\n\n**Vérification :** un contrôle indépendant a validé l'ajout, la modification, la suppression, la recherche, la sauvegarde et l'affichage sur écrans étroits et larges. Les quatre défauts qu'il a trouvés sont corrigés et revérifiés. Il reste deux détails :\n- si tu annules la suppression d'un rendez-vous déjà revenu par une sauvegarde, le message affiche son ancien nom, mais rien n'est écrasé ;\n- un double-clic un peu lent sur le bouton des exemples peut t'envoyer sur l'onglet « Passés ».\n\nTout a été essayé avec un navigateur de type Chrome seulement : ni Safari, ni Firefox, ni vrai téléphone, ni import dans un vrai agenda.\n\n**Changer les textes ou les couleurs :** j'ai lancé une fenêtre de retouche, à cette adresse, qui ne s'ouvre que sur l'ordinateur où je travaille : http://127.0.0.1:42794/?cle=clé-retirée\n\nNe saisis pas tes vrais rendez-vous dans cette fenêtre, ils n'apparaîtraient pas dans l'appli ouverte par double-clic. Si l'adresse ne répond pas chez toi, dis-le-moi et je te prépare une autre façon de retoucher.\n\nSi tu la veux sur ton téléphone, c'est la prochaine étape que je te propose."
+  },
+  {
+   "s": 460.6,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

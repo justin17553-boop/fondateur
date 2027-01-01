@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F7F1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Gestion&nbsp;: Les Paniers de Lysande</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/commun.js" defer></script>
+<script src="/gestion.js" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete etroit"><p class="marque"><img src="/assets/logo.svg" alt="" width="40" height="40"><span translate="no">Les Paniers de Lysande</span></p></header>
+<main id="contenu" class="gestion" tabindex="-1">
+<noscript><p class="alerte">Cette page a besoin de JavaScript pour afficher la liste.</p></noscript>
+
+<section id="connexion" hidden>
+<h1 id="titre-connexion" tabindex="-1">Commandes de la semaine</h1>
+<p id="expiree" class="bandeau" role="status" hidden></p>
+<form id="formulaire" method="post" novalidate>
+<label for="mdp">Mot de passe</label>
+<input id="mdp" name="motDePasse" type="password" autocomplete="current-password" spellcheck="false" aria-describedby="mdp-erreur">
+<p id="mdp-erreur" class="erreur" role="alert"></p>
+<button id="ouvrir" class="bouton" type="submit">Ouvrir la liste</button>
+</form>
+</section>
+
+<section id="liste" hidden>
+<h1 id="titre-liste" tabindex="-1">Commandes de la semaine</h1>
+<div class="choix" role="group" aria-label="Semaine affichée">
+<button type="button" class="bouton secondaire" id="ce" aria-pressed="true">Ce vendredi</button>
+<button type="button" class="bouton secondaire" id="suivant" aria-pressed="false">Vendredi suivant</button>
+</div>
+<div id="autres" class="autres" hidden><label for="autre">Autre vendredi</label><select id="autre"></select></div>
+<p id="etat" role="status"></p>
+<div id="panne" class="alerte" role="alert" hidden><p id="panne-texte"></p><button type="button" class="bouton secondaire" id="reessayer">Réessayer</button></div>
+<div id="contenu-liste"></div>
+<div class="actions">
+<button type="button" class="bouton secondaire" id="actualiser">Actualiser</button>
+<button type="button" class="bouton secondaire" id="sortir">Se déconnecter</button>
+</div>
+</section>
+
+<dialog id="confirmation" aria-labelledby="confirmation-titre" aria-describedby="confirmation-detail">
+<h2 id="confirmation-titre"></h2>
+<p id="confirmation-detail"></p>
+<div class="actions">
+<button type="button" class="bouton secondaire" id="garder" autofocus>Garder la commande</button>
+<button type="button" class="bouton secondaire danger" id="confirmer">Oui, annuler</button>
+</div>
+</dialog>
+</main>
+
+</body>
+</html>

@@ -58,6 +58,7 @@ app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res)
 
 - La signature se vérifie sur le corps **brut** : un `express.json()` placé avant la fait échouer.
 - Le même message peut arriver deux fois, et deux messages peuvent parler de la même vente : une seule livraison par session.
+- Les messages arrivent dans le désordre. Un remboursement reçu avant que la vente existe chez toi : réponds par une erreur, il reviendra. Un litige reçu après un remboursement n'efface pas « remboursé ».
 - La livraison échoue (base indisponible) : réponds par une erreur, Stripe renverra le message. Express 5 le fait seul ; avec Express 4, passe l'erreur à `next`.
 - N'écoute que les événements que tu traites.
 - Le prix est choisi par le serveur, jamais reçu du navigateur. Les montants sont des entiers dans la plus petite unité de la devise.

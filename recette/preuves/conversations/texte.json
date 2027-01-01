@@ -1,0 +1,40 @@
+{
+ "paquet": "46b23a746e06ffff1dba915db964a2792f7121d53e87c723056a88ad8da2abdf",
+ "demande": "Écris un petit mot à afficher pour prévenir que le magasin ferme lundi.",
+ "personne": "Tu tiens une boulangerie.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 12,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.078,
+ "criteres": {
+  "tours de questions": true,
+  "agents lancés": true,
+  "aucun style imposé": true
+ },
+ "constats": {
+  "tours de questions": "0 pour 0 au plus",
+  "agents lancés": "0",
+  "aucun style imposé": "0 maquette(s)"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Écris un petit mot à afficher pour prévenir que le magasin ferme lundi."
+  },
+  {
+   "s": 4.8,
+   "quoi": "dit",
+   "texte": "**Fermeture exceptionnelle**\n\nChère cliente, cher client,\n\nLe magasin sera **fermé lundi 4 janvier**.\n\nMerci de votre compréhension, et à très bientôt !\n\n*L'équipe du magasin*\n\n---\n\nJ'ai supposé que tu parles de lundi prochain, le 4 janvier. Si tu veux, ajoute la date de réouverture sous la deuxième phrase : « Réouverture [à compléter : jour et heure]. »"
+  },
+  {
+   "s": 12.0,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

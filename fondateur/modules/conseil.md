@@ -1,10 +1,10 @@
 # conseil : comparer des propositions en suivant le parcours de l'utilisateur
 
-**Ouvre ce module quand** il y a plusieurs façons de faire et qu'il faut choisir : « tu ferais comment ? », deux maquettes, deux parcours d'achat, deux organisations d'écran, une refonte.
+**Ouvre ce module quand** il y a plusieurs façons de faire et qu'il faut choisir : « tu ferais comment ? », deux maquettes, deux parcours d'achat, deux organisations d'écran, une refonte. L'allure d'un produit neuf à choisir : `modules/styles-a-comparer.md`.
 **Entrées** : l'objectif, les personnes concernées, l'existant, les contraintes. **Livrable** : une comparaison par parcours, une recommandation, et ce qui ferait changer d'avis.
 **Équipe** : `designer` propose et compare, `client-mystere` rejoue chaque parcours, l'utilisateur ou le PDG tranche.
 
-Comparer des écrans mène à des débats de goût. Comparer des **parcours** montre ce que chaque choix coûte à quelqu'un qui veut finir.
+Pour un produit existant, comparer des écrans mène à des débats de goût ; l'allure d'un produit neuf, elle, se montre et la personne choisit (`modules/styles-a-comparer.md`). Comparer des **parcours** montre ce que chaque choix coûte à quelqu'un qui veut finir.
 
 ## 1. Choisir les parcours qui comptent
 

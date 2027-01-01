@@ -1,6 +1,6 @@
 # Sources
 
-Relevé du 28 décembre 2026, complété le 31 pour la version 1.1.0. La recherche GitHub a listé 390 dépôts (skills, agents, outils pour assistants), puis 658 autres par métier : comptabilité, tableurs, documents, magasins d'applications, droit, tests, données publiques, équipes d'agents. Une centaine a été ouverte et lue, en lecture seule.
+Relevé du 28 décembre 2026, complété le 31 pour les versions 1.1.0 et 1.2.0. La recherche GitHub a listé 390 dépôts (skills, agents, outils pour assistants), puis 658 autres par métier : comptabilité, tableurs, documents, magasins d'applications, droit, tests, données publiques, équipes d'agents. Une centaine a été ouverte et lue, en lecture seule.
 
 Pour la 1.1.0, une troisième recherche a listé 1 102 dépôts autour du code, certains déjà vus : 25 ont été copiés et lus, une trentaine d'outils en ligne de commande ont été essayés sur des projets à défauts plantés (partie 3).
 
@@ -13,17 +13,17 @@ Pour la 1.1.0, une troisième recherche a listé 1 102 dépôts autour du code, 
 | lu | a servi à comparer, rien n'en est repris |
 | écarté | non retenu, avec la raison |
 
-## 1. Repris dans les 75 modules
+## 1. Repris dans les 82 modules
 
 | Source | Commit | Licence | Modules (en italique : quelques repères seulement) |
 |---|---|---|---|
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `52e78c716af7` | MIT | signup, onboarding, paywalls, product-marketing, customer-research, pricing, copywriting, copy-editing, seo-audit, schema, programmatic-seo, directory-submissions, lead-magnets, sales-enablement, prospecting, cold-email, churn-prevention, analytics |
-| [obra/superpowers](https://github.com/obra/superpowers) | `522986dabe61` | MIT | writing-plans, executing-plans, dispatching-parallel-agents, subagent-driven-development, *diagnostic-avant-hypothese*, test-driven-development, requesting-code-review, receiving-code-review, verification-before-completion |
+| [obra/superpowers](https://github.com/obra/superpowers) | `522986dabe61` | MIT | writing-plans, executing-plans, dispatching-parallel-agents, subagent-driven-development, *questions-reponses*, *diagnostic-avant-hypothese*, test-driven-development, requesting-code-review, receiving-code-review, verification-before-completion |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `702dac3bb228` | MIT | *ux-accessibility-auditor*, *performance-budget-monitor*, api-and-interface-design, deprecation-and-migration, code-review-and-quality, observability-and-instrumentation, *publication* |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `3ee2f065beba` | MIT | apple-design, mobile-native, break-ui, write-swift |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | `c8b882174a4a` | CC BY-SA 4.0 | property-based-testing, insecure-defaults, differential-review, supply-chain-risk-auditor |
 | [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | `3811632ed105` | MIT | click-path-audit, change-impact, ai-regression-testing |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad362af` | MIT | handoff, diagnosing-bugs |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `558baad362af` | MIT | handoff, diagnosing-bugs, *questions-reponses*, *styles-a-comparer* |
 | [retieedra-profound/skills-marketing-library](https://github.com/retieedra-profound/skills-marketing-library) | `0c52eaafdf00` | MIT | copywriting, copy-editing |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | `7528e550e570` | MIT | *apprendre* |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `cf40f6eb937e` | MIT | find-skills |
@@ -49,10 +49,35 @@ Pour la 1.1.0, une troisième recherche a listé 1 102 dépôts autour du code, 
 | [kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net) | `13ad120bc542` | MIT | *git-et-github* |
 | [Farenhytee/database-sentinel](https://github.com/Farenhytee/database-sentinel) | `8ee8883591ce` | MIT ; trois dossiers sous AGPL-3.0, non repris | *base-de-donnees* |
 | [saurabhkumar8112/cyclomatic-complexity-skill](https://github.com/saurabhkumar8112/cyclomatic-complexity-skill) | `567886f48506` | Apache-2.0 | *nettoyer-le-code* |
+| [github/spec-kit](https://github.com/github/spec-kit) | `571736d35db0` | MIT | *questions-reponses* |
+| [gsd-build/get-shit-done](https://github.com/gsd-build/get-shit-done) | `bdcaab2c752d` | MIT | *questions-reponses* |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | `9d992431514c` | MIT | *questions-reponses*, *styles-a-comparer* |
+| [masalopezjorge/proto-kit](https://github.com/masalopezjorge/proto-kit) | `cad40088caff` | MIT | *questions-reponses* |
+| [tzafrir/human-in-the-loop](https://github.com/tzafrir/human-in-the-loop) | `d8df5ff0ddc0` | MIT | *questions-reponses* |
+| [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | `38950fa93346` | MIT | *styles-a-comparer* |
+| [adrianpartain59/tenfold](https://github.com/adrianpartain59/tenfold) | `9a1d3c04f63d` | MIT | *styles-a-comparer* |
+| [0xEl1yahu/queue-switchclaude](https://github.com/0xEl1yahu/queue-switchclaude) | `f23e536edfdc` | MIT | *aiguiller* |
+| [olivieropinotti/orchestrator-skill](https://github.com/olivieropinotti/orchestrator-skill) | `a897bbfc06be` | MIT | *aiguiller* |
+| [butterpurse-dot/fleet-ledger](https://github.com/butterpurse-dot/fleet-ledger) | `2a91dfd522e2` | MIT | *aiguiller* |
+| [steveyegge/gastown](https://github.com/steveyegge/gastown) | `c781c1204077` | MIT | *aiguiller* |
+| [xurxodev/skills](https://github.com/xurxodev/skills) | `bba67d0380e2` | MIT | *aiguiller* |
+| [JeffersonMFti/saas-multitenant-do-zero](https://github.com/JeffersonMFti/saas-multitenant-do-zero) | `854d40a6ba6f` | MIT | *plusieurs-entreprises* |
+| [TowerTKL/multi-tenant-rls](https://github.com/TowerTKL/multi-tenant-rls) | `83688d8e519a` | MIT | *plusieurs-entreprises* |
+| [tashen247/field-inspections-mobile](https://github.com/tashen247/field-inspections-mobile) | `5f072353b614` | MIT | *travailler-sans-reseau* |
+| [abiekaputra/tapak](https://github.com/abiekaputra/tapak) | `2f5e841a7d47` | MIT | *travailler-sans-reseau* |
+| [brelnosse/low-bandwidth-app-dev](https://github.com/brelnosse/low-bandwidth-app-dev) | `50afdb558e76` | MIT | *travailler-sans-reseau* |
+| [Sec-ant/barcode-detector](https://github.com/Sec-ant/barcode-detector) | `7b84ddfd6853` | MIT | *lire-des-codes* |
+| [NielsLeenheer/KeyboardBarcodeScanner](https://github.com/NielsLeenheer/KeyboardBarcodeScanner) | `6eb538385f6f` | MIT | *lire-des-codes* |
+| [metafloor/bwip-js](https://github.com/metafloor/bwip-js) | `4dcf6129ba4b` | MIT | *lire-des-codes* |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | `98b3a9d307d5` | Apache-2.0 | *questions-reponses*, *styles-a-comparer* |
+| [pdrakeweb/app-development-skill](https://github.com/pdrakeweb/app-development-skill) | `de48e48ccb69` | Apache-2.0 | *aiguiller* |
+| [supabase/supabase](https://github.com/supabase/supabase) | `e8ff22121786` | Apache-2.0 | *plusieurs-entreprises* |
 
-Des **66 compétences de l'inventaire d'origine**, 49 viennent d'un original public du même nom. Pour les 17 autres, aucun original public réutilisable n'a été trouvé, et la méthode a été écrite pour Fondateur (un projet public porte le nom ux-accessibility-auditor, mais sans licence : rien n'en est repris, partie 6) : chantier, conseil, apprendre, scanner-skills, apple-visual-craft, telephone-terrain, ux-accessibility-auditor, revue-affichage, performance-budget-monitor, diagnostic-avant-hypothese, ecrire-des-tests-qui-tranchent, comme-codex, controle, verifier-le-livrable, publication, aides-publiques-entreprise, levee-de-fonds. La différence de portée avec chaque original est écrite en bas de son module et dans le rapport de recette.
+Des **66 compétences de l'inventaire d'origine**, 49 viennent d'un original public du même nom. Pour les 17 autres, aucun original public réutilisable n'a été trouvé, et la méthode a été écrite pour Fondateur (un projet public porte le nom ux-accessibility-auditor, mais sans licence : rien n'en est repris, partie 6) : chantier, conseil, apprendre, scanner-skills, apple-visual-craft, telephone-terrain, ux-accessibility-auditor, revue-affichage, performance-budget-monitor, diagnostic-avant-hypothese, ecrire-des-tests-qui-tranchent, comme-codex, controle, verifier-le-livrable, publication, aides-publiques-entreprise, levee-de-fonds. La différence de portée avec chaque original est écrite dans le rapport de recette.
 
 **Neuf compétences s'y ajoutent dans la 1.1.0**, toutes pour les projets de code et toutes d'après des sources publiques : carte-du-projet, demarrer-un-projet, git-et-github, integration-continue, base-de-donnees, ecritures-simultanees, nettoyer-le-code, expliquer-le-code, application-ia. Leurs commandes, leurs extraits et leurs mesures ont été rejoués avant d'être écrits.
+
+**Sept autres dans la 1.2.0** : questions-reponses, styles-a-comparer et aiguiller pour préparer et suivre un travail ; fenetre-de-retouche, écrite sans reprendre de code (outils comparés en partie 5) ; plusieurs-entreprises, travailler-sans-reseau et lire-des-codes pour les applications de terrain. Le code de ces trois dernières est écrit pour Fondateur et joué tel quel par `recette/terrain/essais.mjs`, dans le dépôt.
 
 `upgrade-stripe` a été retiré du dépôt officiel le 19 novembre 2026 : la copie lue est la dernière avant ce retrait.
 
@@ -93,6 +118,9 @@ Le détail des passages est dans `THIRD_PARTY_NOTICES.md`.
 | [chuonglife/curriculum-designer-skill](https://github.com/chuonglife/curriculum-designer-skill) | `f8f1e27970f4` | MIT | `autres-metiers.md` |
 | [Denkos-DS/event-prep](https://github.com/Denkos-DS/event-prep) | `d8f74f5841e3` | MIT | `autres-metiers.md` |
 | [skywain/trip-planner-skill](https://github.com/skywain/trip-planner-skill) | `0d2a809b40f4` | MIT | `autres-metiers.md` |
+| [dmitribogatenkov/briefproof](https://github.com/dmitribogatenkov/briefproof) | `ba34535a1139` | MIT | `agents/verificateur.md`, `relais.md` |
+| [phuryn/product-engineering](https://github.com/phuryn/product-engineering) | `4ab262f89183` | MIT | `agents/client-mystere.md` |
+| [qianshuixia/ship-audit-skill](https://github.com/qianshuixia/ship-audit-skill) | `47af4d999ebc` | MIT | `modules/stripe-best-practices.md` |
 
 Aucun fichier tiers n'est copié tel quel, hormis le texte des licences.
 
@@ -119,7 +147,7 @@ Aucun fichier tiers n'est copié tel quel, hormis le texte des licences.
 | [aws/agent-toolkit-for-aws](https://github.com/aws/agent-toolkit-for-aws) | `plugins/aws-core` | `3d43cac897fa` | Apache-2.0, `NOTICE` présent | service AWS | cloud | licence lue |
 | [flutter/agent-plugins](https://github.com/flutter/agent-plugins) | `skills/flutter-add-widget-test`, `flutter-add-integration-test`, `flutter-build-responsive-layout` | `4525385100af` | BSD-3-Clause | SDK Flutter | mobile | licence lue |
 | [expo/skills](https://github.com/expo/skills) | `plugins/expo/skills/` | `759923e0f388` | MIT | Expo, EAS | mobile | licence lue |
-| [Dimillian/Skills](https://github.com/Dimillian/Skills) | `swiftui-ui-patterns`, `swiftui-performance-audit` | `05ba982bfeb0` | MIT | Xcode, outils à adapter | Swift | licence lue |
+| [Dimillian/Skills](https://github.com/Dimillian/Skills) | `swiftui-ui-patterns`, `swiftui-performance-audit`, `swiftui-liquid-glass` | `05ba982bfeb0` | MIT | Xcode, outils à adapter | Swift | licence lue |
 | [alexex1993/mcu-skills](https://github.com/alexex1993/mcu-skills) | `skills/{avr,esp32,esp8266,nrf,rp2,stm32}/` | `816967f30a7d` | MIT | chaîne de la carte | firmware | structure lue |
 | [ylongw/embedded-review](https://github.com/ylongw/embedded-review) | `SKILL.md` | `bb500aa00fc3` | MIT | un second modèle (Codex), appelé par défaut au-delà de 100 lignes | revue firmware | lu en partie |
 | [ferr079/humanizer-fr](https://github.com/ferr079/humanizer-fr) | `SKILL.md` | `c5d0e8b5f4f3` | MIT | aucune | relecture d'un texte français | lu |
@@ -157,6 +185,11 @@ Aucun fichier tiers n'est copié tel quel, hormis le texte des licences.
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | `skills/diagram-design/` | `faa9d4fdd6a5` | MIT | aucune pour le dessin | schémas | lu |
 | [tt-a1i/archify](https://github.com/tt-a1i/archify) | `archify/` | `4e9bcf344738` | Apache-2.0 ; anciennes versions sous MIT | Node | schémas à exporter | lu en partie |
 | [Calibre-Labs/reforge-ai-evals](https://github.com/Calibre-Labs/reforge-ai-evals) | `skills/eval-rubric/`, `skills/eval-guide/` | `ad2640ee2a7e` | textes : CC BY 4.0 ; code : MIT | aucune pour les textes | évaluer une fonction d'IA | lu |
+| [vitalets/playwright-presenter](https://github.com/vitalets/playwright-presenter) | dépôt | `0a81e654f4d7` | MIT | Playwright CLI 1.59 | film d'une application web | lu |
+| [resend/resend-skills](https://github.com/resend/resend-skills) | `skills/email-best-practices/` | `f3a860e37735` | MIT | aucune pour le texte ; compte Resend pour envoyer | e-mails d'une application | lu |
+| [maplibre/maplibre-agent-skills](https://github.com/maplibre/maplibre-agent-skills) | dépôt | `53afed36729c` | MIT, `NOTICE` présent | un fond de carte à choisir | cartes | lu |
+| [powersync-ja/agent-skills](https://github.com/powersync-ja/agent-skills) | `skills/powersync/` | `70a7a4cd73fd` | MIT | service PowerSync, hébergé ou à tenir soi-même | synchronisation | lu |
+| [jkeen/tracking_number_data](https://github.com/jkeen/tracking_number_data) | `couriers/` | `03af203a4eb3` | MIT | aucune | formats de numéros de suivi | liste et un fichier lus |
 | [kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net) | dépôt | `13ad120bc542` | MIT | Node ; s'ajoute aux réglages de l'hôte | bloque les commandes qui détruisent | lu |
 
 ### Programmes
@@ -262,6 +295,7 @@ Une règle marquée `*` dans ces références n'a été vue qu'en extrait ou dan
 |---|---|---|
 | Design web | frontend-design ; ui-ux-pro-max (`336a501bafa5`, MIT) ; ux-ui-agent-skills (`615d3196cb8d`, MIT) | frontend-design en extension : court, sans script ni jeu de données. Quelques principes adaptés dans le socle, avec attribution. |
 | Reprise d'une interface | unslop ; impeccable (pbakaus, `4216d6b1d942`, Apache-2.0) ; oil-ui (oil-oil, `5c8578209764`, MIT) ; taste-skill (Leonxlnx, `033b4aa63209`, MIT) ; dashboard-design (abdiraimov-otabek, `16253ae8fdb9`, MIT) | unslop en extension : une méthode par passes, sans hook. Les autres ajoutent des hooks, une mise à jour en ligne ou plus de 100 Mo, ou ne traitent que les tableaux de bord. |
+| Retouche par la personne | html-deck (avis309, `79cd7b3a63c8`, MIT) ; live-edit (lucadebort, `1b416e9f28c0`, MIT) ; Glide (SrivarsanK, `81f486fb1361`, Apache-2.0) ; visual-editor-skill (Inbartul, `3ccfe27e3b7b`, MIT) ; human-review (petergyang, `23a9c6ce102a`, MIT) | une fenêtre originale, sans dépendance : les outils lus demandent un paquet à installer, une pile précise ou un aller-retour avec le modèle. Aucun code repris. |
 | Logo | logo-design-skill ; canvas-design | contrôles adaptés du premier, qui reste une extension : le seul lu qui éprouve le logo en petit, en une couleur et en miroir. |
 | Vidéo | ffmpeg-skill ; Remotion ; claude-motion-design (howseen-ai, `3d90d349ef3f`, MIT) | le premier pour monter l'existant, le deuxième pour programmer. Le troisième décrit les dossiers et habitudes de son auteur. |
 | Vérification web | webapp-testing ; playwright-cli ; playwright-mcp | un script original, sans installation forcée ; les trois restent des extensions. |
@@ -313,6 +347,14 @@ Une règle marquée `*` dans ces références n'a été vue qu'en extrait ou dan
 | PyMuPDF | AGPL ou licence commerciale : pdfplumber suffit |
 | headcount, opc, harness | bons repères, mais ce sont d'autres points d'entrée généraux : ne pas les installer avec Fondateur |
 | EL4CTEO/fast-anything (`09f68256db18`) | cherche ce qui ralentit une commande et propose des changements sur une copie : sujet étroit, programme à installer, non essayé |
+| html5-qrcode, @zxing/library ; expo-barcode-scanner | en maintenance pour les deux premiers, abandonné pour le troisième : `lire-des-codes` dit quoi prendre à la place |
+| Karrio (`15f724fe5f19`) | dépôt archivé |
+| Fleetbase (`d2f72dfd879b`) | AGPL-3.0 : un logiciel de livraison complet, à citer dans « Existe déjà » d'un plan, pas à copier |
+| Documentation d'Odoo sur les codes-barres | CC BY-SA 4.0 : lue, rien n'en est repris |
+| plhery/universal-parcel-scraper (`dad9632f3718`) | usage commercial interdit |
+| Dicklesworthstone/mcp_agent_mail | sa licence exclut un usage par Anthropic |
+| JuliusBrussee/caveman (`95227c7c981a`) | s'installe entre Claude et le réseau, envoie des statistiques par défaut |
+| ZeeMaicee/project-blueprint (`4bf1d9929713`) | quatorze documents avant la première ligne de code |
 | Trystan-SA/product-engineer-skills (`5e0534c97f29`) | mesure l'usage d'un produit : déjà couvert par nos méthodes de parcours et de mesure |
 
 ## 7. Erreurs trouvées dans les sources, non reprises

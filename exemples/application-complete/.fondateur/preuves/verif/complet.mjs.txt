@@ -1,7 +1,0 @@
-import {createRequire} from 'node:module'; const {chromium}=createRequire('<modules Node>/')('playwright');
-const R='<dossier temporaire>/server/'; const {lireConfig}=await import(R+'config.mjs'); const {creerServeur}=await import(R+'serveur.mjs');
-const s=creerServeur(lireConfig({DB_PATH:process.argv[2],PORT:'0'}),{maintenant:()=>new Date('2027-01-04T10:00:00Z')});
-await new Promise(ok=>s.serveur.listen(0,'127.0.0.1',ok)); const u=`http://127.0.0.1:${s.serveur.address().port}/`;
-const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:390,height:800}})).newPage();
-for(const c of ['','app/']){await p.goto(u+c); await p.waitForTimeout(1200); console.log(c||'site', (await p.locator('main').innerText()).replace(/\n+/g,'|').slice(0,420), c?'':'cases prises '+await p.locator('.cases span.prise').count()); await p.screenshot({path:process.argv[3]+'/complet-'+(c?'app':'site')+'.png'});}
-await b.close(); s.serveur.close(); s.serveur.closeAllConnections();
