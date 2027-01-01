@@ -134,9 +134,9 @@ for m, c in comp.items():
         if x["depot"] not in sources or x["commit"][:12] not in sources: d(f"SOURCES.md : {x['depot']} ({x['commit'][:12]}) absent, repris par {m}")
         if x["depot"] not in avis: d(f"THIRD_PARTY_NOTICES.md : {x['depot']} absent, repris par {m}")
     if any("BY-SA" in x["licence"] for x in c["sources"]) and "CC BY-SA 4.0" not in lire(f"modules/{m}.md"): d(f"modules/{m}.md : licence CC BY-SA 4.0 non indiquée")
-# --- Le README du paquet donne le fichier de catalogue : il doit être celui de l'atelier.
-bloc = re.search(r"```json\n(.*?)\n```", lire("README.md"), re.S)
-if not bloc or json.loads(bloc[1]) != json.loads((R / ".claude-plugin/marketplace.json").read_text()): d("README : fichier de catalogue différent de .claude-plugin/marketplace.json")
+# --- Le README du paquet donne un catalogue minimal : mêmes noms et même dossier que celui du dépôt, qui peut avoir plus de champs pour être trouvé.
+bloc = re.search(r"```json\n(.*?)\n```", lire("README.md"), re.S); noyau = lambda c: (c["name"], c["owner"], [(x["name"], x["source"]) for x in c["plugins"]])
+if not bloc or noyau(json.loads(bloc[1])) != noyau(json.loads((R / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))): d("README : fichier de catalogue différent de .claude-plugin/marketplace.json")
 # --- Le dépôt : page d'accueil, journal des versions et liens suivent la version du paquet.
 if f"## {v}" not in lire(R / "CHANGELOG.md"): d(f"CHANGELOG.md : version {v} absente")
 if f"marketplace add {INV['depot']}\n" not in lire(R / "README.md"): d(f"README.md de l'atelier : la commande d'installation ne donne pas l'adresse {INV['depot']}")
@@ -161,6 +161,7 @@ publies = lister(R)
 # Un outil lancé au mauvais endroit laisse un fichier à la racine (un package-lock.json vide, par exemple), qui partirait avec le dépôt.
 ATTENDUS = {".claude-plugin", ".gitattributes", ".github", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "RAPPORT-RECETTE.md", "README.md", "SECURITY.md", "dist", "docs", "exemples", "fondateur", "outils", "recette"}
 for n in sorted({p.relative_to(R).parts[0] for p in publies} - ATTENDUS): d(f"{n} : inattendu à la racine, retire-le ou ajoute son nom à ATTENDUS")
+if x := [str(p.relative_to(R)) for p in publies if p.name == "SKILL.md" and p != R / "fondateur/SKILL.md"]: d(f"{x} : un seul SKILL.md dans le dépôt, sinon un annuaire publierait l'autre à notre nom")
 for p in publies:
     if p.suffix in BINAIRES:
         if p.suffix == ".png" and blocs_png(p.read_bytes()) & {b"tEXt", b"iTXt", b"zTXt", b"eXIf"}: d(f"{p.relative_to(R)} : métadonnées dans l'image")

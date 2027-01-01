@@ -1,8 +1,34 @@
 {
   "name": "fondateur-public",
-  "owner": { "name": "Contributeurs de Fondateur" },
-  "description": "Catalogue du plug-in Fondateur",
+  "owner": {
+    "name": "Contributeurs de Fondateur"
+  },
+  "description": "Fondateur : un skill Claude et son équipe d'agents IA, en français. A Claude skill and its team of AI agents, in French.",
   "plugins": [
-    { "name": "fondateur", "source": "./fondateur", "description": "Un point d'entrée en langage naturel pour mener un travail de bout en bout." }
+    {
+      "name": "fondateur",
+      "displayName": "Fondateur",
+      "source": "./fondateur",
+      "description": "Un skill Claude en français et son équipe d'agents IA, choisis parmi 21, pour créer une application ou un site web : design, code, sécurité, tests, textes. | A Claude skill that picks its AI agents out of 21 to plan, build, review and test apps, websites and code. Written in French, answers in your language.",
+      "category": "productivity",
+      "keywords": [
+        "claude",
+        "claude-code",
+        "claude-skill",
+        "ai-agents",
+        "subagents",
+        "multi-agent",
+        "app",
+        "website",
+        "code-review",
+        "security",
+        "design",
+        "intelligence-artificielle",
+        "français",
+        "french"
+      ],
+      "homepage": "https://github.com/justin17553-boop/fondateur",
+      "repository": "https://github.com/justin17553-boop/fondateur"
+    }
   ]
 }

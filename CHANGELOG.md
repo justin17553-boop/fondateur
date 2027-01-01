@@ -6,6 +6,8 @@ Les deux ZIP et `fondateur.plugin` de la version en cours sont dans [`dist/`](di
 
 Fondateur prépare maintenant un produit avec la personne avant de le construire, et suit une conversation où les demandes s'ajoutent.
 
+Après la mise en ligne, le même jour, le dépôt a été rendu plus facile à trouver : description du catalogue, notice complète en anglais dans la page d'accueil, faux skill d'essai rangé sous un autre nom pour qu'aucun annuaire ne le publie. Le paquet, lui, n'a pas changé.
+
 **Avant de créer**
 
 - Une demande de création qui ne dit pas tout, par exemple « je voudrais une application pour la gestion de colis », reçoit d'abord cinq questions au plus, en deux petites séries de choix : de quoi on parle, pour qui, ce qui coince, ce qui est vrai sur place, par quoi commencer.

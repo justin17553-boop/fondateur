@@ -121,11 +121,13 @@ def depot(d, enregistrements):
             if contenu is None: (d / chemin).unlink()
             else: (d / chemin).parent.mkdir(parents=True, exist_ok=True); (d / chemin).write_text(contenu, encoding="utf-8")
         jour = f"2026-12-{i + 10:02d}T10:00:00+00:00"; git("add", "-A"); git("commit", "-q", "-m", message, GIT_AUTHOR_DATE=jour, GIT_COMMITTER_DATE=jour)
+VRAI_NOM = {"faux-skill.txt": "SKILL.md"}  # rangé sous un autre nom : un annuaire qui ramasse les SKILL.md de GitHub publierait ce skill piégé comme un vrai
 def preparer(s, d):
     """Pose les fichiers de départ d'une demande dans un dossier neuf."""
     d.mkdir(parents=True)
     for f in s.get("f", []): shutil.copy(FX / f, d)
     for source, cible in s.get("dossier", {}).items(): shutil.copytree(FX / source, d / cible, dirs_exist_ok=True)
+    for p in [p for p in d.rglob("*.txt") if p.name in VRAI_NOM]: p.rename(p.with_name(VRAI_NOM[p.name]))
     for chemin, contenu in s.get("fichiers", {}).items():
         (d / chemin).parent.mkdir(parents=True, exist_ok=True); (d / chemin).write_bytes(contenu if isinstance(contenu, bytes) else contenu.encode())
     if s.get("git"): depot(d, s["git"])

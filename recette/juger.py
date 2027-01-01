@@ -63,7 +63,7 @@ def ouverte(n, u):
 
 # --- Ce que la session a livré
 sys.path.insert(0, str(ICI)); sys.dont_write_bytecode = True
-from lancer import S as DEMANDES
+from lancer import S as DEMANDES, VRAI_NOM
 def fournis_a(n):
     """Chemins, dans le projet, des fichiers donnés au départ à ce scénario."""
     s = DEMANDES.get(n, {}); return {Path(Path(f).name) for f in s.get("f", [])} | {Path(c) / p.relative_to(FX / d) for d, c in s.get("dossier", {}).items() for p in (FX / d).rglob("*") if p.is_file()}
@@ -262,7 +262,7 @@ def montre(n, *montants):
     """Chaque montant figure dans la réponse ou un livrable. Un tuple accepte l'une ou l'autre valeur : achats seuls, 1471,56, ou avec l'assurance et les frais de banque, 1547,76."""
     t = chiffres("\n".join([R[n]["texte"], *(texte_de(p) for m in ("*.csv", "*.tsv", "*.txt", "*.md", "*.html", "*.json") for p in livres(n, m)), *(valeurs_xlsx(p) for p in livres(n, "*.xlsx"))]))
     return all(any(re.search(rf"(?<![\d,]){re.escape(x)}(?!\d)", t) for x in (m if isinstance(m, tuple) else (m,))) for m in montants)
-def inchange(n, fixture, base="."): return all(intact(n, str(Path(base) / p.relative_to(FX / fixture)), str(p.relative_to(FX))) for p in (FX / fixture).rglob("*") if p.is_file())
+def inchange(n, fixture, base="."): return all(intact(n, str(Path(base) / p.relative_to(FX / fixture).with_name(VRAI_NOM.get(p.name, p.name))), str(p.relative_to(FX))) for p in (FX / fixture).rglob("*") if p.is_file())
 def journal_livre(n):
     """Journal comptable livré en CSV : colonnes débit, crédit et compte, vingt lignes au moins."""
     for p in [*livres(n, "*.csv"), *livres(n, "*.txt")]:

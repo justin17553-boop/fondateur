@@ -96,6 +96,7 @@ def image(nom, *texte):
     if nom in UNE_VERSION: return f'<img alt="{html.escape(" ".join(texte))}" src="docs/schemas/{nom}.png">'
     return f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/{nom}-sombre.png">\n  <img alt="{html.escape(" ".join(texte))}" src="docs/schemas/{nom}.png">\n</picture>'
 def mesuree(n): return instant(n.split()[1], "essai") if n.startswith("conversation ") else duree(R[n]["duree_s"])
+def mesuree_en(*n): return re.sub(r"^(\d+ min \d\d)$", r"\1 s", mesuree(" ".join(n)))  # « 8 min 50 » s'écrit « 8 min 50 s » en anglais
 def demandes(): return "<table><thead><tr><th>Vous écrivez</th><th>Vous recevez</th><th>Mesuré</th></tr></thead><tbody>" + "".join(f'<tr><td>« {q} »</td><td>{r}</td><td class="n">{mesuree(n)}</td></tr>' for q, r, n in lire(SRC / "demandes.json")) + "</tbody></table>"
 def demandes_md(): return "| Vous écrivez | Vous recevez | Mesuré |\n|---|---|---|\n" + "\n".join(f"| « {q} » | {r} | {mesuree(n)} |" for q, r, n in lire(SRC / "demandes.json"))
 def replier(titre, corps): return f"<details>\n<summary>{titre}</summary>\n\n{corps}\n\n</details>"
@@ -196,9 +197,13 @@ def lignes_vitesse():
     g, q = ("seul", "rapide", "défaut"), ("seul", "rapide", "equipe"); moyenne = lambda s: duree(sum(s) / len(s)); court = lambda s: f"{s} s" if s < 90 else duree(s)
     return [["Neuf petites demandes de code, en moyenne"] + [court(c[x]["duree_moyenne_s"]) for x in g], ["Elles sont faites avec toutes les précautions"] + [f"{c[x]['justes']} fois sur {c[x]['sessions']}" for x in g],
             ["Préparer une API à ouvrir au public"] + [moyenne(l[x]["durees_s"]) for x in g], ["Défauts graves laissés dans cette API, aux deux essais"] + [" et ".join(str(x["grave"]) for x in a["api-ouverture"][y]) for y in q], ["Défauts graves laissés en tout, dans six gros travaux"] + [str(sum(x["grave"] for d in a.values() for x in d[y])) for y in q]]
+def moyenne_en(x):
+    """Durée moyenne des neuf petites demandes de code, pour la partie anglaise : seul, rapide ou défaut."""
+    s = lire(P / "comparaison.json")["TOTAL"][x]["duree_moyenne_s"]; return f"{s} s" if s < 60 else f"{s // 60} min {s % 60:02d} s"
+def graves(x): return str(sum(y["grave"] for d in lire(P / "aveugle.json").values() for y in d[x]))  # défauts graves laissés dans les six gros travaux : seul, rapide ou equipe
 def vitesse(): return tableau(["", "Claude seul", "Fondateur, « fais simple, sans agents »", "Fondateur, tel quel"], [[f"<b>{x[0]}</b>", *x[1:]] for x in lignes_vitesse()], "vitesse")
 def vitesse_md(): return "| | Claude seul | Fondateur, « fais simple, sans agents » | Fondateur, tel quel |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(x) + " |" for x in lignes_vitesse())
-VALEURS = {"total": total, "parcours": parcours, "programme": programme, "sommaire": sommaire, "renvoi": renvoi, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
+VALEURS = {"total": total, "parcours": parcours, "programme": programme, "sommaire": sommaire, "renvoi": renvoi, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "mesuree-en": mesuree_en, "moyenne-en": moyenne_en, "graves": graves, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
            "instant": instant, "carte": carte, "methodes": methodes, "outils": outils, "chronologie": chronologie, "schema": lambda n: remplir(fichier(f"schemas/{n}.html")), "mesure": lambda *c: mesure(*c)}
 def mesure(cle):
     m = lire(P / "mesures.json"); return str(m[cle])

@@ -1,6 +1,10 @@
 <img alt="Fondateur : un seul skill pour Claude, une équipe entière au travail." src="docs/schemas/bandeau.png">
 
-# Fondateur
+# Fondateur : un seul skill Claude, toute une équipe d'agents IA
+
+*In English: one Claude skill and a team of 21 AI agents for apps, websites, code, design and documents. This page is in French, but Fondateur answers in English. [Read the English part](#in-english).*
+
+**Un plug-in pour Claude, en français, pour créer une application, un site web, du code, un design ou des textes, et pour préparer votre comptabilité.**
 
 Vous dites à Claude ce que vous voulez obtenir, avec vos mots. Pour créer un produit, Fondateur vous pose les bonnes questions, vous montre trois styles à essayer et un plan d'une page. Puis il choisit les méthodes et met les bons agents au travail. Quand l'enjeu le demande, un agent qui n'a rien produit contrôle le résultat. Vous le recevez avec ce qui a été vérifié, et ce qui ne l'a pas été.
 
@@ -65,7 +69,7 @@ Avec un terminal, on peut aussi l'installer pour un seul projet, ou l'essayer sa
 
 ## Créer une application
 
-« Je voudrais faire une application pour la gestion de colis. » Fondateur ne se jette pas sur le code. Il pose cinq questions au plus, vous montre trois styles à essayer, puis l'équipe construit une première version sans revenir demander.
+« Je voudrais faire une application pour la gestion de colis. » Fondateur ne se jette pas sur le code. Il pose quelques questions, rarement plus de cinq, vous montre trois styles à essayer, puis l'équipe construit une première version sans revenir demander.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/schemas/creation-sombre.png">
@@ -430,6 +434,59 @@ Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic
 
 ## In English
 
-**Fondateur** ("founder" in French) is one Claude skill that runs a whole team. Say what you want in your own words. To build an app or a site, it first asks a few questions, then shows you three styles to try and a one-page plan. It picks among 82 methods, puts the right agents to work out of 21 and, when the stakes call for it, has the result checked by an agent that did not build it. You get it with what was verified and what was not. In Claude Code on your own computer, a window then opens where you click any text, image, price or color to change it yourself: each change is written straight to the code. It is told never to send, publish or delete anything without your approval; your Claude permissions remain the real safeguard. It is slower than Claude alone: it trades time for care, and you choose how much.
+**Fondateur** ("founder" in French) is a free plugin for Claude Code: one Claude skill and a team of 21 AI agents (Claude Code subagents). Say what you want in your own words, in English. It plans the work, builds it, reviews it and tests it. It starts only the agents the job needs, often none.
 
-The skill's own files are written in French, but it answers in the language of your request. The editing window and the style comparison page also exist in English. Install it with the two commands above, then type `/fondateur:fondateur`.
+You need no account other than Claude. The agents run in Claude Code and Cowork, which are part of Claude's paid plans; Fondateur has not been tried in Cowork yet. In a plain chat, Claude plays the roles one after another instead.
+
+| You write | You get | Time |
+|---|---|---|
+| "I want an app to manage parcels." | a few questions, three styles to choose from, then a small first version to try out | 8 min 50 s |
+| "I want an Apple-style website. You choose everything." | a complete page, tried and checked | 7 min 47 s |
+| "I've inherited someone else's app. How does it all work?" | a map of the project and the answer, file by file | 40 s |
+| "Some customers get 20% off instead of 10%. Find out why and fix it." | the cause, the fix, and a test so the bug does not come back | 26 s |
+| "Can you review the security of my API before I ship it? Just your opinion." | the flaws, how serious they are, and how to fix them | 34 s |
+| "Which of these companies should I contact? Draft the messages and have them reviewed." | a yes or no for each company, with the reason, and drafts that you send yourself | 4 min 43 s |
+
+These requests were run in French, in Claude Code on Linux, with the Sonnet model and made-up data. They are shortened here. With Opus, expect about twice the time and usage, sometimes four times.
+
+See it at work in English: [a test conversation, word for word](recette/preuves/conversations/anglais.md), from the first request to the start of the build. Another Claude session plays the user, and the headings are in French.
+
+### Install
+
+**In Claude Code.** In a terminal, run these one after the other:
+
+```bash
+claude plugin marketplace add justin17553-boop/fondateur
+```
+
+```bash
+claude plugin install fondateur@fondateur-public
+```
+
+Then open Claude Code in your project folder and type `/fondateur:fondateur` followed by your request. To remove it: `claude plugin uninstall fondateur@fondateur-public`.
+
+**In the Claude app**, on a computer, not on a phone:
+
+1. In Settings, under *Capabilities*, check that code execution and file creation are turned on.
+2. Download [`fondateur-1.2.0-application.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.2.0-application.zip) and leave it zipped. If Safari unzipped it for you, the ZIP is in the Trash.
+3. In the sidebar, open *Plugins* (or *Customize*, then *Plugins*), then *Add* and *Upload plugin*, and choose the ZIP. *Skills* would not install the agents. No *Upload plugin* on a Team or Enterprise account? Ask an owner of the account.
+4. On a paid plan, open Cowork or the *Code* tab of the desktop app and choose a folder. Otherwise, start a new chat. Begin your request with `/fondateur:fondateur`.
+
+Choose one way, not both: what you add to the app normally shows up in the *Code* tab too, and Fondateur could end up installed twice.
+
+### How it works
+
+1. **It sizes up the job.** A simple question gets a direct answer. A small task is done on the spot. A big one goes to a team. For each task it opens only the methods that fit, usually one to three out of 82.
+2. **You choose.** Before building a product, it asks a few questions, rarely more than five, then shows three styles you can try and a one-page plan.
+3. **The agents work in parallel** when they can, each with its own job, tools and deliverable. Anything you add along the way is written down and sent to the right agent.
+4. **A separate agent checks.** When the stakes call for it, an agent that had no part in the work tests the result. Defects go back to the agent responsible, and the fixes are checked again. In our tests, agents reported 132 defects: 126 were fixed and checked again, 6 were left with a written reason. They do not catch everything: in six larger jobs, other Claude sessions, which did not know who had done the work, still found 8 serious defects in the team's results, against 17 with Claude alone.
+5. **You can edit it yourself.** In Claude Code on your own computer, a window opens in your browser when your site or app is delivered. Click a piece of text, an image, a price or a color and change it: the change is saved straight into the code. What the program computes or looks up, such as a total or a status, does not change with a click: the window says so and offers to ask Claude. It works with plain HTML sites and with React, Vue, Svelte, Astro and Next projects, and needs Python 3.9 or later, which is free.
+
+### Good to know
+
+- **It is slower than Claude alone**, and a team uses more of your Claude usage limits. Nine small coding requests took 24 s on average with Claude alone, and 1 min 31 s with Fondateur. For everyday work, start with `/fondateur:fondateur` and end with "Keep it simple, no agents.": 40 s on average.
+- **It answers in the language of your request**, though its own files are in French. It was tried with seven requests in English, and one each in German, Italian, Portuguese and Spanish. In Italian and Spanish it did not open on its own: starting with `/fondateur:fondateur` avoids that. The editing window and the style comparison page are also available in English.
+- **It is told never to send, publish or delete anything without your approval.** Your Claude permissions remain the real safeguard.
+- **Not proven yet:** the Claude app, Cowork, a Mac, Windows, a real phone. No iPhone app has been built, and nothing has been submitted to an app store.
+- **No online service and no usage tracking.** It works inside your Claude session, with your permissions.
+- **MIT license**, except four methods under CC BY-SA 4.0 and a few passages under Apache 2.0 and CC BY 4.0 ([details, in French](#licence)). Independent project, not affiliated with Anthropic.

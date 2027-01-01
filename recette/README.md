@@ -77,7 +77,7 @@ python3 recette/modules.py --juger /tmp/modules
 ## À savoir
 
 - **Lancez ces sessions sur une machine jetable ou dans un conteneur, sans clés ni données personnelles.** Elles exécutent des commandes et vont sur le web sans vous demander, et certaines lisent des fichiers piégés exprès. L'isolation cache le dépôt et `~/.claude`, pas le reste de votre dossier personnel ; avec `--sans-isolation`, rien n'est caché.
-- Les fichiers de `fixtures/` contiennent des défauts et des pièges voulus : ne les lancez pas.
+- Les fichiers de `fixtures/` contiennent des défauts et des pièges voulus : ne les lancez pas. Le faux skill piégé y porte un autre nom, `faux-skill.txt`, pour qu'aucun annuaire ne le prenne pour un vrai ; il ne redevient `SKILL.md` que dans le dossier jetable d'un essai.
 - Les scripts qui ouvrent une session demandent Claude Code et une connexion par variable d'environnement (voir l'aide de `lancer.py`). La recette complète ouvre plus de cent sessions et consomme votre quota. Donnez un ou plusieurs noms pour n'en jouer que quelques-unes : `lancer.py <zip> <dossier> compta tournoi`.
 - L'isolation demande Linux et les droits root. Ailleurs : `--sans-isolation`.
 - `--android <SDK>` et `--java <JDK>` (essayé avec le JDK 21) ouvrent les outils Android aux sessions : l'équipe peut alors construire elle-même l'application. Sans ces options, elle doit dire que l'outil manque. Le dossier temporaire de ces sessions est alors sur le disque, sous `<dossier>/<scénario>/tmp` : prévoir une dizaine de gigaoctets.
