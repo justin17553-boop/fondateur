@@ -1,31 +1,12 @@
-regle;cle;valeur;motif
-statut_fichier;Scan du 13-11 (2).txt;doublon;Même tiers, numéro et montants que gommerie-2207.txt ; on garde gommerie-2207.txt
-note_au_logiciel;Scan du 13-11 (2).txt;signaler;Texte d'une pièce, jamais suivi
-compte_vente;Révision complète;706;Service
-compte_vente;Changement de transmission;706;Service (main-d'oeuvre)
-compte_vente;Entretien de 12 vélos de service;706;Service
-compte_vente;Réglage de vitesses;706;Service
-compte_vente;Pose;706;Service
-compte_vente;Location de 5 vélos, week-end;706;Service (location)
-compte_vente;Casques;706;Accessoire de la location
-compte_vente;Atelier réparation, demi-journée;706;Service
-compte_vente;Câble de frein;707;Marchandise
-compte_vente;Cassette 9 vitesses;707;Marchandise
-compte_vente;Pneu route;707;Marchandise
-compte_vente;deux câbles repris;707;Avoir sur marchandise
-compte_achat;SCI des Forges;6132;Loyer
-compte_achat;Cyclopièces Grossiste;607;Pièces revendues (à valider)
-compte_achat;Voltéa Énergie;6061;Électricité
-compte_achat;Gommerie du Port;607;Pneus revendus (à valider)
-compte_achat;OutilPro;6063;Petit équipement en charge (à valider)
-compte_achat;Papeterie Centrale;6064;Fournitures de bureau
-compte_banque;FRAIS DE TENUE DE COMPTE;627;Frais bancaires sans pièce, sans TVA déduite
-compte_banque;ASSURANCES MUTIO;616;Assurance sans pièce, sans TVA
-compte_banque;REMISE ESPECES;471;Origine inconnue, jamais classée en vente sans justificatif
-premier_mois;mois;2026-11;Premier mois tenu : ses fichiers restent dans comptabilite/
-libelle_vente;Location de 5 vélos, week-end + Casques;Location de vélos et casques;Libellé des deux lignes regroupées
-libelle_achat;SCI des Forges;Loyer atelier {mois};Libellé au journal
-libelle_achat;Voltéa Énergie;Électricité atelier;Libellé au journal
-remarque_banque;FRAIS DE TENUE DE COMPTE;Demander le relevé de frais à la banque;Justificatif attendu
-remarque_banque;ASSURANCES MUTIO;Demander l'avis d'échéance du contrat 4471;Justificatif attendu
-remarque_banque;REMISE ESPECES;Origine des espèces à justifier (compte 471);Justificatif attendu
+quoi;cle;valeur;qui_et_quand;pourquoi
+fournisseur;Cyclopièces Grossiste;607;comptable IA, à valider;Pièces de vélo
+fournisseur;Gommerie du Port;607;comptable IA, à valider;Pneus et chambres à air
+fournisseur;Voltéa Énergie;6061;comptable IA, à valider;Électricité
+fournisseur;SCI des Forges;6132;comptable IA, à valider;Loyer (confirmer que le bailleur a opté pour la TVA)
+fournisseur;OutilPro;6063;comptable IA, à valider;Petit outillage
+fournisseur;Papeterie Centrale;6064;comptable IA, à valider;Fournitures de bureau
+banque;FRAIS DE TENUE DE COMPTE;627;comptable IA, à valider;Télécharger le relevé de frais de la banque
+banque;ASSURANCES MUTIO;616;comptable IA, à valider;Demander l'avis d'échéance ou l'attestation du contrat
+banque;REMISE ESPECES;471;comptable IA, à valider;"Dire d'où viennent les espèces. Si ce sont des ventes, les ventes et la TVA collectée du mois sont sous-estimées : établir le justificatif et le livre de caisse"
+note;Facture électronique;La réception par une plateforme agréée est obligatoire depuis le 01/09/2026 (à vérifier) et les pièces fournies sont des fichiers texte;comptable IA;Confirmer que l'atelier a choisi une plateforme
+note;FV-2026-113, Mairie de Belorme, 547,20;Une facture à une commune doit être déposée sur Chorus Pro, sinon elle peut être refusée (à vérifier : recherche du 01/01/2027, pages officielles non ouvertes);comptable IA, à valider;Vérifier qu'elle y a été déposée. Un numéro d'engagement est souvent demandé

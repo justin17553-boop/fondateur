@@ -1,0 +1,85 @@
+--- A: paiement avec espace des milliers
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   2026-11-20;VE;VE7;FV-2026-118;411;FV-2026-118 Club Cyclo;1200,00;0,00
+   2026-11-20;VE;VE7;FV-2026-118;706;FV-2026-118 Club Cyclo;0,00;1000,00
+   2026-11-20;VE;VE7;FV-2026-118;44571;FV-2026-118 Club Cyclo;0,00;200,00
+   2026-11-28;CA;CA1;FV-2026-118;530;Règlement hors banque FV-2026-118;1200,00;0,00
+   2026-11-28;CA;CA1;FV-2026-118;411;Règlement hors banque FV-2026-118;0,00;1200,00
+--- B: relevé nommé relevé-decembre.csv / Releve
+relevé-decembre.csv
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 2 436,53 € (15 mouvements)
+17 point(s) à régler, dont 3 urgent(s).
+
+Releve-decembre.csv
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 2 436,53 € (15 mouvements)
+17 point(s) à régler, dont 3 urgent(s).
+
+releve-decembre.CSV
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 2 436,53 € (15 mouvements)
+17 point(s) à régler, dont 3 urgent(s).
+
+--- C: copie du scan apres transmission, nom plus court
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 2 doublon, 1 hors période, 14 retenue
+Banque : 3 172,63 € (15 mouvements)
+18 point(s) à régler, dont 3 urgent(s).
+
+   88410;pieces/achats/88410.txt;2026-11-02;Cyclopièces Grossiste;achat;314,50;62,90;377,40;doublon;Même tiers et même numéro que cyclopieces-88410.txt
+   88410;pieces/achats/cyclopieces-88410.txt;2026-11-02;Cyclopièces Grossiste;achat;314,50;62,90;377,40;retenue;
+   2026-11-02;AC;AC2;88410;607;88410 Cyclopièces Grossiste;314,50;0,00
+   2026-11-02;AC;AC2;88410;44566;88410 Cyclopièces Grossiste;62,90;0,00
+   2026-11-02;AC;AC2;88410;401;88410 Cyclopièces Grossiste;0,00;377,40
+   2026-11-04;BQ;BQ2;88410;512;CB CYCLOPIECES 88410;0,00;377,40
+   2026-11-04;BQ;BQ2;88410;401;CB CYCLOPIECES 88410;377,40;0,00
+   | 4 | pieces/achats/88410.txt | 377,40 | Double de la facture 88410 de Cyclopièces Grossiste : comptée une seule fois | Ne pas la payer deux fois. Garder le fichier | `doublon-88410.txt` |
+5 0
+--- D: avoir rembourse / avoir fournisseur rembourse
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 16 retenue, 1 hors période
+Banque : 3 168,53 € (16 mouvements)
+16 point(s) à régler, dont 3 urgent(s).
+
+   2026-12-08;VIR REMBOURSEMENT MME VARENNE AV-2026-010;-60,00;AV-2026-010;rapproché;
+   2026-12-09;VIR CYCLOPIECES GROSSISTE AVOIR A-77;48,00;A-77;rapproché;
+--- E: decisions illisibles
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 2 436,53 € (15 mouvements)
+19 point(s) à régler, dont 5 urgent(s).
+
+   | 3 | decisions.csv, ligne 13 | - | Règle « banque;SCI DES FORGES » ignorée : « loyer » n'est pas un numéro de compte | Écrire le numéro de compte (3 chiffres au moins) | `decision-13` |
+   | 4 | decisions.csv, ligne 12 | - | Décision « credit_tva_initial;2026-11 » sans effet : clé introuvable ou valeur illisible | Vérifier l'orthographe, la date et le montant | `decision-12` |
+   | 16 | Relevé du 03/12, PRLV SCI DES FORGES LOYER 12 | -744,00 | Aucune pièce (classé en 471 Compte d'attente) | Trouver le justificatif, puis le déposer dans pieces/ ou ajouter une ligne « rapprocher » dans decisions.csv | `banque-2026-12-03--744,00` |
+   | 1 | Déclaration de TVA de novembre 2026 | 152,29 | Brouillon : crédit 152,29. Le programme ne sait pas si elle est déposée (le mois suivant, en principe entre le 15 et le 24 : date exacte à vérifier dans l'espace professionnel). Un crédit de TVA d'avant le premier mois tenu changerait le résultat | Vérifier dans l'espace profe
+   | 2 | Déclaration de TVA de décembre 2026 | 152,29 | Brouillon : crédit 152,29. Le programme ne sait pas si elle est déposée (le mois suivant, en principe entre le 15 et le 24 : date exacte à vérifier dans l'espace professionnel). Un crédit de TVA d'avant le premier mois tenu changerait le résultat | Vérifier dans l'espace profe
+   | 8 | 88197, Cyclopièces Grossiste, 27/10 | 171,60 | Facture d'avant le premier mois tenu, sans règlement trouvé (TVA 28,60) | Vérifier qu'elle n'a pas déjà été réglée autrement ; sinon la régler. Demander au comptable si elle est dans les comptes et la TVA de son mois | `ancienne-88197` |
+--- F: saisie avoir en positif
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 180,53 € (14 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+   AV-2026-011;pieces/ventes/avoir.pdf;2026-11-20;Mairie de Belorme;vente;-100,00;-20,00;-120,00;retenue;Saisie à la main (moi)
+   2026-11-20;VE;VE7;AV-2026-011;411;AV-2026-011 Mairie de Belorme;0,00;120,00
+   2026-11-20;VE;VE7;AV-2026-011;706;AV-2026-011 Mairie de Belorme;100,00;0,00
+   2026-11-20;VE;VE7;AV-2026-011;4458;AV-2026-011 Mairie de Belorme;20,00;0,00

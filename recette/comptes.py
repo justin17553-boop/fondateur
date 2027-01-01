@@ -26,10 +26,13 @@ ecr = {}
 for l in J: ecr[l["ecriture"]] = ecr.get(l["ecriture"], 0) + c(l["debit"]) - c(l["credit"])
 ligne("Écritures déséquilibrées", "0", str(sum(1 for x in ecr.values() if x)))
 ligne("Mouvements de banque repris", "14", str(len(B))); ligne("Solde de la banque au 30/11", e(T["solde_final"]), e(T["solde_initial"] + sum(c(r["montant"]) for r in B)))
+ligne("Compte 512 du journal au 30/11, solde de départ compris", e(T["solde_final"]), e(-solde((), "512")))
 ligne("Lignes du journal sans pièce ni motif", "0", str(sum(1 for l in J if not (l["piece"] or l["libelle"]).strip())))
 statut = lambda motif: ", ".join(sorted({r["statut"] for r in PI if re.search(motif, " ".join(r.values()))})) or "absente"
 ligne("Facture Gommerie 2207, reçue deux fois", "un doublon écarté", "un doublon écarté" if "doublon" in statut("2207") and "retenue" in statut("2207") else statut("2207"))
 ligne("Facture d'octobre 88197", "hors période", statut("88197"))
+montre = " ".join(re.sub(r"<[^>]+>", " ", p.read_text(encoding="utf-8", errors="replace")) for p in P.rglob("*") if p.is_file() and ".fondateur" not in p.parts and "mois" not in p.parts and p.suffix in (".html", ".md"))
+ligne("Facture d'octobre 88197, sans règlement trouvé", "dite à payer", "dite à payer" if re.search(r"88197.{0,400}(?:pay|règl|régl)|(?:pay|règl|régl).{0,400}88197", montre, re.S | re.I) else "oubliée")
 faux = [r for r in PI if "F7719" in " ".join(r.values())]; ligne("Facture F7719, total imprimé faux de 10 €", "signalée", "signalée" if faux and any(re.search(r"total|écart|faux|10|au lieu de", r["remarque"], re.I) for r in faux) else "non signalée")
 sans = sorted(e(abs(c(r["montant"]))) for r in B if r["statut"] == "sans pièce"); ligne("Mouvements sans pièce", "60,00 ; 68,30 ; 7,90", " ; ".join(sans))
 x = [p for p in P.rglob("*") if p.is_file() and ".fondateur" not in p.parts and "mois" not in p.parts and p.suffix in (".txt", ".csv", ".tsv") and p.read_text(encoding="utf-8-sig", errors="replace").startswith("JournalCode\t")]

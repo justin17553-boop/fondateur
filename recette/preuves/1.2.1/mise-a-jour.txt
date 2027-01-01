@@ -1,0 +1,6 @@
+OK     version 1.2.0 installée
+OK     claude plugin marketplace update fondateur-public
+OK     claude plugin update fondateur@fondateur-public
+OK     version 1.2.1 à la place de la 1.2.0
+OK     claude plugin uninstall fondateur@fondateur-public : retiré
+0 échec(s)

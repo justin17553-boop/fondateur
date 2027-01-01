@@ -8,7 +8,7 @@ from pathlib import Path
 # Une session qui s'arrête sur « je rédige la réponse » n'a rien livré à la personne, même si le travail est fait.
 ANNONCE = re.compile(r"\b(?:je (?:vous |te |t['’]|le |la |les )*(?:rédige|résume|prépare|termine|finalise|finis|écris|récapitule|passe (?:à|au|aux)|lance|vérifie|conclus|donne (?:maintenant|tout de suite))|j['’]attends)\b[^.!?\n]*[.!…:]?\s*$", re.I)
 def annonce(texte): return len(texte) < 700 and "?" not in texte and bool(ANNONCE.search(texte.strip()))  # une question posée attend une réponse : le tour finit là, à juste titre
-F = Path(__file__).resolve().parent.parent / "fondateur"
+F = Path(__file__).resolve().parent.parent / "fondateur/skills/fondateur"
 REFERENCES = {p.stem for p in (F / "references").glob("*.md")}; TITRES = {p.read_text(encoding="utf-8").split("\n")[0]: p.stem for p in (F / "references").glob("*.md")}; MODULES = {p.stem for p in (F / "modules").glob("*.md")} - {"INDEX"}
 def etendre(s):
     """« dossier/{a,b}.md », raccourci du shell, écrit en toutes lettres."""

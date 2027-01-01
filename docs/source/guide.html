@@ -86,7 +86,7 @@
       <h3>Pour le reste, écrivez-le dedans</h3><p>« Ajoute une ligne : on est fermés du 1er au 7 mars. » Claude le fait, et vous continuez.</p>
     </div>
     <div>
-      <h3>Sur votre ordinateur : onglet Code, ou terminal</h3><p>La fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Il lui faut Python 3.9 ou plus, gratuit : s'il manque, Fondateur propose de l'installer. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; vos demandes et vos changements vont à Claude.</p>
+      <h3>Sur votre ordinateur : onglet Code, ou terminal</h3><p>La fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Il lui faut Python 3.9 ou plus, gratuit : s'il manque, Fondateur vous le dit. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; vos demandes et vos changements vont à Claude.</p>
       <h3>Au téléphone, dans Claude Code en ligne, dans Cowork ou dans une conversation</h3><p>Pour un site simple, vous recevez une page à emporter. Changez, touchez « Terminer » puis « Copier pour Claude », et collez dans la conversation. Avant cela, rien n'est enregistré. Elle n'a pas encore été essayée sur un vrai téléphone ni dans l'application. Si elle ne s'ouvre pas, ou pour les autres projets, dictez vos changements.</p>
     </div>
   </div>
@@ -170,7 +170,7 @@
 <section class="page"><main>
   <h1 id="code">Pour coder : quatre commandes</h1>
   <p class="chapo">Où sont les fichiers utiles ? Que va casser ce changement ? Qu'a-t-on oublié ? <code>projet.py</code> répond en une commande.</p>
-  <p>Fondateur le lance au bon moment, et vous pouvez le lancer vous-même : il est dans <code>fondateur/scripts/</code>. Voici ses vraies sorties sur un petit projet fictif, plein de défauts volontaires. La quatrième commande, <code>outils</code>, dit ce qui est déjà sur la machine.</p>
+  <p>Fondateur le lance au bon moment, et vous pouvez le lancer vous-même : il est dans <code>skills/fondateur/scripts/</code>. Voici ses vraies sorties sur un petit projet fictif, plein de défauts volontaires. La quatrième commande, <code>outils</code>, dit ce qui est déjà sur la machine.</p>
   <h3><code>carte</code> : comprendre un projet qu'on découvre</h3>
   {{programme carte}}
   <h3><code>impact prix.js</code> : savoir ce qu'un changement va toucher</h3>
@@ -199,14 +199,14 @@
 
 <section class="page"><main>
   <h1>Un besoin, un outil</h1>
-  <p>Fondateur se sert des outils déjà présents. Quand il en manque un, il propose celui-ci, demande avant de le télécharger, et sait faire sans. Exception : ce que votre demande exige (paquet, police, outil d'essai) peut se télécharger sans nouvelle question, si vos permissions le permettent ; il doit alors vous le dire à la livraison. Chaque commande <code>npx</code> ou <code>uvx</code> qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, et a été rejouée telle quelle sur un projet à défauts plantés. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et <code>gh</code> s'installent à part.</p>
+  <p>Fondateur se sert des outils déjà présents, et n'en télécharge aucun de lui-même. Quand il en manque un, il vous dit son nom, la version essayée et à quoi il sert, puis demande si vous voulez l'installer ; sinon, il fait sans et vous le dit. Un plan accepté vaut accord pour ce qu'il nomme. Les commandes ci-dessous ont été rejouées telles quelles sur un projet à défauts plantés.</p>
   {{outils}}
-  <div class="encart"><p><b>Essayé pour de vrai.</b> « Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.</p></div>
+  <div class="encart"><p><b>Essayé pour de vrai.</b> « Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.</p></div>
 </main><footer><span>Le code</span><span>14</span></footer></section>
 
 <section class="page"><main>
   <h1 id="vitesse">Aller vite, ou aller loin</h1>
-  <p class="chapo">Fondateur n'écrit pas plus vite que Claude seul. Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes, avec le même modèle, Sonnet, et avec cette version.</p>
+  <p class="chapo">Fondateur n'écrit pas plus vite que Claude seul. Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et rapporte, sur les mêmes demandes, avec Sonnet et la version 1.2.0.</p>
   {{vitesse}}
   <p style="margin-top:3mm">Toutes ces demandes ont été tenues. Les six gros travaux sont deux API, deux applications et deux comptabilités. D'autres sessions Claude y ont cherché les défauts, sans savoir qui les avait faits. L'équipe en laisse le moins, pas zéro ; sur l'API, le mode simple a fait aussi bien qu'elle.</p>
   <h2>Comment choisir</h2>
@@ -221,7 +221,7 @@
     <li><b>« Lance mes tests à chaque envoi. »</b> Le fichier GitHub a une durée limitée et des versions fixées.</li>
     <li><b>« Ajoute un assistant à mon site. »</b> Douze questions d'essai, au moins, mesurent ses réponses.</li></ul>
   <h2>Ce que valent ces chiffres</h2>
-  <p>Deux essais de chaque, un seul modèle, des contrôles écrits par les auteurs du skill. En comptabilité, les totaux du mois étaient justes des trois façons, mais pas tout le reste, comme une balance fausse ou une facture saisie deux fois : faites contrôler vos comptes par une personne. Les preuves sont dans <code>recette/preuves/</code>.</p>
+  <p>Deux essais de chaque, un seul modèle, des contrôles écrits par les auteurs du skill. En comptabilité, les totaux étaient justes des trois façons, pas tout le reste : faites contrôler vos comptes par une personne. Preuves : <code>recette/preuves/</code>.</p>
 </main><footer><span>Le code</span><span>15</span></footer></section>
 
 <section class="page"><main>
@@ -261,38 +261,37 @@
 
 <section class="page"><main>
   <h1 id="installer">Installer, essayer</h1>
-  <h2 style="margin-top:0">Dans Claude Code</h2>
-  <p>Il faut une offre payante de Claude. Dans un terminal, lancez ces deux commandes, l'une après l'autre. Pas de terminal ? Suivez « Dans l'application Claude », plus bas.</p>
+  <h2 style="margin-top:0">Dans l'application Claude, sur un ordinateur</h2>
+  <ol class="etapes"><li>Réglages, <i>Capabilities</i> : autorisez l'exécution de code et la création de fichiers.</li><li>Ouvrez <a href="https://claude.ai/customize/plugins">claude.ai/customize/plugins</a>, puis <i>Add</i> et <i>Add marketplace</i>.</li><li>Écrivez <code>{{depot}}</code>, puis ajoutez « Fondateur » dans la liste. Activez <i>Sync automatically</i> pour recevoir les nouvelles versions sans rien faire.</li><li>Ouvrez Cowork ou l'onglet <i>Code</i>, et choisissez un dossier de travail. Sans offre payante, ouvrez une nouvelle conversation. Commencez votre demande par <code>/fondateur:fondateur</code>.</li></ol>
+  <p>Vous préférez un fichier ? Téléchargez <a href="https://github.com/{{depot}}/raw/main/dist/fondateur.plugin">fondateur.plugin</a>, puis <i>Add</i> et <i>Upload plugin</i>. Pour changer de version, ou pour le retirer : ouvrez Fondateur dans <i>Plugins</i>, son menu, puis <i>Remove</i>. Passez par <i>Plugins</i> : <i>Skills</i> n'installerait pas les agents.</p>
+  <h2>Dans Claude Code</h2>
+  <p>Il faut une offre payante de Claude, et la version 2.1.292 de Claude Code ou une plus récente. Dans un terminal :</p>
+  <pre>claude plugin install fondateur --marketplace {{depot}}</pre>
+  <p style="margin-top:2mm">Avec une version plus ancienne, ces deux commandes, l'une après l'autre :</p>
   <pre>claude plugin marketplace add {{depot}}
 claude plugin install fondateur@fondateur-public</pre>
   <p style="margin-top:2mm">Pour le mettre à jour, celles-ci, puis relancez Claude Code :</p>
   <pre>claude plugin marketplace update fondateur-public
 claude plugin update fondateur@fondateur-public</pre>
-  <p style="margin-top:2mm">Pour le retirer : <code>claude plugin uninstall fondateur@fondateur-public</code></p>
-  <p style="margin-top:2mm">Ou bien, sur Mac ou Linux, dans le dossier où vous avez téléchargé <a href="https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}.zip">fondateur-{{version}}.zip</a> :</p>
-  <pre>mkdir -p ~/.claude/skills && unzip -o fondateur-{{version}}.zip -d ~/.claude/skills</pre>
-  <p style="margin-top:2mm">Il s'appelle alors <code>/fondateur</code> tout court. La même commande remplace une version précédente. Pour le retirer, supprimez le dossier <code>~/.claude/skills/fondateur</code>.</p>
-  <h2>Dans l'application Claude, sur un ordinateur</h2>
-  <ol class="etapes"><li>Téléchargez <a href="https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}-application.zip">fondateur-{{version}}-application.zip</a>, sans le décompresser. Safari l'a fait tout seul ? Le ZIP est dans la corbeille.</li><li>Réglages, <i>Capabilities</i> : autorisez l'exécution de code et la création de fichiers.</li><li>Dans la barre latérale, ouvrez <i>Plugins</i> (ou <i>Customize</i>, puis <i>Plugins</i>), puis <i>Add</i> et <i>Upload plugin</i>, et choisissez le ZIP. <i>Skills</i> n'installerait pas les agents.</li><li>Ouvrez Cowork ou l'onglet <i>Code</i>, et choisissez un dossier de travail. Sans offre payante, ouvrez une nouvelle conversation. Commencez votre demande par <code>/fondateur:fondateur</code>.</li></ol>
-  <p>Dans une conversation simple, Fondateur tient en général les rôles lui-même. Nouvelle version : dans <i>Plugins</i>, ouvrez Fondateur, son menu, <i>Remove</i>, puis ajoutez le nouveau ZIP. Pour le retirer : <i>Remove</i>.</p>
+  <p style="margin-top:2mm">Pour le retirer : <code>claude plugin uninstall fondateur@fondateur-public</code>. Ce que vous ajoutez dans l'application arrive aussi dans Claude Code : une seule des deux façons suffit. Autres cas : <code>fondateur/README.md</code>.</p>
   <h2>Votre premier essai</h2>
-  <p>Pas encore d'idée ? Dans Claude Code ou Cowork, ouvrez un dossier de travail, et tapez seulement :</p>
+  <p>Pas encore d'idée ? Ouvrez un dossier de travail, et tapez seulement :</p>
   <pre>/fondateur:fondateur</pre>
-  <p style="margin-top:2.5mm">Il regarde le dossier et vous propose trois demandes prêtes à copier. Ensuite, écrivez normalement. S'il ne s'ouvre pas seul, commencez votre demande par ce nom (<code>/fondateur</code> après <code>unzip</code>).</p>
+  <p style="margin-top:2.5mm">Il regarde le dossier et vous propose trois demandes prêtes à copier. Ensuite, écrivez normalement. S'il ne s'ouvre pas seul, commencez votre demande par ce nom.</p>
   <h2>Ce qui aide, sans être obligatoire</h2>
   <p><b>Python 3.9 ou plus</b> pour la fenêtre de retouche, les trois styles côte à côte et les contrôles. <b>Node et Playwright</b> pour regarder une page dans un vrai navigateur. <b>Le SDK Android</b>, ou un Mac avec Xcode, pour construire une application mobile. Sans eux, Fondateur continue et dit ce qui n'a pas été vérifié.</p>
 </main><footer><span>L'installation</span><span>20</span></footer></section>
 
 <section class="page"><main>
   <h1 id="preuves">Ce qui est prouvé, ce qui ne l'est pas</h1>
-  <p class="chapo">Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. Dans les conversations, un autre Claude tenait le rôle de la personne : il répondait aux questions et choisissait un style. Les demandes ajoutées en route étaient écrites d'avance. Quelques fichiers ont été corrigés après ces essais : les {{total sessions_lues}} sessions qui s'en étaient servies ont été rejouées sur la version corrigée.</p>
+  <p class="chapo">Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. La dernière recette complète est celle de la 1.2.0. La version {{version}} réécrit les consignes et n'ajoute que le devis : seuls les essais que ces changements touchent le plus ont été rejoués avec elle.</p>
   <div class="deux">
-    <div><h2>Prouvé sur la version {{version}}</h2><ul class="points">
-      <li><b>{{total ok}} demandes complètes sur {{total n}}</b> réussies, dont {{total ok1}} du premier coup.</li>
-      <li><b>{{total conv_ok}} conversations sur {{total conv}}</b> où tous les critères sont tenus. Sur les {{total conv}}, {{total conv_arretees}} ont été arrêtées exprès au début de la construction.</li>
-      <li><b>{{total justes}} demandes de méthode sur {{nombre methodes}}</b> au résultat juste, dont {{total justes1}} du premier coup. La méthode elle-même a été ouverte {{total lus1}} fois au premier essai, {{total prouves}} fois avec les reprises.</li>
+    <div><h2>Prouvé</h2><ul class="points">
+      <li><b>{{total ok}} demandes complètes sur {{total n}}</b> réussies avec la 1.2.0, dont {{total ok1}} du premier coup. Avec la {{version}}, {{correctif ok}} sur les {{correctif n}} rejouées.</li>
+      <li><b>{{total justes}} demandes de méthode sur {{total methodes}}</b> au résultat juste avec la 1.2.0. Avec la {{version}}, {{correctif justes}} sur les {{correctif met}} rejouées.</li>
+      <li><b>{{total conv_ok}} conversations sur {{total conv}}</b> où tous les critères sont tenus, avec la 1.2.0. Sur les {{total conv}}, {{total conv_arretees}} ont été arrêtées exprès au début de la construction. Avec la {{version}}, {{correctif conv_ok}} sur les {{correctif conv}} rejouées.</li>
       <li><b>{{total agents_vus}} agents sur {{nombre agents}}</b> ont travaillé pour de vrai.</li>
-      <li><b>{{total defauts_total}} défauts</b> signalés par les agents, {{total defauts_corriges}} corrigés puis recontrôlés, {{total defauts_tranches}} laissés avec une raison écrite.</li></ul></div>
+      <li><b>{{total defauts_total}} défauts</b> signalés par les agents avec la 1.2.0, {{total defauts_corriges}} corrigés puis recontrôlés, {{total defauts_tranches}} laissés avec une raison écrite.</li></ul></div>
     <div><h2>Pas encore prouvé</h2><ul class="points">
       <li>Les demandes jouées dans l'application Claude et dans Cowork : seul l'ajout du plug-in y a été essayé, avec la version 1.0.1.</li>
       <li>La construction pour iPhone, qui demande un Mac ou un service en ligne.</li>

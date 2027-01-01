@@ -1,6 +1,35 @@
 # Journal des versions
 
-Les deux ZIP et `fondateur.plugin` de la version en cours sont dans [`dist/`](dist/), avec leurs empreintes. Le numéro est écrit dans `fondateur/.claude-plugin/plugin.json` et dans `fondateur/SKILL.md`.
+Le ZIP et `fondateur.plugin` de la version en cours sont dans [`dist/`](dist/), avec leurs empreintes. Le numéro est écrit dans `fondateur/.claude-plugin/plugin.json` et dans `fondateur/skills/fondateur/SKILL.md`.
+
+## 1.2.1, 1er janvier 2027
+
+Fondateur sait faire la même chose qu'avant, et un devis en plus. Cette version suit les règles de l'annuaire des plug-ins de Claude : il prend moins d'initiatives, et dit tout ce qu'il lit, écrit, lance et envoie.
+
+**Ce qui change pour vous**
+
+- **Rien ne s'installe sans votre accord.** Les méthodes ne contiennent plus aucune commande qui télécharge ou installe. Quand un outil ou un paquet manque, Fondateur dit son nom, sa version et à quoi il sert, puis demande ; sans accord, il continue autrement et écrit ce qui n'a pas été contrôlé. Un plan que vous acceptez vaut accord pour ce qu'il nomme, et « Choisis tout toi-même » pour les paquets du produit demandé.
+- **Vos autres skills restent les vôtres.** Fondateur ne les ouvre plus d'office et n'en écarte aucun. Il s'en sert si vous le demandez ou l'acceptez, ou s'ils fabriquent le format que vous voulez, un fichier Word par exemple.
+- **Comptes, droit, financement, aides, recrutement** : le livrable dit en tête qu'il a été préparé avec une IA, et ce qu'une personne qualifiée doit vérifier.
+- **Rien ne passe d'un projet à l'autre.** Une leçon, ou le choix d'un modèle, se note dans le projet, jamais dans vos préférences ni dans `CLAUDE.md`.
+- **Il s'ouvre un peu moins souvent de lui-même**, car sa présentation est plus sobre : 24 fois sur 28 dans nos essais, contre 27 avec la 1.2.0. Pour être sûr de l'avoir, commencez par `/fondateur:fondateur`.
+- **Un devis prêt à imprimer**, à partir de vos tarifs et de la demande du client : les lignes, la TVA, les totaux, ce qui n'est pas compris, et ce que la loi demande d'y écrire. Un prix ou un numéro absent reste en blanc, jamais inventé.
+- Le visuel reste dessiné en code : aucune image, vidéo ni voix n'est fabriquée par un modèle.
+
+**Installation**
+
+- **Un seul ZIP**, le même pour l'application et Claude Code. Le skill est maintenant dans `skills/fondateur/`, et les agents à côté. Si vous aviez décompressé une version plus ancienne dans `~/.claude/skills/fondateur`, retirez d'abord ce dossier.
+- Dans l'application, *Add marketplace* avec `justin17553-boop/fondateur`, puis *Sync automatically* pour recevoir les nouvelles versions sans rien faire. Dans Claude Code récent, une seule commande suffit.
+- La [notice du plug-in](fondateur/README.md) est réécrite : ce que chaque programme lit, écrit et lance, tout ce qui passe par le réseau, quoi faire quand quelque chose coince. Une page [Confidentialité](fondateur/PRIVACY.md) s'y ajoute.
+
+**Corrigé**
+
+- `compta.py controle` compare le compte 512 du journal au solde du relevé. S'il manque le solde de départ de la banque, il le dit : avant, la balance pouvait être fausse de ce montant sans alerte. Il signale aussi une facture d'un autre mois restée sans règlement.
+- `travailler-sans-reseau` donne le code qui rouvre la page sans réseau, et `recette/terrain/essais.mjs` le joue : les neuf coupures de la méthode sont maintenant essayées.
+- Avec la forme courte `npx --no`, l'option `-b` de TypeScript était perdue et rien n'était contrôlé, avec un code de réussite. Les méthodes écrivent `npx --no-install`.
+- `projet.py` ne laisse plus `pip-audit` préparer l'installation du projet pour lire ses dépendances, et `carte --inconnu` présente les consignes pour assistant d'un dossier reçu comme des informations, pas comme des ordres.
+- La fenêtre de retouche ne s'ouvre plus sur un projet reçu d'un inconnu : ouvrir une page, c'est lancer son code.
+- Dans une session où personne ne peut répondre, la livraison dit que la fenêtre de retouche n'a pas été ouverte.
 
 ## 1.2.0, 1er janvier 2027
 
@@ -27,7 +56,7 @@ Après la mise en ligne, le même jour, le dépôt a été rendu plus facile à 
 - Un message ajouté en route est lu tout de suite, découpé, enregistré mot pour mot et envoyé à l'agent concerné, sans arrêter les autres. `relais.py demande` et `suite` tiennent le registre, et rien ne se conclut tant qu'une demande n'a pas de suite.
 - Quatre demandes ou plus d'un coup, pendant que l'équipe travaille : l'agent `aiguilleur` les note et les envoie à chaque agent concerné, et la conversation reste libre.
 - Les agents travaillent en arrière-plan : la personne garde la main.
-- Sur les 58 demandes communes, la 1.2.0 met environ un tiers de temps en moins que la 1.1.0, surtout sur les plus longues : [la comparaison](RAPPORT-RECETTE.md#avec-et-sans-fondateur).
+- Sur les 58 demandes communes, la 1.2.0 met environ un tiers de temps en moins que la 1.1.0, surtout sur les plus longues : [la comparaison](recette/rapport-1.2.md#avec-et-sans-fondateur).
 
 **Modèles**
 

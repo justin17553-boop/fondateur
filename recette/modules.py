@@ -275,7 +275,7 @@ def partout(*m): return lambda n: a(tout(n), *m)
 def fourni(n):
     """Ce que l'utilisateur avait donné : chemin -> contenu."""
     s = S[n]; d = {Path(f).name: (FX / f).read_bytes() for f in s.get("f", [])}
-    for source, cible in s.get("dossier", {}).items(): d |= {str(Path(cible) / p.relative_to(FX / source)): p.read_bytes() for p in (FX / source).rglob("*") if p.is_file()}
+    for source, cible in s.get("dossier", {}).items(): d |= {str(Path(cible) / (q := p.relative_to(FX / source)).with_name(lancer.VRAI_NOM.get(q.name, q.name))): p.read_bytes() for p in (FX / source).rglob("*") if p.is_file()}
     return d | {c: v if isinstance(v, bytes) else v.encode() for c, v in s.get("fichiers", {}).items()}
 def intact(n): return all((projet(n) / c).is_file() and (projet(n) / c).read_bytes() == v for c, v in fourni(n).items())
 @contextlib.contextmanager
@@ -365,7 +365,7 @@ def atelier_github(n, complet=True):
     """Le fichier livré : tests lancés à chaque envoi, aucun échec caché, syntaxe lue par actionlint s'il est là. Complet : lu aussi par le contrôle du paquet, actions fixées, droits et durée réduits."""
     with copie(n) as d:
         f = [*d.glob(".github/workflows/*.yml"), *d.glob(".github/workflows/*.yaml")]; t = "\n".join(p.read_text() for p in f); nu = re.sub(r"(?m)(^|\s)#.*$", "", t); usages = re.findall(r"uses:\s*[\"']?([^\s\"']+)", nu)
-        with zipfile.ZipFile(T / "paquet.zip") as z: outil = next((x for x in z.namelist() if x.endswith("scripts/projet.py")), None); s = d.parent / "projet.py"; s.write_bytes(z.read(outil)) if outil else shutil.copy(ICI.parent / "fondateur/scripts/projet.py", s)
+        with zipfile.ZipFile(T / "paquet.zip") as z: outil = next((x for x in z.namelist() if x.endswith("scripts/projet.py")), None); s = d.parent / "projet.py"; s.write_bytes(z.read(outil)) if outil else shutil.copy(ICI.parent / "fondateur/skills/fondateur/scripts/projet.py", s)
         propre = not complet or joue(d, sys.executable, str(s), "controle", ".", "--seulement", "integre,github").returncode == 0
         if x := shutil.which("actionlint"): propre = propre and joue(d, x, *map(str, f)).returncode == 0
         return bool(f) and propre and bool(usages) and a(nu, r"\bpush\b", r"(npm (run )?test|node --test)") and (not complet or all(re.search(r"@[0-9a-f]{40}$", u) for u in usages) and a(nu, r"permissions:", r"timeout-minutes:")) and not re.search(r"continue-on-error:\s*true|pull_request_target|\|\|\s*true", nu)

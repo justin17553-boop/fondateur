@@ -1,0 +1,24 @@
+import sys; sys.path.insert(0,'<essai>'); from h import *
+print('--- D1 variantes')
+for v in ['28/11/2026 1 530','28/11/2026 1 580','28/11/2026 1 200','28/11/2026 1.200,00','28/11/2026 1 200,00 €','28/11/2026 1\u202f200,00 530','28/11/2026 1200']:
+    d=new(); w(d,'pieces/ventes/FV-2026-118.txt',vente('FV-2026-118','20 novembre 2026','Club Cyclo','1 500,00','300,00','1 800,00'))
+    dec(d,f'paiement;FV-2026-118;{v};moi;'); r=run(d) if False else subprocess.run(['python3','-B',d+'/comptes.py'],capture_output=True,text=True)
+    print(repr(v),[x[4]+' '+x[6] for x in rows(d,'journal') if x[1]=='CA' and float(x[6].replace(',','.'))>0],'urgent decision' if 'decision-' in open(d+'/comptabilite/a-valider.md').read() else 'rien')
+print('--- D3 facture corrigee meme numero apres envoi')
+d=new(); run(d); run(d,'--transmis','2026-11')
+w(d,'pieces/achats/cyclopieces-88410-corrigee.txt',achat('Cyclopièces Grossiste','88410','02/11/2026','300,00','60,00','360,00'))
+run(d); av(d,'88410')
+dec(d,'piece;cyclopieces-88410-corrigee.txt;retenue;moi;'); run(d); show(d,'pieces','88410'); av(d,'88410'); show(d,'journal',';AC;')  if False else show(d,'journal','88410;607')
+print('--- D9 pro forma / devis')
+for titre in ['Facture pro forma','PRO FORMA','DEVIS','Devis D-2026-004','Bon de livraison BL-55']:
+    for sens in ['achat','vente']:
+        d=new()
+        t=achat('OutilPro','F9000','20/11/2026','100,00','20,00','120,00') if sens=='achat' else vente('FV-2026-118','20 novembre 2026','Club Cyclo','100,00','20,00','120,00')
+        l=t.split('\n'); l.insert(1,titre); w(d,f'pieces/{sens}s/x.txt','\n'.join(l))
+        subprocess.run(['python3','-B',d+'/comptes.py'],capture_output=True)
+        print(titre,sens,[x[8] for x in rows(d,'pieces') if x[1].endswith('/x.txt')])
+print('--- D2 autres fichiers')
+d=new(); w(d,'export_12.csv','a;b\n'); w(d,'releve-decembre.xlsx','x'); run(d); av(d,'NON LU')
+print('--- D4 remboursement d un trop percu')
+d=new(); releve(d,[('08','VIR LAFONT FV-2026-113',547.20),('09','VIR LAFONT FV-2026-113',547.20),('12','VIR REMBOURSEMENT MAIRIE FV-2026-113',-547.20)]); run(d); show(d,'rapprochement','2026-12'); av(d,'113')
+dec(d,'rapprocher;12/12/2026 547,20;411;moi;remboursement'); run(d); show(d,'rapprochement','12/12' if 0 else '2026-12-12')

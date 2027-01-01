@@ -11,7 +11,7 @@ Demande Python 3.9, Node, Playwright et Chromium ; pdftocairo (poppler) pour les
 import html, json, math, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
-A = Path(__file__).resolve().parent.parent; F = A / "fondateur"; SRC = A / "docs/source"
+A = Path(__file__).resolve().parent.parent; F = A / "fondateur/skills/fondateur"; SRC = A / "docs/source"
 if {"-h", "--help"} & set(sys.argv): sys.exit(__doc__)
 P = Path(sys.argv[sys.argv.index("--preuves") + 1]) if "--preuves" in sys.argv else A / "recette/preuves"
 SEUL = sys.argv[sys.argv.index("--seulement") + 1:] if "--seulement" in sys.argv else []
@@ -44,6 +44,9 @@ def nombre(quoi):
 def total(cle):
     """Un total du rapport de recette, calculé par rapport.py sur les mêmes preuves."""
     return str(rapport.valeurs()[cle])
+def correctif(cle):
+    """Une valeur du rapport de la version en cours, calculée par rapport_correctif.py sur preuves/<version>/. « total » lit la recette complète, celle de la 1.2.0."""
+    import rapport_correctif; return str(rapport_correctif.valeurs()[cle])
 def parcours():
     l = []
     for nom, n, demande, recu in lire(SRC / "parcours.json"):
@@ -104,7 +107,7 @@ def liste_methodes():
     s = []
     for d in dict.fromkeys(c["domaine"] for c in INV["competences"]):
         l = [c["nom"] for c in INV["competences"] if c["domaine"] == d]
-        s.append(replier(f"<b>{d}</b>, {len(l)}", "| Méthode | Elle sert à |\n|---|---|\n" + "\n".join(f"| [`{n}`](fondateur/modules/{n}.md) | {LIBELLES[n]} |" for n in l)))
+        s.append(replier(f"<b>{d}</b>, {len(l)}", "| Méthode | Elle sert à |\n|---|---|\n" + "\n".join(f"| [`{n}`](fondateur/skills/fondateur/modules/{n}.md) | {LIBELLES[n]} |" for n in l)))
     return "\n".join(s)
 def lignes_outils():
     t = (F / "references/outils-code.md").read_text(encoding="utf-8"); t = t[t.index("## 2."):t.index("## 3.")]
@@ -203,7 +206,7 @@ def moyenne_en(x):
 def graves(x): return str(sum(y["grave"] for d in lire(P / "aveugle.json").values() for y in d[x]))  # défauts graves laissés dans les six gros travaux : seul, rapide ou equipe
 def vitesse(): return tableau(["", "Claude seul", "Fondateur, « fais simple, sans agents »", "Fondateur, tel quel"], [[f"<b>{x[0]}</b>", *x[1:]] for x in lignes_vitesse()], "vitesse")
 def vitesse_md(): return "| | Claude seul | Fondateur, « fais simple, sans agents » | Fondateur, tel quel |\n|---|---|---|---|\n" + "\n".join("| " + " | ".join(x) + " |" for x in lignes_vitesse())
-VALEURS = {"total": total, "parcours": parcours, "programme": programme, "sommaire": sommaire, "renvoi": renvoi, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "mesuree-en": mesuree_en, "moyenne-en": moyenne_en, "graves": graves, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
+VALEURS = {"total": total, "correctif": correctif, "parcours": parcours, "programme": programme, "sommaire": sommaire, "renvoi": renvoi, "sortie": sortie, "image": image, "demandes": demandes, "demandes-md": demandes_md, "liste-methodes": liste_methodes, "liste-outils": liste_outils, "arche": arche, "cite": cite, "moment": moment, "defauts": defauts, "vitesse": vitesse, "vitesse-md": vitesse_md, "mesuree-en": mesuree_en, "moyenne-en": moyenne_en, "graves": graves, "version": lambda: VERSION, "depot": lambda: INV["depot"], "nombre": nombre, "duree": lambda n: duree(R[n]["duree_s"]), "lancements": lambda n: str(len(agents_de(n))), "troupe": troupe,
            "instant": instant, "carte": carte, "methodes": methodes, "outils": outils, "chronologie": chronologie, "schema": lambda n: remplir(fichier(f"schemas/{n}.html")), "mesure": lambda *c: mesure(*c)}
 def mesure(cle):
     m = lire(P / "mesures.json"); return str(m[cle])

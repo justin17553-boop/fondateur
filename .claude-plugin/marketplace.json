@@ -3,13 +3,13 @@
   "owner": {
     "name": "Contributeurs de Fondateur"
   },
-  "description": "Fondateur : un skill Claude et son équipe d'agents IA, en français. A Claude skill and its team of AI agents, in French.",
+  "description": "Le plug-in Fondateur : un projet mené avec une équipe d'agents, en français. | The Fondateur plugin: a project run by a team of agents, written in French.",
   "plugins": [
     {
       "name": "fondateur",
       "displayName": "Fondateur",
       "source": "./fondateur",
-      "description": "Un skill Claude en français et son équipe d'agents IA, choisis parmi 21, pour créer une application ou un site web : design, code, sécurité, tests, textes. | A Claude skill that picks its AI agents out of 21 to plan, build, review and test apps, websites and code. Written in French, answers in your language.",
+      "description": "Conduit un projet en français, avec une équipe d'agents quand l'enjeu le demande : questions de départ, plan, réalisation et contrôle. Pour une application, un site, une API, un tableau, des comptes, un document ou une prospection. Les comptes et les textes juridiques sont des brouillons à faire valider par un professionnel. | Runs a project, with a team of agents when the stakes call for it: questions, plan, build, review. Accounts and legal texts are drafts for a professional to check. Written in French, answers in your language.",
       "category": "productivity",
       "keywords": [
         "claude",

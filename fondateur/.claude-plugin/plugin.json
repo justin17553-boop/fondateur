@@ -1,8 +1,33 @@
 {
   "name": "fondateur",
-  "version": "1.2.0",
-  "description": "Un seul point d'entrée en langage naturel : Fondateur questionne avant de créer, choisit parmi 82 méthodes, coordonne jusqu'à vingt et un agents spécialisés, réalise et vérifie le livrable.",
-  "author": { "name": "Contributeurs de Fondateur" },
+  "displayName": "Fondateur",
+  "version": "1.2.1",
+  "description": "Conduit un projet en français, avec une équipe d'agents quand l'enjeu le demande : questions de départ, plan, réalisation et contrôle. Pour une application, un site, une API, un tableau, des comptes, un document ou une prospection. Les comptes et les textes juridiques sont des brouillons à faire valider par un professionnel. | Runs a project, with a team of agents when the stakes call for it: questions, plan, build, review. Accounts and legal texts are drafts for a professional to check. Written in French, answers in your language.",
+  "author": {
+    "name": "Contributeurs de Fondateur",
+    "url": "https://github.com/justin17553-boop/fondateur"
+  },
+  "homepage": "https://github.com/justin17553-boop/fondateur",
+  "repository": "https://github.com/justin17553-boop/fondateur",
+  "documentationUrl": "https://github.com/justin17553-boop/fondateur/blob/main/fondateur/README.md",
+  "supportUrl": "https://github.com/justin17553-boop/fondateur/issues",
+  "privacyPolicyUrl": "https://github.com/justin17553-boop/fondateur/blob/main/fondateur/PRIVACY.md",
+  "icon": "./.claude-plugin/icon.png",
   "license": "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0 AND Apache-2.0",
-  "keywords": ["fondateur", "équipe", "projet", "design", "développement", "github", "base de données", "comptabilité", "données", "documents", "prospection", "juridique"]
+  "keywords": [
+    "projet",
+    "équipe d'agents",
+    "français",
+    "application",
+    "site web",
+    "développement",
+    "design",
+    "comptabilité",
+    "tableaux",
+    "documents",
+    "prospection",
+    "project",
+    "agents",
+    "french"
+  ]
 }

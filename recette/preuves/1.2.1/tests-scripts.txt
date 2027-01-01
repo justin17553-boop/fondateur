@@ -1,0 +1,14 @@
+Paquet : 5340c092399e37f8cf764cd33f78fb65b34349b5ee379081a868d4b8e985652a
+Tableau : 13 tests
+Compta : 15 tests
+Relais : 33 tests
+Demandes : 18 tests
+Comparer : 6 tests
+Suivi : 20 tests
+Retouche : 85 tests
+Web : 51 tests
+Projet : 31 tests
+272 réussi(s) sur 272, 0 échec(s)
+
+En six fois : les groupes sans navigateur dans un environnement vierge, le groupe Web avec Playwright, en trois parts.
+Sous Python 3.9, les groupes sans navigateur : 220 réussi(s) sur 221, 0 échec(s), 1 ignoré(s)

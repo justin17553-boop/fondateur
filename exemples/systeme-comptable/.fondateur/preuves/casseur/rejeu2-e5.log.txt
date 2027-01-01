@@ -1,0 +1,80 @@
+--- D11 faux positifs: relance, decembre complet apres envoi, facture tardive
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 556,13 € (16 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+   | 8 | F9100, OutilPro | 12,00 | Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026 | Le signaler au comptable | `tardive-F9100` |
+   | 8 | F9100, OutilPro | 12,00 | Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026 | Le signaler au comptable | `tardive-F9100` |
+   | 9 | F9100, OutilPro | 12,00 | Pas encore réglée | Régler à l'échéance, après vérification | `apayer-F9100` |
+--- retaper --transmis : la tardive reste en decembre
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 556,13 € (16 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+   F9100;pieces/achats/tard.txt;2026-11-20;OutilPro;achat;10,00;2,00;12,00;retenue;Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026
+--- paiement ajoute en novembre apres envoi, puis retape
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 556,13 € (16 mouvements)
+16 point(s) à régler, dont 3 urgent(s).
+
+   | 3 | Écritures de novembre 2026 | - | Elles ont changé depuis l'envoi au comptable | Lui renvoyer exports/export-comptable-2026-11.txt en le prévenant, puis taper python3 comptes.py --transmis 2026-11 | `envoye-2026-11-4cc7a9` |
+   | 9 | F9100, OutilPro | 12,00 | Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026 | Le signaler au comptable | `tardive-F9100` |
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 556,13 € (16 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 8 | F9100, OutilPro | 12,00 | Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026 | Le signaler au comptable | `tardive-F9100` |
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 556,13 € (16 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 8 | F9100, OutilPro | 12,00 | Arrivée après l'envoi de novembre 2026 au comptable : portée en décembre 2026 | Le signaler au comptable | `tardive-F9100` |
+--- D11 facture corrigee
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 2 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+18 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | Écritures de novembre 2026 | - | Elles ont changé depuis l'envoi au comptable | Lui renvoyer exports/export-comptable-2026-11.txt en le prévenant, puis taper python3 comptes.py --transmis 2026-11 | `envoye-2026-11-9f648d` |
+--- D12 sortie citant une facture payee sans trop-percu / plus que le trop-percu
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (16 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR LAFONT FV-2026-113;547,20;FV-2026-113;rapproché;
+   2026-12-12;VIR REMBOURSEMENT FV-2026-113;-547,20;;à vérifier;La pièce citée existe, mais l'argent va dans l'autre sens
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 680,53 € (16 mouvements)
+17 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR LAFONT FV-2026-113;600,00;FV-2026-113;à vérifier;Montant 600,00 pour 547,20 attendus : 52,80 en trop
+   2026-12-12;VIR REMBOURSEMENT FV-2026-113;-100,00;;à vérifier;La pièce citée existe, mais l'argent va dans l'autre sens
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 727,73 € (16 mouvements)
+14 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR LAFONT FV-2026-113;600,00;FV-2026-113;rapproché;Trop versé, remboursé le 12/12/2026
+   2026-12-12;VIR REMBOURSEMENT FV-2026-113;-52,80;FV-2026-113;rapproché;Remboursement de la somme versée en trop

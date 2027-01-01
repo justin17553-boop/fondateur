@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 if {"-h", "--help"} & set(sys.argv): sys.exit(__doc__)
 ICI = Path(__file__).parent
-F = Path(sys.argv.pop(1)).resolve() if len(sys.argv) > 1 and Path(sys.argv[1], "SKILL.md").is_file() else (ICI.parent / "fondateur").resolve()
+F = Path(sys.argv.pop(1)).resolve() if len(sys.argv) > 1 and Path(sys.argv[1], "SKILL.md").is_file() else (ICI.parent / "fondateur/skills/fondateur").resolve()
 FX = ICI / "fixtures"
 class Serveur:
     """Petit serveur local. routes : chemin -> (délai, statut, corps ou adresse de redirection)."""
@@ -138,6 +138,17 @@ class Compta(unittest.TestCase):
         passe = attend + "2026-11-09;OD;OD1;F1;44587;x;20,00;\n2026-11-09;OD;OD1;F1;44571;x;;20,00\n"; c, s = self.jouer(journal=passe); self.assertEqual(c, 0, s)
         self.assertNotIn("comptabilisée 2 fois", s); self.assertIn("d'après le journal : 8,00 (à payer, avant validation)\n", s); self.assertNotIn("en attente", s)
         self.assertIn("comptabilisée 2 fois", self.jouer(journal=self.JOURNAL + "2026-11-09;OD;OD1;F1;411;x;120,00;\n2026-11-09;OD;OD1;F1;706;x;;120,00\n")[1])
+    def test_le_solde_de_depart_entre_au_journal(self):
+        """Sans écriture d'ouverture, le compte 512 du journal ne finit pas au solde du relevé : c'est dit, avec le montant qui manque. Avec elle, les deux se rejoignent."""
+        complet = self.JOURNAL + "2026-11-12;BQ;BQ2;RELEVE-2026-11;471;x;5,50;\n2026-11-12;BQ;BQ2;RELEVE-2026-11;512;x;;5,50\n"; c, s = self.jouer(journal=complet)
+        self.assertEqual(c, 0, s); self.assertIn("compte 512 : 102,50 au journal, 1 102,50 au relevé. Il manque le solde de départ, 1 000,00", s)
+        depart = complet + "2026-11-01;AN;AN1;RELEVE-2026-11;512;x;1000,00;\n2026-11-01;AN;AN1;RELEVE-2026-11;471;x;;1000,00\n"; c, s = self.jouer(journal=depart)
+        self.assertEqual(c, 0, s); self.assertIn("OK compte 512 : 1 102,50 au journal, comme le relevé", s); self.assertIn("comptes d'attente (47) : solde de -994,50", s)
+        self.assertIn("compte 512 : 108,00 au journal, 1 102,50 au relevé, écart de -994,50 à expliquer", self.jouer()[1]); self.assertNotIn("compte 512", self.jouer("--periode", "2026-11")[1])
+        go("python3", self.C, "export", self.d); c, s = self.jouer(journal=depart); go("python3", self.C, "export", self.d); self.assertIn("AN\tÀ-nouveaux\tAN1\t20261101\t512", (self.d / "export-comptable.txt").read_text(encoding="utf-8"))
+    def test_une_facture_d_un_autre_mois_reste_a_payer(self):
+        p = self.PIECES + "K8;k8.txt;2026-10-20;Grossiste;achat;100,00;20,00;120,00;hors période;à compter en octobre\n"; s = self.jouer(pieces=p)[1]; self.assertIn("K8 (Grossiste, 120,00) : hors période et sans règlement trouvé. Encore à payer", s)
+        s = self.jouer(pieces=p, rapprochement=self.BANQUE + "2026-11-14;PRLV GROSSISTE;-120,00;K8;rapproché;\n")[1]; self.assertNotIn("sans règlement trouvé", s)
     def test_solde_negatif(self):
         c, s = self.jouer("--periode", "2026-11", "--soldes", "-120,50", "-18,00"); self.assertEqual(c, 0, s); self.assertIn("OK banque : -120,50 + mouvements 102,50 = -18,00", s)
     def test_tva_d_un_service_etranger(self):

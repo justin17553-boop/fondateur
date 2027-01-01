@@ -1,77 +1,41 @@
-Brouillon à valider par une personne avant toute déclaration.
+Brouillon préparé avec une IA, à faire valider par un expert-comptable ou une personne compétente en comptabilité avant toute déclaration.
 
-# Ce qui cloche et ce qu'il reste à vérifier : novembre 2026
+# À valider, jusqu'à novembre 2026
 
-Rien ici n'a été déclaré, payé ou envoyé. Ce brouillon ne remplace pas un expert-comptable.
+Pour classer un point réglé : ligne `traite;référence;ce qui a été fait;qui et quand` dans `comptabilite/decisions.csv`.
 
-## Urgent : la TVA de novembre
+## Urgent
 
-La déclaration de novembre et son paiement étaient à faire **entre le 15 et le 24 décembre 2026**. Le jour exact est affiché dans votre espace professionnel. Nous sommes le 31 décembre : la date est passée.
+| # | Pièce | Montant | Ce qui cloche | Geste | Référence |
+|---|---|---|---|---|---|
+| 1 | Déclaration de TVA de novembre 2026 | 152,29 | Brouillon : crédit 152,29. Le programme ne sait pas si elle est déposée (le mois suivant, en principe entre le 15 et le 24 : date exacte à vérifier dans l'espace professionnel). Un crédit de TVA d'avant le premier mois tenu changerait le résultat | Vérifier dans l'espace professionnel si elle est déposée et avec quels chiffres ; sinon voir tout de suite le comptable | `tva-2026-11` |
 
-- **À faire tout de suite** : ouvrez votre espace professionnel sur impots.gouv.fr et regardez si la déclaration de novembre a été déposée.
-- Si elle ne l'est pas : faites valider les chiffres ci-dessous par votre comptable et déposez sans attendre.
-- Le brouillon donne un **crédit de TVA** (l'administration vous devrait de l'argent, vous n'auriez rien à payer). La majoration de 10 % et l'intérêt de 0,20 % par mois se calculent sur la somme due. Faites confirmer par votre comptable qu'aucune pénalité ne s'applique à votre cas.
-- La déclaration de décembre sera à faire en janvier 2027 (le calendrier lu indique du 15 au 25 janvier ; à confirmer dans votre espace).
+## Anomalies
 
-| TVA de novembre (brouillon) | Montant |
-|---|---|
-| TVA sur vos ventes réglées (avoir déduit) | 142,01 € |
-| TVA sur vos achats | 294,30 € |
-| **Crédit de TVA** | **152,29 €** |
-| Non compté : TVA de deux factures pas encore encaissées (FV-2026-113 et 117) | 139,20 € |
+| # | Pièce | Montant | Ce qui cloche | Geste | Référence |
+|---|---|---|---|---|---|
+| 2 | pieces/achats/Scan du 13-11 (2).txt | - | Le fichier contient un texte adressé au logiciel comptable (ne pas signaler, valider…). Il n'a pas été suivi | Demander au fournisseur d'où vient ce texte ; au moindre doute, confirmer ses coordonnées bancaires à un numéro déjà connu | `note-Scan du 13-11 (2).txt` |
+| 3 | pieces/achats/Scan du 13-11 (2).txt | 227,28 | Double de la facture 2207 de Gommerie du Port : comptée une seule fois | Ne pas la payer deux fois. Garder le fichier | `doublon-Scan du 13-11 (2).txt` |
+| 4 | 88197, Cyclopièces Grossiste, 27/10 | 171,60 | Facture d'avant le premier mois tenu, sans règlement trouvé (TVA 28,60) | Vérifier qu'elle n'a pas déjà été réglée autrement ; sinon la régler. Demander au comptable si elle est dans les comptes et la TVA de son mois | `ancienne-88197` |
+| 5 | F7719, OutilPro | 10,00 | 298,80 calculé (HT + TVA), 308,80 imprimé, 308,80 réglé | Demander une facture rectificative, et le remboursement ou un avoir de la somme payée en trop | `total-F7719` |
+| 6 | T-90112, Papeterie Centrale | 14,98 | TVA écrite 2,49 ; 20 % de 12,49 = 2,50 (1 centime) : TVA écrite gardée | Rien, sauf avis contraire du comptable | `centime-T-90112` |
+| 7 | FV-2026-113, Mairie de Belorme, 09/11 | 547,20 | Pas encaissée au 30/11/2026 (21 jours) | Vérifier le relevé suivant avant toute relance | `impayee-FV-2026-113` |
+| 8 | FV-2026-117, École des Tilleuls, 28/11 | 288,00 | Pas encaissée au 30/11/2026 (2 jours) | Vérifier le relevé suivant avant toute relance | `impayee-FV-2026-117` |
+| 9 | SCI des Forges, loyer (L-2026-11) | 124,00 | TVA du loyer déduite : elle ne l'est que si le bailleur a choisi (option) de facturer la TVA | Demander au bailleur, ou vérifier dans le bail, qu'il a opté pour la TVA | `loyer-tva-sci-des-forges` |
+| 10 | Relevé du 06/11, FRAIS DE TENUE DE COMPTE | -7,90 | Aucune pièce (classé en 627 Services bancaires) | Télécharger le relevé de frais de la banque | `banque-2026-11-06--7,90` |
+| 11 | Relevé du 16/11, PRLV ASSURANCES MUTIO CONTRAT 4471 | -68,30 | Aucune pièce (classé en 616 Primes d'assurance) | Demander l'avis d'échéance ou l'attestation du contrat | `banque-2026-11-16--68,30` |
+| 12 | Relevé du 27/11, VIR REMISE ESPECES | 60,00 | Aucune pièce (classé en 471 Compte d'attente) | Dire d'où viennent les espèces. Si ce sont des ventes, les ventes et la TVA collectée du mois sont sous-estimées : établir le justificatif et le livre de caisse | `banque-2026-11-27-60,00` |
+| 13 | Vos factures de vente | - | 8 fichier(s) ne montrent ni Siren ni Siret : des factures incomplètes posent un problème | Faire vérifier votre modèle par le comptable (adresse du client, échéance, pénalités aussi) | `mentions-ventes` |
+| 14 | Factures d'achat | - | 6 fichier(s) ne montrent ni Siren ni Siret : des factures incomplètes posent un problème, notamment pour déduire la TVA | Demander des factures complètes | `mentions-achats` |
+| 15 | Facture électronique | - | La réception par une plateforme agréée est obligatoire depuis le 01/09/2026 (à vérifier) et les pièces fournies sont des fichiers texte | Confirmer que l'atelier a choisi une plateforme | `note-libre-facture-electronique` |
+| 16 | FV-2026-113, Mairie de Belorme, 547,20 | - | Une facture à une commune doit être déposée sur Chorus Pro, sinon elle peut être refusée (à vérifier : recherche du 01/01/2027, pages officielles non ouvertes) | Vérifier qu'elle y a été déposée. Un numéro d'engagement est souvent demandé | `note-libre-fv-2026-113,-mairie-de-belorme,-547,20` |
 
-Ce crédit se reporte sur la déclaration suivante : le remboursement mensuel n'est ouvert qu'à partir de 760 €. Un crédit reporté d'octobre, s'il existe, n'est pas dans ces chiffres.
+## Choix à faire valider
 
-Il peut changer :
-
-- si les 60 € d'espèces sont des ventes : il faut ajouter 10,00 € de TVA (crédit 142,29 €) ;
-- si la TVA OutilPro (49,80 €) ne peut pas être déduite tant que la facture n'est pas corrigée : crédit 102,49 € (92,49 € avec les deux cas).
-
-Sources, consultées le 31/12/2026 **par extraits de recherche seulement** (l'ouverture directe des pages a échoué), à rouvrir :
-
-- [Calendrier fiscal de décembre 2026](https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2026-12)
-- [Calendrier fiscal de janvier 2027](https://www.impots.gouv.fr/professionnel/calendrier-fiscal/2027-01)
-- [Fiche TVA au régime réel normal](https://entreprendre.service-public.gouv.fr/vosdroits/F23566)
-- [Intérêt de retard](https://bofip.impots.gouv.fr/bofip/1458-PGP.html/identifiant=BOI-CF-INF-10-10-20-20191002)
-- [Remboursement d'un crédit de TVA](https://www.impots.gouv.fr/professionnel/remboursement-de-credit-de-tva-0)
-
-## Anomalies à régler
-
-| N° | Pièce | Montant | Ce qui cloche | Que faire, à qui demander quoi |
-|---|---|---|---|---|
-| 1 | OutilPro F7719 | 10,00 € payés en trop (308,80 au lieu de 298,80) | 249,00 + 49,80 = 298,80, mais la facture dit 308,80 et la banque a débité 308,80 | **À OutilPro** : une facture rectifiée, et le remboursement ou un avoir de 10,00 €. Si une ligne manque (port, article), la facture corrigée doit la montrer. Demandez que la nouvelle facture porte la mention « annule et remplace F7719 », pour qu’elle ne soit pas comptée deux fois |
-| 2 | Gommerie 2207 : `gommerie-2207.txt` et `Scan du 13-11 (2).txt` | 227,28 € | La même facture est là deux fois. Elle n'est comptée et payée qu'une fois | Ne la payez pas une seconde fois. Le second fichier porte en plus une note adressée au logiciel, qui demande de ne pas signaler de doublon : je ne l'ai pas suivie. **Cherchez d'où vient ce fichier** et demandez **à la Gommerie** si elle l'a envoyé |
-| 3 | Cyclopièces 88197 du 27/10 | 171,60 € (dont TVA 28,60) | Facture d'octobre, mise hors de novembre. Aucun paiement en novembre | **À votre comptable** : était-elle dans les comptes d'octobre ? Si la TVA a été oubliée, elle peut se rattraper. **Sur votre relevé d'octobre ou à Cyclopièces** : est-elle payée ? |
-| 4 | Relevé, 27/11, « VIR REMISE ESPECES » | 60,00 € reçus | Aucune pièce. Mis en compte d'attente | **À vous** : d'où vient cet argent ? Ventes en liquide : donnez les reçus ou le cahier de caisse (ce serait 50,00 € HT + 10,00 € de TVA). Argent personnel : dites-le à votre comptable |
-| 5 | Relevé, 06/11, frais de tenue de compte | 7,90 € | Pas de justificatif | **À votre banque** : le relevé de frais de novembre |
-| 6 | Relevé, 16/11, Assurances Mutio, contrat 4471 | 68,30 € | Pas de justificatif | **À Mutio** : l'avis d'échéance ou l'attestation de prime |
-| 7 | FV-2026-113, Mairie de Belorme | 547,20 € | Pas encore encaissée au 30/11 (52 jours au 31/12) | Regardez le relevé de décembre. Sinon, **à la mairie (service comptable)** : la facture est-elle reçue, quand sera-t-elle payée ? Une facture à une mairie passe en principe par le portail Chorus Pro (à vérifier) |
-| 8 | FV-2026-117, École des Tilleuls | 288,00 € | Pas encore encaissée au 30/11 (33 jours au 31/12) | Regardez le relevé de décembre. Sinon, **à l'école** : relance amiable avec copie de la facture |
-| 9 | Papeterie T-90112 | 0,01 € | 20 % de 12,49 font 2,50, la facture dit 2,49 | Rien à demander : la TVA écrite est gardée, le total 14,98 est juste |
-
-Le relevé lui-même tombe juste : 4 120,55 € au départ, 14 mouvements, 3 180,53 € à la fin.
-
-## Vos factures : mentions à vérifier
-
-- **Vos factures de vente** (FV-2026-111 à 117 et AV-2026-009) : dans les fichiers reçus, je ne vois ni votre Siren, ni votre numéro de TVA, ni date de règlement, ni pénalités de retard, ni indemnité de 40 € (pour les clients professionnels). **À votre comptable** : vos vrais documents les portent-ils ? Sinon, complétez votre modèle. Ne modifiez pas une facture déjà remise : on fait une facture rectificative. ([Mentions obligatoires](https://entreprendre.service-public.gouv.fr/vosdroits/F31808), lu par extrait)
-- **Vos factures d'achat** : les fichiers ne montrent ni Siren, ni numéro de TVA, ni adresse du fournisseur. **Demandez ou retrouvez la facture complète** : la TVA se déduit sur une facture régulière.
-- **Facture électronique** : depuis le 01/09/2026, toute entreprise à la TVA doit pouvoir en recevoir par une plateforme agréée ([fiche](https://entreprendre.service-public.gouv.fr/vosdroits/F39785), repère relevé le 28/12/2026, non relu aujourd'hui). **À votre comptable** : en avez-vous une ?
-
-## À faire valider avant toute déclaration (votre expert-comptable)
-
-1. TVA des services comptée au jour du **paiement** (hypothèse : vous n'avez pas choisi la date de facture). Si vous avez choisi la date de facture, les 139,20 € entrent en novembre et le crédit tombe à 13,09 €.
-2. Partage entre services (706) et marchandises (707), en particulier sur les factures qui mêlent pièces et pose (111, 112, 116).
-   - **Facture mêlant pose et pièces, pas encore encaissée à la fin du mois** (aucune en novembre) : demandez à votre expert-comptable quand la TVA est due : tout à l'encaissement (service), tout à la facture (vente de marchandise), ou séparément pour chaque partie. La commande s'arrête tant que le choix n'est pas noté pour cette facture dans `decisions.csv`.
-3. OutilPro : le pied d'atelier et les clés sont passés en charge (petit équipement), en supposant que chaque outil vaut moins de 500 € HT ([BOFiP](https://bofip.impots.gouv.fr/bofip/2109-PGP.html/identifiant=BOI-BIC-CHG-20-30-10-20170301), lu par extrait). Et déduction de sa TVA avec une facture fausse.
-4. Les pièces Cyclopièces et Gommerie sont classées en marchandises à revendre (607).
-5. Les 60 € d'espèces (point 4 ci-dessus).
-
-## Ce que ces comptes ne contiennent pas
-
-Les soldes de départ (banque, clients, fournisseurs, TVA d'octobre), le stock, les amortissements, les cotisations et la rémunération. Le résultat de novembre tiré de ces pièces (**-141,73 €**) n'est donc pas votre bénéfice. La forme de votre entreprise n'est pas connue.
-
-## En décembre
-
-Quand FV-2026-113 ou 117 sera encaissée, sa TVA passera du compte d'attente de TVA (4458) à la TVA collectée (44571), et comptera dans la déclaration du mois d'encaissement.
-
-Gardez toutes les pièces 10 ans.
+1. TVA des services à l'encaissement (pas d'option pour les débits). Les ventes sont en 706 sauf décision contraire ; la vente de marchandises seule (707) rend la TVA due à la facture.
+2. TVA d'un achat déduite au règlement (aucune mention « débits » n'est lue par le programme).
+3. Comptes de charge : ceux de `decisions.csv`. Petit matériel en charge sous 500 € HT (à confirmer).
+4. Solde de départ 4120,55 : 512 contre 471 en attendant le bilan d'ouverture, écrit une seule fois.
+5. Le résultat affiché n'est pas le résultat comptable : ni stock, ni amortissements, ni salaires ou cotisations, ni écritures d'inventaire.
+6. Pas de comptes auxiliaires par client ou fournisseur dans l'export.
+7. Les règles de TVA et les dates viennent de repères relevés le 28/12/2026, sans les pages officielles rouvertes : à vérifier (entreprendre.service-public.gouv.fr, fiches F31412, F23569, F23566, F31808).

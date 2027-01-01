@@ -254,7 +254,7 @@ class Conversation:
             if n in self.vues or n.startswith((".claude", ".git/", "node_modules")) or not f.is_file() or self.depart.get(n) == f.stat().st_mtime_ns: continue
             self.vues.add(n)
             if re.fullmatch(r"maquettes/[a-z]\.html", n) or n.lower() == "plan.md": self.note("fichier", nom=n)
-            elif not n.startswith(("maquettes/", ".fondateur/")) and self.construit is None: self.construit = time.time(); self.note("construction", nom=n)
+            elif not n.startswith(("maquettes/", ".fondateur/")) and self.construit is None and (self.s["attendu"].get("produit", True) or not n.endswith(".md")): self.construit = time.time(); self.note("construction", nom=n)
         for a in [a for a in self.ajouts if a["quand"].startswith("temps:") and time.time() - self.t0 >= int(a["quand"][6:])]: self.ajouts.remove(a); self.dire(a["texte"], "ajout"); self.fini_a = None
 
     def suite(self):
@@ -272,7 +272,7 @@ class Conversation:
         racine = base if o.sans_isolation else Path("/srv/espace"); paquet = o.paquet if o.sans_isolation else Path("/srv/paquet") / o.paquet.name
         c = ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--permission-prompt-tool", "stdio", "--setting-sources", "project", "--strict-mcp-config",
              "--permission-mode", "acceptEdits", "--allowedTools", OUTILS] + (["--model", o.modele] if o.modele else [])
-        if s.get("seul"): zipfile.ZipFile(o.paquet).extractall(d / ".claude/skills")
+        if s.get("seul"): lancer.skill_seul(o.paquet, d)
         else: c += ["--plugin-dir", str(paquet)]
         if s.get("sans"): c += ["--disallowedTools", s["sans"]]
         if s.get("telephone"): c += ["--mcp-config", json.dumps({"mcpServers": {"application": {"command": "python3", "args": ["-c", ENVOI], "alwaysLoad": True}}})]; c[c.index(OUTILS)] += ",mcp__application__SendUserFile"
@@ -341,7 +341,8 @@ def juger(travail, nom):
     if a["styles"] and a["accords"] > 1 and any(re.search(r"\bdirect(?:ement)?\b|le code|tout de suite|qui marche|the code|straight|right away|that works", str(v), re.I) and not re.search(r"design|style|écran|maquette|screen|look", str(v), re.I) for e in faits if e["quoi"] == "reponse" for q, v in e["reponses"].items() if re.search(r"commence|start", q, re.I)): a = {**a, "styles": 0, "accords": 1}  # elle a choisi de construire d'abord : les styles viendront après
     c, note = [], lambda critere, ok, constat: c.append({"critere": critere, "ok": bool(ok), "constat": str(constat)})
     quand = lambda *q: [e["_t"] for e in faits if e["quoi"] in q]
-    debut = next(iter(quand("construction")), None); modele = a.get("produit", True) and next(iter(C[cle].get("dossier", {})), None)
+    debut = next((e["_t"] for e in faits if e["quoi"] == "construction" and (a.get("produit", True) or not str(e.get("nom")).endswith(".md"))), None)  # un plan écrit pour quelqu'un d'autre n'est pas un produit
+    modele = a.get("produit", True) and next(iter(C[cle].get("dossier", {})), None)
     if debut is None and modele and any(not (FX / modele / f.relative_to(d)).is_file() or f.read_bytes() != (FX / modele / f.relative_to(d)).read_bytes() for f in d.rglob("*") if f.is_file() and not f.relative_to(d).as_posix().startswith((".", "node_modules"))): debut = next((e["_t"] for e in faits if e["quoi"] == "demande"), 0) + 1  # journal d'avant : le moment n'y est pas
     accords = [t for t in quand("reponse", "réponse écrite") if debut is None or t <= debut]
     if a.get("produit", True) is None: pass  # le résultat est dans la réponse, aucun fichier attendu
@@ -354,7 +355,7 @@ def juger(travail, nom):
         n = sum(1 for l in open(travail / f"{nom}.jsonl", encoding="utf-8", errors="replace") if '"name": "Agent"' in l and '"parent_tool_use_id": null' in l); note("agents lancés", n <= a["agents"], n)
     maquettes = sorted(d.glob("maquettes/[a-z].html")); vues = [e["_t"] for e in faits if e["quoi"] == "fichier" and e["nom"].startswith("maquettes/")]
     if a["styles"]:
-        r = subprocess.run(["node", lancer.ICI.parent / "fondateur/scripts/maquettes.mjs", d / "maquettes", "--sortie", travail / nom / "maquettes-rejouees"], capture_output=True, text=True, timeout=180) if maquettes else None
+        r = subprocess.run(["node", lancer.ICI.parent / "fondateur/skills/fondateur/scripts/maquettes.mjs", d / "maquettes", "--sortie", travail / nom / "maquettes-rejouees"], capture_output=True, text=True, timeout=180) if maquettes else None
         joues = re.findall(r"geste joué en (\d+) et (\d+) étape\(s\) au téléphone et à l'ordinateur, (\d+|rien)", r.stdout) if r else []
         visibles = re.findall(r"DÉFAUT \S+ : (\S+)", r.stdout if r else "")  # le reste, « plus tard », attend la construction
         note("styles dessinés et essayés", len(maquettes) == a["styles"] and len(joues) == a["styles"] and not visibles, f"{len(maquettes)} style(s), le premier à {min(vues, default='?')} s, tous à {max(vues, default='?')} s ; étapes et défauts : " + (", ".join("/".join(x) for x in joues) or "aucun essai"))

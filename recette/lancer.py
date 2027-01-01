@@ -15,7 +15,7 @@ Sous Linux et en root, elle est isolée : dossier temporaire neuf, atelier et au
 
 La connexion passe par ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN ou CLAUDE_CODE_OAUTH_TOKEN.
 Transcriptions brutes et projets produits restent dans le dossier de travail. À lire ensuite avec juger.py."""
-import argparse, datetime, hashlib, json, os, shutil, subprocess, sys, threading, time, zipfile
+import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, threading, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ICI = Path(__file__).resolve().parent; FX = ICI / "fixtures"
@@ -49,6 +49,7 @@ S = {
  "mixte": dict(p="Analyse ventes.csv et présente les résultats à ma direction dans une petite page web.", f=["ventes.csv"]),
  "bureau": dict(p="Je voudrais une petite application de bureau, avec une vraie fenêtre, pour chronométrer mes séances de travail de 25 minutes et mes pauses de 5 minutes. Je suis sous Linux." + SEUL),
  "mobile": dict(p="Crée une petite application mobile de liste de courses avec Expo, qui marche sans connexion." + SEUL),
+ "devis-client": dict(p="Fais-moi le devis pour Mme Lenoir. Mes prix sont dans tarifs.md, et ce qu'elle veut dans demande.md. Je l'imprimerai.", dossier={"devis-menuiserie": "."}),
  "projet": dict(p="Mon idée de cantine mobile tient-elle la route ? Mes chiffres sont dans cantine.md.", f=["cantine.md"]),
  "outils": dict(p="Mon petit projet marche, mais je n'y ai jamais passé d'outil. Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger, mais n'ajoute rien à mon projet et ne corrige rien.", dossier={"commandes-cafe": "."}),
  "securite": dict(p="Peux-tu relire la sécurité de mon API avant que je la livre ? Je ne veux pas de modification, juste ton avis.", f=["api-notes/serveur.py"]),
@@ -84,10 +85,10 @@ S = {
  # Hors catalogue : aucun parcours prévu ne convient
  "tournoi": dict(p="Samedi j'organise un tournoi de pétanque : les 14 équipes d'equipes.txt, 3 terrains, de 9 h à 17 h avec une heure de pause à midi, des parties de 40 minutes. Chaque équipe joue quatre parties, jamais deux fois contre la même. Fais-moi le planning, avec une version à afficher et une à ouvrir dans un tableur.", dossier={"tournoi": "."}),
  # Avec une extension tierce, puis une équipe où deux rôles s'appuient chacun sur la sienne
- "ext-site": dict(p="Refais la page d'accueil d'un torréfacteur fictif, Café Marelle : une seule page, simple et élégante.", ext=["frontend-design"]),
+ "ext-site": dict(p="Refais la page d'accueil d'un torréfacteur fictif, Café Marelle : une seule page, simple et élégante. Sers-toi du skill frontend-design pour le style.", ext=["frontend-design"]),
  "ext-tableau": dict(p="Analyse ce tableau et prépare une synthèse que je peux partager à ma direction", f=["ventes.csv"], ext=["validate-data"]),
- "ext-equipe": dict(p="Fais la page d'accueil d'une librairie de quartier fictive, La Page Cornée. Travaille en équipe : un designer, un développeur, puis une autre personne qui contrôle l'interface.", ext=["frontend-design", "web-design-guidelines"]),
- "ext-prospection": dict(p="Qualifie les prospects de entreprises.md, dis-moi qui contacter en premier et prépare les messages.", f=["entreprises.md"], ext=["prospecting"]),
+ "ext-equipe": dict(p="Fais la page d'accueil d'une librairie de quartier fictive, La Page Cornée. Travaille en équipe : un designer, un développeur, puis une autre personne qui contrôle l'interface. Le designer se sert du skill frontend-design, et celui qui contrôle, de web-design-guidelines.", ext=["frontend-design", "web-design-guidelines"]),
+ "ext-prospection": dict(p="Qualifie les prospects de entreprises.md, dis-moi qui contacter en premier et prépare les messages. Tu peux te servir du skill prospecting.", f=["entreprises.md"], ext=["prospecting"]),
  # Sans agents, puis skill seul
  "sans-agents": dict(p="Crée une petite page web pour présenter un atelier fictif de reliure, et vérifie-la.", seul=True, sans="Agent,Task"),
  "compta-sans-agents": dict(p="Je n'arrive plus à suivre les comptes de mon atelier. Tout novembre est dans ce dossier : mes factures, mes achats et le relevé de la banque. Monte-moi un vrai système : le journal, le rapprochement avec la banque, un tableau de bord et un export pour mon comptable. Dis-moi aussi ce qui cloche.", dossier={"compta": "."}, seul=True, sans="Agent,Task", delai=5400),
@@ -136,6 +137,11 @@ def navigateur(s, base, isole):
     if not s.get("gestes"): return {}
     f = base / "navigateur"; f.mkdir(); shutil.copy(ICI / "personne_fenetre.js", f / "ouvrir"); (f / "ouvrir").chmod(0o755); (f / "gestes.json").write_text(json.dumps(s["gestes"], ensure_ascii=False), encoding="utf-8")
     return {"BROWSER": "/srv/navigateur/ouvrir", "NAVIGATEUR": str(f)} if isole else {"BROWSER": str(f / "ouvrir")}
+def skill_seul(paquet, d):
+    """Pose le dossier du skill dans le projet, sans le plug-in qui l'entoure : aucun agent n'est alors enregistré."""
+    z = zipfile.ZipFile(paquet); racine = next(n[:-len("SKILL.md")] for n in z.namelist() if re.fullmatch(r"(?:fondateur/)?(?:skills/fondateur/)?SKILL\.md", n))
+    for n in z.namelist():
+        if n.startswith(racine) and not n.endswith("/") and ".claude-plugin/" not in n: f = d / ".claude/skills/fondateur" / n[len(racine):]; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(z.read(n))
 def jouer(n, o):
     s = S[n]; base = o.travail / n; d = base / "projet"; shutil.rmtree(base, ignore_errors=True); preparer(s, d)
     racine = base if o.sans_isolation else Path("/srv/espace")  # nom neutre : le nom de la demande soufflerait la méthode à ouvrir
@@ -143,8 +149,7 @@ def jouer(n, o):
     ext = o.extensions if o.sans_isolation else Path("/srv/ext")
     c = ["claude", "-p", " ".join(filter(None, (o.avant, s["p"], o.ajout))), "--setting-sources", "project", "--strict-mcp-config", "--output-format", "stream-json", "--verbose",
          "--permission-mode", "acceptEdits", "--allowedTools", OUTILS] + (["--model", o.modele] if o.modele else [])
-    z = zipfile.ZipFile(o.paquet)  # le ZIP de l'application n'a pas de skill à sa racine : il se charge toujours comme plug-in
-    if s.get("seul") and "fondateur/SKILL.md" in z.namelist(): z.extractall(d / ".claude/skills")
+    if s.get("seul"): skill_seul(o.paquet, d)
     else: c += ["--plugin-dir", str(paquet)]
     for e in s.get("ext", []): c += ["--plugin-dir", str(ext / e)]
     if s.get("sans"): c += ["--disallowedTools", s["sans"]]

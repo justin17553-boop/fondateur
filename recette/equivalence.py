@@ -10,26 +10,32 @@ modifié et un fichier ajouté : de quoi éprouver tout ce que projet.py demande
 import difflib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
+def contenu(z):
+    """Fichiers d'un paquet, sous le même nom quel que soit son rangement : jusqu'à la 1.2.0, le skill était à la racine du dossier. Les copies des fiches d'agents et de la licence ne comptent qu'une fois."""
+    z = zipfile.ZipFile(z); d = {}
+    for n in sorted((n for n in z.namelist() if not n.endswith("/")), key=lambda n: "/skills/" in n): d.setdefault(n.replace("fondateur/skills/fondateur/", "fondateur/"), z.read(n))
+    return d
+
 def ecarts(a, b):
-    x, y = zipfile.ZipFile(a), zipfile.ZipFile(b); return sorted(n for n in set(x.namelist()) | set(y.namelist()) if not n.endswith("/") and (n not in x.namelist() or n not in y.namelist() or x.read(n) != y.read(n)))
+    x, y = contenu(a), contenu(b); return sorted(n for n in set(x) | set(y) if x.get(n) != y.get(n))
 
 def passages(a, b, changes):
     """Ce qui a changé dans chaque fichier, ligne par ligne, avec la ligne d'avant et celle d'après : qui a reçu l'une d'elles aurait reçu la correction."""
-    x, y = zipfile.ZipFile(a), zipfile.ZipFile(b); d = {}
+    x, y = contenu(a), contenu(b); d = {}
     for c in changes:
-        if c not in x.namelist() or c not in y.namelist(): d[c] = None; continue  # fichier ajouté ou retiré : son nom suffit
-        u, v = (z.read(c).decode("utf-8", "replace").splitlines() for z in (x, y)); d[c] = set()
+        if c not in x or c not in y: d[c] = None; continue  # fichier ajouté ou retiré : son nom suffit
+        u, v = (z[c].decode("utf-8", "replace").splitlines() for z in (x, y)); d[c] = set()
         for t, i, j, _, _ in difflib.SequenceMatcher(None, u, v, autojunk=False).get_opcodes():
             if t != "equal": d[c] |= {l.strip()[:60] for l in u[max(0, i - 1):j + 1] if len(l.strip()) > 40}
     return d
 
 def memes_programmes(a, b, changes):
     """Programmes Python identiques, instruction pour instruction et ligne pour ligne, une fois ôtés les commentaires et la documentation."""
-    x, y = zipfile.ZipFile(a), zipfile.ZipFile(b)
+    x, y = contenu(a), contenu(b)
     def pareils(p, q):
         if any(getattr(p, k, None) != getattr(q, k, None) for k in ("co_code", "co_names", "co_varnames", "co_freevars", "co_linetable", "co_exceptiontable")) or len(p.co_consts) != len(q.co_consts): return False
         return all(pareils(i, j) if hasattr(i, "co_code") and hasattr(j, "co_code") else type(i) is type(j) and i == j for i, j in zip(p.co_consts, q.co_consts))
-    return [c for c in changes if c.endswith(".py") and c in x.namelist() and c in y.namelist() and pareils(*(compile(z.read(c), "programme", "exec", optimize=2) for z in (x, y)))]
+    return [c for c in changes if c.endswith(".py") and c in x and c in y and pareils(*(compile(z[c], "programme", "exec", optimize=2) for z in (x, y)))]
 
 def lus(f, changes, muets=()):
     """Fichiers changés dont cette session, agents compris, a reçu un passage corrigé, ou programmes corrigés qu'elle a lancés. Un nom vu dans une liste de fichiers ne compte pas."""
@@ -107,7 +113,7 @@ def main():
     if script or autres:
         with tempfile.TemporaryDirectory() as t:
             for nom, z in (("a", A), ("b", B)): zipfile.ZipFile(z).extractall(Path(t) / nom)
-            P = [p for s in series for p in sorted((G / s).glob("*/projet"))[:borne]]; n, ko, complets = pareil(Path(t) / "a/fondateur/scripts/projet.py", Path(t) / "b/fondateur/scripts/projet.py", P, depots)
+            P = [p for s in series for p in sorted((G / s).glob("*/projet"))[:borne]]; n, ko, complets = pareil(*(next((Path(t) / nom).rglob("scripts/projet.py")) for nom in "ab"), P, depots)
         print(f"projet.py, ancienne et nouvelle version, sur {len(P)} projets produits{', chacun dans un dépôt git' if depots else ''} : {n} commandes, dont {complets} contrôles complets avec les tests, {n - len(ko)} sorties identiques, {len(ko)} différente(s)"); print("\n".join("  différente : " + k for k in ko[:20]), end="\n" if ko else "")
         j["projet"] = {"projets": len(P), "commandes": n, "complets": complets, "differentes": ko}
     if "--json" in opt: Path(opt["--json"]).write_text(json.dumps(j, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

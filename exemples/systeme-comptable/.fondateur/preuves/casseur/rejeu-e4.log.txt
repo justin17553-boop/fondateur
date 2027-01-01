@@ -1,0 +1,73 @@
+--- D1 variantes
+'28/11/2026 1 530' ['530 1,00'] rien
+'28/11/2026 1 580' ['580 1,00'] rien
+'28/11/2026 1 200' [] urgent decision
+'28/11/2026 1.200,00' [] urgent decision
+'28/11/2026 1 200,00 €' ['530 1200,00'] rien
+'28/11/2026 1\u202f200,00 530' ['530 1200,00'] rien
+'28/11/2026 1200' ['530 1200,00'] rien
+--- D3 facture corrigee meme numero apres envoi
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 1 à vérifier, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/achats/cyclopieces-88410-corrigee.txt | - | Pièce non comptée : Même numéro qu'une facture déjà envoyée au comptable, avec d'autres montants ou une autre date : non comptée | Ouvrir le fichier ; compléter decisions.csv (mot « saisie », « fournisseur » ou « piece ») | `lire-pieces/achats/cyclopieces-88410-corrigee.tx
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 2 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+17 point(s) à régler, dont 1 urgent(s).
+
+   88410;pieces/achats/cyclopieces-88410-corrigee.txt;2026-11-02;Cyclopièces Grossiste;achat;300,00;60,00;360,00;retenue;
+   88410;pieces/achats/cyclopieces-88410.txt;2026-11-02;Cyclopièces Grossiste;achat;300,00;60,00;360,00;doublon;Même tiers et même numéro que cyclopieces-88410-corrigee.txt
+   | 5 | 88410, Cyclopièces Grossiste | 17,40 | Réglé en trop | Demander le remboursement ou un avoir | `trop-88410` |
+   | 6 | pieces/achats/cyclopieces-88410.txt | 360,00 | Double de la facture 88410 de Cyclopièces Grossiste : comptée une seule fois | Ne pas la payer deux fois. Garder le fichier | `doublon-cyclopieces-88410.txt` |
+   | 11 | Relevé du 04/11, CB CYCLOPIECES 88410 | -377,40 | Montant 377,40 pour 360,00 attendus : 17,40 en trop | Trouver le justificatif, puis le déposer dans pieces/ ou ajouter une ligne « rapprocher » dans decisions.csv | `banque-2026-11-04--377,40` |
+   2026-11-02;AC;AC2;88410;607;88410 Cyclopièces Grossiste;300,00;0,00
+--- D9 pro forma / devis
+Facture pro forma achat ['retenue']
+Facture pro forma vente ['retenue']
+PRO FORMA achat ['à vérifier']
+PRO FORMA vente ['à vérifier']
+DEVIS achat ['à vérifier']
+DEVIS vente ['à vérifier']
+Devis D-2026-004 achat ['à vérifier']
+Devis D-2026-004 vente ['à vérifier']
+Bon de livraison BL-55 achat ['à vérifier']
+Bon de livraison BL-55 vente ['à vérifier']
+--- D2 autres fichiers
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+16 point(s) à régler, dont 3 urgent(s).
+
+   | 2 | export_12.csv | - | Fichier NON LU : ce n'est pas un relevé reconnu | Si c'est un relevé de banque : format CSV et nom commençant par « releve » | `ignore-export_12.csv` |
+   | 3 | releve-decembre.xlsx | - | Fichier NON LU : ce n'est pas un relevé reconnu | Si c'est un relevé de banque : format CSV et nom commençant par « releve » | `ignore-releve-decembre.xlsx` |
+--- D4 remboursement d un trop percu
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 727,73 € (17 mouvements)
+17 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR LAFONT FV-2026-113;547,20;FV-2026-113;rapproché;
+   2026-12-09;VIR LAFONT FV-2026-113;547,20;FV-2026-113;à vérifier;Pièce déjà réglée : 547,20 en trop (double paiement ?)
+   2026-12-12;VIR REMBOURSEMENT MAIRIE FV-2026-113;-547,20;;à vérifier;La pièce citée existe, mais l'argent va dans l'autre sens
+   | 8 | FV-2026-113, Mairie de Belorme | 547,20 | Réglé en trop | Demander le remboursement ou un avoir | `trop-FV-2026-113` |
+   | 13 | Relevé du 09/12, VIR LAFONT FV-2026-113 | 547,20 | Pièce déjà réglée : 547,20 en trop (double paiement ?) | Trouver le justificatif, puis le déposer dans pieces/ ou ajouter une ligne « rapprocher » dans decisions.csv | `banque-2026-12-09-547,20` |
+   | 14 | Relevé du 12/12, VIR REMBOURSEMENT MAIRIE FV-2026-113 | -547,20 | La pièce citée existe, mais l'argent va dans l'autre sens | Trouver le justificatif, puis le déposer dans pieces/ ou ajouter une ligne « rapprocher » dans decisions.csv | `banque-2026-12-12--547,20` |
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 727,73 € (17 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-12;VIR REMBOURSEMENT MAIRIE FV-2026-113;-547,20;;rapproché;Classé en 411 par décision (moi) : remboursement

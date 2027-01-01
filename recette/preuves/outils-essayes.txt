@@ -1,0 +1,32 @@
+Commandes de fondateur/skills/fondateur/references/outils-code.md, jouées telles quelles le 01/01/2027 sur un projet à défauts plantés.
+Outils installés par ce programme, pas par Fondateur : @ast-grep/cli@0.51.4, @biomejs/biome@2.6.12, git-cliff@2.14.2, jscpd@5.4.4, knip@6.58.0, npm-check-updates@23.1.1, squawk-cli@2.77.0, actionlint-py==1.7.12.25, deptry==0.25.1, lizard==1.26.2, ruff==0.17.8, shellcheck-py==0.12.0.1, ty==1.5.0, vulture==2.16, zizmor==1.33.1.
+
+TROUVÉ      0 s  une comparaison « == » : ast-grep run -p '$A == $B' -r '$A === $B' -l js src (version 0.51.4)
+TROUVÉ      0 s  la même, signalée : npx --no-install biome check src (version 2.6.12)
+TROUVÉ      0 s  un import inutile : ruff check . (version 0.17.8)
+TROUVÉ      0 s  une mise en forme à refaire : ruff format --check . (version 0.17.8)
+TROUVÉ      0 s  un texte rendu à la place d'un nombre : ty check (version 1.5.0)
+TROUVÉ      1 s  un fichier que rien n'utilise : npx --no-install knip (version 6.58.0)
+TROUVÉ      0 s  un import mort : vulture <dossier> --min-confidence 80 (version 2.16)
+TROUVÉ      0 s  un paquet importé sans être déclaré : deptry . (version 0.25.1)
+TROUVÉ      0 s  deux fichiers copiés : npx --no-install jscpd src --threshold 3 (version 5.4.4)
+TROUVÉ      0 s  une fonction à vingt branches : lizard -C 15 -w src (version 1.26.2)
+TROUVÉ      0 s  une boucle sur la sortie de ls : shellcheck <scripts> (version 0.12.0.1)
+TROUVÉ      0 s  une machine au nom faux : actionlint (version 1.7.12.25)
+TROUVÉ      0 s  un titre inséré dans une commande : zizmor --offline . (version 1.33.1)
+TROUVÉ      0 s  un index qui bloque la table : squawk <fichiers.sql> (version 2.77.0)
+TROUVÉ      0 s  un paquet en retard : ncu (version 23.1.1)
+TROUVÉ      0 s  le journal de l'enregistrement : git-cliff --unreleased (version 2.14.2)
+TROUVÉ      0 s  un texte donné pour un nombre : npx --no-install tsc --noEmit (TypeScript 7.1.2)
+TROUVÉ      0 s  le même, quand tsconfig.json ne contient que des références : npx --no-install tsc -b --noEmit (TypeScript 7.1.2)
+TROUVÉ      0 s  le piège du §3 : sans « -b », rien n'est contrôlé, et le code est 0 : npx --no-install tsc --noEmit (TypeScript 7.1.2)
+
+TROUVÉ      1 s  un outil absent est refusé, rien n'est téléchargé : npx --no-install cowsay@1.6.0
+
+Programmes à installer à part, sans version dans la fiche :
+
+TROUVÉ      0 s  une clé fictive, retirée depuis mais restée dans l'historique : gitleaks git --redact --no-banner . (version 8.30.1)
+TROUVÉ      0 s  la commande la plus lente : hyperfine -r 3 'sleep 0.01' 'sleep 0.03' (version 2.0.0)
+TROUVÉ      0 s  un lien vers un fichier absent : lychee --offline LISEZMOI.md (version 0.25.0)
+
+19 commande(s) sur 19 retrouvent leur défaut.

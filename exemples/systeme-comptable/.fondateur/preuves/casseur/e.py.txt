@@ -1,8 +1,0 @@
-from h import *
-def rel(d,mv): releve(d,'releve-decembre.csv',318053,mv)
-print('== E1 copie d une pièce de novembre redéposée en décembre')
-d=neuf('e1'); run(d,show=False); shutil.copy(d/'pieces/achats/gommerie-2207.txt',d/'pieces/achats/gommerie (copie).txt'); rel(d,[(5,'CB X',-1000)]); r=run(d,'2026-12'); print('copie citée dans décembre:',any('copie' in p.read_text(errors='ignore') for p in (d/'comptabilite/2026-12').glob('*') if p.is_file()))
-print('== E2 facture de novembre NON payée ajoutée en retard + rattacher')
-d=neuf('e2'); run(d,show=False); (d/'pieces/achats/tard.txt').write_text(achat('OutilPro','F8000','28/11/2026','100,00','20,00','120,00')); rel(d,[(5,'CB OUTILPRO F8000',-12000)]); run(d,'2026-12'); (d/'comptabilite/decisions.csv').open('a').write('rattacher;pieces/achats/tard.txt;2026-12;x\n'); run(d,'2026-12'); run(d,'2026-11'); run(d,'2026-12')
-print('== E3 facture novembre oubliée, payée en novembre : autre voie (relancer novembre, puis décembre)')
-d=neuf('e3'); (d/'pieces/achats/loyer-novembre.txt').rename(d/'garde.bak'); run(d,show=False); (d/'garde.bak').rename(d/'pieces/achats/loyer-novembre.txt'); (d/'comptabilite/decisions.csv').open('a').write('rattacher;pieces/achats/loyer-novembre.txt;2026-12;x\n'); rel(d,[(5,'CB X',-1000)]); run(d,'2026-11'); run(d,'2026-12'); grep(d,'rapprochement.csv','FORGES'); grep(d,'pieces.csv','loyer')

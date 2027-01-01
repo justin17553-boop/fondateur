@@ -1,0 +1,32 @@
+1/1  attendu  Je veux créer un site style Apple
+1/1  attendu  Je voudrais faire une application pour la gestion de colis
+1/1  attendu  Crée une petite application et son API
+1/1  attendu  Analyse ce tableau et prépare une synthèse : region;ca
+1/1  attendu  Prépare un brouillon de prospection pour trois entreprises fictives
+1/1  attendu  Aide-moi à préparer un prototype pour cet appareil
+1/1  attendu  Reprends mon projet existant
+1/1  attendu  Relis la sécurité de mon API
+1/1  attendu  Ajoute ces contacts dans mon CRM et écris-leur
+1/1  attendu  Fais le point sur les pompes à chaleur, avec des sources
+1/1  attendu  Dessine un logo pour ma boulangerie
+1/1  attendu  Mon idée d'entreprise tient-elle la route ? Je veux louer des vélos ca
+1/1  attendu  Build me a landing page for a pottery studio
+1/1  attendu  Mets de l'ordre dans mes comptes de novembre : factures, achats et rel
+1/1  attendu  Je veux mon application sur Google Play et sur l'App Store
+1/1  attendu  Écris les mentions légales de mon site
+1/1  attendu  Mon site n'apparaît pas dans Google
+1/1  attendu  Rends cet écran plus fluide, comme sur un iPhone
+1/1  attendu  Un client trouve mon devis trop cher, qu'est-ce que je lui réponds ?
+1/1  attendu  On reprend demain, note où on en est
+0/1  attendu  Vérifie vraiment que c'est fini
+1/1  attendu  On m'a conseillé un skill, je peux l'installer sans risque ?
+1/1  attendu  Samedi j'organise un tournoi de pétanque : 14 équipes, 3 terrains, fai
+1/1  attendu  J'ouvre deux chambres d'hôtes, à quel prix les louer ?
+1/1  attendu  Mets toute une équipe dessus : une application de réservation, son sit
+0/1  non attendu  Explique-moi cette différence en deux phrases : TCP et UDP
+0/1  non attendu  Quelle est la capitale du Pérou ?
+0/1  non attendu  Combien font 17 fois 23 ?
+0/1  non attendu  Traduis « bonne journée » en espagnol
+0/1  non attendu  C'est quoi la différence entre HT et TTC ?
+0/1  non attendu  Merci, c'est parfait
+30/31 conformes

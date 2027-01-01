@@ -66,7 +66,7 @@ def competences():
         ailleurs = sessions_du_module(n); preuve = f"« {court(m['demande'], 90)} » : {'lu par ' + ', '.join(m['lu_par']) if m['lu_par'] else 'fichier non ouvert sur cette demande'}{f" ({rang(m['essai'])} essai)" if m['essai'] > 1 else f" en {m['essais']} essais" if not prouvee(m) else ''}, résultat {'juste' if m['resultat_juste'] else 'à revoir'} ({m['controle']}), {duree(m['duree_s'])}"
         if ailleurs: preuve += " ; aussi dans " + ", ".join(f"`{s}`" for s in list(ailleurs)[:3])
         roles = " → ".join(dict.fromkeys(x for x in (c["specialiste"], c["executant"], c["controleur"]) if x))
-        lignes.append(f"| [`{n}`](fondateur/modules/{n}.md) | {c['role_historique']} → {roles} | {case(court(c['declencheur'], 150))} | {case(preuve)} |")
+        lignes.append(f"| [`{n}`](fondateur/skills/fondateur/modules/{n}.md) | {c['role_historique']} → {roles} | {case(court(c['declencheur'], 150))} | {case(preuve)} |")
     return "\n".join(lignes).strip()
 def reprises():
     """Tout ce qui n'a pas réussi du premier coup, et la suite."""

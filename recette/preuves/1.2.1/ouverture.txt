@@ -1,0 +1,25 @@
+Le skill s'ouvre-t-il de lui-même sur une demande ordinaire ? Dossier au nom neutre, modèle intermédiaire, Sonnet.
+
+1. Les 80 demandes de méthode, une fois chacune, avec la présentation retenue, avant le gel. Session coupée après huit gestes sans ouverture.
+0/1  dispatching-parallel-agents
+0/1  apprendre
+0/1  git-et-github
+77/80 ouvertures, 80 demandes, modèle sonnet
+
+2. Le ZIP gelé (5340c092399e…), sur les douze demandes qui l'ouvrent le plus mal, trois fois chacune. Session coupée après six gestes.
+0/3  apprendre
+1/3  dispatching-parallel-agents
+31/36 ouvertures, 12 demandes, modèle sonnet
+
+3. Les mêmes douze demandes avec deux autres présentations, essayées puis écartées.
+2/3  diagnostic
+2/3  git-et-github
+0/3  apprendre
+1/3  dispatching-parallel-agents
+29/36 ouvertures, 12 demandes, modèle sonnet
+
+2/3  automatisation
+0/3  git-et-github
+0/3  apprendre
+0/3  dispatching-parallel-agents
+26/36 ouvertures, 12 demandes, modèle sonnet

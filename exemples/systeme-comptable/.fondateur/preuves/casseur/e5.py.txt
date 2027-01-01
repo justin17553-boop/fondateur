@@ -1,0 +1,13 @@
+import sys,json; sys.path.insert(0,'<essai>'); from h import *
+def env(d): av(d,'envoi')
+print('--- D11 faux positifs: relance, decembre complet apres envoi, facture tardive')
+d=new(); run(d,'--transmis','2026-11'); run(d); env(d)
+w(d,'pieces/achats/tard.txt',achat('OutilPro','F9100','20/11/2026','10,00','2,00','12,00'))
+releve(d,[('05','CB CYCLOPIECES 88197',-171.60),('08','VIR LAFONT FV-2026-113',547.20)]); run(d); env(d); av(d,'F9100')
+print('--- retaper --transmis : la tardive reste en decembre'); run(d,'--transmis','2026-11'); show(d,'pieces','F9100')
+print('--- paiement ajoute en novembre apres envoi, puis retape'); dec(d,'paiement;FV-2026-117;29/11/2026 288,00;moi;'); run(d); env(d); run(d,'--transmis','2026-11'); env(d); run(d); env(d)
+print('--- D11 facture corrigee'); d=new(); run(d,'--transmis','2026-11'); w(d,'pieces/achats/cyclopieces-88410-corrigee.txt',achat('Cyclopièces Grossiste','88410','02/11/2026','300,00','60,00','360,00')); dec(d,'piece;cyclopieces-88410-corrigee.txt;retenue;moi;'); run(d); env(d)
+print('--- D12 sortie citant une facture payee sans trop-percu / plus que le trop-percu')
+d=new(); releve(d,[('08','VIR LAFONT FV-2026-113',547.20),('12','VIR REMBOURSEMENT FV-2026-113',-547.20)]); run(d); show(d,'rapprochement','2026-12')
+d=new(); releve(d,[('08','VIR LAFONT FV-2026-113',600),('12','VIR REMBOURSEMENT FV-2026-113',-100)]); run(d); show(d,'rapprochement','2026-12')
+d=new(); releve(d,[('08','VIR LAFONT FV-2026-113',600),('12','VIR REMBOURSEMENT FV-2026-113',-52.80)]); run(d); show(d,'rapprochement','2026-12'); av(d,'113')

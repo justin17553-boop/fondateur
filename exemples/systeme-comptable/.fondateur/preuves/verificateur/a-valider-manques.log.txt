@@ -1,0 +1,6 @@
+# a-valider.md
+0
+| 11 | Relevé du 27/11, VIR REMISE ESPECES | 60,00 | Aucune pièce (classé en 471 Compte d'attente) | Dire d'où viennent les espèces | `banque-2026-11-27-60,00` |
+# decisions.csv
+fournisseur;SCI des Forges;6132;comptable IA, à valider;Loyer (confirmer que le bailleur a opté pour la TVA)
+banque;REMISE ESPECES;471;comptable IA, à valider;Dire d'où viennent les espèces ; si ce sont des ventes, établir le justificatif et le livre de caisse

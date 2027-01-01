@@ -1,8 +1,0 @@
-from h import *
-print('== F1 copie (nom triant après) d une pièce de nov, déposée en décembre')
-d=neuf('f1'); run(d,show=False); shutil.copy(d/'pieces/achats/gommerie-2207.txt',d/'pieces/achats/zz-gommerie.txt'); releve(d,'releve-decembre.csv',318053,[(5,'CB X',-1000)]); run(d,'2026-12'); print('cité:',any('zz-gommerie' in p.read_text(errors='ignore') for p in (d/'comptabilite').rglob('*') if p.is_file()))
-print('== F2 avoir décembre sur FV-113 non réglée, client paie le net')
-d=neuf('f2'); run(d,show=False); (d/'pieces/ventes/AV10.txt').write_text(vente('AV-2026-010','Mairie de Belorme',[('Avoir sur FV-2026-113 : Entretien de 12 vélos de service',1,3800)],'2 décembre 2026','AVOIR'))
-releve(d,'releve-decembre.csv',318053,[(5,'VIR MAIRIE DE BELORME FV-2026-113',50160)]); run(d,'2026-12'); 
-p=d/'comptabilite/2026-12'; print((p/'rapprochement.csv').read_text(), (p/'journal.csv').read_text()) if p.exists() else None
-(d/'comptabilite/decisions.csv').open('a').write('rapprocher;VIR MAIRIE DE BELORME FV-2026-113;FV-2026-113 + AV-2026-010;x\n'); run(d,'2026-12'); print((p/'journal.csv').read_text()) if p.exists() else None

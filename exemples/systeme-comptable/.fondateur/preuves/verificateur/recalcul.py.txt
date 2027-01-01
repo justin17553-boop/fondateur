@@ -1,0 +1,20 @@
+import csv,re,glob,os
+from decimal import Decimal as D
+from collections import defaultdict
+def n(s): return D(s.replace(' ','').replace(',','.') or '0')
+s={}
+for f in glob.glob('pieces/*/*'):
+    t=open(f,encoding='utf-8').read()
+    num=re.search(r'(?:FACTURE|AVOIR|Facture n°) +(\S+)',t).group(1)
+    ht=n(re.search(r'(?:Total|Montant) HT\D*?(\d[\d ,]*)',t).group(1))
+    tva=n(re.search(r'TVA 20 %\D*?(\d[\d ,]*)',t).group(1))
+    sg=-1 if 'AVOIR' in t else 1
+    k='v' if '/ventes/' in f else 'a'
+    s[(k,num)]=(sg*ht,sg*tva,'88197'==num)
+for k in 'va':
+    L=[v for (a,_),v in s.items() if a==k and not v[2]]
+    print(k,len(L),sum(x[0] for x in L),sum(x[1] for x in L))
+J=list(csv.DictReader(open('comptabilite/journal.csv',encoding='utf-8-sig'),delimiter=';'))
+b=defaultdict(D)
+for r in J:b[r['compte']]+=n(r['debit'])-n(r['credit'])
+print(dict((k,str(v)) for k,v in sorted(b.items())),sum(b.values()))

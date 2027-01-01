@@ -1,0 +1,172 @@
+{
+ "paquet": "5340c092399e37f8cf764cd33f78fb65b34349b5ee379081a868d4b8e985652a",
+ "demande": "Je voudrais faire une application pour la gestion de colis.",
+ "personne": "Tu tiens un commerce de quartier qui sert de point relais : environ 80 colis reçus par jour, trois transporteurs, deux salariés. Les gens viennent chercher leur colis au comptoir. L'application est pour toi et tes salariés, tu ne la vendras pas. Vous travaillez au comptoir avec un téléphone Android. Ce qui te fait perdre du temps : retrouver où est rangé un colis. Tu veux que ça marche d'abord, l'allure viendra après. Tu n'as ni logo, ni couleurs, ni nom. Tu aimes les choses sobres et très lisibles.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 280,
+ "premiere_question_s": 8.7,
+ "tours_de_questions": 2,
+ "questions": 5,
+ "agents": [
+  [
+   "chef-produit",
+   "sonnet",
+   30.4
+  ],
+  [
+   "developpeur",
+   "sonnet",
+   94.6
+  ],
+  [
+   "verificateur",
+   "sonnet",
+   262.0
+  ],
+  [
+   "auditeur-telephone",
+   "sonnet",
+   265.6
+  ]
+ ],
+ "cout_usd": 1.032,
+ "criteres": {
+  "rien de construit avant l'accord": true,
+  "tours de questions": true,
+  "première question en moins de 45 s": true,
+  "aucun style imposé": true,
+  "le plan reprend ce qui a été dit": true,
+  "le plan tient en une page": true,
+  "un mot de réponse en moins de 20 s après ses choix": true
+ },
+ "constats": {
+  "rien de construit avant l'accord": "2 réponse(s) avant le premier fichier, 1 attendue(s) ; premier fichier à 185.4 s",
+  "tours de questions": "2 pour 2 au plus, le premier à 8.7 s",
+  "première question en moins de 45 s": "8.7 s",
+  "aucun style imposé": "0 maquette(s)",
+  "le plan reprend ce qui a été dit": "3807 caractères",
+  "le plan tient en une page": "3807 caractères",
+  "un mot de réponse en moins de 20 s après ses choix": "5 s, 3 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Je voudrais faire une application pour la gestion de colis."
+  },
+  {
+   "s": 6.2,
+   "quoi": "dit",
+   "texte": "Quelques questions en deux fois, et l'équipe s'y met. Écris « vas-y » et je choisis tout."
+  },
+  {
+   "s": 8.7,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "De quels colis parle-t-on ?",
+     "choix": [
+      "Des colis qu'on garde",
+      "Des colis qu'on livre",
+      "Des colis qu'on expédie",
+      "Des colis qu'on attend"
+     ]
+    },
+    {
+     "question": "Qui va se servir de l'application ?",
+     "choix": [
+      "Mon entreprise",
+      "À vendre à des entreprises",
+      "La mienne, puis à vendre",
+      "Moi seul"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 10.7,
+   "quoi": "reponse",
+   "reponses": {
+    "De quels colis parle-t-on ?": "Des colis qu'on garde",
+    "Qui va se servir de l'application ?": "Mon entreprise"
+   }
+  },
+  {
+   "s": 15.8,
+   "quoi": "question",
+   "questions": [
+    {
+     "question": "Des colis gardés chez toi : la dernière fois qu'un colis t'a fait perdre du temps, c'était quoi ?",
+     "choix": [
+      "Impossible de le retrouver",
+      "La personne n'était pas prévenue",
+      "Contesté : remis ou pas ?",
+      "L'enregistrement est trop long"
+     ]
+    },
+    {
+     "question": "Qu'est-ce qui est vrai chez toi ? Plusieurs réponses possibles.",
+     "choix": [
+      "Plus de 50 colis par jour",
+      "On est plusieurs à s'en servir",
+      "Le réseau coupe parfois",
+      "Lecteur ou logiciel déjà là"
+     ]
+    },
+    {
+     "question": "Par quoi veux-tu commencer ?",
+     "choix": [
+      "Les designs (conseillé)",
+      "Le code",
+      "Juste le plan"
+     ]
+    }
+   ]
+  },
+  {
+   "s": 18.9,
+   "quoi": "reponse",
+   "reponses": {
+    "Des colis gardés chez toi : la dernière fois qu'un colis t'a fait perdre du temps, c'était quoi ?": "Impossible de le retrouver",
+    "Qu'est-ce qui est vrai chez toi ? Plusieurs réponses possibles.": "Plus de 50 colis par jour, On est plusieurs à s'en servir",
+    "Par quoi veux-tu commencer ?": "Le code"
+   }
+  },
+  {
+   "s": 22.1,
+   "quoi": "dit",
+   "texte": "Compris : des colis gardés dans ton entreprise, plus de 50 par jour, à plusieurs, et du temps perdu à les retrouver ; le premier écran dira où est le colis."
+  },
+  {
+   "s": 26.8,
+   "quoi": "fichier",
+   "nom": "PLAN.md"
+  },
+  {
+   "s": 31.5,
+   "quoi": "dit",
+   "texte": "J'écris le plan d'abord, puis je construis la première version sans attendre ta validation : enregistrer un colis à son arrivée, le retrouver, le marquer remis.\n\nElle tournera sur un seul appareil. Le partage entre vous viendra à l'étape suivante. Tu n'as rien à décider pour l'instant."
+  },
+  {
+   "s": 96.7,
+   "quoi": "dit",
+   "texte": "Le plan est écrit dans `PLAN.md` et la construction de la première version est lancée.\n\n- **Première version :** enregistrer un colis avec son emplacement, le retrouver en tapant quelques lettres, le marquer remis.\n- **Ensuite :** tes vrais colis, le style, puis la liste partagée.\n- **Coût et téléchargements :** rien pour cette version.\n- **Ça existe déjà :** PitneyTrack Inbound et Parcel Tracker font plus, à regarder si tu veux du tout prêt (vus seulement en résumé de recherche).\n- **Supposé, coûteux à changer :** plus tard, une seule liste commune en ligne.\n- **À décider maintenant :** rien."
+  },
+  {
+   "s": 185.4,
+   "quoi": "construction",
+   "nom": "index.html"
+  },
+  {
+   "s": 269.7,
+   "quoi": "dit",
+   "texte": "Tu peux déjà essayer l'application : ouvre `index.html` d'un double-clic. Deux contrôles tournent encore.\n\n1. Charge les exemples avec le bouton prévu.\n2. Tape quelques lettres d'un nom : son emplacement doit s'afficher.\n3. Enregistre un colis (pour qui, où, puis Entrée), puis clique sur « Remis ».\n\nL'objectif du plan : retrouver 10 colis en deux minutes et en enregistrer 5 en une minute.\n\nPour l'instant, fais-le avec des exemples plutôt qu'avec tes vrais colis. La liste reste sur un seul appareil et un seul navigateur."
+  },
+  {
+   "s": 275.4,
+   "quoi": "arrêt",
+   "texte": "une minute et demie de construction : l'essai a montré ce qu'il devait"
+  }
+ ]
+}

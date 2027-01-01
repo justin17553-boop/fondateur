@@ -1,0 +1,73 @@
+--- G rapprocher un avoir rembourse
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 15 retenue
+Banque : 3 120,53 € (15 mouvements)
+17 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR REMBOURSEMENT MME VARENNE;-60,00;;à vérifier;Décision ligne 12 : pièce « AV-2026-010 » introuvable
+--- H fichiers vides / releve vide / utf8 / point
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue, 1 à vérifier
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/achats/vide.txt | - | Pièce non comptée : Fichier vide, illisible ou dans un format que le programme ne lit pas | Ouvrir le fichier ; compléter decisions.csv (mot « saisie », « fournisseur » ou « piece ») | `lire-pieces/achats/vide.txt` |
+ARRÊT : releve-decembre.csv : colonnes attendues Date;Libellé;Débit;Crédit;Solde. Rien n'a été changé.
+
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 172,63 € (15 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 172,63 € (15 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue, 1 à vérifier
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/achats/p.txt | - | Pièce non comptée : montants HT, TVA et total introuvables ou en plusieurs exemplaires | Ouvrir le fichier ; compléter decisions.csv (mot « saisie », « fournisseur » ou « piece ») | `lire-pieces/achats/p.txt` |
+--- I date absente
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue, 1 à vérifier
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/achats/p.txt | - | Pièce non comptée : date absente ou illisible | Ouvrir le fichier ; compléter decisions.csv (mot « saisie », « fournisseur » ou « piece ») | `lire-pieces/achats/p.txt` |
+--- J "suivant devis"
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue, 1 à vérifier
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/ventes/FV-2026-118.txt | - | Pièce non comptée : ce n'est peut-être pas une facture (devis, bon ou relevé) | Ouvrir le fichier ; compléter decisions.csv (mot « saisie », « fournisseur » ou « piece ») | `lire-pieces/ventes/FV-2026-118.txt` |
+--- K piece complétée Siren en decembre apres transmission
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   | 2 | pieces/ventes/FV-2026-113.txt | - | Ce fichier original a changé depuis sa première lecture | Retrouver la version d'origine ; déposer une correction sous un autre nom | `modifie-pieces/ventes/FV-2026-113.txt` |
+   | 8 | FV-2026-113, Mairie de Belorme, 09/11 | 547,20 | Pas encaissée au 30/11/2026 (21 jours) | Vérifier le relevé suivant avant toute relance | `impayee-FV-2026-113` |
+--- L paiement partiel sans numero
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 480,53 € (15 mouvements)
+16 point(s) à régler, dont 2 urgent(s).
+
+   2026-12-08;VIR MAIRIE DE BELORME ACOMPTE;300,00;;sans pièce;Aucune pièce trouvée : placé en compte d'attente
+   | 8 | FV-2026-113, Mairie de Belorme, 09/11 | 547,20 | Pas encaissée au 31/12/2026 (52 jours) | Vérifier le relevé suivant avant toute relance | `impayee-FV-2026-113` |
+   | 13 | Relevé du 08/12, VIR MAIRIE DE BELORME ACOMPTE | 300,00 | Aucune pièce (classé en 471 Compte d'attente) | Trouver le justificatif, puis le déposer dans pieces/ ou ajouter une ligne « rapprocher » dans decisions.csv | `banque-2026-12-08-300,00` |

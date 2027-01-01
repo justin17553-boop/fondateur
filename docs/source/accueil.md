@@ -24,11 +24,30 @@ Ces demandes ont été jouées dans Claude Code, sous Linux, sur des données fi
 
 ## Installer
 
-Vous n'avez jamais ouvert de terminal, la fenêtre où l'on tape des commandes ? Passez directement à [Application Claude](#application-claude). Ce que vous y ajoutez est normalement repris dans l'onglet *Code*, avec le même compte. Choisissez une seule des deux façons : sinon Fondateur peut être installé deux fois.
+Vous n'avez jamais ouvert de terminal, la fenêtre où l'on tape des commandes ? Suivez [Application Claude](#application-claude). Ce que vous y ajoutez est repris dans l'onglet *Code*, avec le même compte. Choisissez une seule des deux façons : sinon Fondateur peut être installé deux fois.
+
+### Application Claude
+
+Sur un ordinateur, dans l'application ou sur le site de Claude, pas sur un téléphone.
+
+1. Dans les réglages, rubrique *Capabilities*, autorisez l'exécution de code et la création de fichiers.
+2. Ouvrez [la page des plug-ins](https://claude.ai/customize/plugins), puis *Add* et *Add marketplace*.
+3. Écrivez `{{depot}}`, puis ajoutez « Fondateur » dans la liste. Pour recevoir les nouvelles versions sans rien faire, activez *Sync automatically* ; sinon, choisissez *Check for updates* de temps en temps.
+4. Avec une offre payante, ouvrez Cowork ou l'onglet *Code* dans l'application de votre ordinateur, et choisissez un dossier de travail. Sinon, ouvrez une nouvelle conversation. Commencez votre demande par `/fondateur:fondateur` : sans ce nom, Fondateur ne s'ouvre pas toujours.
+
+Vous préférez un fichier ? Téléchargez [`fondateur.plugin`](https://github.com/{{depot}}/raw/main/dist/fondateur.plugin), puis choisissez *Add* et *Upload plugin*. Pour changer de version, retirez d'abord l'ancienne par son menu, *Remove*. Passez par *Plugins*, pas par *Skills*, qui n'installerait pas les agents. Avec un compte Team ou Enterprise, ces boutons dépendent d'un propriétaire du compte.
+
+Cowork et l'onglet *Code* peuvent lancer les agents ; la fenêtre de retouche, elle, demande l'onglet *Code*. Une conversation simple ne lance généralement pas les agents : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
 
 ### Claude Code
 
-Claude Code et Cowork font partie des offres payantes de Claude. Dans un terminal, l'une après l'autre :
+Claude Code et Cowork font partie des offres payantes de Claude. Dans un terminal :
+
+```bash
+claude plugin install fondateur --marketplace {{depot}}
+```
+
+Cette commande demande Claude Code 2.1.292 ou plus récent. Avec une version plus ancienne, lancez ces deux-là, l'une après l'autre :
 
 ```bash
 claude plugin marketplace add {{depot}}
@@ -42,21 +61,13 @@ Ouvrez ensuite Claude Code dans un dossier de travail et tapez `/fondateur:fonda
 
 Pour mettre à jour : `claude plugin marketplace update fondateur-public`, puis `claude plugin update fondateur@fondateur-public`, et relancez Claude Code. Pour le retirer : `claude plugin uninstall fondateur@fondateur-public`.
 
-### Application Claude
+**Sans réseau, avec le ZIP**, sur Mac ou Linux : téléchargez [`fondateur-{{version}}.zip`](https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}.zip), puis, depuis le dossier qui le contient :
 
-Faites ces étapes sur un ordinateur, dans l'application ou sur le site de Claude, pas sur un téléphone.
+```bash
+mkdir -p ~/.claude/skills && unzip fondateur-{{version}}.zip -d ~/.claude/skills
+```
 
-1. Dans les réglages, rubrique *Capabilities*, vérifiez que l'exécution de code et la création de fichiers sont autorisées.
-2. Téléchargez [`fondateur-{{version}}-application.zip`](https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}-application.zip), sans le décompresser.
-3. Dans la barre latérale, ouvrez *Plugins* (ou *Customize*, puis *Plugins*), puis *Add* et *Upload plugin*. *Skills* n'installerait pas les agents. Compte Team ou Enterprise, et pas de *Upload plugin* ? Demandez à un propriétaire du compte.
-4. Choisissez le ZIP. Votre navigateur l'a décompressé tout seul, comme le fait souvent Safari ? Il est dans la corbeille.
-5. Avec une offre payante, ouvrez Cowork ou l'onglet *Code* dans l'application de votre ordinateur : Claude y travaille directement dans le dossier que vous choisissez. Sinon, ouvrez une nouvelle conversation. Commencez votre demande par `/fondateur:fondateur` : sans ce nom, Fondateur ne s'ouvre pas toujours.
-
-Cowork et l'onglet *Code* peuvent lancer les agents ; la fenêtre de retouche, elle, demande l'onglet *Code*. Une conversation simple ne lance généralement pas les agents : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
-
-Pour passer à une nouvelle version : dans *Plugins*, ouvrez Fondateur, puis son menu et *Remove*. Ajoutez ensuite le nouveau ZIP. Pour le retirer, arrêtez-vous à *Remove*.
-
-Avec un terminal, on peut aussi l'installer pour un seul projet, ou l'essayer sans l'installer : [les autres façons](fondateur/README.md#installation). Pour un seul projet, aucun des {{nombre agents}} agents n'a été enregistré dans nos essais : Fondateur lit alors leurs fiches.
+Si une version plus ancienne est déjà dans `~/.claude/skills/fondateur`, retirez d'abord ce dossier. On peut aussi installer Fondateur pour un seul projet, ou l'essayer sans l'installer : [les autres façons](fondateur/README.md#installation).
 
 ## Créer une application
 
@@ -88,12 +99,12 @@ Dans Claude Code sur votre ordinateur, onglet *Code* compris, une fenêtre s'ouv
 
 | Vous utilisez | Ce qui se passe |
 |---|---|
-| Claude Code sur votre ordinateur : onglet *Code* de l'application, terminal, VS Code | la fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Elle demande Python 3.9 ou plus, un programme gratuit : s'il manque, Fondateur propose de l'installer. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; ce que vous y changez ou demandez va à Claude. N'y ouvrez pas un projet reçu d'un inconnu : elle exécute le code de ses pages |
+| Claude Code sur votre ordinateur : onglet *Code* de l'application, terminal, VS Code | la fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Elle demande Python 3.9 ou plus, un programme gratuit : s'il manque, Fondateur vous le dit, et fait en attendant les changements que vous lui dictez. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; ce que vous y changez ou demandez va à Claude. N'y ouvrez pas un projet reçu d'un inconnu : elle exécute le code de ses pages |
 | Claude Code dans le cloud, Cowork, une conversation simple, un téléphone | pour un site simple, vous recevez une page à emporter : vous changez, « Terminer », « Copier pour Claude », vous collez dans la conversation, et c'est alors que Claude l'écrit dans le code. Elle n'a pas encore été essayée sur un vrai téléphone, ni dans l'application Claude. Si elle ne s'ouvre pas, ou pour les autres projets, dictez-lui vos changements |
 
 ### Chaque agent a le modèle qu'il lui faut
 
-Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur règle tout seul celui de chaque agent : **Sonnet** pour trier vos messages, tester, relire, chercher et rédiger, **celui de votre conversation, Opus au plus**, pour concevoir, coder, compter et contrôler en dernier. Vous pouvez dire « Économise » ou « Qualité maximale ». **Fable** ne sert que si vous l'écrivez : il coûte deux fois le prix d'Opus, et peut être facturé en plus de l'abonnement. Pour tous vos projets, écrivez la phrase une fois dans vos préférences Claude ou dans `~/.claude/CLAUDE.md`. Dans Cowork, ce réglage n'a pas été vérifié ; une conversation simple n'a que le modèle que vous avez choisi. [Les règles complètes](fondateur/references/modeles.md).
+Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur règle tout seul celui de chaque agent : **Sonnet** pour trier vos messages, tester, relire, chercher et rédiger, **celui de votre conversation, Opus au plus**, pour concevoir, coder, compter et contrôler en dernier. Vous pouvez dire « Économise » ou « Qualité maximale ». **Fable** ne sert que si vous l'écrivez : il coûte deux fois le prix d'Opus, et peut être facturé en plus de l'abonnement. Votre choix vaut pour le projet en cours : il est noté dans son dossier `.fondateur/`, et pour un autre projet, redites-le. Dans Cowork, ce réglage n'a pas été vérifié ; une conversation simple n'a que le modèle que vous avez choisi. [Les règles complètes](fondateur/skills/fondateur/references/modeles.md).
 
 ## Comment ça marche
 
@@ -131,7 +142,7 @@ Le site, l'écran de commande et la page de gestion, photographiés en les utili
 
 {{image code Six moments d'un projet de code, avec les méthodes et les outils de chacun : démarrer, construire, réparer, contrôler, faire évoluer, livrer.}}
 
-`projet.py` fait en une commande ce qu'on fait d'habitude à la main. Fondateur le lance au bon moment. Vous pouvez aussi le lancer vous-même, depuis votre projet : `python3 <copie de ce dépôt>/fondateur/scripts/projet.py carte`. Il demande Python 3.9 ou plus, et n'installe rien.
+`projet.py` fait en une commande ce qu'on fait d'habitude à la main. Fondateur le lance au bon moment. Vous pouvez aussi le lancer vous-même, depuis votre projet : `python3 <copie de ce dépôt>/fondateur/skills/fondateur/scripts/projet.py carte`. Il demande Python 3.9 ou plus, et n'installe rien.
 
 | Commande | Ce qu'elle donne |
 |---|---|
@@ -146,15 +157,15 @@ Avant de toucher au fichier des prix d'un petit projet de location de vélos, pa
 {{sortie impact}}
 ```
 
-Quand il manque un outil, Fondateur propose celui qui convient, et demande avant de le télécharger. Exception : ce que votre demande exige, un paquet, une police ou un outil d'essai, peut se télécharger sans nouvelle question, si vos permissions le permettent ; il doit alors vous le dire à la livraison. Chaque commande `npx` ou `uvx` qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, au lieu de prendre la dernière sortie. Ces commandes sont [rejouées telles quelles](recette/preuves/1.1/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et `gh` s'installent à part, dans la version de votre choix. Mises en garde et replis : [la fiche complète](fondateur/references/outils-code.md).
+Quand un outil manque, Fondateur ne le télécharge pas. Il vous dit son nom, la version essayée et à quoi il sert, puis demande si vous voulez l'installer ; sans votre accord, il fait sans et le dit. Un plan que vous avez accepté vaut accord pour ce qu'il nomme. Les commandes du tableau sont [rejouées telles quelles](recette/preuves/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. Mises en garde et replis : [la fiche complète](fondateur/skills/fondateur/references/outils-code.md).
 
-« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils téléchargés et joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.
+« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en {{duree outils}} : {{mesure outils_joues}} outils téléchargés et joués sur une copie, {{mesure outils_trouves}} défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.
 
 {{liste-outils}}
 
 ### Aller vite, ou aller loin
 
-**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes, avec le même modèle, Sonnet, et avec cette version :
+**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes et avec le même modèle, Sonnet, mesuré avec la 1.2.0 :
 
 {{vitesse-md}}
 
@@ -165,7 +176,7 @@ Toutes ces demandes ont été tenues, des trois façons. Les six gros travaux so
 - **Quand une erreur coûterait cher**, de l'argent, des comptes, les données d'autres personnes : laissez faire l'équipe.
 - **En comptabilité**, faites aussi contrôler par une personne. Les totaux du mois étaient justes des trois façons, mais pas tout le reste. Dans une livraison de l'équipe, une facture d'octobre impayée manquait dans « À payer » ; dans l'autre, la balance ne tombait pas à zéro. Sans l'équipe, la même facture ou le même règlement saisi deux fois était compté deux fois.
 
-Ces mesures reposent sur deux essais de chaque : [le détail et ses limites](RAPPORT-RECETTE.md#avec-et-sans-fondateur).
+Ces mesures reposent sur deux essais de chaque : [le détail et ses limites](recette/rapport-1.2.md#avec-et-sans-fondateur).
 
 ## Les {{nombre methodes}} méthodes
 
@@ -177,19 +188,20 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 {{image garde Il fait seul : lire, corriger, compléter, tester. Vous choisissez : l'usage, le style et le plan de ce qu'il crée. Il prépare et vous décidez : envoyer, publier, acheter, supprimer, installer. Il vous dit : ce qui n'a pas été vérifié, ce qu'il a supposé.}}
 
-Fondateur n'a ni service en ligne ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [`fondateur/README.md`](fondateur/README.md#ce-que-le-paquet-exécute).
+Fondateur n'a ni service en ligne ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [la notice du plug-in](fondateur/README.md#ce-quil-lit-écrit-et-lance), avec tout ce qui passe par le réseau.
 
 ## Ce qui est prouvé
 
-Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. Dans les conversations, un autre Claude tenait le rôle de la personne : il répondait aux questions et choisissait un style. Les demandes ajoutées en route étaient écrites d'avance. Quelques fichiers ont été corrigés après ces essais : les {{total sessions_lues}} sessions qui s'en étaient servies ont été rejouées sur la version corrigée.
+Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. La dernière recette complète est celle de la 1.2.0. La version {{version}} réécrit les consignes et n'ajoute que le devis : seuls les essais que ces changements touchent le plus ont été rejoués avec elle.
 
-| Sur la version {{version}} | Résultat |
-|---|---|
-| Demandes complètes réussies | **{{total ok}} sur {{total n}}**, dont {{total ok1}} du premier coup |
-| Conversations avec une personne simulée, où tous les critères sont tenus | **{{total conv_ok}} sur {{total conv}}**, dont {{total conv_ok1}} du premier coup ; {{total conv_c}} critères tenus sur {{total conv_t}}. Sur les {{total conv}}, {{total conv_arretees}} ont été arrêtées exprès au début de la construction : elles prouvent les questions, les styles et le plan, pas le produit fini |
-| Demandes de méthode au résultat juste | **{{total justes}} sur {{nombre methodes}}**, dont {{total justes1}} du premier coup ; la méthode elle-même a été ouverte {{total lus1}} fois au premier essai, {{total prouves}} fois après une reprise où la demande commençait par `/fondateur:fondateur` |
-| Agents qui ont travaillé pour de vrai | **{{total agents_vus}} sur {{nombre agents}}** |
-| Défauts signalés par les agents | **{{total defauts_total}}**, dont {{total defauts_corriges}} corrigés puis recontrôlés et {{total defauts_tranches}} laissés avec une raison écrite |
+| Essai | Version | Résultat |
+|---|---|---|
+| Demandes complètes réussies | 1.2.0 | **{{total ok}} sur {{total n}}**, dont {{total ok1}} du premier coup |
+| Demandes de méthode au résultat juste | 1.2.0 | **{{total justes}} sur {{total methodes}}**, dont {{total justes1}} du premier coup ; la méthode elle-même a été ouverte {{total lus1}} fois |
+| Défauts signalés par les agents | 1.2.0 | **{{total defauts_total}}**, dont {{total defauts_corriges}} corrigés puis recontrôlés et {{total defauts_tranches}} laissés avec une raison écrite |
+| Conversations avec une personne simulée, où tous les critères sont tenus | 1.2.0 | **{{total conv_ok}} sur {{total conv}}**, dont {{total conv_ok1}} du premier coup. Sur les {{total conv}}, {{total conv_arretees}} ont été arrêtées exprès au début de la construction : elles prouvent les questions, les styles et le plan, pas le produit fini |
+| Agents qui ont travaillé pour de vrai | 1.2.0 | **{{total agents_vus}} sur {{nombre agents}}** |
+| Essais rejoués avec la dernière version | {{version}} | **{{correctif ok}} demandes complètes sur {{correctif n}}**, {{correctif justes}} demandes de méthode sur {{correctif met}} et {{correctif conv_ok}} conversations sur {{correctif conv}} |
 
 Fondateur ne s'ouvre pas toujours seul : `/fondateur:fondateur` au début de la demande l'évite. [Tout le détail](RAPPORT-RECETTE.md).
 
@@ -201,19 +213,19 @@ Les instructions guident Claude sans garantir deux fois le même résultat. Les 
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| [`fondateur/`](fondateur/README.md) | le skill, ses méthodes, ses agents et ses programmes |
-| [`dist/`](dist/) | `fondateur-{{version}}.zip` pour Claude Code, `fondateur-{{version}}-application.zip` pour l'application, `fondateur.plugin`, qui contient la même chose sans dossier autour, et leurs empreintes |
+| [`fondateur/`](fondateur/README.md) | le plug-in : sa notice, ses agents, et dans `skills/fondateur/` le skill, ses méthodes et ses programmes |
+| [`dist/`](dist/) | `fondateur-{{version}}.zip`, le même pour l'application et Claude Code, `fondateur.plugin`, qui contient les mêmes fichiers sans dossier autour, et leurs empreintes |
 | [`docs/`](docs/) | le guide, les schémas en PNG et SVG, et leurs sources |
 | [`exemples/`](exemples/README.md) | des livrables produits pendant les essais |
 | [`recette/`](recette/README.md), [`RAPPORT-RECETTE.md`](RAPPORT-RECETTE.md) | les demandes, le juge, les preuves et le rapport |
-| [`outils/`](outils/) | les programmes qui construisent les ZIP, la page d'accueil, le guide et les schémas, et l'inventaire des méthodes |
+| [`outils/`](outils/) | les programmes qui construisent le ZIP, la page d'accueil, le guide et les schémas, et l'inventaire des méthodes |
 | [`CHANGELOG.md`](CHANGELOG.md) | ce qui change à chaque version |
 
 Une idée, un défaut ? Lisez [`CONTRIBUTING.md`](CONTRIBUTING.md), ou [`SECURITY.md`](SECURITY.md) pour un problème de sécurité.
 
 ## Licence
 
-[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1 : leurs auteurs et le texte de la licence sont dans les fichiers `OFL` joints. Les auteurs des méthodes adaptées sont cités dans [`THIRD_PARTY_NOTICES.md`](fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/SOURCES.md).
+[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1 : leurs auteurs et le texte de la licence sont dans les fichiers `OFL` joints. Les auteurs des méthodes adaptées sont cités dans [`THIRD_PARTY_NOTICES.md`](fondateur/skills/fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/skills/fondateur/SOURCES.md).
 
 Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic ; les autres noms appartiennent à leurs propriétaires.
 
@@ -238,26 +250,24 @@ See it at work in English: [a test conversation, word for word](recette/preuves/
 
 ### Install
 
-**In Claude Code.** In a terminal, run these one after the other:
-
-```bash
-claude plugin marketplace add {{depot}}
-```
-
-```bash
-claude plugin install fondateur@fondateur-public
-```
-
-Then open Claude Code in your project folder and type `/fondateur:fondateur` followed by your request. To remove it: `claude plugin uninstall fondateur@fondateur-public`.
-
 **In the Claude app**, on a computer, not on a phone:
 
-1. In Settings, under *Capabilities*, check that code execution and file creation are turned on.
-2. Download [`fondateur-{{version}}-application.zip`](https://github.com/{{depot}}/raw/main/dist/fondateur-{{version}}-application.zip) and leave it zipped. If Safari unzipped it for you, the ZIP is in the Trash.
-3. In the sidebar, open *Plugins* (or *Customize*, then *Plugins*), then *Add* and *Upload plugin*, and choose the ZIP. *Skills* would not install the agents. No *Upload plugin* on a Team or Enterprise account? Ask an owner of the account.
+1. In Settings, under *Capabilities*, turn on code execution and file creation.
+2. Open [the plugins page](https://claude.ai/customize/plugins), then choose *Add* and *Add marketplace*.
+3. Enter `{{depot}}`, then add "Fondateur" from the list. Turn on *Sync automatically* to get new versions without doing anything.
 4. On a paid plan, open Cowork or the *Code* tab of the desktop app and choose a folder. Otherwise, start a new chat. Begin your request with `/fondateur:fondateur`.
 
-Choose one way, not both: what you add to the app normally shows up in the *Code* tab too, and Fondateur could end up installed twice.
+Prefer a file? Download [`fondateur.plugin`](https://github.com/{{depot}}/raw/main/dist/fondateur.plugin), then choose *Add* and *Upload plugin*. Use *Plugins*, not *Skills*, which would not install the agents. On a Team or Enterprise account, an owner decides whether you see these buttons.
+
+**In Claude Code**, in a terminal:
+
+```bash
+claude plugin install fondateur --marketplace {{depot}}
+```
+
+This needs Claude Code 2.1.292 or later. With an older version, run `claude plugin marketplace add {{depot}}`, then `claude plugin install fondateur@fondateur-public`. Then open Claude Code in your project folder and type `/fondateur:fondateur` followed by your request. To remove it: `claude plugin uninstall fondateur@fondateur-public`.
+
+Choose one way, not both: what you add to the app also shows up in Claude Code when you use the same account, and Fondateur could end up installed twice.
 
 ### How it works
 
@@ -273,5 +283,5 @@ Choose one way, not both: what you add to the app normally shows up in the *Code
 - **It answers in the language of your request**, though its own files are in French. It was tried with seven requests in English, and one each in German, Italian, Portuguese and Spanish. In Italian and Spanish it did not open on its own: starting with `/fondateur:fondateur` avoids that. The editing window and the style comparison page are also available in English.
 - **It is told never to send, publish or delete anything without your approval.** Your Claude permissions remain the real safeguard.
 - **Not proven yet:** the Claude app, Cowork, a Mac, Windows, a real phone. No iPhone app has been built, and nothing has been submitted to an app store.
-- **No online service and no usage tracking.** It works inside your Claude session, with your permissions.
+- **No online service and no tracking.** It works inside your Claude session, with your permissions. When a tool or package is missing, it names it and asks before installing anything. [Privacy](fondateur/PRIVACY.md#in-english).
 - **MIT license**, except four methods under CC BY-SA 4.0 and a few passages under Apache 2.0 and CC BY 4.0 ([details, in French](#licence)). Independent project, not affiliated with Anthropic.

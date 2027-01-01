@@ -1,23 +1,23 @@
 // Joue tels quels les extraits de code de quatre modules, sur des données fictives :
 //   mobile-native           la page garde ses données : rechargée 80 fois, dans deux onglets, navigateur fermé puis rouvert, et ouverte par le Wi-Fi
 //   lire-des-codes          l'étiquette passe devant une fausse caméra, un faux lecteur tape au clavier, une étiquette imprimée est relue
-//   travailler-sans-reseau  huit coupures, puis le compte des lignes au serveur
+//   travailler-sans-reseau  neuf coupures, puis le compte des lignes au serveur ; pour la neuvième, le serveur est vraiment arrêté
 //   plusieurs-entreprises   Alpha contre Bravo dans un vrai PostgreSQL (PGlite), puis chaque verrou est retiré
-// npm ci --ignore-scripts && node essais.mjs [donnees|codes|clavier|etiquette|file|entreprises]   (il faut Playwright et son Chromium, et poppler pour l'étiquette)
+// npm ci --ignore-scripts && node essais.mjs [donnees|codes|clavier|etiquette|file|ouverture|entreprises]   (il faut Playwright et son Chromium, et poppler pour l'étiquette)
 import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { createRequire } from "node:module"; import { execFileSync } from "node:child_process"; import os from "node:os";
-const ici = path.dirname(fileURLToPath(import.meta.url)), modules = process.env.MODULES ?? path.join(ici, "../../fondateur/modules");
+const ici = path.dirname(fileURLToPath(import.meta.url)), modules = process.env.MODULES ?? path.join(ici, "../../fondateur/skills/fondateur/modules");
 const extrait = (m, nom) => { const t = fs.readFileSync(path.join(modules, m + ".md"), "utf8"), x = new RegExp("```(?:js|sql) " + nom + "\\n([\\s\\S]*?)\\n```").exec(t); if (!x) throw new Error(`${m}.md : extrait « ${nom} » introuvable`); return x[1]; };
 const require = createRequire(import.meta.url); const chromium = () => require("playwright").chromium.launch(); const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 let rates = 0; const dire = (quoi, ok, detail = "") => { if (!ok) rates++; console.log(`${ok ? "OK  " : "RATÉ"} ${quoi}${detail ? " | " + detail : ""}`); };
 const egal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const types = { ".js": "text/javascript", ".wasm": "application/wasm", ".html": "text/html" };
-function serveur(pages, api) {
+function serveur(pages, api, port = 0) {
   const s = http.createServer((q, r) => { const u = q.url.split("?")[0];
     if (q.method === "POST") { let b = ""; q.on("data", (d) => b += d).on("end", () => api(q, r, b)); return; }
-    if (pages[u]) { r.writeHead(200, { "content-type": u.endsWith(".js") ? "text/javascript" : "text/html" }); return r.end(pages[u]); }
+    if (pages[u]) { r.writeHead(200, { "content-type": u.endsWith(".js") ? "text/javascript" : "text/html" }); return typeof pages[u] === "function" ? pages[u](r) : r.end(pages[u]); }
     const f = u.startsWith("/moteurs/") ? path.join(ici, "node_modules/zxing-wasm/dist/reader", path.basename(u)) : path.join(ici, "node_modules", u);
-    fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": types[path.extname(f)] ?? "application/octet-stream" }); r.end(b); }); }).listen(0, "127.0.0.1");
-  return new Promise((ok) => s.on("listening", () => ok({ url: `http://127.0.0.1:${s.address().port}`, fermer: () => s.close() }))); }
+    fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": types[path.extname(f)] ?? "application/octet-stream" }); r.end(b); }); }).listen(port, "127.0.0.1");
+  return new Promise((ok) => s.on("listening", () => ok({ url: `http://127.0.0.1:${s.address().port}`, fermer: () => new Promise((fini) => { s.close(fini); s.closeAllConnections(); }) }))); }
 const carte = '<script type="importmap">{"imports":{"barcode-detector/ponyfill":"/barcode-detector/dist/es/ponyfill.js","zxing-wasm/reader":"/zxing-wasm/dist/es/reader/index.js"}}</script>';
 
 async function donnees() {
@@ -104,6 +104,21 @@ async function file() {
   await b.close(); s.fermer();
 }
 
+async function ouverture() {
+  const recus = new Map(), page = (titre) => `<!doctype html><html lang="fr"><title>${titre}</title><p id="etat"></p><script type="module">import * as f from "/file.js"; Object.assign(window, f); navigator.serviceWorker.register("/sw.js"); document.getElementById("etat").textContent = (await f.attente()).length + " en attente"; window.pret = true;</script></html>`;
+  const pages = { "/file.js": extrait("travailler-sans-reseau", "file"), "/sw.js": extrait("travailler-sans-reseau", "ouverture"), "/": page("Version 1") }, api = (q, r, corps) => { recus.set(q.headers["idempotency-key"], JSON.parse(corps)); r.writeHead(201); r.end(); };
+  let s = await serveur(pages, api); const port = +new URL(s.url).port, b = await chromium(), c = await b.newContext(), ouvrir = async (u = s.url) => { const p = await c.newPage(); await p.goto(u); await p.waitForFunction(() => window.pret, null, { timeout: 8000 }); return p; };
+  let p = await ouvrir(); await p.evaluate(() => navigator.serviceWorker.ready); await p.evaluate(async () => { for (let i = 0; i < 3; i++) await saisir("colis" + i, "étape", "lea"); });
+  await p.close(); await s.fermer(); await c.setOffline(true); const refuse = await fetch(s.url).then(() => false, () => true);   // le serveur est arrêté, pas seulement le réseau du navigateur
+  p = await ouvrir(); const vue = await p.textContent("#etat"); await p.evaluate(() => saisir("colis9", "au sous-sol", "lea")); const n = await p.evaluate(async () => (await attente()).length), envoi = await p.evaluate(() => envoyer("lea"));
+  dire("9. réseau coupé, page fermée puis rouverte : elle s'affiche, montre la file et accepte une saisie", refuse && vue === "3 en attente" && n === 4 && envoi === "plus tard", `« ${vue} », puis ${n} après la saisie, envoi « ${envoi} »`);
+  const p2 = await ouvrir(s.url + "/fiche?colis=9").catch(() => null); dire("   une autre adresse du site s'ouvre aussi", !!p2); await p2?.close();
+  pages["/"] = page("Version 2"); s = await serveur(pages, api, port); await c.setOffline(false); await p.reload(); await p.waitForFunction(() => window.pret); const titre = await p.title(), fin = await p.evaluate(() => envoyer("lea"));
+  dire("   réseau revenu : la nouvelle version se voit tout de suite, et les quatre gestes partent", titre === "Version 2" && fin === "fini" && recus.size === 4, `${titre}, ${recus.size} lignes au serveur`);
+  const code = pages["/file.js"]; pages["/file.js"] = (r) => { r.write(code.slice(0, 40)); setTimeout(() => r.end(code.slice(40)), 6000); };   // un réseau lent : la réponse commence tout de suite, la fin met six secondes
+  await p.reload(); const lent = await p.waitForFunction(() => window.pret, null, { timeout: 12000 }).then(() => true, () => false); dire("   réseau très lent : un fichier qui met six secondes à arriver n'est pas coupé en route", lent);
+  await b.close(); await s.fermer();
+}
 async function entreprises() {
   const { PGlite } = await import("@electric-sql/pglite"), sql = extrait("plusieurs-entreprises", "verrous");
   const retirer = { "": [], "l'entreprise dans l'unicité": ["unique (entreprise_id, code)", "unique (code)"], "l'entreprise dans le lien": ["foreign key (entreprise_id, colis_id) references colis (entreprise_id, id)", "foreign key (colis_id) references colis (id)"], "la règle sur une table": ["alter table evenements enable row level security;", ""], "l'entreprise immuable": ["create trigger fixe before update on colis for each row execute function prive.entreprise_fixe();", ""] };
@@ -130,6 +145,6 @@ async function entreprises() {
   }
 }
 
-const tous = { donnees, codes, clavier, etiquette, file, entreprises }, choix = process.argv.slice(2); if (choix.some((c) => !tous[c])) { console.error("Essais connus : " + Object.keys(tous).join(", ")); process.exit(2); }
+const tous = { donnees, codes, clavier, etiquette, file, ouverture, entreprises }, choix = process.argv.slice(2); if (choix.some((c) => !tous[c])) { console.error("Essais connus : " + Object.keys(tous).join(", ")); process.exit(2); }
 for (const n of choix.length ? choix : Object.keys(tous)) { console.log(`\n## ${n}`); try { await tous[n](); } catch (e) { dire(n, false, String(e.message).split("\n")[0]); } }
 console.log(rates ? `\n${rates} raté(s)` : "\nTous réussis"); process.exit(rates ? 1 : 0);

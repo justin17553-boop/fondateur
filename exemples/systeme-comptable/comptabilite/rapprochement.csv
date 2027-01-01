@@ -1,15 +1,15 @@
-date;libelle;montant;piece;statut;remarque;fichier;ligne
-2026-11-03;PRLV SCI DES FORGES LOYER 11;-744,00;L-2026-11;rapproché;;releve-novembre.csv;3
-2026-11-04;CB CYCLOPIECES 88410;-377,40;88410;rapproché;;releve-novembre.csv;4
-2026-11-06;FRAIS DE TENUE DE COMPTE;-7,90;;sans pièce;Demander le relevé de frais à la banque;releve-novembre.csv;5
-2026-11-07;VIR LESTRADE FV-2026-112;145,68;FV-2026-112;rapproché;;releve-novembre.csv;6
-2026-11-10;PRLV VOLTEA ENERGIE;-103,40;VE-5521-11;rapproché;;releve-novembre.csv;7
-2026-11-13;CB GOMMERIE DU PORT 2207;-227,28;2207;rapproché;Un seul débit : la facture n'est payée qu'une fois;releve-novembre.csv;8
-2026-11-13;CB MME VARENNE FV-2026-114;25,00;FV-2026-114;rapproché;;releve-novembre.csv;9
-2026-11-16;PRLV ASSURANCES MUTIO CONTRAT 4471;-68,30;;sans pièce;Demander l'avis d'échéance du contrat 4471;releve-novembre.csv;10
-2026-11-17;VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009;355,20;FV-2026-111 + AV-2026-009;rapproché;370,80 - 15,60;releve-novembre.csv;11
-2026-11-18;CB OUTILPRO F7719;-308,80;F7719;à vérifier;Débit 308,80 pour HT + TVA = 298,80 : 10,00 de trop, facture rectifiée à demander;releve-novembre.csv;12
-2026-11-20;CB PAPETERIE CENTRALE;-14,98;T-90112;rapproché;;releve-novembre.csv;13
-2026-11-25;VIR HOTEL VIEUX LAVOIR FV-2026-115;240,00;FV-2026-115;rapproché;;releve-novembre.csv;14
-2026-11-26;CB MME VARENNE FV-2026-116;86,16;FV-2026-116;rapproché;;releve-novembre.csv;15
-2026-11-27;VIR REMISE ESPECES;60,00;;sans pièce;Origine des espèces à justifier (compte 471);releve-novembre.csv;16
+﻿date;libelle;montant;piece;statut;remarque
+2026-11-03;PRLV SCI DES FORGES LOYER 11;-744,00;L-2026-11;rapproché;
+2026-11-04;CB CYCLOPIECES 88410;-377,40;88410;rapproché;
+2026-11-06;FRAIS DE TENUE DE COMPTE;-7,90;;sans pièce;Télécharger le relevé de frais de la banque
+2026-11-07;VIR LESTRADE FV-2026-112;145,68;FV-2026-112;rapproché;
+2026-11-10;PRLV VOLTEA ENERGIE;-103,40;VE-5521-11;rapproché;
+2026-11-13;CB GOMMERIE DU PORT 2207;-227,28;2207;rapproché;
+2026-11-13;CB MME VARENNE FV-2026-114;25,00;FV-2026-114;rapproché;
+2026-11-16;PRLV ASSURANCES MUTIO CONTRAT 4471;-68,30;;sans pièce;Demander l'avis d'échéance ou l'attestation du contrat
+2026-11-17;VIR ASSO ROUE LIBRE 111 MOINS AVOIR 009;355,20;FV-2026-111 + AV-2026-009;rapproché;Facture moins avoir
+2026-11-18;CB OUTILPRO F7719;-308,80;F7719;à vérifier;Montant 308,80 pour 298,80 attendus : 10,00 en trop
+2026-11-20;CB PAPETERIE CENTRALE;-14,98;T-90112;rapproché;
+2026-11-25;VIR HOTEL VIEUX LAVOIR FV-2026-115;240,00;FV-2026-115;rapproché;
+2026-11-26;CB MME VARENNE FV-2026-116;86,16;FV-2026-116;rapproché;
+2026-11-27;VIR REMISE ESPECES;60,00;;sans pièce;Dire d'où viennent les espèces. Si ce sont des ventes, les ventes et la TVA collectée du mois sont sous-estimées : établir le justificatif et le livre de caisse

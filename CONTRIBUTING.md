@@ -6,14 +6,15 @@ Les remarques les plus utiles viennent d'une vraie demande. Ouvrez un ticket ave
 
 | Vous voulez changer | Ouvrez |
 |---|---|
-| la façon de comprendre et de répartir une demande | `fondateur/SKILL.md` |
-| une méthode | `fondateur/modules/<nom>.md` |
+| la façon de comprendre et de répartir une demande | `fondateur/skills/fondateur/SKILL.md` |
+| une méthode | `fondateur/skills/fondateur/modules/<nom>.md` |
 | le métier ou les droits d'un agent | `fondateur/agents/<nom>.md` |
-| les règles du travail à plusieurs | `fondateur/references/relais.md` |
-| un script | `fondateur/scripts/`, et son test dans `recette/test_scripts.py` |
+| les règles du travail à plusieurs | `fondateur/skills/fondateur/references/relais.md` |
+| un script | `fondateur/skills/fondateur/scripts/`, et son test dans `recette/test_scripts.py` |
+| la notice du plug-in, lue par l'annuaire de Claude | `fondateur/README.md` et `fondateur/PRIVACY.md` |
 | la page d'accueil, le guide ou un schéma | `docs/source/` (`accueil.md` donne `README.md`), puis `python3 outils/documents.py` |
 
-`README.md`, `fondateur/modules/INDEX.md`, `RAPPORT-RECETTE.md`, le guide et les schémas sont fabriqués par des programmes : ne les modifiez pas à la main.
+Dans le plug-in, `fondateur/skills/fondateur/modules/INDEX.md` et `fondateur/skills/fondateur/agents/` sont fabriqués par `outils/construire.py` : le second est une copie de `fondateur/agents/`, pour les sessions qui ne chargent que le skill. `README.md`, `RAPPORT-RECETTE.md`, le guide et les schémas sont fabriqués par d'autres programmes. Ne les modifiez pas à la main.
 
 ## Avant de proposer un changement
 
@@ -27,20 +28,21 @@ python3 outils/construire.py --valider
 python3 recette/test_scripts.py
 ```
 
-La première vérifie les liens, les droits des agents, les attributions et l'absence de secrets. La seconde joue chaque script sur des défauts plantés ; sans Playwright, donnez-lui les noms des autres groupes, comme le fait `.github/workflows/controle.yml`. Pour rejouer une demande complète dans une session neuve, voir [`recette/README.md`](recette/README.md) : à faire sur une machine jetable, car la session exécute des commandes sans demander. Cela consomme votre forfait Claude.
+La première vérifie les liens, les droits des agents, les attributions, l'absence de secrets et l'absence de toute commande qui télécharge ou installe. Elle compare aussi les fichiers fabriqués : sans `--valider`, elle les réécrit, puis construit le ZIP. La seconde joue chaque script sur des défauts plantés ; sans Playwright, donnez-lui les noms des autres groupes, comme le fait `.github/workflows/controle.yml`. Pour rejouer une demande complète dans une session neuve, voir [`recette/README.md`](recette/README.md) : à faire sur une machine jetable, car la session exécute des commandes sans demander. Cela consomme votre forfait Claude.
 
 ## Ajouter une méthode
 
-1. Vérifiez qu'aucune méthode existante ne convient, dans `fondateur/modules/INDEX.md`.
+1. Vérifiez qu'aucune méthode existante ne convient, dans `fondateur/skills/fondateur/modules/INDEX.md`.
 2. Écrivez-la avec vos mots, sur le modèle d'une autre : quand l'ouvrir, entrées, livrable, équipe, gestes, contrôle.
 3. Décrivez-la dans `outils/inventaire.json` et ajoutez-la au tableau d'aiguillage de `SKILL.md`.
 4. Ajoutez une demande et son contrôle dans `recette/modules.py`. Le contrôle doit échouer sur les fichiers de départ.
-5. Si vous vous appuyez sur une source, notez son auteur, sa version et sa licence dans `fondateur/SOURCES.md` et `fondateur/THIRD_PARTY_NOTICES.md`. Une source sans licence claire reste un lien.
+5. Si vous vous appuyez sur une source, notez son auteur, sa version et sa licence dans `SOURCES.md` et `THIRD_PARTY_NOTICES.md`, à côté de `SKILL.md`. Une source sans licence claire reste un lien.
 
 ## Ce qui sera refusé
 
 - un envoi, une publication ou un paiement sans l'accord de la personne ;
-- un téléchargement ou une mise à jour lancés sans le dire ;
+- une commande qui télécharge ou installe : un outil absent se nomme, avec sa version, et se demande à la personne ;
+- une consigne qui exige ou qui écarte un autre skill ;
 - une technique d'attaque : la sécurité reste défensive ;
 - une donnée réelle dans un exemple ou un essai.
 

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Valide fondateur/ et tout ce qui sera publié, puis construit deux ZIP reproductibles et leurs empreintes.
+"""Valide fondateur/ et tout ce qui sera publié, puis construit un ZIP reproductible et son empreinte.
 
-  dist/fondateur-<version>.zip              pour Claude Code : le dossier fondateur/ tel quel, SKILL.md à sa racine
-  dist/fondateur-<version>-application.zip  pour l'application Claude : mêmes fichiers, le skill dans skills/fondateur/
-  dist/fondateur.plugin                     les fichiers du précédent, sans dossier autour : le format du bouton « Save plugin »
+  dist/fondateur-<version>.zip  le dossier fondateur/ tel quel, pour l'application Claude comme pour Claude Code
+  dist/fondateur.plugin         les mêmes fichiers, sans dossier autour : le format du bouton « Save plugin »
+
+fondateur/ est le plug-in : manifeste, notice, agents. fondateur/skills/fondateur/ est le skill. Les fiches des agents s'écrivent dans
+fondateur/agents/ ; construire.py les recopie dans le skill, qui les lit lui-même là où aucun agent ne peut être lancé.
 
   construire.py [--valider]
 
@@ -11,14 +13,14 @@ outils/inventaire.json décrit les modules et les rôles. modules/INDEX.md en es
 Des noms à ne jamais publier (personne, entreprise, client) peuvent être passés par la variable
 FONDATEUR_NOMS_PRIVES, séparés par des virgules. Ils ne sont écrits dans aucun fichier.
 """
-import hashlib, json, os, re, sys, zipfile
+import ast, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 if {"-h", "--help"} & set(sys.argv): sys.exit(__doc__)
 R = Path(__file__).resolve().parent.parent
-F = R / "fondateur"
+F = R / "fondateur"; K = F / "skills/fondateur"  # le plug-in, et le skill qu'il contient
 defauts = []
 def d(m): defauts.append(m)
-def lire(p): return (F / p if isinstance(p, str) else p).read_text(encoding="utf-8", errors="replace")
+def lire(p): return (K / p if isinstance(p, str) else p).read_text(encoding="utf-8", errors="replace")
 IGNORES = {".git", "__pycache__", "node_modules"}
 BINAIRES = {".png", ".jpg", ".woff2", ".zip", ".plugin", ".xlsx", ".docx", ".pptx", ".pdf"}
 def lister(racine): return sorted(p for p in racine.rglob("*") if p.is_file() and not IGNORES & set(p.relative_to(racine).parts))
@@ -33,32 +35,62 @@ def index():
         t += [f"## {domaine}", "", "| Fichier | Ouvre-le quand | Équipe |", "|---|---|---|"]
         t += [f"| `{c['nom']}.md` | {'**Seulement si l’utilisateur le demande.** '.replace('’', chr(39)) if c.get('manuel') else ''}{c['declencheur'][0].upper() + c['declencheur'][1:]} | {c['specialiste']} → {c['executant']} → {c['controleur']} |" for c in INV["competences"] if c["domaine"] == domaine] + [""]
     return "\n".join(t).rstrip() + "\n"
-if "--valider" not in sys.argv: (F / "modules/INDEX.md").write_text(index(), encoding="utf-8")
-elif not (F / "modules/INDEX.md").is_file() or lire("modules/INDEX.md") != index(): d("modules/INDEX.md n'est plus celui de l'inventaire : lancer construire.py")
+COPIES = {K / "agents" / p.name: p for p in sorted((F / "agents").glob("*.md"))} | {K / "LICENSE": F / "LICENSE"}
+if "--valider" not in sys.argv:
+    (K / "modules/INDEX.md").write_text(index(), encoding="utf-8")
+    for p in (K / "agents").glob("*.md"): p.unlink()
+    for copie, source in COPIES.items(): copie.parent.mkdir(exist_ok=True); copie.write_bytes(source.read_bytes())
+elif not (K / "modules/INDEX.md").is_file() or lire("modules/INDEX.md") != index(): d("modules/INDEX.md n'est plus celui de l'inventaire : lancer construire.py")
+for p in set(COPIES) | set((K / "agents").glob("*.md")):
+    if p not in COPIES or not p.is_file() or p.read_bytes() != COPIES[p].read_bytes(): d(f"{p.relative_to(R)} n'est plus la copie de fondateur/agents/ : lancer construire.py")
 fichiers = lister(F)
-s = entete(F / "SKILL.md")
-if s.get("name") != F.name: d("name différent du dossier")
+s = entete(K / "SKILL.md")
+if s.get("name") != K.name: d("name différent du dossier")
 if not 0 < len(s.get("description", "")) <= 1024: d(f"description : {len(s.get('description',''))} caractères")
 if len(lire("SKILL.md").splitlines()) > 500: d("SKILL.md trop long")
-v = json.loads(lire(".claude-plugin/plugin.json"))["version"]
-if f'version: "{v}"' not in lire("SKILL.md") or any(f"fondateur-{v}{x}.zip" not in lire("README.md") for x in ("", "-application")): d("versions incohérentes")
+v = json.loads(lire(F / ".claude-plugin/plugin.json"))["version"]
+if f'version: "{v}"' not in lire("SKILL.md") or f"**{v}**" not in lire(F / "README.md"): d("versions incohérentes")
 # --- Liens entre fichiers : toute mention d'un .md, .py ou .mjs interne doit exister.
-noms = {p.name for p in fichiers} | {p.relative_to(F).as_posix() for p in fichiers}
+noms = {p.name for p in fichiers} | {p.relative_to(x).as_posix() for x in (F, K) for p in fichiers if p.is_relative_to(x)}
 # Fichiers que la méthode fait écrire dans le projet de l'utilisateur, ou exemples cités dans une leçon.
 externes = set(INV["fichiers_du_projet"])
 for p in fichiers:
     if p.suffix != ".md" or p.name in ("SOURCES.md", "THIRD_PARTY_NOTICES.md"): continue
     for ref in re.findall(r"`(?:<[^>`]*>/)?((?:references/|scripts/|agents/|modules/)?[\w-]+\.(?:md|py|mjs))`", lire(p)):
         if ref not in noms and ref not in externes: d(f"{p.relative_to(F)} : référence cassée {ref}")
-# --- Outils téléchargés : la version est écrite dans la commande, la même partout. Sinon, npx et uvx prennent la dernière parue, même piégée.
-versions = {}
+# --- Rien ne se télécharge ni ne s'installe par une commande du plug-in : un outil absent se demande à la personne. La version essayée est la même partout.
+TELECHARGE = re.compile(r"""\bnpx (?!--no-install\b)[-@\w]|\buvx\b|\buv (?:run|add|tool|pip)\b|\bpip3? install\b|\bnpm (?:create|init|exec|install|i|add|update)\b|\b(?:pnpm|yarn) (?:dlx|add|create)\b|\bbunx\b
+    |\bbrew install\b|\bgit clone\b|\bnpm config set\b|\bapt(?:-get)? install\b|\bxcode-select --install\b|\bcurl [^|\n]*\| *(?:ba|z)?sh\b|\bcurl [^|\n]*\| *python""", re.X)
+essais = {}
+for l in lire("references/outils-code.md").splitlines():
+    for o, x in re.findall(r"`(?:npx --no-install )?([\w-]+)[^`]*` \([^()]*?(\d+\.\d+(?:\.\d+)*)\)", l) if l.startswith("|") else []: essais[o] = x
 for p in fichiers:
-    for o in re.findall(r"""(?m)(?:^|[`"])(?:npx --yes(?: --package)?|npm create --yes|uvx(?: --from)?) ([^\s`"]+)""", lire(p)) if p.suffix in (".md", ".py", ".mjs") else []:
-        x = re.fullmatch(r"((?:@[\w-]+/)?[\w.-]+)(?:@|==)(\d[\w.]*)", o)
-        if x: versions.setdefault(x[1], {}).setdefault(x[2], p.relative_to(F).as_posix())
-        else: d(f"{p.relative_to(F)} : « {o} » téléchargé sans version fixée")
-for n, l in versions.items():
-    if len(l) > 1: d(f"{n} : plusieurs versions {l}")
+    if p.suffix not in (".md", ".py", ".mjs", ".html", ".json") or p.name in ("SOURCES.md", "THIRD_PARTY_NOTICES.md"): continue
+    for i, l in enumerate(lire(p).splitlines(), 1):
+        if x := TELECHARGE.search(l): d(f"{p.relative_to(F)}, ligne {i} : « {l[max(0, x.start() - 10):x.end() + 30].strip()} » télécharge ou installe ; nomme l'outil et sa version, et demande")
+        for o, v_ in essais.items():
+            for x in re.findall(rf"`(?:npx --no-install )?{re.escape(o)}\b[^`]*`[^`|]{{0,90}}?\b(\d+\.\d+(?:\.\d+)+)", l):
+                if not (v_ + ".").startswith(x + "."): d(f"{p.relative_to(F)}, ligne {i} : {o} {x}, alors qu'outils-code.md dit {v_}")
+if len(essais) < 14: d(f"outils-code.md : {len(essais)} outil(s) avec leur version essayée, 14 au moins attendus")
+# --- Une correction laisse parfois l'ancien texte à côté du nouveau : une phrase deux fois de suite, ou un extrait de code qui ne se lit plus. Les extraits de shell contiennent des « <à remplir> » : ils ne sont pas lus.
+def illisible(langue, c):
+    if langue in ("python", "py"):
+        try: ast.parse(c)
+        except SyntaxError as e: return f"ligne {e.lineno}, {e.msg}"
+    elif langue == "json":
+        try: json.loads(c)
+        except ValueError as e: return str(e)
+    elif langue in ("js", "mjs", "javascript") and shutil.which("node"):
+        with tempfile.TemporaryDirectory() as x:
+            f = Path(x) / "extrait.mjs"; f.write_text(c, encoding="utf-8"); r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+            return next((l for l in r.stderr.splitlines() if "Error" in l), "refusé par node") if r.returncode else ""
+    return ""
+for p in sorted(F.rglob("*.md")):
+    for retrait, langue, c in re.findall(r"^([ \t]*)```(\w+)\n(.*?)^\1```", lire(p), re.S | re.M):
+        if x := illisible(langue, "\n".join(l.removeprefix(retrait) for l in c.split("\n"))): d(f"{p.relative_to(F)} : extrait de code {langue} illisible, {x}")
+    for i, l in enumerate(lire(p).splitlines(), 1):
+        phrases = [x.strip() for x in re.split(r"(?<=[.!?])\s+", l) if len(x.strip()) > 30]
+        if x := next((a for a, b in zip(phrases, phrases[1:]) if a == b), None): d(f"{p.relative_to(F)}, ligne {i} : phrase écrite deux fois, « {x[:60]} »")
 # --- Agents : en-tête, présence dans le tableau des rôles, droits.
 agents = {p.stem for p in (F / "agents").glob("*.md")}
 droits = {a: entete(F / "agents" / f"{a}.md").get("tools", "") for a in agents}
@@ -79,12 +111,12 @@ for a in sorted(agents):
 for a, interdits in INV["droits_interdits"].items():
     if t := re.search(interdits, droits.get(a, "")): d(f"{a} ne doit pas avoir l'outil {t[0]}")
 # --- Modules : inventaire complet, forme, équipe connue, atteignables depuis un parcours et un rôle.
-modules = {p.stem for p in (F / "modules").glob("*.md")} - {"INDEX"}
+modules = {p.stem for p in (K / "modules").glob("*.md")} - {"INDEX"}
 comp = {c["nom"]: c for c in INV["competences"]}
 if modules != set(comp): d(f"modules sans inventaire : {sorted(modules - set(comp))} ; inventaire sans module : {sorted(set(comp) - modules)}")
 if len(comp) != INV["nombre_attendu"]: d(f"{len(comp)} compétences dans l'inventaire, {INV['nombre_attendu']} attendues")
 def cites(p): return set(re.findall(r"^\| `([\w-]+)\.md` \|", lire(p), re.M))
-par_reference = {p.name: cites(p) & modules for p in (F / "references").glob("*.md")}
+par_reference = {p.name: cites(p) & modules for p in (K / "references").glob("*.md")}
 par_agent = {a: cites(F / "agents" / f"{a}.md") & modules for a in agents}
 for m in sorted(modules & set(comp)):
     t = lire(f"modules/{m}.md"); c = comp[m]
@@ -105,7 +137,7 @@ for r in INV["roles"]:
     if not r["agents"] or set(r["agents"]) - agents - {"PDG"}: d(f"rôle d'origine {r['nom']} : non couvert ({r['agents']})")
 # --- Parcours : chaque référence est atteignable depuis le catalogue ou SKILL.md, et chaque ligne du catalogue nomme des rôles connus.
 acces = lire("references/catalogue.md") + lire("SKILL.md")
-for p in (F / "references").glob("*.md"):
+for p in (K / "references").glob("*.md"):
     if p.name not in acces and f"`{p.stem}`" not in acces: d(f"référence orpheline : {p.name}")
 lignes = lambda f, n: [[c.strip() for c in l.strip().strip("|").split("|")] for l in lire(f).splitlines() if l.strip().startswith("|") and l.count("|") == n]
 for l in lignes("references/catalogue.md", 7):
@@ -118,7 +150,7 @@ parcours = [l for l in lignes("SKILL.md", 5) if l[1].startswith("`")]
 aiguilles = set()
 if len(parcours) != 18: d(f"SKILL.md : {len(parcours)} parcours lus dans le tableau, 18 attendus")
 for l in parcours:
-    if not (F / f"references/{l[1].strip('`')}.md").is_file(): d(f"SKILL.md : référence {l[1]} introuvable")
+    if not (K / f"references/{l[1].strip('`')}.md").is_file(): d(f"SKILL.md : référence {l[1]} introuvable")
     cites = {m for cas in l[2].split(";") for m in re.split(r"[\s,]+", cas.partition("→")[2]) if m}
     if x := cites - set(comp): d(f"SKILL.md, {l[0]} : module inconnu {sorted(x)}")
     if not cites: d(f"SKILL.md, {l[0]} : aucun module nommé")
@@ -134,9 +166,11 @@ for m, c in comp.items():
         if x["depot"] not in sources or x["commit"][:12] not in sources: d(f"SOURCES.md : {x['depot']} ({x['commit'][:12]}) absent, repris par {m}")
         if x["depot"] not in avis: d(f"THIRD_PARTY_NOTICES.md : {x['depot']} absent, repris par {m}")
     if any("BY-SA" in x["licence"] for x in c["sources"]) and "CC BY-SA 4.0" not in lire(f"modules/{m}.md"): d(f"modules/{m}.md : licence CC BY-SA 4.0 non indiquée")
-# --- Le README du paquet donne un catalogue minimal : mêmes noms et même dossier que celui du dépôt, qui peut avoir plus de champs pour être trouvé.
-bloc = re.search(r"```json\n(.*?)\n```", lire("README.md"), re.S); noyau = lambda c: (c["name"], c["owner"], [(x["name"], x["source"]) for x in c["plugins"]])
-if not bloc or noyau(json.loads(bloc[1])) != noyau(json.loads((R / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))): d("README : fichier de catalogue différent de .claude-plugin/marketplace.json")
+# --- Le catalogue du dépôt mène au plug-in, et dit la même chose que lui.
+CAT = json.loads((R / ".claude-plugin/marketplace.json").read_text(encoding="utf-8")); MAN = json.loads(lire(F / ".claude-plugin/plugin.json"))
+if [(x["name"], x["source"]) for x in CAT["plugins"]] != [(MAN["name"], "./" + F.name)]: d("marketplace.json : le plug-in ou son dossier n'est pas celui du dépôt")
+for k in ("displayName", "description", "homepage", "repository"):
+    if CAT["plugins"][0].get(k) != MAN.get(k): d(f"marketplace.json : {k} différent de plugin.json")
 # --- Le dépôt : page d'accueil, journal des versions et liens suivent la version du paquet.
 if f"## {v}" not in lire(R / "CHANGELOG.md"): d(f"CHANGELOG.md : version {v} absente")
 if f"marketplace add {INV['depot']}\n" not in lire(R / "README.md"): d(f"README.md de l'atelier : la commande d'installation ne donne pas l'adresse {INV['depot']}")
@@ -144,7 +178,7 @@ if f"fondateur-{v}.zip" not in lire(R / "README.md"): d(f"README.md de l'atelier
 for p in [R / n for n in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "RAPPORT-RECETTE.md", "exemples/README.md", "recette/README.md")] + sorted((R / "fondateur").rglob("*.md")):
     for cible in re.findall(r"""\]\((?!https?:|#|mailto:)([^)#\s]+)|(?:src|srcset|href)="(?!https?:|#)([^"#]+)\"""", re.sub(r"```.*?```|`[^`]*`", "", lire(p), flags=re.S)):
         c = p.parent / (cible[0] or cible[1])  # un ZIP au numéro neuf n'existe pas encore quand on le construit
-        if not c.exists() and ("--valider" in sys.argv or c not in (R / f"dist/fondateur-{v}.zip", R / f"dist/fondateur-{v}-application.zip")): d(f"{p.relative_to(R)} : lien mort {cible[0] or cible[1]}")
+        if not c.exists() and ("--valider" in sys.argv or c != R / f"dist/fondateur-{v}.zip"): d(f"{p.relative_to(R)} : lien mort {cible[0] or cible[1]}")
 # --- Une barre verticale dans du code coupe la cellule d'un tableau sur GitHub, même entre accents graves.
 for p in [R / n for n in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "RAPPORT-RECETTE.md", "exemples/README.md", "recette/README.md")] + sorted(F.rglob("*.md")):
     for i, l in enumerate(re.sub(r"```.*?```", lambda m: "\n" * m[0].count("\n"), lire(p), flags=re.S).splitlines(), 1):
@@ -159,9 +193,9 @@ def blocs_png(o):
     return trouves
 publies = lister(R)
 # Un outil lancé au mauvais endroit laisse un fichier à la racine (un package-lock.json vide, par exemple), qui partirait avec le dépôt.
-ATTENDUS = {".claude-plugin", ".gitattributes", ".github", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "RAPPORT-RECETTE.md", "README.md", "SECURITY.md", "dist", "docs", "exemples", "fondateur", "outils", "recette"}
+ATTENDUS = {".claude-plugin", ".github", ".gitignore", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE", "RAPPORT-RECETTE.md", "README.md", "SECURITY.md", "dist", "docs", "exemples", "fondateur", "outils", "recette"}
 for n in sorted({p.relative_to(R).parts[0] for p in publies} - ATTENDUS): d(f"{n} : inattendu à la racine, retire-le ou ajoute son nom à ATTENDUS")
-if x := [str(p.relative_to(R)) for p in publies if p.name == "SKILL.md" and p != R / "fondateur/SKILL.md"]: d(f"{x} : un seul SKILL.md dans le dépôt, sinon un annuaire publierait l'autre à notre nom")
+if x := [str(p.relative_to(R)) for p in publies if p.name == "SKILL.md" and p != K / "SKILL.md"]: d(f"{x} : un seul SKILL.md dans le dépôt, sinon un annuaire publierait l'autre à notre nom")
 for p in publies:
     if p.suffix in BINAIRES:
         if p.suffix == ".png" and blocs_png(p.read_bytes()) & {b"tEXt", b"iTXt", b"zTXt", b"eXIf"}: d(f"{p.relative_to(R)} : métadonnées dans l'image")
@@ -173,7 +207,7 @@ for p in publies:
     t = re.search(r"(?<!PLAYWRIGHT \?\? ')/(?:srv|tmp|var|opt)/(?!paniers\b|lib/paniers\b|x\.db\b)[\w.-]+", lire(p)) if p.is_relative_to(R / "exemples") else None  # repli après la variable PLAYWRIGHT : laissé, le livrable reste celui qui a été vérifié
     if t: d(f"{p.relative_to(R)} : chemin de la machine de recette ({t[0][:30]})")
 for z in sorted((R / "dist").glob("fondateur-*")):
-    if not z.name.startswith((f"fondateur-{v}.zip", f"fondateur-{v}-application.zip")): d(f"dist/{z.name} : une autre version que {v}, à retirer")
+    if not z.name.startswith(f"fondateur-{v}.zip"): d(f"dist/{z.name} : une autre version que {v}, à retirer")
 print(f"{len(publies)} fichiers à publier contrôlés ; noms privés : {'contrôlés' if prives else 'NON CONTRÔLÉS, FONDATEUR_NOMS_PRIVES est vide'}")
 print(f"{len(fichiers)} fichiers, {len(agents)} agents, {len(modules)} modules, {len(INV['roles'])} rôles d'origine couverts, {len(defauts)} défaut(s)")
 for x in defauts: print("DÉFAUT", x)
@@ -189,8 +223,4 @@ def archiver(nom, entrees):
     (z.parent / (z.name + ".sha256")).write_text(f"{h}  {z.name}\n"); print(z, h)
 par_nom = {p.relative_to(F).as_posix(): p for p in fichiers}
 archiver(f"fondateur-{v}.zip", [("fondateur/" + n, p) for n, p in par_nom.items()])
-# L'application cherche le skill dans skills/<nom>/ et les agents à la racine du plug-in. Le skill garde ses fiches de rôle, lues quand aucun agent ne peut être lancé.
-racine = [n for n in par_nom if n.startswith((".claude-plugin/", "agents/")) or n in ("LICENSE", "README.md")]
-application = [(n, par_nom[n]) for n in racine] + [("skills/fondateur/" + n, p) for n, p in par_nom.items() if not n.startswith(".claude-plugin/")]
-archiver(f"fondateur-{v}-application.zip", [("fondateur/" + n, p) for n, p in application])
-archiver("fondateur.plugin", application)
+archiver("fondateur.plugin", list(par_nom.items()))

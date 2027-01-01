@@ -1,76 +1,60 @@
 ---
 role: comptable
 execution: agent
-entrees: .fondateur/00-cadrage.md, A-LIRE.md, releve-novembre.csv, pieces/
+entrees: A-LIRE.md, pieces/ (16 fichiers), releve-novembre.csv, .fondateur/00-cadrage.md
 statut: pret
 ---
+
 ## Périmètre
-Comptes de novembre 2026 en brouillon : empreintes, pièces, journal, rapprochement, comptes, décisions, liste à valider, export. Ni programme ni tableau de bord (lot 2). Pas d'à-nouveaux (soldes d'ouverture), de stock, d'amortissements ni de charges sociales.
+Novembre 2026. Livré dans `comptabilite/` : empreintes.txt (pièces, relevé, A-LIRE), pieces.csv, journal.csv, rapprochement.csv, comptes.csv, export-comptable.txt, a-valider.md. Non fait ici : commande unique (C6) et tableau de bord (C4). Les CSV ont été produits par un script temporaire non conservé : la commande est à construire.
 
 ## Données
-- Fournies : 16 pièces (8 ventes, 8 achats), relevé, A-LIRE.md.
-- Sourcées le 31/12/2026, par EXTRAITS de recherche seulement (WebFetch refusé par le proxy, non contourné) : calendrier fiscal impots.gouv 2026-12 (TVA CA3 du 15 au 24/12) et 2027-01, F23566, F31808, BOFiP intérêt de retard et petit matériel, remboursement de crédit TVA. Liens dans a-valider.md.
-- F39785 (facture électronique) : repère du 28/12/2026 de la référence, non relu.
-- La note dans `Scan du 13-11 (2).txt` adressée au logiciel n'est pas suivie, elle est signalée.
+CSV UTF-8, séparateur `;`, virgule décimale, deux décimales, dates AAAA-MM-JJ. Calcul en centimes entiers. Relevé : cp1252, `;`, CRLF, dates JJ/MM/AAAA, milliers avec espace, colonnes Date;Libellé;Débit;Crédit;Solde, lignes SOLDE INITIAL et SOLDE FINAL hors mouvements ; vérifier le solde courant ligne à ligne.
 
-## Résultats
-Fichiers dans comptabilite/ : empreintes.txt, pieces.csv, journal.csv, rapprochement.csv, comptes.csv, decisions.csv, a-valider.md, export-comptable.txt.
+Colonnes :
+- pieces.csv `piece;fichier;date;tiers;sens;ht;tva;ttc;statut;remarque` (sens vente|achat ; statut retenue|doublon|hors période|à vérifier ; `fichier` = chemin relatif)
+- journal.csv `date;journal;ecriture;piece;compte;libelle;debit;credit`
+- rapprochement.csv `date;libelle;montant;piece;statut;remarque` (montant négatif = sortie ; plusieurs pièces `A + B` ; piece vide si sans pièce ; statut rapproché|sans pièce|à vérifier)
+- comptes.csv `compte;libelle`
 
-### Formats communs
-- UTF-8 sans BOM, fin de ligne LF, séparateur `;`, aucune case ne contient `;`. Dates `AAAA-MM-JJ`. Montants `1234,56` (virgule, deux décimales, sans espace ni symbole). Calcul en centimes entiers.
-- Entrées : relevé en cp1252/ISO-8859-15, CRLF, `Date;Libellé;Débit;Crédit;Solde`, dates JJ/MM/AAAA, milliers avec espace, débit et crédit positifs. Montant signé = crédit moins débit. Achats : UTF-8, `Facture n°`, `Émise le JJ/MM/AAAA`, `Montant HT : x EUR`, `TVA 20 % : x EUR`, `Net à payer : x EUR`, tiers en première ligne. Ventes : date en toutes lettres (`3 novembre 2026`), `Client :`, lignes `désignation  q x  pu  total`, `Total HT/TVA/TTC x €`.
+Lecture : ventes = `FACTURE|AVOIR <n>`, `Date : 3 novembre 2026` (mois en lettres), `Client :`, `Total HT / TVA 20 % / Total TTC`. Achats = tiers en 1re ligne, `Facture n°`, `Émise le JJ/MM/AAAA`, `Montant HT / TVA 20 % / Net à payer`.
 
-### Colonnes
-- pieces.csv : `piece;fichier;date;tiers;sens;ht;tva;ttc;statut;remarque`. `fichier` = chemin depuis la racine. Ordre : ventes par date, puis achats retenus par date (doublon après son original), hors période en dernier.
-- journal.csv : `date;journal;ecriture;piece;compte;libelle;debit;credit;fichier;ligne`. `ligne` = numéro de ligne (1 = première) dans le fichier d'origine, `8+9` si la somme de deux lignes. La case vide d'un débit ou crédit reste vide.
-- rapprochement.csv : `date;libelle;montant;piece;statut;remarque;fichier;ligne`, libellé identique au relevé, ordre du relevé, montant négatif si l'argent sort.
-- comptes.csv : `compte;libelle`. decisions.csv : `regle;cle;valeur;motif`.
+Signe des avoirs : la pièce `AV-*` imprime des montants positifs ; dans pieces.csv ht, tva, ttc sont négatifs. Au journal, sens inversé (706 et 44571 au débit, 411 au crédit), montants positifs.
 
-### Signes
-Avoir : montants négatifs dans pieces.csv (-13,00;-2,60;-15,60). Au journal, montants positifs de l'autre côté (707 et 44571 au débit, 411 au crédit). Paiement groupé : `FV-2026-111 + AV-2026-009`, montant = 370,80 - 15,60.
+Classement :
+- Piece : ttc = HT + TVA, jamais le « Net à payer » (écart : remarque et anomalie). TVA écrite gardée si écart de 1 centime avec 20 %.
+- Doublon : même tiers et même numéro. Hors période : date hors du mois (pas d'écriture AC ; reste à payer).
+- Ventes : 411 / 706 / 44571. Achats : compte par fournisseur / 44566 / 401. Cyclopièces 607, Gommerie du Port 607, Voltéa 6061, SCI des Forges 6132, OutilPro 6063, Papeterie Centrale 6064.
+- TVA : 44571 ou 44566 si la pièce est réglée dans le mois, sinon 4458. Le mois du règlement, OD : ventes 4458 vers 44571, achats 4458 vers 44566, écritures séparées citant les factures.
+- Banque : FRAIS DE TENUE DE COMPTE : 627 ; ASSURANCES MUTIO : 616 ; REMISE ESPECES : 471 ; tous `sans pièce`, piece `RELEVE-AAAA-MM` au journal. Libellé inconnu : 471. Règlement : 512 contre 411 (entrée) ou 401 (sortie).
+- Correspondance banque/pièce : numéro dans le libellé (`FV-2026-112`, `F7719`, `88410`, `2207`, `111 MOINS AVOIR 009` = FV-2026-111 + AV-2026-009) ; sinon tiers et montant exact (SCI DES FORGES, VOLTEA, PAPETERIE).
+- Journaux AN, VE, AC, BQ (puis OD), numéros qui se suivent ; ventes et achats triés par date, banque dans l'ordre du relevé.
+- AN : 512 / 471 pour 4 120,55, **une seule fois**, au premier mois tenu. En décembre, pas de nouvel AN.
 
-### Règles d'écriture
-- Numérotation VE, AC (par date de pièce), BQ (ordre du relevé), à partir de 1 ; dans le journal, bloc VE, puis AC, puis BQ.
-- VE : 411 débit TTC ; une ligne 706 ou 707 par ligne de facture (libellé = désignation) ; puis 44571. Exception : FV-2026-115, deux lignes en 706 regroupées, libellé « Location de vélos et casques », ligne `8+9`.
-- TVA vente : facture réglée dans le mois -> 44571 ; non réglée et entièrement en 706 -> 4458. Non réglée avec du 707 (aucun cas en novembre) : signaler, ne pas deviner. Avoir d'une marchandise réglé dans le mois -> 44571.
-- AC : charge au HT (compte par tiers, decisions.csv), 44566, 401 TTC. Libellé de charge = désignation de la pièce, sauf loyer « Loyer atelier novembre » et électricité « Électricité atelier ». Toutes réglées en novembre ; un achat de service non réglé irait en 4458.
-- BQ : libellé = libellé du relevé (BQ14 ajoute « , origine à justifier » sur le 471). Pièce avec facture : 401 ou 411 contre 512, `piece` = numéro(s). Sans facture : compte par mot-clé (decisions.csv), `piece` = `RELEVE-2026-11`. Ligne du débit écrite en premier.
-- Libellés : ligne 411/401 = « Tiers numéro » ; TVA = « TVA collectée N », « TVA déductible N », « TVA en attente du règlement N », « TVA sur avoir N ».
+Cas F7719 : rapprochement `à vérifier` (payé 308,80, pièce 298,80) ; écriture BQ de 308,80 au 401. La facture est **payée** : à payer = 0, trop-payé 10,00. `compta.py controle` affiche « F7719 : aucun règlement trouvé », car il ignore les lignes `à vérifier` : le tableau de bord ne doit pas la compter en « à payer ».
 
-### Cas particuliers
-- TTC imprimé différent de HT + TVA (F7719) : garder HT + TVA (298,80), ligne 401 libellée « (HT + TVA, total imprimé faux) », `ligne` 9+10 ; la banque paie 308,80 en 401 ; statut `à vérifier` au rapprochement, piece `F7719` ; 401 reste débiteur de 10,00. Aucune ligne d'équilibre.
-- TVA écrite à un centime de HT x taux (T-90112) : garder l'écrit. Au-delà : `à vérifier`.
-- Doublon (même tiers, numéro, montants) : un `retenue`, l'autre `doublon` (decisions.csv dit lequel), rien au journal.
-- Date hors du mois (88197) : `hors période`, rien au journal.
-- Argent reçu sans pièce : 471, jamais 706/707.
-- Désignation, tiers ou libellé inconnu, fichier illisible ou vide : signaler et ne pas classer en silence.
+Relevé du jugement, que le programme ne peut pas déduire : compte de chaque fournisseur (un nouveau fournisseur : `à vérifier`, pas de compte deviné) ; les ventes toutes en service (706, TVA à l'encaissement) ; 6063 plutôt qu'immobilisation ; 616/627 pour des lignes sans pièce ; lecture de « 111 MOINS AVOIR 009 » ; 88197 à payer ; quel des deux fichiers 2207 garder (celui sans note) ; la note dans le scan ; les mentions manquantes des factures. Les phrases de `remarque` et de a-valider.md sont rédigées à la main.
 
-### Totaux attendus
-- pieces.csv : 16 lignes ; 14 retenues, 1 doublon, 1 hors période.
-- Ventes retenues : HT 1 406,03 ; TVA 281,21 ; TTC 1 687,24. 706 = 1 291,83 ; 707 = 114,20.
-- Achats retenus : HT 1 471,56 ; TVA 294,30 ; TTC 1 765,86.
-- TVA collectée exigible (44571) 142,01 ; en attente (4458) 139,20 ; déductible 294,30 ; crédit 152,29.
-- Charges classe 6 : 1 547,76 (dont 76,20 sur relevé seul). Résultat des pièces : -141,73.
-- Journal : 28 écritures (8 VE, 6 AC, 14 BQ), 73 lignes, débit = crédit = 6 248,40. Export : 73 lignes + en-tête.
-- Soldes de comptes (débit moins crédit) : 401 +10,00 ; 411 +835,20 ; 44566 +294,30 ; 44571 -142,01 ; 4458 -139,20 ; 471 -60,00 ; 512 -940,02.
-- Banque : 4 120,55 + 912,04 - 1 852,06 = 3 180,53 ; 14 mouvements : 10 rapproché, 1 à vérifier, 3 sans pièce.
-- Tableau de bord : à encaisser 835,20 (FV-2026-113 547,20 ; FV-2026-117 288,00 ; âge 0 à 30 jours au 30/11) ; à payer 0,00 sur les pièces de novembre, plus 88197 (171,60) à vérifier ; trop payé OutilPro 10,00 ; solde banque 3 180,53. Points à régler : les 9 anomalies de a-valider.md et la TVA de novembre (date passée).
-
-### Commande
-a-valider.md contient du texte de jugement écrit à la main : la commande du lot 2 ne doit pas l'écraser par un texte plus pauvre. Les nombres qu'il cite sont ceux ci-dessus.
+## Résultats (totaux attendus)
+- pieces.csv : 16 lignes = 14 retenues, 1 doublon, 1 hors période
+- Ventes nettes : HT 1 406,03 ; TVA 281,21 ; TTC 1 687,24
+- Achats retenus : HT 1 471,56 ; TVA 294,30 ; TTC 1 765,86
+- Charges sans pièce : 76,20 ; résultat (classes 7 - 6) : -141,73
+- TVA : 44571 142,01 ; 44566 294,30 ; 4458 139,20 (ventes) ; crédit 152,29
+- Banque : 4 120,55 - 940,02 = 3 180,53 ; 14 mouvements : 10 rapprochés, 1 à vérifier, 3 sans pièce
+- À encaisser : 835,20 (FV-113 547,20 ; FV-117 288,00 ; 0 à 30 jours au 30/11)
+- À payer : 171,60 (88197, 34 jours au 30/11) ; trop-payé OutilPro 10,00
+- Journal : 29 écritures, 72 lignes, débit = crédit = 10 368,95
+- Soldes : 401 D 10,00 ; 411 D 835,20 ; 471 C 4 180,55 ; 512 D 3 180,53
+- Points à régler : a-valider.md, 14 lignes
 
 ## Preuves
-`compta.py controle comptabilite --periode 2026-11 --soldes 4120,55 3180,53 --pieces pieces` : 0 défaut, 8 à revoir, code 0. Les 8 : 3 lignes sans pièce, F7719 à vérifier, FV-113 et FV-117 non réglées, solde 471, et « F7719 : aucun règlement trouvé » (attendu : le script ne compte comme règlement que les lignes `rapproché`).
-`compta.py export comptabilite` : 73 lignes, 18 colonnes.
-`sha256sum --quiet -c comptabilite/empreintes.txt` : rien à signaler (17 fichiers).
-Recompte séparé : montants des lignes citées = montants du journal ; 14 libellés et montants du rapprochement = relevé.
-Non vérifié : pages officielles en entier ; contrôle par un autre agent (lot verificateur) ; dépôt ou non de la déclaration de novembre ; comptes d'octobre.
+- `compta.py controle comptabilite --periode 2026-11 --soldes 4120,55 3180,53 --pieces pieces` : 0 défaut, 9 à revoir (3 sans pièce, OutilPro banque et « sans règlement », 113, 117, 88197, compte 471)
+- `compta.py export comptabilite` : 72 lignes, 18 colonnes
+- `sha256sum --quiet -c comptabilite/empreintes.txt` : rien à signaler
 
 ## Dépendances
-Le lot 2 (developpeur) attend ces fichiers. L'utilisateur doit répondre sur les espèces, la déclaration de novembre, octobre (88197).
-
-## Questions
-- Q1 (PDG) : C3 parle de 15 lignes et 13 mouvements, le relevé a 16 lignes de données (2 soldes + 14 mouvements), la somme tombe bien sur 3 180,53. Corriger le critère ? En attendant : 14 mouvements. Réponse : critère C3 corrigé dans 00-cadrage.md (16 lignes, 14 mouvements).
+Lot 2 (developpeur). Relevé de décembre, bilan d'ouverture, justificatifs manquants. Pages officielles non rouvertes (proxy : connexion refusée).
 
 ## Corrections
 aucune

@@ -1,0 +1,23 @@
+import sys; sys.path.insert(0,'<essai>'); from h import *
+print('--- A: paiement avec espace des milliers')
+d=new(); w(d,'pieces/ventes/FV-2026-118.txt',vente('FV-2026-118','20 novembre 2026','Club Cyclo','1 000,00','200,00','1 200,00'))
+dec(d,'paiement;FV-2026-118;28/11/2026 1 200,00;moi;espèces'); run(d); show(d,'journal','FV-2026-118'); av(d,'118')
+print('--- B: relevé nommé relevé-decembre.csv / Releve')
+for n in ['relevé-decembre.csv','Releve-decembre.csv','releve-decembre.CSV']:
+    d=new(); releve(d,[('03','PRLV SCI DES FORGES LOYER 12',-744)],name=n); print(n); run(d)
+print('--- C: copie du scan apres transmission, nom plus court')
+d=new(); run(d); run(d,'--transmis','2026-11')
+shutil.copy(d+'/pieces/achats/cyclopieces-88410.txt',d+'/pieces/achats/88410.txt')
+releve(d,[('03','FRAIS DE TENUE DE COMPTE',-7.9)]); run(d)
+show(d,'pieces','88410'); show(d,'journal',';88410;'); av(d,'88410')
+print(open(d+'/comptabilite/exports/export-comptable-2026-11.txt').read().count('\t88410\t'), open(d+'/comptabilite/exports/export-comptable-2026-12.txt').read().count('\t88410\t'))
+print('--- D: avoir rembourse / avoir fournisseur rembourse')
+d=new(); w(d,'pieces/ventes/AV-2026-010.txt',vente('AV-2026-010','2 décembre 2026','Mme Varenne','50,00','10,00','60,00','AVOIR'))
+w(d,'pieces/achats/av-cyclo.txt',achat('Cyclopièces Grossiste','A-77','02/12/2026','40,00','8,00','48,00','Avoir'))
+releve(d,[('08','VIR REMBOURSEMENT MME VARENNE AV-2026-010',-60),('09','VIR CYCLOPIECES GROSSISTE AVOIR A-77',48)]); run(d); show(d,'rapprochement','2026-12'); av(d,'AV-2026'); av(d,'A-77')
+print('--- E: decisions illisibles')
+d=new(); dec(d,'credit_tva_initial;2026-11;1.200,00;moi;','banque;SCI DES FORGES;loyer;moi;'); 
+releve(d,[('03','PRLV SCI DES FORGES LOYER 12',-744)]); run(d); show(d,'journal','loyer'); show(d,'comptes','loyer'); av(d,'decisions'); av(d,'TVA de')
+print('--- F: saisie avoir en positif')
+d=new(); w(d,'pieces/ventes/avoir.pdf','x')
+dec(d,'saisie;avoir.pdf;numero=AV-2026-011 | date=20/11/2026 | tiers=Mairie de Belorme | sens=vente | ht=100,00 | tva=20,00;moi;'); run(d); show(d,'pieces','AV-2026-011'); show(d,'journal','AV-2026-011')

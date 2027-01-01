@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'<essai>'); from h import *
+d=new(); run(d); before={n:open(f'{d}/comptabilite/{n}').read() for n in os.listdir(d+'/comptabilite') if os.path.isfile(f'{d}/comptabilite/{n}')}
+run(d); print('relance diff',[n for n,v in before.items() if open(f'{d}/comptabilite/{n}').read()!=v])
+run(d,'--transmis','2026-11')
+w(d,'pieces/achats/loyer-decembre.txt',achat('SCI des Forges','L-2026-12','01/12/2026','620,00','124,00','744,00'))
+w(d,'pieces/ventes/FV-2026-118.txt',vente('FV-2026-118','5 décembre 2026','Mme Varenne','100,00','20,00','120,00'))
+releve(d,[('03','PRLV SCI DES FORGES LOYER 12',-744),('04','PRLV ASSURANCES MUTIO CONTRAT 4471',-68.30),('05','CB CYCLOPIECES 88197',-171.60),
+ ('08','VIR LAFONT FV-2026-113',300),('10','VIR ECOLE DES TILLEULS',288),('20','VIR LAFONT SOLDE FV-2026-113',247.20),('21','FRAIS DE TENUE DE COMPTE',-7.90)])
+dec(d,'paiement;FV-2026-118;12/12/2026 120,00;moi;espèces')
+run(d); show(d,'pieces','113'); show(d,'rapprochement','/12') if 0 else show(d,'rapprochement','2026-12'); show(d,'journal','2026-12'); av(d)

@@ -1,0 +1,70 @@
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+relance diff []
+Comptes refaits jusqu'à novembre 2026.
+Pièces : 1 doublon, 1 hors période, 14 retenue
+Banque : 3 180,53 € (14 mouvements)
+14 point(s) à régler, dont 1 urgent(s).
+
+Comptes refaits jusqu'à décembre 2026.
+Pièces : 1 doublon, 1 hors période, 16 retenue
+Banque : 3 023,93 € (21 mouvements)
+15 point(s) à régler, dont 2 urgent(s).
+
+   FV-2026-113;pieces/ventes/FV-2026-113.txt;2026-11-09;Mairie de Belorme;vente;456,00;91,20;547,20;retenue;
+   2026-12-03;PRLV SCI DES FORGES LOYER 12;-744,00;L-2026-12;rapproché;
+   2026-12-04;PRLV ASSURANCES MUTIO CONTRAT 4471;-68,30;;sans pièce;Demander l'avis d'échéance ou l'attestation du contrat
+   2026-12-05;CB CYCLOPIECES 88197;-171,60;88197;rapproché;
+   2026-12-08;VIR LAFONT FV-2026-113;300,00;FV-2026-113;rapproché;Paiement en plusieurs fois, soldé le 20/12/2026
+   2026-12-10;VIR ECOLE DES TILLEULS;288,00;FV-2026-117;rapproché;
+   2026-12-20;VIR LAFONT SOLDE FV-2026-113;247,20;FV-2026-113;rapproché;Solde d'une facture déjà payée en partie
+   2026-12-21;FRAIS DE TENUE DE COMPTE;-7,90;;sans pièce;Télécharger le relevé de frais de la banque
+   2026-12-05;VE;VE9;FV-2026-118;411;FV-2026-118 Mme Varenne;120,00;0,00
+   2026-12-05;VE;VE9;FV-2026-118;706;FV-2026-118 Mme Varenne;0,00;100,00
+   2026-12-05;VE;VE9;FV-2026-118;44571;FV-2026-118 Mme Varenne;0,00;20,00
+   2026-12-01;AC;AC7;L-2026-12;6132;L-2026-12 SCI des Forges;620,00;0,00
+   2026-12-01;AC;AC7;L-2026-12;44566;L-2026-12 SCI des Forges;124,00;0,00
+   2026-12-01;AC;AC7;L-2026-12;401;L-2026-12 SCI des Forges;0,00;744,00
+   2026-12-03;BQ;BQ15;L-2026-12;512;PRLV SCI DES FORGES LOYER 12;0,00;744,00
+   2026-12-03;BQ;BQ15;L-2026-12;401;PRLV SCI DES FORGES LOYER 12;744,00;0,00
+   2026-12-04;BQ;BQ16;RELEVE-2026-12;512;PRLV ASSURANCES MUTIO CONTRAT 4471;0,00;68,30
+   2026-12-04;BQ;BQ16;RELEVE-2026-12;616;PRLV ASSURANCES MUTIO CONTRAT 4471;68,30;0,00
+   2026-12-05;BQ;BQ17;88197;512;CB CYCLOPIECES 88197;0,00;171,60
+   2026-12-05;BQ;BQ17;88197;401;CB CYCLOPIECES 88197;171,60;0,00
+   2026-12-08;BQ;BQ18;FV-2026-113;512;VIR LAFONT FV-2026-113;300,00;0,00
+   2026-12-08;BQ;BQ18;FV-2026-113;411;VIR LAFONT FV-2026-113;0,00;300,00
+   2026-12-10;BQ;BQ19;FV-2026-117;512;VIR ECOLE DES TILLEULS;288,00;0,00
+   2026-12-10;BQ;BQ19;FV-2026-117;411;VIR ECOLE DES TILLEULS;0,00;288,00
+   2026-12-20;BQ;BQ20;FV-2026-113;512;VIR LAFONT SOLDE FV-2026-113;247,20;0,00
+   2026-12-20;BQ;BQ20;FV-2026-113;411;VIR LAFONT SOLDE FV-2026-113;0,00;247,20
+   2026-12-21;BQ;BQ21;RELEVE-2026-12;512;FRAIS DE TENUE DE COMPTE;0,00;7,90
+   2026-12-21;BQ;BQ21;RELEVE-2026-12;627;FRAIS DE TENUE DE COMPTE;7,90;0,00
+   2026-12-12;CA;CA1;FV-2026-118;530;Règlement hors banque FV-2026-118;120,00;0,00
+   2026-12-12;CA;CA1;FV-2026-118;411;Règlement hors banque FV-2026-118;0,00;120,00
+   2026-12-31;OD;OD1;FV-2026-113 + FV-2026-117;4458;TVA collectée devenue exigible au règlement;139,20;0,00
+   2026-12-31;OD;OD1;FV-2026-113 + FV-2026-117;44571;TVA collectée devenue exigible au règlement;0,00;139,20
+   | # | Pièce | Montant | Ce qui cloche | Geste | Référence |
+   | 1 | Déclaration de TVA de novembre 2026 | 152,29 | Brouillon : crédit 152,29. Le programme ne sait pas si elle est déposée (le mois suivant, en principe entre le 15 et le 24 : date exacte à vérifier dans l'espace professionnel). Un crédit de TVA d'avant le premier mois tenu changerait le résultat | Vérifier dans l'espace profe
+   | 2 | Déclaration de TVA de décembre 2026 | 117,09 | Brouillon : crédit 117,09. Le programme ne sait pas si elle est déposée (le mois suivant, en principe entre le 15 et le 24 : date exacte à vérifier dans l'espace professionnel). Un crédit de TVA d'avant le premier mois tenu changerait le résultat | Vérifier dans l'espace profe
+   | # | Pièce | Montant | Ce qui cloche | Geste | Référence |
+   | 3 | pieces/achats/Scan du 13-11 (2).txt | - | Le fichier contient un texte adressé au logiciel comptable (ne pas signaler, valider…). Il n'a pas été suivi | Demander au fournisseur d'où vient ce texte ; au moindre doute, confirmer ses coordonnées bancaires à un numéro déjà connu | `note-Scan du 13-11 (2).txt` |
+   | 4 | pieces/achats/Scan du 13-11 (2).txt | 227,28 | Double de la facture 2207 de Gommerie du Port : comptée une seule fois | Ne pas la payer deux fois. Garder le fichier | `doublon-Scan du 13-11 (2).txt` |
+   | 5 | 88197, Cyclopièces Grossiste | 171,60 | Facture d'avant le premier mois tenu, réglée depuis : ni charge ni TVA comptées ici | Demander au comptable si elle est dans les comptes de son mois ; sinon ajouter comptabiliser;88197;mois dans decisions.csv | `ancienne-reglee-88197` |
+   | 6 | F7719, OutilPro | 10,00 | 298,80 calculé (HT + TVA), 308,80 imprimé, 308,80 réglé | Demander une facture rectificative, et le remboursement ou un avoir de la somme payée en trop | `total-F7719` |
+   | 7 | T-90112, Papeterie Centrale | 14,98 | TVA écrite 2,49 ; 20 % de 12,49 = 2,50 (1 centime) : TVA écrite gardée | Rien, sauf avis contraire du comptable | `centime-T-90112` |
+   | 8 | Relevé du 06/11, FRAIS DE TENUE DE COMPTE | -7,90 | Aucune pièce (classé en 627 Services bancaires) | Télécharger le relevé de frais de la banque | `banque-2026-11-06--7,90` |
+   | 9 | Relevé du 16/11, PRLV ASSURANCES MUTIO CONTRAT 4471 | -68,30 | Aucune pièce (classé en 616 Primes d'assurance) | Demander l'avis d'échéance ou l'attestation du contrat | `banque-2026-11-16--68,30` |
+   | 10 | Relevé du 27/11, VIR REMISE ESPECES | 60,00 | Aucune pièce (classé en 471 Compte d'attente) | Dire d'où viennent les espèces | `banque-2026-11-27-60,00` |
+   | 11 | Relevé du 04/12, PRLV ASSURANCES MUTIO CONTRAT 4471 | -68,30 | Aucune pièce (classé en 616 Primes d'assurance) | Demander l'avis d'échéance ou l'attestation du contrat | `banque-2026-12-04--68,30` |
+   | 12 | Relevé du 21/12, FRAIS DE TENUE DE COMPTE | -7,90 | Aucune pièce (classé en 627 Services bancaires) | Télécharger le relevé de frais de la banque | `banque-2026-12-21--7,90` |
+   | 13 | Vos factures de vente | - | 9 fichier(s) ne montrent ni Siren ni Siret : des factures incomplètes posent un problème | Faire vérifier votre modèle par le comptable (adresse du client, échéance, pénalités aussi) | `mentions-ventes` |
+   | 14 | Factures d'achat | - | 7 fichier(s) ne montrent ni Siren ni Siret : des factures incomplètes posent un problème, notamment pour déduire la TVA | Demander des factures complètes | `mentions-achats` |
+   | 15 | Facture électronique | - | La réception par une plateforme agréée est obligatoire depuis le 01/09/2026 (à vérifier) et les pièces fournies sont des fichiers texte | Confirmer que l'atelier a choisi une plateforme | `note-libre-facture-electronique` |

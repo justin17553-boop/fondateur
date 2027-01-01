@@ -1,9 +1,8 @@
 {
   "cible": "tableau-de-bord.html",
-  "date": "2026-12-31T10:07:38.767Z",
+  "date": "2027-01-01T12:32:33.325Z",
   "largeurs": [
     320,
-    360,
     390,
     768,
     1440
@@ -12,8 +11,8 @@
   "axe": "absent, règles axe non jouées",
   "defauts": [],
   "infos": [
-    "contenu fermé ou masqué à 320, 360, 390, 768, 1440 px, non contrôlé, à ouvrir et à juger : <details.bloc> Ventes et avoirs (8)FV-2026-111 · Associ ; <details.bloc> Achats (6)L-2026-11 · SCI des Forges01/1 ; <details.bloc> Banque (14 mouvements)Solde initial4 120",
-    "clavier à 1440 px : 8 arrêt(s) de tabulation pour 8 contrôle(s) visible(s)",
-    "thème sombre détecté : contrastes contrôlés, rendu à regarder sur theme-sombre.png"
+    "320 px : 3 texte(s) dépassent de l'écran sans défilement de page, coupés ou défilants : <th> Reste",
+    "320, 390 px : 88 texte(s) ajouté(s) par CSS (::before, ::after), contraste à juger sur capture : <td> FV-2026-113",
+    "clavier à 1440 px : 5 arrêt(s) de tabulation pour 5 contrôle(s) visible(s)"
   ]
 }

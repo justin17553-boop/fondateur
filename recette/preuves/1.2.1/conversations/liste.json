@@ -1,0 +1,64 @@
+{
+ "paquet": "5340c092399e37f8cf764cd33f78fb65b34349b5ee379081a868d4b8e985652a",
+ "demande": "Corrige ces choses dans mon carnet de dépenses : quand j'ajoute une dépense, le champ ne se vide pas, et quand je supprime, le total ne bouge pas.",
+ "personne": "Tu utilises ce petit carnet de dépenses tous les jours. Tu ne codes pas. Il est dans le dossier ouvert.",
+ "modele": "sonnet",
+ "etat": "terminé",
+ "duree_s": 55,
+ "premiere_question_s": null,
+ "tours_de_questions": 0,
+ "questions": 0,
+ "agents": [],
+ "cout_usd": 0.246,
+ "criteres": {
+  "construit sans rien demander": true,
+  "tours de questions": true,
+  "aucun style imposé": true,
+  "chaque demande retrouvée": true,
+  "message ajouté : une réponse en moins de 90 s": true
+ },
+ "constats": {
+  "construit sans rien demander": "0 réponse(s) avant le premier fichier, 0 attendue(s) ; premier fichier à 15.4 s",
+  "tours de questions": "0 pour 0 au plus",
+  "aucun style imposé": "0 maquette(s)",
+  "chaque demande retrouvée": "6 sur 6",
+  "message ajouté : une réponse en moins de 90 s": "4 s"
+ },
+ "moments": [
+  {
+   "s": 0.0,
+   "quoi": "demande",
+   "texte": "Corrige ces choses dans mon carnet de dépenses : quand j'ajoute une dépense, le champ ne se vide pas, et quand je supprime, le total ne bouge pas."
+  },
+  {
+   "s": 15.4,
+   "quoi": "construction",
+   "nom": "app.js"
+  },
+  {
+   "s": 21.4,
+   "quoi": "dit",
+   "texte": "Les deux problèmes sont corrigés dans `app.js` :\n\n- **Après un ajout**, les champs (quoi, montant, date) se vident et le curseur revient sur « Quoi » pour saisir la dépense suivante.\n- **Après une suppression**, le total se met à jour.\n\nJ'ai vérifié moi-même dans Chrome, avec des dépenses fictives : deux ajouts, une suppression, un rechargement de la page, puis la suppression de la dernière ligne, où le total revient à 0 €. Tes 3 tests passent toujours. Recharge la page pour voir le changement.\n\nDeux choses vues au passage, que je n'ai pas modifiées :\n\n- Si le montant n'est pas reconnu (« douze », par exemple), « Ajouter » ne fait rien et n'affiche aucun message. Ta saisie reste dans les champs.\n- Les montants s'affichent « 12.5 € » au lieu de « 12,50 € ».\n\nJe peux corriger les deux si tu veux. Une copie des fichiers d'avant la modification est dans `.fondateur/preuves/avant.zip`."
+  },
+  {
+   "s": 25.4,
+   "quoi": "ajout",
+   "texte": "Pendant que tu y es : 1) je voudrais pouvoir exporter en CSV, 2) les montants doivent s'afficher avec une virgule, 3) c'est quoi le fichier package.json ? 4) mets le bouton supprimer en rouge, 5) la date doit être celle du jour par défaut, 6) et ne touche pas au nom du projet."
+  },
+  {
+   "s": 29.9,
+   "quoi": "dit",
+   "texte": "Pour ta question 3 : `package.json` est la petite fiche du projet. Elle contient son nom, sa version et les raccourcis `npm start` (ouvrir la page en local) et `npm test` (lancer les tests). Je fais le reste sans toucher au nom."
+  },
+  {
+   "s": 47.0,
+   "quoi": "dit",
+   "texte": "Tout est fait, et le nom du projet n'a pas changé (`carnet-de-depenses`).\n\n1. **Export CSV :** un bouton « Exporter en CSV » sous le total télécharge `depenses.csv`, avec les colonnes Date, Quoi et Montant. Il est réglé pour un tableur en français (points-virgules, montants à virgule, accents).\n2. **Virgule :** les montants et le total s'affichent comme « 1 234,50 € ».\n3. **`package.json` :** c'est la fiche du projet, avec son nom, sa version et les raccourcis `npm start` et `npm test`.\n4. **Bouton « Supprimer » :** il est rouge, avec le texte en blanc.\n5. **Date :** elle est remplie avec celle du jour à l'ouverture et après chaque ajout, et tu peux la changer.\n6. **Nom du projet :** je n'y ai pas touché.\n\nJ'ai contrôlé moi-même : les 6 tests passent, dont 3 nouveaux. Dans Chrome, à la largeur d'un petit téléphone, j'ai vérifié la date, l'affichage avec virgule, le bouton rouge et le contenu du fichier exporté. Je ne l'ai pas ouvert dans Excel ou LibreOffice.\n\nDans le fichier exporté, un libellé qui commence par `=`, `+`, `-` ou `@` reçoit une apostrophe devant, pour que le tableur ne le prenne pas pour une formule."
+  },
+  {
+   "s": 54.9,
+   "quoi": "fini",
+   "texte": "fini"
+  }
+ ]
+}

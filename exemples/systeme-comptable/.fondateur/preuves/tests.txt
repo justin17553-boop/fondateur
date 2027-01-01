@@ -1,8 +1,8 @@
-$ /usr/local/bin/python3 -m unittest discover -s outils
+$ python3 -m unittest discover -s tests
 code 0
 
-...............................
+......................
 ----------------------------------------------------------------------
-Ran 31 tests in 4.075s
+Ran 22 tests in 0.501s
 
 OK

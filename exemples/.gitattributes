@@ -1,0 +1,2 @@
+# Fichiers comparés octet par octet, ou volontairement en CRLF : git ne doit pas toucher à leurs fins de ligne.
+* -text

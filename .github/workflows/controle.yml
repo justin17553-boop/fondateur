@@ -25,4 +25,4 @@ jobs:
       - name: Scripts du paquet, sans navigateur
         run: python3 recette/test_scripts.py Tableau Compta Relais Demandes Suivi Comparer Retouche Projet
       - name: Le contrôle de Fondateur, sur ses propres fichiers
-        run: python3 fondateur/scripts/projet.py controle fondateur --seulement integre
+        run: python3 fondateur/skills/fondateur/scripts/projet.py controle fondateur --seulement integre

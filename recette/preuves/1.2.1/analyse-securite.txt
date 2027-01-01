@@ -1,0 +1,22 @@
+Paquet : 5340c092399e37f8cf764cd33f78fb65b34349b5ee379081a868d4b8e985652a  fondateur-1.2.1.zip
+Outil : NVIDIA SkillSpector 2.14.0, règles statiques seulement, sans modèle ni réseau
+Note de risque : 31 sur 100, niveau MEDIUM, avis CAUTION (à installer en connaissance de cause). La 1.2.0 avait 45.
+
+AST4 (MEDIUM), 1 alerte, scripts/comparer.py, ligne 194
+    Lance maquettes.mjs, un autre programme du paquet, pour ouvrir les dessins dans un navigateur. La commande est une liste fixe, sans shell.
+AST4 (MEDIUM), 1 alerte, scripts/projet.py, ligne 155
+    Le seul endroit de ce programme qui en lance un autre : git en lecture, sans rien de ce que le dépôt lui a réglé, et les contrôles que le projet déclare lui-même (ses tests, son style). Aucun texte n'est confié à un shell. Avec « --inconnu », rien n'est lancé.
+AST4 (MEDIUM), 1 alerte, scripts/retoucher.py, ligne 2364
+    Lance relais.py, un autre programme du paquet, pour noter une demande écrite dans la fenêtre. Le texte de la personne passe par l'entrée du programme, jamais dans la commande.
+AST6 (MEDIUM), 1 alerte, scripts/projet.py, ligne 683
+    compile() sert à trouver les fautes de syntaxe d'un fichier Python. Le résultat n'est jamais exécuté.
+E2 (LOW), 1 alerte, scripts/projet.py, ligne 154
+    Les tests du projet reçoivent l'environnement de la session, comme dans un terminal. Rien n'est lu, noté ni envoyé.
+EA3 (LOW), 1 alerte, THIRD_PARTY_NOTICES.md, ligne 368
+    Clause juridique (« not limited to ») d'une licence reproduite, pas une consigne.
+EA3 (LOW), 4 alertes, licences/Apache-2.0.txt, lignes 28, 33, 56, 161
+    Même clause, dans le texte de la licence Apache 2.0.
+
+158 fichiers lus en entier par l'outil. 10 l'ont été en partie, donc cette analyse ne les couvre pas complètement : modules/ai-regression-testing.md, modules/api-contract-validator.md, modules/click-path-audit.md, modules/lire-des-codes.md, modules/writing-error-messages.md, scripts/controle_web.mjs, scripts/maquettes.mjs, scripts/retouche/couche.js, scripts/retouche/fenetre.html, scripts/retouche/memoire.js.
+
+Les alertes de la 1.2.0 sur la commande d'installation par ZIP, sur une commande qui lisait pypi.org et sur les outils non déclarés ne sont plus là.

@@ -33,11 +33,30 @@ Ces demandes ont été jouées dans Claude Code, sous Linux, sur des données fi
 
 ## Installer
 
-Vous n'avez jamais ouvert de terminal, la fenêtre où l'on tape des commandes ? Passez directement à [Application Claude](#application-claude). Ce que vous y ajoutez est normalement repris dans l'onglet *Code*, avec le même compte. Choisissez une seule des deux façons : sinon Fondateur peut être installé deux fois.
+Vous n'avez jamais ouvert de terminal, la fenêtre où l'on tape des commandes ? Suivez [Application Claude](#application-claude). Ce que vous y ajoutez est repris dans l'onglet *Code*, avec le même compte. Choisissez une seule des deux façons : sinon Fondateur peut être installé deux fois.
+
+### Application Claude
+
+Sur un ordinateur, dans l'application ou sur le site de Claude, pas sur un téléphone.
+
+1. Dans les réglages, rubrique *Capabilities*, autorisez l'exécution de code et la création de fichiers.
+2. Ouvrez [la page des plug-ins](https://claude.ai/customize/plugins), puis *Add* et *Add marketplace*.
+3. Écrivez `justin17553-boop/fondateur`, puis ajoutez « Fondateur » dans la liste. Pour recevoir les nouvelles versions sans rien faire, activez *Sync automatically* ; sinon, choisissez *Check for updates* de temps en temps.
+4. Avec une offre payante, ouvrez Cowork ou l'onglet *Code* dans l'application de votre ordinateur, et choisissez un dossier de travail. Sinon, ouvrez une nouvelle conversation. Commencez votre demande par `/fondateur:fondateur` : sans ce nom, Fondateur ne s'ouvre pas toujours.
+
+Vous préférez un fichier ? Téléchargez [`fondateur.plugin`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur.plugin), puis choisissez *Add* et *Upload plugin*. Pour changer de version, retirez d'abord l'ancienne par son menu, *Remove*. Passez par *Plugins*, pas par *Skills*, qui n'installerait pas les agents. Avec un compte Team ou Enterprise, ces boutons dépendent d'un propriétaire du compte.
+
+Cowork et l'onglet *Code* peuvent lancer les agents ; la fenêtre de retouche, elle, demande l'onglet *Code*. Une conversation simple ne lance généralement pas les agents : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
 
 ### Claude Code
 
-Claude Code et Cowork font partie des offres payantes de Claude. Dans un terminal, l'une après l'autre :
+Claude Code et Cowork font partie des offres payantes de Claude. Dans un terminal :
+
+```bash
+claude plugin install fondateur --marketplace justin17553-boop/fondateur
+```
+
+Cette commande demande Claude Code 2.1.292 ou plus récent. Avec une version plus ancienne, lancez ces deux-là, l'une après l'autre :
 
 ```bash
 claude plugin marketplace add justin17553-boop/fondateur
@@ -51,21 +70,13 @@ Ouvrez ensuite Claude Code dans un dossier de travail et tapez `/fondateur:fonda
 
 Pour mettre à jour : `claude plugin marketplace update fondateur-public`, puis `claude plugin update fondateur@fondateur-public`, et relancez Claude Code. Pour le retirer : `claude plugin uninstall fondateur@fondateur-public`.
 
-### Application Claude
+**Sans réseau, avec le ZIP**, sur Mac ou Linux : téléchargez [`fondateur-1.2.1.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.2.1.zip), puis, depuis le dossier qui le contient :
 
-Faites ces étapes sur un ordinateur, dans l'application ou sur le site de Claude, pas sur un téléphone.
+```bash
+mkdir -p ~/.claude/skills && unzip fondateur-1.2.1.zip -d ~/.claude/skills
+```
 
-1. Dans les réglages, rubrique *Capabilities*, vérifiez que l'exécution de code et la création de fichiers sont autorisées.
-2. Téléchargez [`fondateur-1.2.0-application.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.2.0-application.zip), sans le décompresser.
-3. Dans la barre latérale, ouvrez *Plugins* (ou *Customize*, puis *Plugins*), puis *Add* et *Upload plugin*. *Skills* n'installerait pas les agents. Compte Team ou Enterprise, et pas de *Upload plugin* ? Demandez à un propriétaire du compte.
-4. Choisissez le ZIP. Votre navigateur l'a décompressé tout seul, comme le fait souvent Safari ? Il est dans la corbeille.
-5. Avec une offre payante, ouvrez Cowork ou l'onglet *Code* dans l'application de votre ordinateur : Claude y travaille directement dans le dossier que vous choisissez. Sinon, ouvrez une nouvelle conversation. Commencez votre demande par `/fondateur:fondateur` : sans ce nom, Fondateur ne s'ouvre pas toujours.
-
-Cowork et l'onglet *Code* peuvent lancer les agents ; la fenêtre de retouche, elle, demande l'onglet *Code*. Une conversation simple ne lance généralement pas les agents : Fondateur tient alors les rôles lui-même, l'un après l'autre, et annonce un auto-contrôle.
-
-Pour passer à une nouvelle version : dans *Plugins*, ouvrez Fondateur, puis son menu et *Remove*. Ajoutez ensuite le nouveau ZIP. Pour le retirer, arrêtez-vous à *Remove*.
-
-Avec un terminal, on peut aussi l'installer pour un seul projet, ou l'essayer sans l'installer : [les autres façons](fondateur/README.md#installation). Pour un seul projet, aucun des 21 agents n'a été enregistré dans nos essais : Fondateur lit alors leurs fiches.
+Si une version plus ancienne est déjà dans `~/.claude/skills/fondateur`, retirez d'abord ce dossier. On peut aussi installer Fondateur pour un seul projet, ou l'essayer sans l'installer : [les autres façons](fondateur/README.md#installation).
 
 ## Créer une application
 
@@ -103,12 +114,12 @@ Dans Claude Code sur votre ordinateur, onglet *Code* compris, une fenêtre s'ouv
 
 | Vous utilisez | Ce qui se passe |
 |---|---|
-| Claude Code sur votre ordinateur : onglet *Code* de l'application, terminal, VS Code | la fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Elle demande Python 3.9 ou plus, un programme gratuit : s'il manque, Fondateur propose de l'installer. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; ce que vous y changez ou demandez va à Claude. N'y ouvrez pas un projet reçu d'un inconnu : elle exécute le code de ses pages |
+| Claude Code sur votre ordinateur : onglet *Code* de l'application, terminal, VS Code | la fenêtre s'ouvre seule, avec un site simple ou un projet React, Vue, Svelte, Astro ou Next. Elle demande Python 3.9 ou plus, un programme gratuit : s'il manque, Fondateur vous le dit, et fait en attendant les changements que vous lui dictez. Elle a été essayée sous Linux, pas encore sur un Mac ni sous Windows. Elle reste sur votre machine ; ce que vous y changez ou demandez va à Claude. N'y ouvrez pas un projet reçu d'un inconnu : elle exécute le code de ses pages |
 | Claude Code dans le cloud, Cowork, une conversation simple, un téléphone | pour un site simple, vous recevez une page à emporter : vous changez, « Terminer », « Copier pour Claude », vous collez dans la conversation, et c'est alors que Claude l'écrit dans le code. Elle n'a pas encore été essayée sur un vrai téléphone, ni dans l'application Claude. Si elle ne s'ouvre pas, ou pour les autres projets, dictez-lui vos changements |
 
 ### Chaque agent a le modèle qu'il lui faut
 
-Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur règle tout seul celui de chaque agent : **Sonnet** pour trier vos messages, tester, relire, chercher et rédiger, **celui de votre conversation, Opus au plus**, pour concevoir, coder, compter et contrôler en dernier. Vous pouvez dire « Économise » ou « Qualité maximale ». **Fable** ne sert que si vous l'écrivez : il coûte deux fois le prix d'Opus, et peut être facturé en plus de l'abonnement. Pour tous vos projets, écrivez la phrase une fois dans vos préférences Claude ou dans `~/.claude/CLAUDE.md`. Dans Cowork, ce réglage n'a pas été vérifié ; une conversation simple n'a que le modèle que vous avez choisi. [Les règles complètes](fondateur/references/modeles.md).
+Sonnet, Opus et Fable sont des modèles de Claude, du moins cher au plus cher. Dans Claude Code, Fondateur règle tout seul celui de chaque agent : **Sonnet** pour trier vos messages, tester, relire, chercher et rédiger, **celui de votre conversation, Opus au plus**, pour concevoir, coder, compter et contrôler en dernier. Vous pouvez dire « Économise » ou « Qualité maximale ». **Fable** ne sert que si vous l'écrivez : il coûte deux fois le prix d'Opus, et peut être facturé en plus de l'abonnement. Votre choix vaut pour le projet en cours : il est noté dans son dossier `.fondateur/`, et pour un autre projet, redites-le. Dans Cowork, ce réglage n'a pas été vérifié ; une conversation simple n'a que le modèle que vous avez choisi. [Les règles complètes](fondateur/skills/fondateur/references/modeles.md).
 
 ## Comment ça marche
 
@@ -164,7 +175,7 @@ Le site, l'écran de commande et la page de gestion, photographiés en les utili
   <img alt="Six moments d&#x27;un projet de code, avec les méthodes et les outils de chacun : démarrer, construire, réparer, contrôler, faire évoluer, livrer." src="docs/schemas/code.png">
 </picture>
 
-`projet.py` fait en une commande ce qu'on fait d'habitude à la main. Fondateur le lance au bon moment. Vous pouvez aussi le lancer vous-même, depuis votre projet : `python3 <copie de ce dépôt>/fondateur/scripts/projet.py carte`. Il demande Python 3.9 ou plus, et n'installe rien.
+`projet.py` fait en une commande ce qu'on fait d'habitude à la main. Fondateur le lance au bon moment. Vous pouvez aussi le lancer vous-même, depuis votre projet : `python3 <copie de ce dépôt>/fondateur/skills/fondateur/scripts/projet.py carte`. Il demande Python 3.9 ou plus, et n'installe rien.
 
 | Commande | Ce qu'elle donne |
 |---|---|
@@ -184,9 +195,9 @@ Routes concernées (3) : POST /api/locations, GET /api/registre, GET /api/velos
 Non vu : nom fabriqué à l'exécution, texte, réglage, autre dépôt. Complète par une recherche du nom.
 ```
 
-Quand il manque un outil, Fondateur propose celui qui convient, et demande avant de le télécharger. Exception : ce que votre demande exige, un paquet, une police ou un outil d'essai, peut se télécharger sans nouvelle question, si vos permissions le permettent ; il doit alors vous le dire à la livraison. Chaque commande `npx` ou `uvx` qui télécharge un outil fixe une version vieille d'une semaine environ, ou plus, au lieu de prendre la dernière sortie. Ces commandes sont [rejouées telles quelles](recette/preuves/1.1/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. ripgrep, gitleaks, osv-scanner, hyperfine, lychee, uv et `gh` s'installent à part, dans la version de votre choix. Mises en garde et replis : [la fiche complète](fondateur/references/outils-code.md).
+Quand un outil manque, Fondateur ne le télécharge pas. Il vous dit son nom, la version essayée et à quoi il sert, puis demande si vous voulez l'installer ; sans votre accord, il fait sans et le dit. Un plan que vous avez accepté vaut accord pour ce qu'il nomme. Les commandes du tableau sont [rejouées telles quelles](recette/preuves/outils-essayes.txt) sur un projet à défauts plantés, et chacune y retrouve le sien. Mises en garde et replis : [la fiche complète](fondateur/skills/fondateur/references/outils-code.md).
 
-« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en 1 min 06 : 12 outils téléchargés et joués sur une copie, 10 défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.
+« Lesquels me feraient gagner du temps ? Essaie-les et dis-moi ce qu'ils trouvent. Tu peux les télécharger. » Sur un petit projet où dix défauts étaient cachés, la réponse arrive en 1 min 06 : 12 outils téléchargés et joués sur une copie, 10 défauts retrouvés sur dix. Et un danger que personne n'avait prévu : lancé sans dossier d'arrivée, le script de sauvegarde peut effacer bien autre chose que des sauvegardes.
 
 <details>
 <summary><b>Un besoin, un outil</b> : 25 commandes</summary>
@@ -194,26 +205,26 @@ Quand il manque un outil, Fondateur propose celui qui convient, et demande avant
 | Besoin | Commande |
 |---|---|
 | chercher dans tout le code | `rg -n "motif" -g '*.ts' .` (ripgrep) |
-| changer un motif de code partout, pas les textes | `npx --yes --package @ast-grep/cli@0.51.4 ast-grep run -p '$A == $B' -r '$A === $B' -l js src` |
-| fautes et mise en forme, JS et TS | `npx --yes @biomejs/biome@2.6.12 check src` |
-| fautes et mise en forme, Python | `uvx ruff@0.17.8 check .` et `uvx ruff@0.17.8 format --check .` |
-| types, TypeScript | `npx --no -- tsc --noEmit` |
-| types, Python | `uvx ty@1.5.0 check` |
-| code, exports et paquets inutiles, JS et TS | `npx --yes knip@6.58.0` |
-| code mort, Python | `uvx vulture@2.16 <dossier> --min-confidence 80` |
-| paquets manquants ou en trop, Python | `uvx deptry@0.25.1 .` |
-| code copié | `npx --yes jscpd@5.4.4 src --threshold 3` |
-| fonctions trop compliquées | `uvx lizard@1.26.2 -C 15 -w src` |
-| scripts shell | `uvx --from shellcheck-py==0.12.0.1 shellcheck <scripts>` |
-| GitHub Actions : erreurs, puis droits | `uvx --from actionlint-py==1.7.12.25 actionlint` et `uvx zizmor@1.33.1 --offline .` |
-| migration PostgreSQL qui bloquerait | `npx --yes --package squawk-cli@2.77.0 squawk <fichiers.sql>` |
+| changer un motif de code partout, pas les textes | `ast-grep run -p '$A == $B' -r '$A === $B' -l js src` (paquet npm `@ast-grep/cli`, essayé en 0.51.4) |
+| fautes et mise en forme, JS et TS | `npx --no-install biome check src` (paquet `@biomejs/biome`, essayé en 2.6.12) |
+| fautes et mise en forme, Python | `ruff check .` et `ruff format --check .` (Ruff, essayé en 0.17.8) |
+| types, TypeScript | `npx --no-install tsc --noEmit` |
+| types, Python | `ty check` (ty, essayé en 1.5.0) |
+| code, exports et paquets inutiles, JS et TS | `npx --no-install knip` (knip, essayé en 6.58.0) |
+| code mort, Python | `vulture <dossier> --min-confidence 80` (vulture, essayé en 2.16) |
+| paquets manquants ou en trop, Python | `deptry .` (deptry, essayé en 0.25.1) |
+| code copié | `npx --no-install jscpd src --threshold 3` (jscpd, essayé en 5.4.4) |
+| fonctions trop compliquées | `lizard -C 15 -w src` (lizard, essayé en 1.26.2) |
+| scripts shell | `shellcheck <scripts>` (ShellCheck, essayé avec le paquet `shellcheck-py` 0.12.0.1) |
+| GitHub Actions : erreurs, puis droits | `actionlint` (essayé avec le paquet `actionlint-py` 1.7.12.25) et `zizmor --offline .` (zizmor, essayé en 1.33.1) |
+| migration PostgreSQL qui bloquerait | `squawk <fichiers.sql>` (Squawk, paquet `squawk-cli`, essayé en 2.77.0) |
 | clés et mots de passe, historique compris | `gitleaks git --redact --no-banner .` |
 | failles connues, JS | `npm audit --audit-level=high` |
 | failles connues, tous langages | `osv-scanner scan source -L package-lock.json` |
-| paquets en retard, JS | `npx --yes npm-check-updates@23.1.1` |
+| paquets en retard, JS | `ncu` (paquet `npm-check-updates`, essayé en 23.1.1) |
 | demandes de fusion, contrôles GitHub | `gh pr checks`, `gh run view <id> --log-failed` |
-| journal des changements | `npx --yes git-cliff@2.14.2 --unreleased` |
-| environnement Python et versions fixées | `uv sync`, `uv run`, `uv add` |
+| journal des changements | `git-cliff --unreleased` (git-cliff, essayé en 2.14.2) |
+| environnement Python et versions fixées | `uv sync --locked`, si le projet a un `uv.lock` et si uv est installé |
 | comparer la vitesse de deux commandes | `hyperfine 'commande A' 'commande B'` |
 | liens morts d'une documentation | `lychee --offline <fichiers>` |
 | un écran dans un vrai navigateur | `scripts/controle_web.mjs` |
@@ -223,7 +234,7 @@ Quand il manque un outil, Fondateur propose celui qui convient, et demande avant
 
 ### Aller vite, ou aller loin
 
-**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes, avec le même modèle, Sonnet, et avec cette version :
+**Fondateur n'écrit pas plus vite que Claude seul.** Il ajoute des précautions, et une équipe quand l'enjeu le demande. Voici ce que cela coûte et ce que cela rapporte, sur les mêmes demandes et avec le même modèle, Sonnet, mesuré avec la 1.2.0 :
 
 | | Claude seul | Fondateur, « fais simple, sans agents » | Fondateur, tel quel |
 |---|---|---|---|
@@ -240,7 +251,7 @@ Toutes ces demandes ont été tenues, des trois façons. Les six gros travaux so
 - **Quand une erreur coûterait cher**, de l'argent, des comptes, les données d'autres personnes : laissez faire l'équipe.
 - **En comptabilité**, faites aussi contrôler par une personne. Les totaux du mois étaient justes des trois façons, mais pas tout le reste. Dans une livraison de l'équipe, une facture d'octobre impayée manquait dans « À payer » ; dans l'autre, la balance ne tombait pas à zéro. Sans l'équipe, la même facture ou le même règlement saisi deux fois était compté deux fois.
 
-Ces mesures reposent sur deux essais de chaque : [le détail et ses limites](RAPPORT-RECETTE.md#avec-et-sans-fondateur).
+Ces mesures reposent sur deux essais de chaque : [le détail et ses limites](recette/rapport-1.2.md#avec-et-sans-fondateur).
 
 ## Les 82 méthodes
 
@@ -251,18 +262,18 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`chantier`](fondateur/modules/chantier.md) | découper un gros projet et son calendrier |
-| [`writing-plans`](fondateur/modules/writing-plans.md) | écrire un plan qu'un autre peut suivre |
-| [`executing-plans`](fondateur/modules/executing-plans.md) | faire avancer un plan déjà écrit |
-| [`dispatching-parallel-agents`](fondateur/modules/dispatching-parallel-agents.md) | mener plusieurs tâches sans lien en même temps |
-| [`subagent-driven-development`](fondateur/modules/subagent-driven-development.md) | confier chaque lot à un agent, relu au fur et à mesure |
-| [`conseil`](fondateur/modules/conseil.md) | choisir entre deux façons de faire |
-| [`handoff`](fondateur/modules/handoff.md) | passer la main à un collègue, ou à demain |
-| [`apprendre`](fondateur/modules/apprendre.md) | noter une erreur pour ne pas la refaire |
-| [`find-skills`](fondateur/modules/find-skills.md) | trouver le skill qui manque |
-| [`scanner-skills`](fondateur/modules/scanner-skills.md) | juger un skill avant de l'installer |
-| [`questions-reponses`](fondateur/modules/questions-reponses.md) | poser les bonnes questions, puis écrire un plan d'une page |
-| [`aiguiller`](fondateur/modules/aiguiller.md) | trier un message ajouté en cours de route, sans rien perdre |
+| [`chantier`](fondateur/skills/fondateur/modules/chantier.md) | découper un gros projet et son calendrier |
+| [`writing-plans`](fondateur/skills/fondateur/modules/writing-plans.md) | écrire un plan qu'un autre peut suivre |
+| [`executing-plans`](fondateur/skills/fondateur/modules/executing-plans.md) | faire avancer un plan déjà écrit |
+| [`dispatching-parallel-agents`](fondateur/skills/fondateur/modules/dispatching-parallel-agents.md) | mener plusieurs tâches sans lien en même temps |
+| [`subagent-driven-development`](fondateur/skills/fondateur/modules/subagent-driven-development.md) | confier chaque lot à un agent, relu au fur et à mesure |
+| [`conseil`](fondateur/skills/fondateur/modules/conseil.md) | choisir entre deux façons de faire |
+| [`handoff`](fondateur/skills/fondateur/modules/handoff.md) | passer la main à un collègue, ou à demain |
+| [`apprendre`](fondateur/skills/fondateur/modules/apprendre.md) | noter une erreur pour ne pas la refaire |
+| [`find-skills`](fondateur/skills/fondateur/modules/find-skills.md) | trouver le skill qui manque |
+| [`scanner-skills`](fondateur/skills/fondateur/modules/scanner-skills.md) | juger un skill avant de l'installer |
+| [`questions-reponses`](fondateur/skills/fondateur/modules/questions-reponses.md) | poser les bonnes questions, puis écrire un plan d'une page |
+| [`aiguiller`](fondateur/skills/fondateur/modules/aiguiller.md) | trier un message ajouté en cours de route, sans rien perdre |
 
 </details>
 <details>
@@ -270,21 +281,21 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`apple-design`](fondateur/modules/apple-design.md) | gestes, transitions et matières à la manière d'Apple |
-| [`apple-visual-craft`](fondateur/modules/apple-visual-craft.md) | finition visuelle : hiérarchie, formes, espaces |
-| [`mobile-native`](fondateur/modules/mobile-native.md) | une page web qui se tient comme une application |
-| [`telephone-terrain`](fondateur/modules/telephone-terrain.md) | un écran utilisable debout, dehors, d'une main |
-| [`ux-accessibility-auditor`](fondateur/modules/ux-accessibility-auditor.md) | clavier, lecteur d'écran, contrastes |
-| [`break-ui`](fondateur/modules/break-ui.md) | essayer un écran avec des données difficiles |
-| [`revue-affichage`](fondateur/modules/revue-affichage.md) | vérifier clair, sombre et toutes les largeurs |
-| [`click-path-audit`](fondateur/modules/click-path-audit.md) | suivre un bouton jusqu'à son effet réel |
-| [`writing-error-messages`](fondateur/modules/writing-error-messages.md) | des messages d'erreur qui disent quoi faire |
-| [`performance-budget-monitor`](fondateur/modules/performance-budget-monitor.md) | mesurer et tenir la vitesse d'une page |
-| [`signup`](fondateur/modules/signup.md) | une inscription courte, sans abandon |
-| [`onboarding`](fondateur/modules/onboarding.md) | mener un nouveau venu à son premier résultat |
-| [`paywalls`](fondateur/modules/paywalls.md) | limiter le gratuit et proposer de payer, sans piège |
-| [`styles-a-comparer`](fondateur/modules/styles-a-comparer.md) | trois styles dessinés, à essayer avant de choisir |
-| [`fenetre-de-retouche`](fondateur/modules/fenetre-de-retouche.md) | une fenêtre où vous changez textes, prix, photos et couleurs, écrits aussitôt dans le code |
+| [`apple-design`](fondateur/skills/fondateur/modules/apple-design.md) | gestes, transitions et matières à la manière d'Apple |
+| [`apple-visual-craft`](fondateur/skills/fondateur/modules/apple-visual-craft.md) | finition visuelle : hiérarchie, formes, espaces |
+| [`mobile-native`](fondateur/skills/fondateur/modules/mobile-native.md) | une page web qui se tient comme une application |
+| [`telephone-terrain`](fondateur/skills/fondateur/modules/telephone-terrain.md) | un écran utilisable debout, dehors, d'une main |
+| [`ux-accessibility-auditor`](fondateur/skills/fondateur/modules/ux-accessibility-auditor.md) | clavier, lecteur d'écran, contrastes |
+| [`break-ui`](fondateur/skills/fondateur/modules/break-ui.md) | essayer un écran avec des données difficiles |
+| [`revue-affichage`](fondateur/skills/fondateur/modules/revue-affichage.md) | vérifier clair, sombre et toutes les largeurs |
+| [`click-path-audit`](fondateur/skills/fondateur/modules/click-path-audit.md) | suivre un bouton jusqu'à son effet réel |
+| [`writing-error-messages`](fondateur/skills/fondateur/modules/writing-error-messages.md) | des messages d'erreur qui disent quoi faire |
+| [`performance-budget-monitor`](fondateur/skills/fondateur/modules/performance-budget-monitor.md) | mesurer et tenir la vitesse d'une page |
+| [`signup`](fondateur/skills/fondateur/modules/signup.md) | une inscription courte, sans abandon |
+| [`onboarding`](fondateur/skills/fondateur/modules/onboarding.md) | mener un nouveau venu à son premier résultat |
+| [`paywalls`](fondateur/skills/fondateur/modules/paywalls.md) | limiter le gratuit et proposer de payer, sans piège |
+| [`styles-a-comparer`](fondateur/skills/fondateur/modules/styles-a-comparer.md) | trois styles dessinés, à essayer avant de choisir |
+| [`fenetre-de-retouche`](fondateur/skills/fondateur/modules/fenetre-de-retouche.md) | une fenêtre où vous changez textes, prix, photos et couleurs, écrits aussitôt dans le code |
 
 </details>
 <details>
@@ -292,24 +303,24 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`api-and-interface-design`](fondateur/modules/api-and-interface-design.md) | dessiner un contrat d'API sans casser l'existant |
-| [`api-contract-validator`](fondateur/modules/api-contract-validator.md) | vérifier qu'une API est protégée et tient son contrat |
-| [`change-impact`](fondateur/modules/change-impact.md) | savoir qui sera touché avant de changer |
-| [`deprecation-and-migration`](fondateur/modules/deprecation-and-migration.md) | faire vivre l'ancien et le nouveau ensemble |
-| [`diagnosing-bugs`](fondateur/modules/diagnosing-bugs.md) | trouver la cause d'un bug intermittent ou obscur |
-| [`diagnostic-avant-hypothese`](fondateur/modules/diagnostic-avant-hypothese.md) | repérer le maillon qui casse dans une chaîne |
-| [`test-driven-development`](fondateur/modules/test-driven-development.md) | écrire le test qui échoue, puis la correction |
-| [`property-based-testing`](fondateur/modules/property-based-testing.md) | éprouver un calcul avec beaucoup de cas tirés au hasard |
-| [`ecrire-des-tests-qui-tranchent`](fondateur/modules/ecrire-des-tests-qui-tranchent.md) | des tests qui échouent quand il faut |
-| [`ai-regression-testing`](fondateur/modules/ai-regression-testing.md) | empêcher un bug corrigé de revenir |
-| [`comme-codex`](fondateur/modules/comme-codex.md) | chercher le même défaut ailleurs |
-| [`code-review-and-quality`](fondateur/modules/code-review-and-quality.md) | relire un changement |
-| [`requesting-code-review`](fondateur/modules/requesting-code-review.md) | faire relire par quelqu'un d'autre |
-| [`receiving-code-review`](fondateur/modules/receiving-code-review.md) | traiter les remarques reçues |
-| [`observability-and-instrumentation`](fondateur/modules/observability-and-instrumentation.md) | savoir pourquoi un programme a planté la nuit |
-| [`write-swift`](fondateur/modules/write-swift.md) | écrire du Swift 6 et régler ses alertes |
-| [`stripe-best-practices`](fondateur/modules/stripe-best-practices.md) | paiement Stripe, seulement si vous le demandez |
-| [`upgrade-stripe`](fondateur/modules/upgrade-stripe.md) | étudier une nouvelle version de Stripe, sur demande |
+| [`api-and-interface-design`](fondateur/skills/fondateur/modules/api-and-interface-design.md) | dessiner un contrat d'API sans casser l'existant |
+| [`api-contract-validator`](fondateur/skills/fondateur/modules/api-contract-validator.md) | vérifier qu'une API est protégée et tient son contrat |
+| [`change-impact`](fondateur/skills/fondateur/modules/change-impact.md) | savoir qui sera touché avant de changer |
+| [`deprecation-and-migration`](fondateur/skills/fondateur/modules/deprecation-and-migration.md) | faire vivre l'ancien et le nouveau ensemble |
+| [`diagnosing-bugs`](fondateur/skills/fondateur/modules/diagnosing-bugs.md) | trouver la cause d'un bug intermittent ou obscur |
+| [`diagnostic-avant-hypothese`](fondateur/skills/fondateur/modules/diagnostic-avant-hypothese.md) | repérer le maillon qui casse dans une chaîne |
+| [`test-driven-development`](fondateur/skills/fondateur/modules/test-driven-development.md) | écrire le test qui échoue, puis la correction |
+| [`property-based-testing`](fondateur/skills/fondateur/modules/property-based-testing.md) | éprouver un calcul avec beaucoup de cas tirés au hasard |
+| [`ecrire-des-tests-qui-tranchent`](fondateur/skills/fondateur/modules/ecrire-des-tests-qui-tranchent.md) | des tests qui échouent quand il faut |
+| [`ai-regression-testing`](fondateur/skills/fondateur/modules/ai-regression-testing.md) | empêcher un bug corrigé de revenir |
+| [`comme-codex`](fondateur/skills/fondateur/modules/comme-codex.md) | chercher le même défaut ailleurs |
+| [`code-review-and-quality`](fondateur/skills/fondateur/modules/code-review-and-quality.md) | relire un changement |
+| [`requesting-code-review`](fondateur/skills/fondateur/modules/requesting-code-review.md) | faire relire par quelqu'un d'autre |
+| [`receiving-code-review`](fondateur/skills/fondateur/modules/receiving-code-review.md) | traiter les remarques reçues |
+| [`observability-and-instrumentation`](fondateur/skills/fondateur/modules/observability-and-instrumentation.md) | savoir pourquoi un programme a planté la nuit |
+| [`write-swift`](fondateur/skills/fondateur/modules/write-swift.md) | écrire du Swift 6 et régler ses alertes |
+| [`stripe-best-practices`](fondateur/skills/fondateur/modules/stripe-best-practices.md) | paiement Stripe, seulement si vous le demandez |
+| [`upgrade-stripe`](fondateur/skills/fondateur/modules/upgrade-stripe.md) | étudier une nouvelle version de Stripe, sur demande |
 
 </details>
 <details>
@@ -317,18 +328,18 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`carte-du-projet`](fondateur/modules/carte-du-projet.md) | comprendre un code qu'on découvre |
-| [`demarrer-un-projet`](fondateur/modules/demarrer-un-projet.md) | partir de zéro, avec un projet qui marche ailleurs |
-| [`git-et-github`](fondateur/modules/git-et-github.md) | enregistrer, annuler, partager, numéroter |
-| [`integration-continue`](fondateur/modules/integration-continue.md) | lancer les contrôles à chaque envoi |
-| [`base-de-donnees`](fondateur/modules/base-de-donnees.md) | tables, migrations et requêtes lentes |
-| [`ecritures-simultanees`](fondateur/modules/ecritures-simultanees.md) | ni survente, ni action en double |
-| [`nettoyer-le-code`](fondateur/modules/nettoyer-le-code.md) | retirer et ranger sans changer l'usage |
-| [`expliquer-le-code`](fondateur/modules/expliquer-le-code.md) | faire comprendre un code, ou apprendre à en écrire |
-| [`application-ia`](fondateur/modules/application-ia.md) | ajouter un assistant ou une fonction d'IA, et la mesurer |
-| [`plusieurs-entreprises`](fondateur/modules/plusieurs-entreprises.md) | une application pour plusieurs entreprises, sans mélanger leurs données |
-| [`travailler-sans-reseau`](fondateur/modules/travailler-sans-reseau.md) | continuer sans réseau, puis tout envoyer sans doublon |
-| [`lire-des-codes`](fondateur/modules/lire-des-codes.md) | scanner ou imprimer des codes-barres et des QR codes |
+| [`carte-du-projet`](fondateur/skills/fondateur/modules/carte-du-projet.md) | comprendre un code qu'on découvre |
+| [`demarrer-un-projet`](fondateur/skills/fondateur/modules/demarrer-un-projet.md) | partir de zéro, avec un projet qui marche ailleurs |
+| [`git-et-github`](fondateur/skills/fondateur/modules/git-et-github.md) | enregistrer, annuler, partager, numéroter |
+| [`integration-continue`](fondateur/skills/fondateur/modules/integration-continue.md) | lancer les contrôles à chaque envoi |
+| [`base-de-donnees`](fondateur/skills/fondateur/modules/base-de-donnees.md) | tables, migrations et requêtes lentes |
+| [`ecritures-simultanees`](fondateur/skills/fondateur/modules/ecritures-simultanees.md) | ni survente, ni action en double |
+| [`nettoyer-le-code`](fondateur/skills/fondateur/modules/nettoyer-le-code.md) | retirer et ranger sans changer l'usage |
+| [`expliquer-le-code`](fondateur/skills/fondateur/modules/expliquer-le-code.md) | faire comprendre un code, ou apprendre à en écrire |
+| [`application-ia`](fondateur/skills/fondateur/modules/application-ia.md) | ajouter un assistant ou une fonction d'IA, et la mesurer |
+| [`plusieurs-entreprises`](fondateur/skills/fondateur/modules/plusieurs-entreprises.md) | une application pour plusieurs entreprises, sans mélanger leurs données |
+| [`travailler-sans-reseau`](fondateur/skills/fondateur/modules/travailler-sans-reseau.md) | continuer sans réseau, puis tout envoyer sans doublon |
+| [`lire-des-codes`](fondateur/skills/fondateur/modules/lire-des-codes.md) | scanner ou imprimer des codes-barres et des QR codes |
 
 </details>
 <details>
@@ -336,10 +347,10 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`security-audit`](fondateur/modules/security-audit.md) | qui a accès à quoi dans une application |
-| [`insecure-defaults`](fondateur/modules/insecure-defaults.md) | ce qui arrive quand un réglage manque |
-| [`differential-review`](fondateur/modules/differential-review.md) | savoir si une modification affaiblit une protection |
-| [`supply-chain-risk-auditor`](fondateur/modules/supply-chain-risk-auditor.md) | des dépendances à jour et sûres |
+| [`security-audit`](fondateur/skills/fondateur/modules/security-audit.md) | qui a accès à quoi dans une application |
+| [`insecure-defaults`](fondateur/skills/fondateur/modules/insecure-defaults.md) | ce qui arrive quand un réglage manque |
+| [`differential-review`](fondateur/skills/fondateur/modules/differential-review.md) | savoir si une modification affaiblit une protection |
+| [`supply-chain-risk-auditor`](fondateur/skills/fondateur/modules/supply-chain-risk-auditor.md) | des dépendances à jour et sûres |
 
 </details>
 <details>
@@ -347,10 +358,10 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`controle`](fondateur/modules/controle.md) | parcourir un site comme un vrai client |
-| [`verification-before-completion`](fondateur/modules/verification-before-completion.md) | ne rien annoncer sans preuve fraîche |
-| [`verifier-le-livrable`](fondateur/modules/verifier-le-livrable.md) | dernier contrôle avant de remettre |
-| [`publication`](fondateur/modules/publication.md) | préparer une mise en ligne, sans publier |
+| [`controle`](fondateur/skills/fondateur/modules/controle.md) | parcourir un site comme un vrai client |
+| [`verification-before-completion`](fondateur/skills/fondateur/modules/verification-before-completion.md) | ne rien annoncer sans preuve fraîche |
+| [`verifier-le-livrable`](fondateur/skills/fondateur/modules/verifier-le-livrable.md) | dernier contrôle avant de remettre |
+| [`publication`](fondateur/skills/fondateur/modules/publication.md) | préparer une mise en ligne, sans publier |
 
 </details>
 <details>
@@ -358,21 +369,21 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`product-marketing`](fondateur/modules/product-marketing.md) | à qui l'on parle, et ce qui nous distingue |
-| [`customer-research`](fondateur/modules/customer-research.md) | ce que les clients veulent vraiment |
-| [`pricing`](fondateur/modules/pricing.md) | fixer ou changer un prix |
-| [`copywriting`](fondateur/modules/copywriting.md) | écrire une page qui donne envie, sans rien inventer |
-| [`copy-editing`](fondateur/modules/copy-editing.md) | corriger un texte sans changer sa voix |
-| [`seo-audit`](fondateur/modules/seo-audit.md) | pourquoi Google ne montre pas un site |
-| [`schema`](fondateur/modules/schema.md) | prix et horaires affichés dans Google |
-| [`programmatic-seo`](fondateur/modules/programmatic-seo.md) | une série de pages, si chacune a du contenu |
-| [`directory-submissions`](fondateur/modules/directory-submissions.md) | fiches d'annuaires et de magasins |
-| [`lead-magnets`](fondateur/modules/lead-magnets.md) | une ressource utile en échange d'une adresse |
-| [`sales-enablement`](fondateur/modules/sales-enablement.md) | répondre à « c'est trop cher » |
-| [`prospecting`](fondateur/modules/prospecting.md) | choisir qui contacter en premier |
-| [`cold-email`](fondateur/modules/cold-email.md) | un premier message court et honnête |
-| [`churn-prevention`](fondateur/modules/churn-prevention.md) | résiliations, impayés et cartes refusées |
-| [`analytics`](fondateur/modules/analytics.md) | quoi mesurer, et quels chiffres croire |
+| [`product-marketing`](fondateur/skills/fondateur/modules/product-marketing.md) | à qui l'on parle, et ce qui nous distingue |
+| [`customer-research`](fondateur/skills/fondateur/modules/customer-research.md) | ce que les clients veulent vraiment |
+| [`pricing`](fondateur/skills/fondateur/modules/pricing.md) | fixer ou changer un prix |
+| [`copywriting`](fondateur/skills/fondateur/modules/copywriting.md) | écrire une page qui donne envie, sans rien inventer |
+| [`copy-editing`](fondateur/skills/fondateur/modules/copy-editing.md) | corriger un texte sans changer sa voix |
+| [`seo-audit`](fondateur/skills/fondateur/modules/seo-audit.md) | pourquoi Google ne montre pas un site |
+| [`schema`](fondateur/skills/fondateur/modules/schema.md) | prix et horaires affichés dans Google |
+| [`programmatic-seo`](fondateur/skills/fondateur/modules/programmatic-seo.md) | une série de pages, si chacune a du contenu |
+| [`directory-submissions`](fondateur/skills/fondateur/modules/directory-submissions.md) | fiches d'annuaires et de magasins |
+| [`lead-magnets`](fondateur/skills/fondateur/modules/lead-magnets.md) | une ressource utile en échange d'une adresse |
+| [`sales-enablement`](fondateur/skills/fondateur/modules/sales-enablement.md) | répondre à « c'est trop cher » |
+| [`prospecting`](fondateur/skills/fondateur/modules/prospecting.md) | choisir qui contacter en premier |
+| [`cold-email`](fondateur/skills/fondateur/modules/cold-email.md) | un premier message court et honnête |
+| [`churn-prevention`](fondateur/skills/fondateur/modules/churn-prevention.md) | résiliations, impayés et cartes refusées |
+| [`analytics`](fondateur/skills/fondateur/modules/analytics.md) | quoi mesurer, et quels chiffres croire |
 
 </details>
 <details>
@@ -380,8 +391,8 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
 
 | Méthode | Elle sert à |
 |---|---|
-| [`aides-publiques-entreprise`](fondateur/modules/aides-publiques-entreprise.md) | pistes d'aides et ordre des démarches |
-| [`levee-de-fonds`](fondateur/modules/levee-de-fonds.md) | dossier, valeur et partage des parts |
+| [`aides-publiques-entreprise`](fondateur/skills/fondateur/modules/aides-publiques-entreprise.md) | pistes d'aides et ordre des démarches |
+| [`levee-de-fonds`](fondateur/skills/fondateur/modules/levee-de-fonds.md) | dossier, valeur et partage des parts |
 
 </details>
 
@@ -392,19 +403,20 @@ Vous n'avez pas à retenir leur nom. Fondateur ouvre celles qui servent, une à 
   <img alt="Il fait seul : lire, corriger, compléter, tester. Vous choisissez : l&#x27;usage, le style et le plan de ce qu&#x27;il crée. Il prépare et vous décidez : envoyer, publier, acheter, supprimer, installer. Il vous dit : ce qui n&#x27;a pas été vérifié, ce qu&#x27;il a supposé." src="docs/schemas/garde.png">
 </picture>
 
-Fondateur n'a ni service en ligne ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [`fondateur/README.md`](fondateur/README.md#ce-que-le-paquet-exécute).
+Fondateur n'a ni service en ligne ni mesure d'usage : il travaille dans votre session Claude, avec vos permissions. Ce que chaque programme lit et écrit est dans [la notice du plug-in](fondateur/README.md#ce-quil-lit-écrit-et-lance), avec tout ce qui passe par le réseau.
 
 ## Ce qui est prouvé
 
-Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. Dans les conversations, un autre Claude tenait le rôle de la personne : il répondait aux questions et choisissait un style. Les demandes ajoutées en route étaient écrites d'avance. Quelques fichiers ont été corrigés après ces essais : les 17 sessions qui s'en étaient servies ont été rejouées sur la version corrigée.
+Une session neuve par demande, des données fictives, et un juge qui exécute le résultat quand c'est possible. La dernière recette complète est celle de la 1.2.0. La version 1.2.1 réécrit les consignes et n'ajoute que le devis : seuls les essais que ces changements touchent le plus ont été rejoués avec elle.
 
-| Sur la version 1.2.0 | Résultat |
-|---|---|
-| Demandes complètes réussies | **58 sur 59**, dont 57 du premier coup |
-| Conversations avec une personne simulée, où tous les critères sont tenus | **27 sur 31**, dont 26 du premier coup ; 248 critères tenus sur 252. Sur les 31, 16 ont été arrêtées exprès au début de la construction : elles prouvent les questions, les styles et le plan, pas le produit fini |
-| Demandes de méthode au résultat juste | **82 sur 82**, dont 81 du premier coup ; la méthode elle-même a été ouverte 75 fois au premier essai, 80 fois après une reprise où la demande commençait par `/fondateur:fondateur` |
-| Agents qui ont travaillé pour de vrai | **21 sur 21** |
-| Défauts signalés par les agents | **132**, dont 126 corrigés puis recontrôlés et 6 laissés avec une raison écrite |
+| Essai | Version | Résultat |
+|---|---|---|
+| Demandes complètes réussies | 1.2.0 | **58 sur 59**, dont 57 du premier coup |
+| Demandes de méthode au résultat juste | 1.2.0 | **82 sur 82**, dont 81 du premier coup ; la méthode elle-même a été ouverte 75 fois |
+| Défauts signalés par les agents | 1.2.0 | **132**, dont 126 corrigés puis recontrôlés et 6 laissés avec une raison écrite |
+| Conversations avec une personne simulée, où tous les critères sont tenus | 1.2.0 | **27 sur 31**, dont 26 du premier coup. Sur les 31, 16 ont été arrêtées exprès au début de la construction : elles prouvent les questions, les styles et le plan, pas le produit fini |
+| Agents qui ont travaillé pour de vrai | 1.2.0 | **21 sur 21** |
+| Essais rejoués avec la dernière version | 1.2.1 | **34 demandes complètes sur 35**, 18 demandes de méthode sur 18 et 5 conversations sur 6 |
 
 Fondateur ne s'ouvre pas toujours seul : `/fondateur:fondateur` au début de la demande l'évite. [Tout le détail](RAPPORT-RECETTE.md).
 
@@ -416,19 +428,19 @@ Les instructions guident Claude sans garantir deux fois le même résultat. Les 
 
 | Dossier ou fichier | Contenu |
 |---|---|
-| [`fondateur/`](fondateur/README.md) | le skill, ses méthodes, ses agents et ses programmes |
-| [`dist/`](dist/) | `fondateur-1.2.0.zip` pour Claude Code, `fondateur-1.2.0-application.zip` pour l'application, `fondateur.plugin`, qui contient la même chose sans dossier autour, et leurs empreintes |
+| [`fondateur/`](fondateur/README.md) | le plug-in : sa notice, ses agents, et dans `skills/fondateur/` le skill, ses méthodes et ses programmes |
+| [`dist/`](dist/) | `fondateur-1.2.1.zip`, le même pour l'application et Claude Code, `fondateur.plugin`, qui contient les mêmes fichiers sans dossier autour, et leurs empreintes |
 | [`docs/`](docs/) | le guide, les schémas en PNG et SVG, et leurs sources |
 | [`exemples/`](exemples/README.md) | des livrables produits pendant les essais |
 | [`recette/`](recette/README.md), [`RAPPORT-RECETTE.md`](RAPPORT-RECETTE.md) | les demandes, le juge, les preuves et le rapport |
-| [`outils/`](outils/) | les programmes qui construisent les ZIP, la page d'accueil, le guide et les schémas, et l'inventaire des méthodes |
+| [`outils/`](outils/) | les programmes qui construisent le ZIP, la page d'accueil, le guide et les schémas, et l'inventaire des méthodes |
 | [`CHANGELOG.md`](CHANGELOG.md) | ce qui change à chaque version |
 
 Une idée, un défaut ? Lisez [`CONTRIBUTING.md`](CONTRIBUTING.md), ou [`SECURITY.md`](SECURITY.md) pour un problème de sécurité.
 
 ## Licence
 
-[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1 : leurs auteurs et le texte de la licence sont dans les fichiers `OFL` joints. Les auteurs des méthodes adaptées sont cités dans [`THIRD_PARTY_NOTICES.md`](fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/SOURCES.md).
+[MIT](LICENSE) : vous pouvez utiliser, modifier et vendre, en gardant la mention. Quatre méthodes adaptées d'un autre auteur restent sous CC BY-SA 4.0 : qui les modifie et les partage garde la même licence. Quelques passages viennent de sources sous Apache 2.0 et CC BY 4.0. Les polices du guide, dans [`docs/source/polices/`](docs/source/polices/), restent sous SIL Open Font License 1.1 : leurs auteurs et le texte de la licence sont dans les fichiers `OFL` joints. Les auteurs des méthodes adaptées sont cités dans [`THIRD_PARTY_NOTICES.md`](fondateur/skills/fondateur/THIRD_PARTY_NOTICES.md), et chaque source dans [`SOURCES.md`](fondateur/skills/fondateur/SOURCES.md).
 
 Projet indépendant, sans lien avec Anthropic. Claude est une marque d'Anthropic ; les autres noms appartiennent à leurs propriétaires.
 
@@ -453,26 +465,24 @@ See it at work in English: [a test conversation, word for word](recette/preuves/
 
 ### Install
 
-**In Claude Code.** In a terminal, run these one after the other:
-
-```bash
-claude plugin marketplace add justin17553-boop/fondateur
-```
-
-```bash
-claude plugin install fondateur@fondateur-public
-```
-
-Then open Claude Code in your project folder and type `/fondateur:fondateur` followed by your request. To remove it: `claude plugin uninstall fondateur@fondateur-public`.
-
 **In the Claude app**, on a computer, not on a phone:
 
-1. In Settings, under *Capabilities*, check that code execution and file creation are turned on.
-2. Download [`fondateur-1.2.0-application.zip`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur-1.2.0-application.zip) and leave it zipped. If Safari unzipped it for you, the ZIP is in the Trash.
-3. In the sidebar, open *Plugins* (or *Customize*, then *Plugins*), then *Add* and *Upload plugin*, and choose the ZIP. *Skills* would not install the agents. No *Upload plugin* on a Team or Enterprise account? Ask an owner of the account.
+1. In Settings, under *Capabilities*, turn on code execution and file creation.
+2. Open [the plugins page](https://claude.ai/customize/plugins), then choose *Add* and *Add marketplace*.
+3. Enter `justin17553-boop/fondateur`, then add "Fondateur" from the list. Turn on *Sync automatically* to get new versions without doing anything.
 4. On a paid plan, open Cowork or the *Code* tab of the desktop app and choose a folder. Otherwise, start a new chat. Begin your request with `/fondateur:fondateur`.
 
-Choose one way, not both: what you add to the app normally shows up in the *Code* tab too, and Fondateur could end up installed twice.
+Prefer a file? Download [`fondateur.plugin`](https://github.com/justin17553-boop/fondateur/raw/main/dist/fondateur.plugin), then choose *Add* and *Upload plugin*. Use *Plugins*, not *Skills*, which would not install the agents. On a Team or Enterprise account, an owner decides whether you see these buttons.
+
+**In Claude Code**, in a terminal:
+
+```bash
+claude plugin install fondateur --marketplace justin17553-boop/fondateur
+```
+
+This needs Claude Code 2.1.292 or later. With an older version, run `claude plugin marketplace add justin17553-boop/fondateur`, then `claude plugin install fondateur@fondateur-public`. Then open Claude Code in your project folder and type `/fondateur:fondateur` followed by your request. To remove it: `claude plugin uninstall fondateur@fondateur-public`.
+
+Choose one way, not both: what you add to the app also shows up in Claude Code when you use the same account, and Fondateur could end up installed twice.
 
 ### How it works
 
@@ -488,5 +498,5 @@ Choose one way, not both: what you add to the app normally shows up in the *Code
 - **It answers in the language of your request**, though its own files are in French. It was tried with seven requests in English, and one each in German, Italian, Portuguese and Spanish. In Italian and Spanish it did not open on its own: starting with `/fondateur:fondateur` avoids that. The editing window and the style comparison page are also available in English.
 - **It is told never to send, publish or delete anything without your approval.** Your Claude permissions remain the real safeguard.
 - **Not proven yet:** the Claude app, Cowork, a Mac, Windows, a real phone. No iPhone app has been built, and nothing has been submitted to an app store.
-- **No online service and no usage tracking.** It works inside your Claude session, with your permissions.
+- **No online service and no tracking.** It works inside your Claude session, with your permissions. When a tool or package is missing, it names it and asks before installing anything. [Privacy](fondateur/PRIVACY.md#in-english).
 - **MIT license**, except four methods under CC BY-SA 4.0 and a few passages under Apache 2.0 and CC BY 4.0 ([details, in French](#licence)). Independent project, not affiliated with Anthropic.
